@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기프티콘 환불 계산기｜유효기간 만료 90%·95% 환불액과 소멸 금액 (2025 개정 표준약관)</title>
+<meta name="description" content="유효기간이 지난 기프티콘, 얼마나 돌려받을 수 있을까요? 공정위 신유형 상품권 표준약관 기준으로 5만원 이하 90%, 5만원 초과 95%, 적립금 100% 환불액과 버리면 잃는 금액을 계산합니다.">
+<meta property="og:title" content="기프티콘 환불 계산기 — 만료 후 90%·95% 환불액">
+<meta property="og:description" content="유효기간 지난 기프티콘의 환불액과 소멸 금액을 3초 만에 계산합니다.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    color-scheme: light;
+    --ink:#1c1412; --muted:#6b5a52; --soft:#a3938b;
+    --line:#eee1d9; --bg:#f8f1ec; --card:#ffffff;
+    --accent:#c2410c; --accent-2:#ea580c; --accent-soft:#ffedd5;
+    --good:#047857; --good-soft:#d1fae5;
+    --bad:#b91c1c; --bad-soft:#fee2e2;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 480px at 50% -220px, #ffe4cc 0%, rgba(255,228,204,0) 70%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px; line-height:1.6; letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:20px 16px 48px}
+  .hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(135deg,#7c2d12 0%,#c2410c 55%,#f59e0b 100%);
+    color:#fff; border-radius:26px; padding:30px 26px 28px;
+    box-shadow:0 24px 50px -28px rgba(124,45,18,.75);
+  }
+  .hero::after{
+    content:""; position:absolute; right:-50px; top:-60px; width:240px; height:240px;
+    background:radial-gradient(circle at 30% 30%, rgba(255,237,213,.55), rgba(255,237,213,0) 65%);
+    border-radius:50%;
+  }
+  .hero-top{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; font-weight:700;
+    padding:6px 11px; border-radius:999px;
+    background:rgba(255,255,255,.17); color:#fff7ed; border:1px solid rgba(255,255,255,.24);
+  }
+  .pill.ghost{background:transparent; color:#fed7aa}
+  .hero h1{position:relative; margin:0 0 8px; font-size:30px; line-height:1.28; letter-spacing:-.035em; font-weight:800}
+  .hero p{position:relative; margin:0; color:#ffedd5; font-size:14.5px; max-width:34em}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; margin-top:16px; box-shadow:0 14px 34px -30px rgba(28,20,18,.45);
+  }
+  .card-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px}
+  .card-head h2{margin:0; font-size:17px; letter-spacing:-.02em; font-weight:800}
+  .card-head .hint{font-size:12.5px; color:var(--muted)}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .grid3{display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:12px}
+  @media (max-width:620px){ .grid2,.grid3{grid-template-columns:1fr} .hero h1{font-size:25px} .hero{padding:24px 20px} }
+  .field{display:flex; flex-direction:column; gap:6px; font-size:12.5px; font-weight:700; color:#5b4a42}
+  input[type="number"], input[type="date"]{
+    font-family:inherit; font-size:16px; color:var(--ink); width:100%; min-height:48px;
+    border:1.5px solid var(--line); border-radius:12px; background:#fdf9f6; padding:12px 14px;
+    font-variant-numeric:tabular-nums;
+  }
+  input[type="number"]{font-size:20px; font-weight:800; letter-spacing:-.02em}
+  input:focus{outline:none; border-color:#fdba74; box-shadow:0 0 0 4px rgba(253,186,116,.28); background:#fff}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .chip{
+    font-family:inherit; font-size:13px; font-weight:700; color:#6b4a3a;
+    background:#f7ede6; border:1px solid #eee1d9; border-radius:999px; padding:7px 13px; cursor:pointer;
+    transition:background .15s, border-color .15s, transform .15s;
+  }
+  .chip:hover{background:#f0e0d5}
+  .chip:active{transform:scale(.97)}
+  .chip.on{background:var(--accent-soft); border-color:#fdba74; color:#9a3412}
+  .seg{display:flex; gap:6px; background:#f7ede6; border:1px solid #eee1d9; border-radius:12px; padding:5px}
+  .seg button{
+    flex:1; font-family:inherit; font-size:13.5px; font-weight:800; color:#7a6357;
+    background:transparent; border:0; border-radius:9px; padding:9px 10px; cursor:pointer; min-height:40px;
+  }
+  .seg button.on{background:#fff; color:var(--accent); box-shadow:0 2px 8px rgba(124,45,18,.14)}
+  .result{background:linear-gradient(180deg,#ffffff 0%,#fffaf6 100%)}
+  .status-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px}
+  .status{
+    font-size:12.5px; font-weight:800; padding:6px 11px; border-radius:999px;
+    background:var(--good-soft); color:#065f46;
+  }
+  .status.expired{background:var(--bad-soft); color:#991b1b}
+  .status.warn{background:#fef3c7; color:#92400e}
+  .label{font-size:13px; font-weight:700; color:var(--muted)}
+  .big{font-size:44px; font-weight:900; letter-spacing:-.045em; line-height:1.12; font-variant-numeric:tabular-nums; color:#2a160e}
+  .big .won{font-size:20px; font-weight:800; margin-left:4px; color:#4a3a32; letter-spacing:0}
+  @media (max-width:560px){ .big{font-size:36px} }
+  .subline{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:13px; color:var(--muted)}
+  .subline b{color:#2a160e; font-variant-numeric:tabular-nums}
+  .bar{display:flex; height:16px; border-radius:999px; overflow:hidden; background:#f1e6de; margin:20px 0 8px}
+  .bar .keep{background:linear-gradient(90deg,#10b981,#047857)}
+  .bar .lose{background:repeating-linear-gradient(135deg,#fca5a5,#fca5a5 6px,#f87171 6px,#f87171 12px)}
+  .bar-legend{display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:4px}
+  .bar-legend b{color:#3f2f27}
+  .note{
+    margin-top:16px; border-radius:14px; padding:13px 15px; font-size:13.5px;
+    background:#fffbeb; border:1px solid #fde68a; color:#78350f;
+  }
+  .note.bad{background:#fef2f2; border-color:#fecaca; color:#7f1d1d}
+  .note b{color:inherit}
+  .facts{width:100%; border-collapse:collapse; font-size:14px; margin-top:4px}
+  .facts td{padding:10px 0; border-bottom:1px solid #f3eae4; vertical-align:top}
+  .facts td:first-child{color:#6b5a52; font-size:13px}
+  .facts td:last-child{text-align:right; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .facts td .t{display:block; font-size:11.5px; color:var(--soft); font-weight:500}
+  .facts tr:last-child td{border-bottom:none}
+  .table2{width:100%; border-collapse:collapse; font-size:13.5px; margin-top:8px}
+  .table2 th{font-size:12px; color:var(--muted); font-weight:700; text-align:left; padding:8px 6px; border-bottom:1px solid #eee1d9}
+  .table2 td{padding:9px 6px; border-bottom:1px solid #f6efe9; font-variant-numeric:tabular-nums}
+  .table2 td:last-child, .table2 th:last-child{text-align:right}
+  .table2 tr.hi td{background:#fff7ed; font-weight:800}
+  .steps{margin:0; padding:0; list-style:none; counter-reset:s}
+  .steps li{position:relative; padding:9px 0 9px 38px; font-size:13.5px; color:#4a3a32; border-bottom:1px solid #f6efe9}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{
+    counter-increment:s; content:counter(s);
+    position:absolute; left:0; top:9px; width:24px; height:24px; border-radius:50%;
+    background:var(--accent-soft); color:#9a3412; font-size:12px; font-weight:900;
+    display:flex; align-items:center; justify-content:center;
+  }
+  details{background:#fdf9f6; border:1px solid var(--line); border-radius:14px; padding:0 16px; margin-top:10px}
+  details summary{cursor:pointer; padding:13px 0; font-weight:800; font-size:14px; color:#3f2f27; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+"; float:right; color:var(--soft); font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 14px; font-size:13.5px; color:#5b4a42}
+  .foot{margin-top:22px; font-size:12px; color:var(--soft); line-height:1.7; text-align:center}
+  .foot a{color:#6b5a52; text-decoration:underline; text-underline-offset:2px}
+  .src{margin-top:14px; font-size:12px; color:var(--muted); background:#fdf9f6; border-radius:12px; padding:12px 14px}
+  .src strong{color:#3f2f27}
+</style>
+</head>
+<body>
+<div style="max-width:820px;margin:0 auto;padding:12px 16px 0;display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif"><a href="index.html" style="color:#475569;text-decoration:none;font-weight:600">← 생활 도구 홈</a><a href="game-2048.html" style="color:#475569;text-decoration:none;font-weight:600">2048 게임 →</a></div>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <span class="pill">🎟️ 2025.9.11 개정 표준약관</span>
+      <span class="pill ghost">공정위 신유형 상품권</span>
+    </div>
+    <h1>기프티콘 환불 계산기</h1>
+    <p>유효기간이 지난 기프티콘, 버리면 100% 손해입니다. 5만원 이하는 90%, 5만원 초과는 95%, 적립금으로 받으면 100%를 돌려받을 수 있습니다.</p>
+  </header>
+
+  <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래). 승인 후 광고 스크립트를 여기에 넣으세요. -->
+
+  <section class="card">
+    <div class="card-head">
+      <h2>1. 기프티콘 정보</h2>
+      <span class="hint">금액은 권면(액면) 금액</span>
+    </div>
+
+    <label class="field">상품권 금액
+      <input id="amount" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="30000" aria-label="상품권 금액(원)">
+    </label>
+    <div class="chips" id="amountChips">
+      <button class="chip" data-v="5000" type="button">5,000원</button>
+      <button class="chip" data-v="10000" type="button">10,000원</button>
+      <button class="chip on" data-v="30000" type="button">30,000원</button>
+      <button class="chip" data-v="50000" type="button">50,000원</button>
+      <button class="chip" data-v="100000" type="button">100,000원</button>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <label class="field"><span>구매일 <span style="font-weight:500;color:#a3938b">(충전형은 최종 충전일)</span></span>
+        <input id="bought" type="date" aria-label="구매일">
+      </label>
+      <label class="field">유효기간 만료일
+        <input id="expiry" type="date" aria-label="유효기간 만료일">
+      </label>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <div class="field">어떻게 받았나요?
+        <div class="seg" id="acquired">
+          <button type="button" data-v="paid" class="on">구매·선물 받음</button>
+          <button type="button" data-v="free">무상(이벤트)</button>
+        </div>
+      </div>
+      <div class="field">어떻게 돌려받을까요?
+        <div class="seg" id="method">
+          <button type="button" data-v="cash" class="on">현금</button>
+          <button type="button" data-v="point">적립금·포인트</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint" style="margin:12px 0 0;font-size:12.5px;color:#6b5a52">기준일: <b id="todayLabel"></b> · 이 날짜를 기준으로 계산합니다.</p>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <div class="status-row">
+      <span id="status" class="status">사용 가능</span>
+      <span id="statusSub" class="hint" style="font-size:12.5px;color:#6b5a52"></span>
+    </div>
+
+    <div class="label" id="refundLabel">만료 후 환불액</div>
+    <div class="big"><span id="refund">0</span><span class="won">원</span></div>
+    <div class="subline">
+      <span>환불률 <b id="rate">90%</b></span>
+      <span>버리면 잃는 금액 <b id="lost">0원</b></span>
+    </div>
+
+    <div class="bar" aria-hidden="true">
+      <span class="keep" id="keepBar" style="width:90%"></span>
+      <span class="lose" id="loseBar" style="width:10%"></span>
+    </div>
+    <div class="bar-legend">
+      <span><b id="keepTxt">돌려받는 금액</b></span>
+      <span><b id="loseTxt">잃는 금액</b></span>
+    </div>
+
+    <table class="facts">
+      <tbody>
+        <tr><td>유효기간<span class="t" id="expiryT"></span></td><td id="expiryFact">–</td></tr>
+        <tr><td>환불 청구 기한<span class="t">구매일(충전일)부터 5년</span></td><td id="deadlineFact">–</td></tr>
+        <tr><td id="methodFactLabel">현금 환불</td><td id="methodFact">–</td></tr>
+        <tr><td>적립금으로 받으면<span class="t">미사용 잔액의 100%</span></td><td id="pointFact">–</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" id="noteBox" hidden></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>2. 환불 기준 한눈에</h2>
+      <span class="hint">유효기간 경과 후</span>
+    </div>
+    <table class="table2">
+      <thead><tr><th>상품권 금액</th><th>현금 환불</th><th>적립금 환불</th></tr></thead>
+      <tbody>
+        <tr id="rowLow"><td>5만원 이하</td><td>90%</td><td>100%</td></tr>
+        <tr id="rowHigh"><td>5만원 초과</td><td>95%</td><td>100%</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" style="margin:12px 0 0;font-size:12.5px;color:#6b5a52">표준약관은 사업자가 반드시 따라야 하는 법이 아니라 권장 기준입니다. 실제 환불률과 절차는 발행사 약관을 확인하세요.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>3. 환불받는 순서</h2>
+    </div>
+    <ol class="steps">
+      <li>기프티콘을 보낸 앱(카카오톡 선물하기, 기프티쇼, 페이코 등)에서 <b>주문·선물 내역</b>을 연다.</li>
+      <li>해당 상품의 <b>유효기간</b>과 <b>구매일</b>을 확인한다. 선물 받은 것이면 보낸 사람의 구매일을 확인해야 한다.</li>
+      <li>발행사 <b>고객센터</b>에 환불을 요청한다. “유효기간이 지난 미사용 상품권의 잔액 환불”이라고 말하면 된다.</li>
+      <li>현금 또는 적립금 중 <b>받을 방법</b>을 고른다. 적립금이 100%지만 또 소멸될 수 있으니, 쓸 곳이 있으면 현금이 낫다.</li>
+      <li>환불이 안 된다는 답을 받으면 <b>1372 소비자상담센터</b>에 상담을 요청한다.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>4. 자주 묻는 질문</h2>
+    </div>
+    <details>
+      <summary>유효기간이 지났는데 정말 환불되나요?</summary>
+      <p>유료로 구매한 모바일·전자·온라인 상품권이라면, 구매일(충전형은 최종 충전일)부터 5년이 지나기 전까지 미사용 잔액의 환불을 요청할 수 있습니다. 공정위가 2025년 9월 11일 개정한 신유형 상품권 표준약관의 기준입니다. 다만 표준약관은 사업자가 자율적으로 채택하는 것이어서, 실제 적용은 발행사 약관과 고객센터 안내로 확인해야 합니다.</p>
+    </details>
+    <details>
+      <summary>5만원이 넘으면 얼마를 돌려받나요?</summary>
+      <p>현금 환불 기준으로 5만원 이하는 90%, 5만원 초과는 95%입니다. 적립금·포인트로 받으면 금액과 상관없이 100%입니다. 2025년 9월 개정 전에는 일률적으로 90%였습니다.</p>
+    </details>
+    <details>
+      <summary>선물 받은 기프티콘도 환불할 수 있나요?</summary>
+      <p>네. 다른 사람이 돈을 주고 구매해 선물한 상품권이라도 받은 사람의 환불 권리는 사라지지 않습니다. 다만 환불에는 구매일 확인이 필요할 수 있어, 보낸 사람에게 구매 내역을 확인하는 것이 빠릅니다.</p>
+    </details>
+    <details>
+      <summary>이벤트로 받은 무상 기프티콘은요?</summary>
+      <p>무상으로 제공된 교환권은 유효기간 연장이나 환불이 제한될 수 있습니다. 이 계산기의 결과는 유상 구매 상품권을 기준으로 한 참고값입니다.</p>
+    </details>
+    <details>
+      <summary>환불 대신 기간을 늘릴 수는 없나요?</summary>
+      <p>유효기간 만료 30일 전부터 3개월 단위로 연장할 수 있고, 연장을 반복하면 최대 5년까지 쓸 수 있습니다. 이미 만료됐다면 연장은 어렵고 환불로 가야 합니다. 연장 가능 여부와 횟수는 발행사마다 다릅니다.</p>
+    </details>
+    <details>
+      <summary>종이 상품권도 같은가요?</summary>
+      <p>아니요. 이 기준은 모바일·전자·온라인 상품권(신유형 상품권)에 대한 것입니다. 종이 상품권에는 다른 약관이 적용됩니다.</p>
+    </details>
+
+    <div class="src">
+      <strong>자료</strong> · 공정거래위원회 「신유형 상품권 표준약관」 제10073호(2025-09-11 개정) · 공정위 보도자료(2025-09-16) “유효기간 경과 상품권 5만원 이하 90%, 초과 95%, 포인트 선택 시 100%” · 「소비자기본법」상 1372 소비자상담센터
+    </div>
+  </section>
+
+  <!-- AD-SLOT-B: 애드센스 광고 자리 (본문 아래). 승인 후 광고 스크립트를 여기에 넣으세요. -->
+  <p class="foot">
+    이 계산기는 2026년 12월 3일 기준 공정위 표준약관으로 만든 <b>참고용 도구</b>입니다. 할인 구매한 상품권은 실제 결제금액을 기준으로 환불액이 달라질 수 있습니다.<br>
+    연말에 사라지는 포인트·마일리지 정리는 <a href="https://funnydude.tistory.com/entry/year-end-point-mileage-guide">연말 소멸예정 포인트 글</a>에 정리해 두었습니다.
+  </p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return Math.round(n).toLocaleString("ko-KR"); };
+  var DAY = 86400000;
+
+  function parseDate(str){
+    if (!str) return null;
+    var p = str.split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function atMidnight(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function iso(d){
+    var m = d.getMonth()+1, dd = d.getDate();
+    return d.getFullYear() + "-" + (m<10?"0":"") + m + "-" + (dd<10?"0":"") + dd;
+  }
+  function addYears(d, n){ var x = new Date(d.getTime()); x.setFullYear(x.getFullYear()+n); return x; }
+  function diffDays(a,b){ return Math.round((atMidnight(b) - atMidnight(a))/DAY); }
+  function dateKo(d){ return d.getFullYear() + ". " + (d.getMonth()+1) + ". " + d.getDate() + "."; }
+  function dday(n, futureWord){
+    if (n === 0) return "오늘";
+    return n > 0 ? "D-" + n : "D+" + (-n);
+  }
+
+  var today = atMidnight(new Date());
+  $("todayLabel").textContent = dateKo(today);
+
+  // 기본값: 만료 3일 전 구매한 1년짜리 기프티콘
+  (function initDates(){
+    var exp = new Date(today.getTime() - 3*DAY);
+    var bought = addYears(exp, -1);
+    $("expiry").value = iso(exp);
+    $("bought").value = iso(bought);
+  })();
+
+  var state = {acquired:"paid", method:"cash"};
+
+  function segBind(id, key){
+    var box = $(id);
+    box.addEventListener("click", function(e){
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      Array.prototype.forEach.call(box.children, function(b){ b.classList.toggle("on", b === btn); });
+      state[key] = btn.dataset.v;
+      render();
+    });
+  }
+  segBind("acquired", "acquired");
+  segBind("method", "method");
+
+  function getAmount(){
+    var v = parseFloat($("amount").value);
+    if (isNaN(v) || v < 0) v = 0;
+    if (v > 10000000) v = 10000000;
+    return Math.floor(v);
+  }
+
+  function calc(){
+    var amount = getAmount();
+    var bought = parseDate($("bought").value);
+    var expiry = parseDate($("expiry").value);
+    var now = today;
+
+    var deadline = bought ? addYears(bought, 5) : null;
+    var expired = expiry ? diffDays(expiry, now) > 0 : false; // 오늘 이후면 만료
+    var daysLeft = expiry ? diffDays(now, expiry) : null;     // 만료까지 남은 일
+    var daysPast = expiry ? diffDays(expiry, now) : null;
+    var within5 = deadline ? diffDays(now, deadline) >= 0 : false;
+    var daysToDeadline = deadline ? diffDays(now, deadline) : null;
+
+    var rate = state.method === "point" ? 1 : (amount <= 50000 ? 0.9 : 0.95);
+    var refund = Math.floor(amount * rate);
+    var lost = amount - refund;
+
+    // 무상 제공은 표준약관 적용 대상이 아님
+    var freeWarn = state.acquired === "free";
+    var badRange = !!(bought && expiry && expiry < bought);
+
+    return {amount:amount, badRange:badRange, bought:bought, expiry:expiry, deadline:deadline,
+            expired:expired, daysLeft:daysLeft, daysPast:daysPast,
+            within5:within5, daysToDeadline:daysToDeadline,
+            rate:rate, refund:refund, lost:lost, freeWarn:freeWarn};
+  }
+
+  function render(){
+    var c = calc();
+    var amount = c.amount;
+
+    // 상태
+    var statusEl = $("status"), subEl = $("statusSub");
+    statusEl.className = "status";
+    if (!c.expiry || !c.bought){
+      statusEl.textContent = "날짜를 입력하세요";
+      statusEl.className = "status warn";
+      subEl.textContent = "";
+    } else if (c.expired){
+      statusEl.textContent = "유효기간 만료";
+      statusEl.className = "status expired";
+      subEl.textContent = "만료 " + c.daysPast + "일 지남 · 연장 불가";
+    } else if (c.daysLeft === 0){
+      statusEl.textContent = "오늘 만료";
+      statusEl.className = "status warn";
+      subEl.textContent = "오늘 안에 사용하거나 연장하세요";
+    } else {
+      statusEl.textContent = "사용 가능";
+      subEl.textContent = "만료까지 " + c.daysLeft + "일 남음" + (c.daysLeft <= 30 ? " · 지금 연장 가능" : "");
+    }
+
+    // 환불액 라벨
+    $("refundLabel").textContent = c.expired ? "지금 환불받을 수 있는 금액" : "만료되면 돌려받는 금액";
+    $("refund").textContent = fmt(c.within5 ? c.refund : 0);
+    $("rate").textContent = Math.round(c.rate*100) + "%";
+    $("lost").textContent = fmt(c.within5 ? c.lost : amount) + "원";
+
+    var keepPct = c.within5 && amount > 0 ? (c.refund/amount*100) : 0;
+    $("keepBar").style.width = keepPct.toFixed(1) + "%";
+    $("loseBar").style.width = (100-keepPct).toFixed(1) + "%";
+    $("keepTxt").textContent = "돌려받음 " + fmt(c.within5 ? c.refund : 0) + "원";
+    $("loseTxt").textContent = "잃음 " + fmt(c.within5 ? c.lost : amount) + "원";
+
+    // 사실 표
+    if (c.expiry){
+      $("expiryT").textContent = c.expired ? "만료 " + c.daysPast + "일 경과" : "D-" + c.daysLeft;
+      $("expiryFact").textContent = dateKo(c.expiry);
+      $("expiryFact").style.color = c.expired ? "#b91c1c" : "#047857";
+    }
+    if (c.deadline){
+      $("deadlineFact").textContent = dateKo(c.deadline) + " (" + dday(c.daysToDeadline) + ")";
+      $("deadlineFact").style.color = c.within5 ? "#1c1412" : "#b91c1c";
+    }
+    $("methodFactLabel").textContent = state.method === "cash" ? "현금 환불" : "적립금 환불";
+    $("methodFact").textContent = Math.round(c.rate*100) + "% · " + fmt(c.refund) + "원";
+    var pointVal = Math.floor(amount*1);
+    $("pointFact").textContent = fmt(pointVal) + "원";
+    if (state.method === "point"){
+      $("pointFact").style.color = "#047857";
+      $("methodFactLabel").textContent = "현금으로 받으면";
+      $("methodFact").textContent = (amount <= 50000 ? "90%" : "95%") + " · " + fmt(Math.floor(amount*(amount<=50000?0.9:0.95))) + "원";
+    } else {
+      $("pointFact").style.color = "#047857";
+    }
+
+    // 안내문
+    var note = $("noteBox"), msgs = [];
+    note.className = "note";
+    if (c.badRange){
+      note.className = "note bad";
+      msgs.push("<b>만료일이 구매일보다 빠릅니다.</b> 두 날짜를 다시 확인해 주세요. 아래 금액은 입력값 그대로 계산한 참고값입니다.");
+    } else {
+    if (c.freeWarn){
+      msgs.push("<b>무상 제공(이벤트·사은품) 상품권</b>은 표준약관의 환불·연장 대상이 아닐 수 있습니다. 위 금액은 유상 구매 기준 참고값입니다.");
+    }
+    if (c.bought && !c.within5){
+      note.className = "note bad";
+      msgs.push("<b>환불 청구 기한(구매일부터 5년)이 지났습니다.</b> 표준약관 기준으로는 청구권이 없지만, 사업자 재량으로 환불해 주는 경우가 있으니 고객센터에 한 번 더 문의해 보세요.");
+    } else if (c.expired){
+      msgs.push("유효기간은 지났지만 <b>구매일부터 5년</b> 안이면 미사용 잔액을 돌려받을 수 있습니다. 발행사 고객센터에 환불을 요청하세요.");
+    } else if (c.daysLeft !== null && c.daysLeft <= 30){
+      msgs.push("만료 30일 전부터 <b>3개월 단위 연장</b>이 가능합니다(최대 5년). 환불보다 연장이 이득일 수 있습니다.");
+    }
+    if (state.acquired === "paid" && !c.freeWarn && c.expired && c.within5){
+      msgs.push("결제 수단으로 돌려받는 것이 원칙입니다. 적립금을 선택하면 100%지만, 또 소멸될 수 있으니 쓸 곳이 있을 때만 고르세요.");
+    }
+    }
+    if (msgs.length){ note.hidden = false; note.innerHTML = msgs.join("<br>"); }
+    else { note.hidden = true; }
+
+    // 기준 행 강조
+    $("rowLow").className = amount > 0 && amount <= 50000 ? "hi" : "";
+    $("rowHigh").className = amount > 50000 ? "hi" : "";
+
+    postHeight();
+  }
+
+  function postHeight(){
+    if (window.parent !== window){
+      try{
+        window.parent.postMessage({type:"pickle-tool-height", id:"gifticon", height:Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+      }catch(e){}
+    }
+  }
+
+  $("amount").addEventListener("input", render);
+  $("bought").addEventListener("change", render);
+  $("expiry").addEventListener("change", render);
+
+  Array.prototype.forEach.call(document.querySelectorAll("#amountChips .chip"), function(c){
+    c.addEventListener("click", function(){
+      $("amount").value = c.dataset.v;
+      Array.prototype.forEach.call(document.querySelectorAll("#amountChips .chip"), function(x){
+        x.classList.toggle("on", x === c);
+      });
+      render();
+    });
+  });
+  $("amount").addEventListener("input", function(){
+    var v = getAmount();
+    Array.prototype.forEach.call(document.querySelectorAll("#amountChips .chip"), function(x){
+      x.classList.toggle("on", Number(x.dataset.v) === v);
+    });
+  });
+
+  window.addEventListener("resize", postHeight);
+  render();
+})();
+</script>
+</body>
+</html>

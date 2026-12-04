@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>카드 짝 맞추기 게임｜무료 기억력 퍼즐 (설치 없음)</title>
+<meta name="description" content="같은 그림 카드 두 장을 뒤집어 짝을 맞추는 무료 기억력 게임. 쉬움·보통·어려움 3단계, 시간과 시도 횟수 기록, 설치·회원가입 없이 브라우저에서 바로.">
+<meta property="og:title" content="카드 짝 맞추기 — 무료 기억력 게임">
+<meta property="og:description" content="12·16·20장 카드로 즐기는 짝 맞추기. 최고 기록에 도전하세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#3b0764">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%83%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f2eefc;--card:#fff;
+    --accent:#7c3aed;--accent2:#c026d3;--radius:20px;--cols:4}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#e9d5ff 0%,rgba(233,213,255,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:620px;margin:0 auto;padding:14px 14px 48px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 12px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  h1{margin:0;font-size:27px;letter-spacing:-.04em;font-weight:900}
+  h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:4px 0 0;font-size:13px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 6px;text-align:center}
+  .stat .k{font-size:11px;font-weight:800;color:#94a3b8;letter-spacing:.02em}
+  .stat .v{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+  .seg{display:flex;gap:6px;background:#e9e3f7;padding:5px;border-radius:13px;margin-bottom:12px}
+  .seg button{flex:1;padding:9px 4px;font-size:13.5px;font-weight:800;font-family:inherit;color:#6b5b8a;background:transparent;
+    border:0;border-radius:9px;cursor:pointer}
+  .seg button.on{background:#fff;color:var(--accent);box-shadow:0 3px 10px -4px rgba(76,29,149,.4)}
+  .board-wrap{position:relative}
+  .board{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:8px}
+  .card{position:relative;aspect-ratio:1/1;border:0;padding:0;background:transparent;cursor:pointer;perspective:800px;
+    -webkit-tap-highlight-color:transparent}
+  .card:disabled{cursor:default}
+  .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .36s cubic-bezier(.2,.7,.3,1.1)}
+  .card.flipped .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:13px;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 6px 14px -10px rgba(24,10,54,.6)}
+  .front{background:linear-gradient(150deg,#6d28d9,#a21caf);border:1px solid rgba(255,255,255,.25)}
+  .front::after{content:"";width:38%;height:38%;border-radius:50%;border:2px dashed rgba(255,255,255,.5)}
+  .back{background:#fff;border:1px solid #e9d5ff;transform:rotateY(180deg);font-size:clamp(20px,7vw,34px);line-height:1}
+  .card.matched .back{background:#f5f3ff;border-color:#c4b5fd;box-shadow:0 0 0 2px #c4b5fd inset}
+  .card.matched .inner{animation:done .35s ease}
+  @keyframes done{0%{transform:rotateY(180deg) scale(1)}50%{transform:rotateY(180deg) scale(1.07)}100%{transform:rotateY(180deg) scale(1)}}
+  .card.wrong .back{animation:shake .34s}
+  @keyframes shake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-4px)}75%{transform:rotateY(180deg) translateX(4px)}}
+  .overlay{position:absolute;inset:-8px;border-radius:20px;background:rgba(24,10,54,.75);color:#fff;display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:22px;z-index:10;backdrop-filter:blur(2px)}
+  .overlay.show{display:flex}
+  .overlay h2{margin:0;font-size:26px;letter-spacing:-.03em}
+  .overlay p{margin:0;color:#e9d5ff;font-size:14px}
+  .overlay .ov-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;font-size:14px;font-weight:800;
+    font-family:inherit;border-radius:11px;border:0;cursor:pointer;background:var(--accent);color:#fff}
+  .btn.ghost{background:#fff;color:#4c1d95;border:1px solid #ddd6fe}
+  .overlay .btn{background:#fff;color:#4c1d95}
+  .overlay .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn:active{transform:translateY(1px)}
+  .toolbar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .toolbar .btn{flex:1}
+  .record{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center}
+  .help{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:13.5px;color:#475569}
+  .help h2{margin:0 0 8px;font-size:15px;color:#0f172a}
+  .help ul{margin:0;padding-left:18px}
+  .help li{margin:5px 0}
+  .site-foot{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px}
+  .site-foot a{color:#475569;text-decoration:none;font-weight:600}
+  footer{margin-top:18px;font-size:12.5px;color:#94a3b8;text-align:center;line-height:1.7}
+  @media(max-width:480px){
+    h1{font-size:23px}.stat .v{font-size:16px}.seg button{font-size:12.5px}
+    .board{gap:6px}.wrap{padding:12px 12px 40px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 생활 도구 홈</a>
+    <a href="game-2048.html">2048 게임 →</a>
+  </div>
+
+  <div>
+    <h1><span>카드 짝 맞추기</span></h1>
+    <p class="sub">같은 그림 두 장을 찾아 모두 뒤집으면 끝. 적은 시도와 짧은 시간이 기록입니다.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">시간</div><div class="v" id="time">0:00</div></div>
+    <div class="stat"><div class="k">시도</div><div class="v" id="moves">0</div></div>
+    <div class="stat"><div class="k">짝</div><div class="v" id="pairs">0/8</div></div>
+    <div class="stat"><div class="k">최고</div><div class="v" id="best" style="font-size:13px">—</div></div>
+  </div>
+
+  <div class="seg" id="level">
+    <button type="button" data-v="easy">쉬움 · 12장</button>
+    <button type="button" data-v="normal" class="on">보통 · 16장</button>
+    <button type="button" data-v="hard">어려움 · 20장</button>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board" id="board" aria-label="카드 짝 맞추기 게임판"></div>
+    <div class="overlay" id="overlay">
+      <h2 id="ovTitle">모두 맞췄어요! 🎉</h2>
+      <p id="ovText"></p>
+      <div class="ov-btns" id="ovBtns"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="restart" type="button">↺ 다시 시작</button>
+    <button class="btn ghost" id="peek" type="button">👀 2초 미리보기</button>
+  </div>
+  <p class="record" id="recordText"></p>
+
+  <div class="help">
+    <h2>이렇게 해요</h2>
+    <ul>
+      <li>카드를 눌러 뒤집고, <b>같은 그림</b>이 나오면 짝이 맞춰집니다.</li>
+      <li>두 장이 다르면 잠깐 보여 준 뒤 다시 뒤집힙니다. 위치를 기억하세요.</li>
+      <li><b>시도</b>는 카드 두 장을 고른 횟수입니다. 적을수록 좋습니다.</li>
+      <li>최고 기록은 이 브라우저에만 저장됩니다(서버 전송 없음).</li>
+    </ul>
+  </div>
+
+  <div class="site-foot">
+    <a href="index.html">전체 도구</a>
+    <a href="game-2048.html">2048 게임</a>
+    <a href="dday.html">D-day 계산기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+
+  <footer>
+    생활 도구 — 무료 웹게임 · 설치·회원가입 없이 바로 플레이<br>
+    © 2026 life-tools
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var board = document.getElementById("board");
+  var overlay = document.getElementById("overlay");
+  var ovTitle = document.getElementById("ovTitle");
+  var ovText = document.getElementById("ovText");
+  var ovBtns = document.getElementById("ovBtns");
+
+  var LEVELS = {
+    easy:   { cols: 4, pairs: 6,  label: "쉬움" },
+    normal: { cols: 4, pairs: 8,  label: "보통" },
+    hard:   { cols: 5, pairs: 10, label: "어려움" }
+  };
+  var EMOJI = ["🍎","🍌","🍇","🍓","🍑","🍒","🥝","🍍","🥥","🍉","🍊","🍋","🥕","🌽","🍄","🌻","🐶","🐱","🐼","🐨","🦊","🐰","🐯","🦁","🐸","🐵"];
+
+  var level = "normal";
+  var deck = [];
+  var first = null;
+  var second = null;
+  var locked = false;
+  var matched = 0;
+  var moves = 0;
+  var seconds = 0;
+  var timer = null;
+  var started = false;
+  var peekUsed = false;
+
+  var STORE = "lifetools.memory.v1";
+  var records = {};
+  try { records = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch(e){ records = {}; }
+
+  function fmtTime(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function cfg(){ return LEVELS[level]; }
+
+  function build(){
+    var c = cfg();
+    var picked = shuffle(EMOJI.slice()).slice(0, c.pairs);
+    deck = shuffle(picked.concat(picked));
+    board.style.setProperty("--cols", String(c.cols));
+    board.innerHTML = "";
+    matched = 0; moves = 0; seconds = 0; started = false; peekUsed = false;
+    first = second = null; locked = false;
+    stopTimer();
+    updateStats();
+
+    deck.forEach(function(sym, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card";
+      btn.setAttribute("aria-label", "카드 " + (i + 1));
+      btn.dataset.sym = sym;
+      btn.dataset.idx = String(i);
+      btn.innerHTML = '<span class="inner"><span class="face front"></span><span class="face back">' + sym + "</span></span>";
+      btn.addEventListener("click", function(){ flip(btn); });
+      board.appendChild(btn);
+    });
+
+    overlay.classList.remove("show");
+    renderRecord();
+  }
+
+  function updateStats(){
+    document.getElementById("time").textContent = fmtTime(seconds);
+    document.getElementById("moves").textContent = String(moves);
+    document.getElementById("pairs").textContent = matched + "/" + cfg().pairs;
+  }
+
+  function startTimer(){
+    if (timer) return;
+    started = true;
+    timer = setInterval(function(){
+      seconds++;
+      document.getElementById("time").textContent = fmtTime(seconds);
+    }, 1000);
+  }
+  function stopTimer(){
+    if (timer){ clearInterval(timer); timer = null; }
+  }
+
+  function flip(btn){
+    if (locked || !btn || btn.classList.contains("flipped") || btn.classList.contains("matched")) return;
+    if (!started) startTimer();
+    btn.classList.add("flipped");
+
+    if (!first){
+      first = btn;
+      return;
+    }
+    second = btn;
+    moves++;
+    document.getElementById("moves").textContent = String(moves);
+
+    if (first.dataset.sym === second.dataset.sym){
+      var a = first, b = second;
+      first = second = null;
+      a.classList.add("matched");
+      b.classList.add("matched");
+      matched++;
+      updateStats();
+      if (matched === cfg().pairs) win();
+    } else {
+      locked = true;
+      var a2 = first, b2 = second;
+      first = second = null;
+      a2.classList.add("wrong"); b2.classList.add("wrong");
+      setTimeout(function(){
+        a2.classList.remove("flipped", "wrong");
+        b2.classList.remove("flipped", "wrong");
+        locked = false;
+      }, 720);
+    }
+  }
+
+  function win(){
+    stopTimer();
+    var c = cfg();
+    var rec = records[level] || null;
+    var isBest = !rec || seconds < rec.time || (seconds === rec.time && moves < rec.moves);
+    if (isBest){
+      records[level] = { time: seconds, moves: moves, date: new Date().toISOString().slice(0, 10) };
+      try { localStorage.setItem(STORE, JSON.stringify(records)); } catch(e){}
+    }
+    renderRecord();
+    ovTitle.textContent = "모두 맞췄어요! 🎉";
+    ovText.innerHTML = (isBest ? "<b>새 최고 기록!</b> " : "") + c.label + " · " + fmtTime(seconds) + " · " + moves + "번 시도";
+    ovBtns.innerHTML = '<button class="btn" type="button" data-act="again">한 번 더</button>' +
+      '<button class="btn ghost" type="button" data-act="harder">' + (level === "hard" ? "쉬움부터" : "더 어렵게") + "</button>";
+    overlay.classList.add("show");
+  }
+
+  function renderRecord(){
+    var c = cfg();
+    var rec = records[level];
+    document.getElementById("best").textContent = rec ? fmtTime(rec.time) : "—";
+    document.getElementById("recordText").textContent = rec
+      ? c.label + " 최고 기록: " + fmtTime(rec.time) + " · " + rec.moves + "번 시도 (" + rec.date + ")"
+      : c.label + " 첫 기록에 도전해 보세요.";
+  }
+
+  ovBtns.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    if (b.getAttribute("data-act") === "again") build();
+    else {
+      var next = level === "easy" ? "normal" : (level === "normal" ? "hard" : "easy");
+      setLevel(next);
+    }
+  });
+
+  function setLevel(v){
+    level = v;
+    Array.prototype.forEach.call(document.getElementById("level").children, function(b){
+      b.classList.toggle("on", b.getAttribute("data-v") === v);
+    });
+    build();
+  }
+
+  document.getElementById("level").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (b) setLevel(b.getAttribute("data-v"));
+  });
+
+  document.getElementById("restart").addEventListener("click", function(){
+    if (moves > 0 && matched < cfg().pairs){
+      if (!confirm("지금 판을 포기하고 다시 시작할까요?")) return;
+    }
+    build();
+  });
+
+  document.getElementById("peek").addEventListener("click", function(){
+    if (peekUsed || locked) return;
+    peekUsed = true;
+    var cards = board.querySelectorAll(".card:not(.matched):not(.flipped)");
+    Array.prototype.forEach.call(cards, function(c){ c.classList.add("flipped"); });
+    locked = true;
+    setTimeout(function(){
+      Array.prototype.forEach.call(cards, function(c){
+        if (!c.classList.contains("matched") && c !== first) c.classList.remove("flipped");
+      });
+      locked = false;
+    }, 2000);
+  });
+
+  build();
+})();
+</script>
+</body>
+</html>

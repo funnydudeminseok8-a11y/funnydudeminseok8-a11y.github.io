@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예적금·복리 이자 계산기｜세후 이자와 만기 수령액 계산</title>
+<meta name="description" content="예금·적금에 넣으면 이자가 얼마인지, 세금 15.4%를 떼고 만기에 얼마를 받는지 계산합니다. 단리·연복리·월복리와 매달 납입하는 적금까지 한 번에 비교하세요. 설치 없이 무료.">
+<meta property="og:title" content="예적금·복리 이자 계산기 — 세후 만기 수령액">
+<meta property="og:description" content="단리·연복리·월복리, 예금과 적금, 이자소득세 15.4%까지 반영한 만기 수령액.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#064e3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef6f3;--card:#fff;
+    --accent:#047857;--accent-soft:#d1fae5;--blue:#1d4ed8;--radius:20px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#c9f0e2 0%,rgba(201,240,226,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#052e2b 0%,#065f46 55%,#0f766e 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(5,46,43,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(110,231,183,.45),rgba(110,231,183,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#d1fae5}
+  .hero h1{position:relative;margin:0 0 8px;font-size:30px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#a7f3d0;font-size:14.5px;max-width:36em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px;
+    box-shadow:0 14px 34px -30px rgba(15,23,42,.45)}
+  .card h2{margin:0 0 14px;font-size:17px;letter-spacing:-.02em}
+  .field{display:block;font-size:13px;font-weight:700;color:#334155}
+  .field input,.field select{width:100%;margin-top:6px;padding:12px 13px;font-size:16px;font-family:inherit;color:var(--ink);
+    background:#f8fafc;border:1.5px solid #dbe3ec;border-radius:12px;font-weight:600}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(4,120,87,.13)}
+  .field .unit{float:right;font-weight:600;color:#94a3b8;font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .grid2:first-of-type{margin-top:0}
+  .seg{display:flex;gap:6px;margin-top:6px;background:#f1f5f9;padding:5px;border-radius:12px}
+  .seg button{flex:1;padding:10px 6px;font-size:14px;font-weight:800;font-family:inherit;color:#64748b;background:transparent;
+    border:0;border-radius:9px;cursor:pointer;line-height:1.2}
+  .seg button.on{background:#fff;color:var(--accent);box-shadow:0 3px 10px -4px rgba(15,23,42,.25)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 12px;font-size:13px;font-weight:700;font-family:inherit;color:#334155;background:#f1f5f9;border:1px solid transparent;
+    border-radius:999px;cursor:pointer}
+  .chip.on{background:var(--accent-soft);color:#065f46;border-color:#6ee7b7}
+  .hint{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .result{margin-top:16px;padding:22px;border-radius:var(--radius);background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border:1px solid #a7f3d0}
+  .result .label{font-size:13px;font-weight:800;color:#047857;letter-spacing:.02em}
+  .result .big{font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-.04em;color:#065f46;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .result .sub{font-size:13px;color:#475569;margin-top:4px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:#fff;border:1px solid #d1fae5;border-radius:14px;padding:12px 14px}
+  .stat .k{font-size:12px;color:#64748b;font-weight:700}
+  .stat .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .stat .v.minus{color:#b91c1c}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:#64748b;font-size:12.5px;font-weight:700}
+  tbody tr.total td{font-weight:900;background:#f8fafc}
+  .tips{margin:0;font-size:13.5px;color:#475569}
+  .tips li{margin:6px 0}
+  .note{margin-top:12px;padding:13px 15px;border-radius:12px;background:#fffbeb;border:1px solid #fde68a;font-size:12.5px;color:#78350f}
+  footer{margin-top:26px;font-size:12.5px;color:#94a3b8;text-align:center;line-height:1.7}
+  footer a{color:#64748b}
+  .site-foot{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px}
+  .site-foot a{color:#475569;text-decoration:none;font-weight:600}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}.hero h1{font-size:25px}.result .big{font-size:32px}.wrap{padding:12px 14px 44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 생활 도구 홈</a>
+    <a href="dday.html">D-day 계산기 →</a>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">💰 세후 수령액</span>
+      <span class="pill">단리·연복리·월복리</span>
+      <span class="pill">예금·적금</span>
+    </div>
+    <h1>예적금·복리 이자 계산기</h1>
+    <p>목돈을 맡길 때와 매달 넣을 때, 만기에 얼마를 받는지 세금까지 반영해 계산합니다. 금리 0.1%p 차이가 얼마인지도 바로 확인하세요.</p>
+  </header>
+
+  <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래) -->
+
+  <section class="card">
+    <h2>1. 어떤 상품인가요?</h2>
+
+    <div class="field">가입 방식
+      <div class="seg" id="mode">
+        <button type="button" data-v="deposit" class="on">예금 (목돈 한 번에)</button>
+        <button type="button" data-v="saving">적금 (매달 납입)</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <label class="field" id="amountWrap"><span id="amountLabel">맡길 금액</span> <span class="unit">원</span>
+        <input id="amount" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="10000000" aria-label="금액(원)">
+      </label>
+      <label class="field">연 이자율 <span class="unit">%</span>
+        <input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="3.50" aria-label="연 이자율(%)">
+      </label>
+    </div>
+    <div class="chips" id="amountChips"></div>
+
+    <div class="grid2">
+      <label class="field">가입 기간 <span class="unit">개월</span>
+        <input id="months" type="number" inputmode="numeric" min="1" max="600" step="1" value="12" aria-label="가입 기간(개월)">
+      </label>
+      <label class="field">이자 계산 방식
+        <select id="comp">
+          <option value="simple">단리 (원금에만 이자)</option>
+          <option value="monthly" selected>월복리 (매달 이자가 원금에 합쳐짐)</option>
+          <option value="annual">연복리 (1년마다 합쳐짐)</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="monthChips"></div>
+
+    <div class="grid2">
+      <label class="field">이자 과세
+        <select id="tax">
+          <option value="15.4" selected>일반과세 15.4% (소득세 14% + 지방세 1.4%)</option>
+          <option value="9.5">세금우대 9.5% (일부 상품)</option>
+          <option value="0">비과세 0% (ISA·청년도약계좌 등)</option>
+        </select>
+      </label>
+      <label class="field">금리 인상 시나리오 <span class="unit">%p</span>
+        <select id="scenario">
+          <option value="0" selected>비교 안 함</option>
+          <option value="0.1">+0.1%p</option>
+          <option value="0.3">+0.3%p</option>
+          <option value="0.5">+0.5%p</option>
+          <option value="1.0">+1.0%p</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint">금리·기간을 바꾸면 결과가 즉시 다시 계산됩니다. 숫자는 천 단위 구분 없이 입력해도 됩니다.</p>
+  </section>
+
+  <section class="result" aria-live="polite">
+    <div class="label">만기 수령액 (세후)</div>
+    <div class="big" id="total">—</div>
+    <div class="sub" id="totalSub"></div>
+
+    <div class="stats">
+      <div class="stat"><div class="k">납입 원금</div><div class="v" id="principal">—</div></div>
+      <div class="stat"><div class="k">세전 이자</div><div class="v" id="gross">—</div></div>
+      <div class="stat"><div class="k">이자소득세</div><div class="v minus" id="taxAmt">—</div></div>
+      <div class="stat"><div class="k">세후 이자</div><div class="v" id="net">—</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. 연도별 이자 흐름</h2>
+    <table>
+      <thead>
+        <tr><th>기간</th><th>납입 원금</th><th>세전 이자</th><th>세전 잔액</th></tr>
+      </thead>
+      <tbody id="yearBody"></tbody>
+    </table>
+    <p class="hint" id="yearHint"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. 금리 0.1%p의 차이</h2>
+    <p class="tips" id="scenarioText">시나리오를 선택하면 같은 조건에서 얼마가 달라지는지 보여 드립니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>계산 기준과 주의사항</h2>
+    <ul class="tips">
+      <li><b>단리</b>는 처음 맡긴 원금에만 이자가 붙습니다. <b>월복리</b>는 매달 발생한 이자가 원금에 합쳐져 다음 달 이자의 기준이 됩니다.</li>
+      <li>적금은 <b>매달 초에 납입</b>하는 것으로 계산합니다(첫 달부터 마지막 달까지 모든 회차에 이자가 붙음).</li>
+      <li>이자소득세는 일반과세 기준 <b>소득세 14% + 지방소득세 1.4% = 15.4%</b>입니다. 2,000만원을 넘는 이자는 금융소득종합과세 대상이 될 수 있습니다.</li>
+      <li>실제 상품은 우대금리 조건, 중도해지 이율, 월 납입 한도, 세금 감면 요건이 다릅니다. 이 결과는 <b>비교용 참고값</b>입니다.</li>
+    </ul>
+    <div class="note">⚠️ 이 계산기는 금융상품을 추천하지 않습니다. 가입 전에는 해당 금융사의 상품설명서와 약관의 금리·과세·중도해지 조건을 직접 확인하세요.</div>
+  </section>
+
+  <div class="site-foot">
+    <a href="index.html">전체 도구</a>
+    <a href="electricity-calculator.html">전기요금 계산기</a>
+    <a href="gifticon-refund-calculator.html">기프티콘 환불 계산기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+
+  <footer>
+    생활 도구 — 무료 웹툴 · 입력한 값은 브라우저 밖으로 나가지 않습니다.<br>
+    © 2026 life-tools
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var mode = "deposit";
+
+  function fmt(n){
+    if (!isFinite(n)) return "—";
+    return Math.round(n).toLocaleString("ko-KR") + "원";
+  }
+  function pct(n){ return (Math.round(n * 100) / 100).toFixed(2) + "%"; }
+  function num(el){ var v = parseFloat(String(el.value).replace(/,/g, "")); return isFinite(v) ? v : 0; }
+
+  function calc(opts){
+    var amount = opts.amount, rate = opts.rate / 100, months = opts.months,
+        comp = opts.comp, mode = opts.mode;
+
+    var principal, balance, interest = 0;
+    var rows = [];
+    var m;
+
+    if (comp === "simple"){
+      if (mode === "deposit"){
+        principal = amount;
+        interest = amount * rate * months / 12;
+      } else {
+        principal = amount * months;
+        interest = amount * rate * (months * (months + 1) / 2) / 12;
+      }
+      // yearly rows for simple
+      var yearlyInterest = 0;
+      for (m = 1; m <= months; m++){
+        var add = 0;
+        if (mode === "saving") add = amount;
+        var yi;
+        if (mode === "deposit") yi = amount * rate / 12;
+        else yi = amount * rate / 12 * (months - m + 1);
+        yearlyInterest += yi;
+        if (m % 12 === 0 || m === months){
+          rows.push({ label: m + "개월", principal: mode === "deposit" ? amount : amount * m,
+            interest: yearlyInterest, balance: (mode === "deposit" ? amount : amount * m) + yearlyInterest });
+        }
+      }
+      principal = (mode === "deposit") ? amount : amount * months;
+      interest = yearlyInterest;
+    } else {
+      principal = (mode === "deposit") ? amount : 0;
+      balance = (mode === "deposit") ? amount : 0;
+      var yearlyStartInterest = 0;
+      for (m = 1; m <= months; m++){
+        if (mode === "saving"){ balance += amount; principal += amount; }
+        var gain = 0;
+        if (comp === "monthly") gain = balance * rate / 12;
+        else if (comp === "annual" && m % 12 === 0) gain = balance * rate;
+        balance += gain;
+        if (m % 12 === 0 || m === months){
+          rows.push({ label: m + "개월", principal: principal, interest: balance - principal, balance: balance });
+        }
+      }
+      interest = balance - principal;
+    }
+
+    var taxRate = opts.taxRate / 100;
+    var tax = interest * taxRate;
+    var netInterest = interest - tax;
+    var total = principal + netInterest;
+    var effective = principal > 0 ? (Math.pow(total / principal, 12 / months) - 1) * 100 : 0;
+
+    return {
+      principal: principal, interest: interest, tax: tax, netInterest: netInterest,
+      total: total, rows: rows, effective: effective,
+      returnPct: principal > 0 ? netInterest / principal * 100 : 0
+    };
+  }
+
+  function readOpts(rateOverride){
+    return {
+      mode: mode,
+      amount: Math.max(0, num($("amount"))),
+      rate: Math.max(0, rateOverride == null ? num($("rate")) : rateOverride),
+      months: Math.max(1, Math.round(num($("months"))) || 1),
+      comp: $("comp").value,
+      taxRate: parseFloat($("tax").value) || 0
+    };
+  }
+
+  function render(){
+    var o = readOpts(null);
+    if (o.amount <= 0){
+      $("total").textContent = "—";
+      $("totalSub").textContent = "금액을 입력해 주세요.";
+      ["principal","gross","taxAmt","net"].forEach(function(id){ $(id).textContent = "—"; });
+      $("yearBody").innerHTML = "";
+      return;
+    }
+    var r = calc(o);
+    $("total").textContent = fmt(r.total);
+    $("totalSub").textContent = o.months + "개월 만기 · 세후 수익률 " + pct(r.returnPct) +
+      (o.mode === "deposit" ? " · 연환산 " + pct(r.effective) : "");
+    $("principal").textContent = fmt(r.principal);
+    $("gross").textContent = fmt(r.interest);
+    $("taxAmt").textContent = "-" + fmt(r.tax);
+    $("net").textContent = fmt(r.netInterest);
+
+    var rows = r.rows;
+    var show = rows;
+    if (rows.length > 12){
+      var step = Math.ceil(rows.length / 12);
+      show = rows.filter(function(row, i){ return (i + 1) % step === 0 || i === rows.length - 1; });
+    }
+    $("yearBody").innerHTML = show.map(function(row){
+      return "<tr><td>" + row.label + "</td><td>" + fmt(row.principal) + "</td><td>" + fmt(row.interest) + "</td><td>" + fmt(row.balance) + "</td></tr>";
+    }).join("") + "<tr class='total'><td>만기</td><td>" + fmt(r.principal) + "</td><td>" + fmt(r.interest) + "</td><td>" + fmt(r.principal + r.interest) + "</td></tr>";
+    $("yearHint").textContent = "표의 ‘세전 잔액’에서 세금(" + $("tax").value + "%)을 뺀 금액이 만기 수령액입니다.";
+
+    renderScenario(o);
+  }
+
+  function renderScenario(o){
+    var d = parseFloat($("scenario").value) || 0;
+    var box = $("scenarioText");
+    if (!d){
+      box.innerHTML = "시나리오를 선택하면 같은 조건에서 얼마가 달라지는지 보여 드립니다.";
+      return;
+    }
+    var base = calc(o);
+    var up = calc({ mode: o.mode, amount: o.amount, rate: o.rate + d, months: o.months, comp: o.comp, taxRate: o.taxRate });
+    var diff = up.total - base.total;
+    box.innerHTML = "연 <b>" + o.rate.toFixed(2) + "%</b> → <b>" + (o.rate + d).toFixed(2) + "%</b>로 " + d.toFixed(1) +
+      "%p 오르면, " + o.months + "개월 만기 수령액이 <b>" + fmt(base.total) + "</b>에서 <b>" + fmt(up.total) +
+      "</b>으로 <b style='color:#047857'>" + (diff >= 0 ? "+" : "-") + fmt(Math.abs(diff)) + "</b> 늘어납니다.";
+  }
+
+  function setMode(v){
+    mode = v;
+    Array.prototype.forEach.call($("mode").querySelectorAll("button"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-v") === v);
+    });
+    $("amountLabel").textContent = v === "deposit" ? "맡길 금액" : "매달 납입액";
+    $("amount").value = v === "deposit" ? 10000000 : 500000;
+    renderAmountChips();
+    render();
+  }
+
+  function renderAmountChips(){
+    var vals = mode === "deposit"
+      ? [1000000, 5000000, 10000000, 30000000, 50000000]
+      : [100000, 200000, 300000, 500000, 1000000];
+    $("amountChips").innerHTML = vals.map(function(v){
+      return "<button type='button' class='chip" + (num($("amount")) === v ? " on" : "") + "' data-v='" + v + "'>" + v.toLocaleString("ko-KR") + "원</button>";
+    }).join("");
+  }
+
+  /* events */
+  $("mode").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (b) setMode(b.getAttribute("data-v"));
+  });
+
+  $("amountChips").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    $("amount").value = b.getAttribute("data-v");
+    renderAmountChips();
+    render();
+  });
+
+  ["amount","rate","months","comp","tax"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("scenario").addEventListener("change", render);
+
+  $("monthChips").innerHTML = [6,12,24,36,60].map(function(m){
+    return "<button type='button' class='chip" + (m === 12 ? " on" : "") + "' data-m='" + m + "'>" + m + "개월</button>";
+  }).join("");
+  $("monthChips").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-m]");
+    if (!b) return;
+    $("months").value = b.getAttribute("data-m");
+    Array.prototype.forEach.call($("monthChips").children, function(c){ c.classList.toggle("on", c === b); });
+    render();
+  });
+
+  renderAmountChips();
+  render();
+})();
+</script>
+</body>
+</html>
