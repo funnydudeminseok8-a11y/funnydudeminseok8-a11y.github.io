@@ -1,0 +1,262 @@
+[
+ {
+  "ok": true,
+  "name": "load index.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load dday.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load interest.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load electricity-calculator.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load gifticon-refund-calculator.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load game-2048.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load game-memory.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "load privacy.html (no console/page errors)",
+  "detail": "[]"
+ },
+ {
+  "ok": true,
+  "name": "dday 2027-01-01 -> D-28",
+  "detail": "D-28"
+ },
+ {
+  "ok": true,
+  "name": "dday name in title",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "dday future meta says 남은 날",
+  "detail": "2027.01.01 (금)  ·  남은 날 28일  ·  남은 주 4주 0일"
+ },
+ {
+  "ok": true,
+  "name": "dday today -> D-DAY",
+  "detail": "D-DAY"
+ },
+ {
+  "ok": true,
+  "name": "dday past -> D+14",
+  "detail": "D+14"
+ },
+ {
+  "ok": true,
+  "name": "anniv 100일 = 2026.12.03",
+  "detail": "['100일\\t2026.12.03 (목)\\tD+1', '200일\\t2027.03.13 (토)\\tD-99', '300일\\t2027.06.21 (월)\\tD-199', '365일\\t2027.08.25 (수)\\tD-264']"
+ },
+ {
+  "ok": true,
+  "name": "anniv 1000일 present",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "saved dday stored",
+  "detail": "결혼기념일\n2027.03.14 (일) · 일요일\nD-100\n✕"
+ },
+ {
+  "ok": true,
+  "name": "saved count = 1",
+  "detail": "1개"
+ },
+ {
+  "ok": true,
+  "name": "saved list survives reload",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "delete saved item",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "interest deposit total matches python",
+  "detail": "got=10300896 exp=10300896.4"
+ },
+ {
+  "ok": true,
+  "name": "interest gross matches",
+  "detail": "355,670원"
+ },
+ {
+  "ok": true,
+  "name": "interest saving total matches python",
+  "detail": "got=6097269 exp=6097269.2"
+ },
+ {
+  "ok": true,
+  "name": "interest principal shows 6,000,000",
+  "detail": "6,000,000원"
+ },
+ {
+  "ok": true,
+  "name": "simple gross = 350,000",
+  "detail": "350,000원"
+ },
+ {
+  "ok": true,
+  "name": "year table rows exist",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "scenario text computed",
+  "detail": "연 3.50% → 4.00%로 0.5%p 오르면, 12개월 만기 수령액이 10,296,100원에서 10,338,400원으로 +42,300원 늘어"
+ },
+ {
+  "ok": true,
+  "name": "2048 starts with 2 tiles",
+  "detail": "2"
+ },
+ {
+  "ok": true,
+  "name": "2048 renders 16 cells",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "2048 moves add tiles (>=3)",
+  "detail": "8"
+ },
+ {
+  "ok": true,
+  "name": "2048 score > 0",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "2048 no overlapping tiles",
+  "detail": "8 tiles"
+ },
+ {
+  "ok": true,
+  "name": "2048 undo restores",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "2048 reaches overlay (game over/win) within 200 moves",
+  "detail": "moves played"
+ },
+ {
+  "ok": true,
+  "name": "2048 overlay has action buttons",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "2048 new game resets tiles to 2",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "memory 16 cards",
+  "detail": "16"
+ },
+ {
+  "ok": true,
+  "name": "memory easy 12 cards",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "memory win overlay shown",
+  "detail": ""
+ },
+ {
+  "ok": true,
+  "name": "memory pairs complete 6/6",
+  "detail": "6/6"
+ },
+ {
+  "ok": true,
+  "name": "memory moves recorded = 6",
+  "detail": "6"
+ },
+ {
+  "ok": true,
+  "name": "memory best record saved",
+  "detail": "모두 맞췄어요! 🎉  새 최고 기록! 쉬움 · 0:02 · 6번 시도  한 번 더 더 어렵게"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll index.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll dday.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll interest.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll electricity-calculator.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll gifticon-refund-calculator.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll game-2048.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll game-memory.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile 390px no h-scroll privacy.html",
+  "detail": "scrollWidth=390 clientWidth=390"
+ },
+ {
+  "ok": true,
+  "name": "mobile interest table becomes cards",
+  "detail": "display=block labelled=8"
+ },
+ {
+  "ok": true,
+  "name": "2048 swipe registers a move",
+  "detail": "tiles after swipe"
+ },
+ {
+  "ok": true,
+  "name": "final console sweep clean",
+  "detail": "[]"
+ }
+]

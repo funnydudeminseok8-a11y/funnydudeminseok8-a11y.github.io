@@ -238,21 +238,18 @@
 
     var lines = [];
     lines.push("<b>" + fmtDate(t) + "</b>");
-    if (diff !== 0){
-      lines.push("지난 날 <b>" + Math.abs(diff) + "일</b>");
-    }
+    if (diff > 0) lines.push("남은 날 <b>" + diff + "일</b>");
+    else if (diff < 0) lines.push("지난 날 <b>" + (-diff) + "일</b>");
     if (diff > 0){
       lines.push("남은 주 <b>" + Math.floor(diff/7) + "주 " + (diff%7) + "일</b>");
-      var weeks = Math.ceil(diff/7);
-      if (weeks > 1) lines.push("약 <b>" + weeks + "주</b> 뒤");
     }
-    if (diff !== 0) lines.push("두 날짜 사이 <b>" + Math.abs(diff) + "일</b>");
 
     /* next yearly anniversary */
     var next = new Date(base.getFullYear(), t.getMonth(), t.getDate());
     if (diffDays(base, next) < 0) next = new Date(base.getFullYear()+1, t.getMonth(), t.getDate());
     var nd = diffDays(base, next);
-    if (nd > 0) lines.push("돌아오는 같은 날까지 <b>D-" + nd + "</b> (" + next.getFullYear() + "년)");
+    var sameAsTarget = next.getFullYear() === t.getFullYear() && next.getMonth() === t.getMonth() && next.getDate() === t.getDate();
+    if (nd > 0 && !sameAsTarget) lines.push("돌아오는 같은 날까지 <b>D-" + nd + "</b> (" + next.getFullYear() + "년)");
 
     meta.innerHTML = lines.join(" &nbsp;·&nbsp; ");
   }
