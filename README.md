@@ -17,9 +17,28 @@
 | `gifticon-refund-calculator.html` | 기프티콘 환불 계산기 | 만료 후 환불액(5만원 이하 90%·초과 95%·적립금 100%), 소멸 금액, 5년 청구 기한 |
 | `game-2048.html` | 2048 숫자 합치기 | 4×4 퍼즐, 키보드·스와이프·드래그, 점수/최고점, 한 수 되돌리기 |
 | `game-memory.html` | 카드 짝 맞추기 | 12·16·20장 3단계, 타이머·시도 횟수·최고 기록, 2초 미리보기 |
+| `tax-type-test.html` | 연말정산·절약 유형 테스트 | 5문항 → 4유형 결과 카드(준비력·절약 실행력 점수), 유형별 할 일 3가지·읽을거리·도구, 결과 복사/링크 공유 |
+| `daily-benefits.html` | 오늘의 지원금·공모전 보드 | 지원금 10·공모전 5·무료 이벤트 9건, D-day 자동 계산·마감 임박순 정렬, 분류 필터, `data/daily-benefits.json`으로 갱신 |
+| `ai-prompts.html` | 실무용 AI 프롬프트 20종 | 문서·이메일·엑셀·요약·회의·행정 6개 카테고리, 검색·필터, 원클릭 복사(clipboard + fallback) |
 | `privacy.html` | 개인정보처리방침 | 개인정보 미수집, localStorage, 향후 AdSense 쿠키 고지 |
 
-그 밖에 `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll`이 있습니다.
+그 밖에 `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll`, `data/daily-benefits.json`이 있습니다.
+
+## 오늘의 지원금 보드 갱신 방법
+
+`daily-benefits.html`의 목록은 `data/daily-benefits.json` 한 파일에서 나옵니다.
+
+1. `data/daily-benefits.json`의 `items` 배열에 항목을 추가하거나 수정합니다.
+2. `updatedAt`(ISO 8601, 예: `2026-12-06T09:00:00+09:00`)과 `basisDate`를 새 날짜로 바꿉니다.
+3. commit·push하면 페이지가 다음 방문 때 JSON을 읽어 목록을 다시 그립니다. 지난 마감 항목은 자동으로 숨겨집니다(D-표시도 방문일 기준으로 다시 계산).
+
+항목 필드: `id`, `category`(지원금·공모전·무료 이벤트), `title`, `host`, `deadline`(YYYY-MM-DD, 상시는 null), `time`(선택), `amount`, `summary`, `eligibility`, `link`, `linkLabel`, `caveat`, `tags`.
+
+HTML 안에도 같은 JSON 사본이 심어져 있어(스크립트 차단·오프라인에서도 목록 표시) SEO용 정적 카드가 됩니다. JSON을 크게 바꿔 정적 사본도 맞추려면 저장소 루트에서 다음을 실행하세요.
+
+```bash
+python3 tools/build-daily-benefits.py
+```
 
 ## 원칙
 

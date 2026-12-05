@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실무용 AI 프롬프트 20종 무료 모음｜복사해서 바로 쓰는 한국어 프롬프트</title>
+<meta name="description" content="보고서·이메일·엑셀·요약·회의·생활 행정까지, 직장에서 바로 복사해 쓰는 한국어 AI 프롬프트 20종입니다. 카테고리 필터와 검색, 원클릭 복사 지원. 회원가입 없이 무료.">
+<meta property="og:title" content="실무용 AI 프롬프트 20종 — 복사해서 바로 쓰기">
+<meta property="og:description" content="보고서 뼈대부터 거절 메일, 엑셀 수식, 회의록 정리까지. 한국어 프롬프트 20종을 골라 복사하세요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0b1e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef3f9;--card:#fff;--radius:20px;
+    --brand:#2563eb;--brand2:#0e7490}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#d7e7ff 0%,rgba(215,231,255,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.66;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1e3a 0%,#123a6b 52%,#0e7490 100%);
+    color:#fff;border-radius:26px;padding:32px 26px 26px;box-shadow:0 24px 50px -28px rgba(11,30,58,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:250px;height:250px;
+    background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.48),rgba(147,197,253,0) 65%);border-radius:50%}
+  .hero::before{content:"";position:absolute;left:-50px;bottom:-110px;width:210px;height:210px;
+    background:radial-gradient(circle at 50% 50%,rgba(45,212,191,.26),rgba(45,212,191,0) 70%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#e0f2fe}
+  .hero h1{position:relative;margin:0 0 8px;font-size:30px;line-height:1.25;letter-spacing:-.04em;font-weight:900}
+  .hero p{position:relative;margin:0;color:#cbd5e1;font-size:14.5px;max-width:37em}
+  .searchbar{margin-top:16px;display:flex;gap:9px;align-items:center;background:#fff;border:1.5px solid #dbe3ec;border-radius:14px;padding:4px 6px 4px 14px;
+    box-shadow:0 14px 30px -28px rgba(15,23,42,.6)}
+  .searchbar span{font-size:16px;color:#94a3b8}
+  .searchbar input{flex:1;border:0;outline:0;font-family:inherit;font-size:15px;padding:11px 4px;color:var(--ink);background:transparent;min-width:0}
+  .searchbar button{border:0;background:#eef2f7;color:#475569;font-family:inherit;font-size:13px;font-weight:700;border-radius:10px;padding:9px 12px;cursor:pointer}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 4px}
+  .chip{border:1px solid #dbe3ec;background:#fff;color:#475569;font-family:inherit;font-size:13px;font-weight:700;
+    padding:8px 13px;border-radius:999px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .chip:hover{border-color:#93c5fd}
+  .chip.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff;box-shadow:0 8px 18px -12px rgba(29,78,216,.9)}
+  .chip small{font-weight:800;opacity:.7;margin-left:4px}
+  .count{margin:10px 2px 0;font-size:12.5px;color:#64748b}
+  .prompts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .p{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+    box-shadow:0 16px 34px -32px rgba(15,23,42,.55)}
+  .p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .p-cat{font-size:11.5px;font-weight:800;color:#1e40af;background:#eff6ff;border:1px solid #dbeafe;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .p h3{margin:7px 0 3px;font-size:17.5px;letter-spacing:-.03em;line-height:1.35}
+  .p .purpose{margin:0;font-size:13.5px;color:#64748b}
+  .copy{border:1px solid #dbeafe;background:#eff6ff;color:#1d4ed8;font-family:inherit;font-size:13px;font-weight:800;
+    border-radius:10px;padding:9px 12px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+  .copy:hover{background:#e0edff}
+  .copy.done{background:#d1fae5;border-color:#a7f3d0;color:#047857}
+  pre.p-body{margin:13px 0 0;padding:14px 15px;background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;
+    font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:12.8px;line-height:1.7;color:#1e293b;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+  .p-tip{margin:11px 0 0;font-size:12.5px;color:#0f5132;background:#ecfdf5;border:1px solid #d1fae5;border-radius:10px;padding:9px 11px}
+  .empty{padding:34px 12px;text-align:center;color:#94a3b8;font-size:14px;background:#fff;border:1px dashed #dbe3ec;border-radius:16px;margin-top:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:18px;
+    box-shadow:0 14px 34px -32px rgba(15,23,42,.5)}
+  .card h2{margin:0 0 10px;font-size:16.5px;letter-spacing:-.02em}
+  .card p{font-size:13.5px;color:#475569;margin:8px 0}
+  .card ol{margin:8px 0 0;padding-left:20px;font-size:13.5px;color:#475569}
+  .card li{margin:5px 0}
+  .note{margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:12.5px;color:#78350f;line-height:1.6}
+  footer{margin-top:28px;border-top:1px solid #dbe3ec;padding-top:18px;font-size:12.5px;color:#94a3b8;line-height:1.8;text-align:center}
+  .site-foot{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+  .site-foot a{color:#475569;text-decoration:none;font-weight:600}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0f172a;color:#fff;font-size:13.5px;
+    font-weight:700;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:560px){.hero h1{font-size:25px}.p{padding:15px}.p h3{font-size:16px}.wrap{padding:12px 14px 44px}
+    .p-head{flex-wrap:wrap}.copy{width:100%}pre.p-body{font-size:12.2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 생활 도구 홈</a>
+    <a href="daily-benefits.html">오늘의 지원금 →</a>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">✨ 한국어 프롬프트 20종</span>
+      <span class="pill">원클릭 복사</span>
+      <span class="pill">회원가입 없음</span>
+    </div>
+    <h1>실무용 AI 프롬프트<br>20종 무료 모음</h1>
+    <p>보고서 뼈대부터 거절 메일, 엑셀 수식, 회의록 정리까지. [ ] 안만 내 상황으로 바꿔 붙여넣으면 바로 쓸 수 있습니다. ChatGPT·클로드·제미나이 어디에나 됩니다.</p>
+  </header>
+
+  <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래) -->
+
+  <div class="searchbar">
+    <span>🔍</span>
+    <input id="q" type="search" placeholder="검색: 이메일, 엑셀, 회의록, 거절…" autocomplete="off" aria-label="프롬프트 검색">
+    <button id="clearBtn" type="button">지우기</button>
+  </div>
+
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count">20개 프롬프트</p>
+
+  <div class="prompts" id="prompts"></div>
+  <div class="empty" id="empty" hidden>조건에 맞는 프롬프트가 없습니다. 검색어를 줄이거나 다른 카테고리를 골라 보세요.</div>
+
+  <section class="card">
+    <h2>잘 쓰는 3가지 규칙</h2>
+    <ol>
+      <li><b>역할과 목적을 먼저 준다.</b> "너는 ○○ 담당자야" 같은 한 줄이 결과의 방향을 크게 바꿉니다.</li>
+      <li><b>형식과 분량을 숫자로 정한다.</b> "3줄", "300자 이내", "표로"처럼 적으면 쓸 수 있는 답이 나옵니다.</li>
+      <li><b>모르면 모른다고 하게 만든다.</b> 프롬프트에 "(확인 필요)" 표시 규칙을 넣어 두면, 그럴듯한 거짓 정보를 줄일 수 있습니다.</li>
+    </ol>
+    <p style="margin-top:12px">결과는 초안입니다. 숫자·법령·계약 조건은 원문에서 다시 확인하세요.</p>
+  </section>
+
+  <div class="note">
+    ℹ️ 회사 기밀, 고객 개인정보, 주민등록번호·계좌번호 같은 민감한 정보는 프롬프트에 넣지 마세요. 이 페이지는 프롬프트를 복사만 할 뿐, 입력한 내용을 어디로도 보내지 않습니다.
+  </div>
+
+  <footer>
+    <div class="site-foot">
+      <a href="index.html">전체 도구</a>
+      <a href="tax-type-test.html">절약 유형 테스트</a>
+      <a href="daily-benefits.html">오늘의 지원금</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+    생활 도구 · 무료 프롬프트 아카이브<br>
+    최종 업데이트 2026-12-05 · © 2026 life-tools
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = [
+    { cat: "문서·업무", title: "1페이지 업무보고서 뼈대",
+      purpose: "결론부터 말하는 짧은 보고서가 필요할 때",
+      prompt: "너는 10년 차 직장인의 보고서 작성을 돕는 비서야.\n아래 정보로 1페이지 업무보고서를 작성해 줘.\n\n[보고 대상] 팀장\n[주제] (예: 11월 고객 문의 대응 결과)\n[핵심 사실] (숫자·일정·이슈를 3~5개)\n[요청 사항] (예: 다음 달 개선안 포함)\n\n조건:\n- 첫 문단에 결론을 먼저 쓴다(두괄식).\n- 소제목은 3개 이내, 각 3줄 이내.\n- 확인되지 않은 내용은 '(확인 필요)'로 표시하고 추측해서 쓰지 않는다.\n- 딱딱한 보고체로, 감상은 넣지 않는다.",
+      tip: "핵심 사실에 숫자를 넣을수록 쓸 만한 문장이 나옵니다." },
+
+    { cat: "문서·업무", title: "사내 공지문 초안",
+      purpose: "누가 무엇을 언제까지 해야 하는지 분명한 공지",
+      prompt: "아래 내용을 사내 공지문으로 써 줘.\n\n[공지 대상] 전 직원\n[일시] (날짜·시간)\n[장소]\n[핵심 내용] (3줄)\n[주의 사항]\n\n조건:\n- 제목 1개 + 본문, 전체 300자 이내.\n- 누가 무엇을 언제까지 해야 하는지 문장으로 명확히.\n- 이모지·과장된 표현 없이 담백하게.\n- 마지막에 문의처를 한 줄로 넣는다.",
+      tip: "공지가 길면 아무도 안 읽습니다. 300자를 지켜 보세요." },
+
+    { cat: "문서·업무", title: "기획안 골격 잡기",
+      purpose: "아이디어만 있을 때 기획안 구조를 만들 때",
+      prompt: "아래 아이디어를 1장 기획안 구조로 정리해 줘.\n\n[아이디어] (한 문단)\n[목표] (무엇이 달라지면 성공인가)\n[대상] (누구)\n[제약] (예산·기간·인력)\n\n구성:\n1) 한 줄 정의\n2) 왜 지금 필요한가 (근거 2개)\n3) 무엇을 어떻게 (실행 3단계)\n4) 예상 효과와 측정 방법\n5) 가장 큰 위험 1개와 대응\n\n확실하지 않은 근거는 '(자료 필요)'로 표시해 줘.",
+      tip: "5번 위험 항목이 있으면 기획안이 훨씬 설득력 있어 보입니다." },
+
+    { cat: "문서·업무", title: "문장 다듬기 (오탈자·비문)",
+      purpose: "쓴 글을 그대로 두기 애매할 때",
+      prompt: "아래 글을 다듬어 줘. 뜻은 바꾸지 말고 문장만 고쳐 줘.\n\n[글]\n(여기에 붙여넣기)\n\n조건:\n- 맞춤법·띄어쓰기 오류를 고친다.\n- 같은 말 반복, 군더더기, 번역투를 줄인다.\n- 어려운 한자어는 쉬운 말로 바꾼다.\n- 결과는 '수정문'과 '주요 수정 3가지'로 나눠서 보여 줘.",
+      tip: "'주요 수정 3가지'를 보면 제가 어떤 습관이 있는지 알 수 있습니다." },
+
+    { cat: "이메일·메시지", title: "정중하게 거절하는 메일",
+      purpose: "관계는 지키면서 거절해야 할 때",
+      prompt: "아래 요청을 정중하게 거절하는 업무 메일을 써 줘.\n\n[요청한 사람] (관계: 상사/동료/거래처)\n[요청 내용]\n[거절 이유] (예: 일정 충돌, 담당 범위 아님)\n[대안] (있으면, 예: 다음 주 가능 / 담당자 소개)\n\n조건:\n- 150~250자, 인사-거절-이유-대안-마무리 순서.\n- 변명조가 아니라 사실 중심으로.\n- 상대가 체면을 잃지 않게, 그러나 애매하게 여지를 남기지 않는다.\n- 제목 후보 2개도 함께.",
+      tip: "거절은 빠를수록 정중합니다. 미루는 게 더 실례가 됩니다." },
+
+    { cat: "이메일·메시지", title: "일정 변경 요청 메일",
+      purpose: "약속을 옮겨야 할 때 최소한의 폐를 끼치는 문장",
+      prompt: "아래 상황에서 일정 변경을 요청하는 메일을 써 줘.\n\n[상대] (거래처 담당자)\n[기존 일정] (날짜·시간)\n[변경 사유] (간단히)\n[가능한 대안 일정] (2~3개)\n\n조건:\n- 200자 이내, 사과 한 문장 + 대안 제시가 핵심.\n- 상대가 고르기 쉽게 날짜를 목록으로 제시.\n- 변경이 안 되면 어떻게 할지도 한 줄로 밝힌다.",
+      tip: "대안을 2~3개 주면 상대가 고르기만 하면 됩니다." },
+
+    { cat: "이메일·메시지", title: "사과·정정 메일",
+      purpose: "실수가 있었을 때 신뢰를 되찾는 문장",
+      prompt: "아래 실수에 대해 사과하고 정정하는 메일을 써 줘.\n\n[무엇이 잘못됐나] (사실만)\n[영향] (상대에게 생긴 불편)\n[이미 한 조치]\n[재발 방지]\n\n조건:\n- 변명·추측·남 탓 금지. 사실과 조치만.\n- '불편을 드려 죄송합니다'로 시작하되 과하게 사과하지 않는다.\n- 200자 이내, 마지막에 확인 요청 한 줄.",
+      tip: "사과는 짧게, 조치는 구체적으로. 길게 쓰면 변명으로 읽힙니다." },
+
+    { cat: "이메일·메시지", title: "첫 제안 메일 (거래·협업)",
+      purpose: "읽고 답하게 만드는 첫 메일",
+      prompt: "아래 내용으로 첫 제안 메일을 써 줘.\n\n[받는 사람] (회사·직무)\n[내가 제안하는 것] (한 문장)\n[상대가 얻는 것] (혜택 2~3개)\n[내가 줄 수 있는 근거] (경험·자료)\n\n조건:\n- 제목은 30자 이내, 상대의 이득이 보이게.\n- 본문 250자 이내. 자기소개는 2문장까지.\n- 마지막은 부담 없는 질문 하나(예: 15분 통화 가능하실까요).\n- 첨부·링크는 1개만 언급.",
+      tip: "첫 메일에서 내 이야기를 길게 하면 답장이 안 옵니다." },
+
+    { cat: "엑셀·데이터", title: "엑셀 수식 만들기",
+      purpose: "원하는 계산을 수식으로 바꿀 때",
+      prompt: "엑셀 수식을 만들어 줘.\n\n[시트 구조] A열: 날짜, B열: 품목, C열: 수량, D열: 단가\n[원하는 것] (예: 품목별 월 합계)\n[엑셀 버전] (예: Microsoft 365 / 2019)\n\n조건:\n- 사용할 함수와 수식을 그대로 복사할 수 있게 한 줄로.\n- 수식을 넣을 셀 위치를 지정해 준다.\n- 구버전에서 안 되는 함수면 대체 수식도 함께.\n- 왜 그렇게 되는지 1줄 설명.",
+      tip: "시트 구조를 정확히 적을수록 한 번에 맞는 수식이 나옵니다." },
+
+    { cat: "엑셀·데이터", title: "표 데이터 정리 기준 만들기",
+      purpose: "뒤죽박죽 목록을 분류·정리할 때",
+      prompt: "아래 데이터를 정리할 기준을 제안하고, 정리된 표를 만들어 줘.\n\n[데이터] (표나 목록 붙여넣기)\n[목적] (예: 지출 관리, 재고 파악)\n\n조건:\n- 분류 기준 3~5개를 먼저 제안하고 이유를 한 줄씩.\n- 정리 후 표는 열을 6개 이내로.\n- 비어 있거나 애매한 값은 '미분류'로 두고 따로 알려 줘.",
+      tip: "정리 전에 기준을 먼저 합의하면 다시 정리하는 일이 줄어듭니다." },
+
+    { cat: "엑셀·데이터", title: "숫자 요약·이상치 찾기",
+      purpose: "표를 보면 뭐가 문제인지 모를 때",
+      prompt: "아래 숫자 데이터를 분석해 줘.\n\n[데이터] (표 붙여넣기)\n[기간] (예: 2026년 1~11월)\n[궁금한 점] (예: 갑자기 늘어난 달)\n\n요청:\n1) 전체 흐름을 3줄로 요약\n2) 평균과 다른 값(이상치) 2~3개와 그 이유 추정\n3) 확인해 볼 질문 3개\n\n계산이 필요한 값은 계산 과정을 보여 주고, 데이터에 없는 내용은 추측하지 마.",
+      tip: "마지막 '확인 질문'이 실제로 문제를 찾는 데 제일 도움이 됩니다." },
+
+    { cat: "요약·정리", title: "긴 글 3줄 요약 + 핵심 숫자",
+      purpose: "보고서·기사를 30초에 파악할 때",
+      prompt: "아래 글을 요약해 줘.\n\n[글]\n(여기에 붙여넣기)\n\n형식:\n- 3줄 요약 (각 40자 이내)\n- 핵심 숫자·날짜 3개 (표)\n- 글쓴이가 주장하는 것 1줄\n- 반대되거나 빠진 내용 1줄\n\n글에 없는 내용은 추가하지 말고, 모르면 '본문에 없음'이라고 해.",
+      tip: "'빠진 내용'까지 보면 그 글을 그대로 믿을지 판단할 수 있습니다." },
+
+    { cat: "요약·정리", title: "회의 메모 → 할 일 목록",
+      purpose: "받아 적은 메모를 실행 항목으로 바꿀 때",
+      prompt: "아래 회의 메모를 정리해 줘.\n\n[메모]\n(여기에 붙여넣기)\n\n형식:\n1) 결정된 것 (표: 항목 / 내용 / 근거)\n2) 할 일 (표: 할 일 / 담당 / 기한 / 상태)\n3) 아직 정해지지 않은 것 (누가 언제까지 정해야 하는지)\n\n메모에 없는 담당·기한은 '(미정)'으로 두고 임의로 만들지 마.",
+      tip: "회의 끝나고 5분만 투자하면 다음 회의가 절반으로 줄어듭니다." },
+
+    { cat: "요약·정리", title: "두 문서 비교 (공통점·차이)",
+      purpose: "약관·견적서·제안서를 나란히 볼 때",
+      prompt: "아래 두 문서를 비교해 줘.\n\n[문서 A] (붙여넣기)\n[문서 B] (붙여넣기)\n[내 입장] (예: 구매자)\n\n형식:\n1) 공통점 3개\n2) 다른 점 (표: 항목 / A / B / 나에게 유리한 쪽)\n3) 내가 특히 확인해야 할 조항 3개와 이유\n4) 서명 전에 물어볼 질문 3개\n\n문서에 없는 내용은 '명시 없음'이라고 표시해.",
+      tip: "계약·약관은 '명시 없음'이 가장 위험한 부분입니다." },
+
+    { cat: "회의·보고", title: "30분 회의 안건 설계",
+      purpose: "회의가 산으로 가지 않게",
+      prompt: "아래 회의의 안건과 진행 순서를 설계해 줘.\n\n[목적] (이 회의가 끝나면 정해져야 하는 것)\n[참석자] (직무·이해관계)\n[시간] 30분\n[배경] (2~3줄)\n\n조건:\n- 시간 배분표로 (시작~종료, 안건, 목표).\n- 첫 3분에 결론의 기준을 합의하는 문장을 넣는다.\n- 결정이 안 될 경우의 대안(다음 단계)도 1줄.\n- 회의 후 남길 기록 항목 3개.",
+      tip: "'이 회의가 끝나면 무엇이 정해져야 하는가'를 먼저 쓰면 회의가 짧아집니다." },
+
+    { cat: "회의·보고", title: "30초 구두 보고 스크립트",
+      purpose: "엘리베이터에서 마주쳤을 때",
+      prompt: "아래 내용을 30초 구두 보고 스크립트로 만들어 줘.\n\n[상황] (예: 프로젝트 지연)\n[핵심 사실] (숫자 포함)\n[내 판단]\n[원하는 결정] (예: 인력 1명 지원)\n\n조건:\n- 결론 → 근거 → 요청 순서, 총 120자 내외(말로 30초).\n- 숫자는 하나만, 가장 중요한 것.\n- 변명·배경 설명은 넣지 않는다.\n- 되물을 질문 2개를 미리 준비해 함께.",
+      tip: "숫자를 하나만 쓰면 듣는 사람이 기억합니다." },
+
+    { cat: "회의·보고", title: "선택지 비교표 (가중치)",
+      purpose: "A/B/C 중 무엇을 고를지 정리할 때",
+      prompt: "아래 선택지를 비교표로 정리해 줘.\n\n[선택지] A: (내용) / B: (내용) / C: (내용)\n[중요한 기준] (예: 비용, 기간, 유지보수)\n[제약] (예산·인력)\n\n조건:\n- 기준별 가중치(%)를 먼저 제안하고 이유를 1줄씩.\n- 표: 기준 / 가중치 / A / B / C (5점 만점)\n- 가중 합계와 추천 1개, 반대 이유 1줄.\n- 정보가 없어 점수를 매길 수 없는 칸은 '?'로 두고 알려 줘.",
+      tip: "가중치를 먼저 정하면 취향이 아니라 기준으로 고르게 됩니다." },
+
+    { cat: "생활·행정", title: "관공서 서류 준비 체크리스트",
+      purpose: "민원·신청 서류를 빠뜨리지 않을 때",
+      prompt: "아래 신청에 필요한 준비물 체크리스트를 만들어 줘.\n\n[신청할 것] (예: 2026년 에너지바우처)\n[내 상황] (예: 3인 가구, 기초생활수급)\n[방문 기관] (예: 주민센터)\n\n형식:\n1) 필요 서류 목록 (표: 서류 / 발급처 / 온라인 발급 가능 여부)\n2) 방문 전 확인할 것 3가지\n3) 자주 걸리는 조건 2가지\n4) 담당 부서에 물어볼 질문\n\n최신 제도는 바뀔 수 있으니 '공식 공고 확인 필요' 항목을 따로 표시해 줘.",
+      tip: "실제 방문 전에 기관 대표번호로 한 번 확인하면 헛걸음이 줄어듭니다." },
+
+    { cat: "생활·행정", title: "계약서·약관 위험 조항 찾기",
+      purpose: "서명 전에 손해 보는 조항을 걸러낼 때",
+      prompt: "아래 계약서(또는 약관)에서 내가 불리할 수 있는 조항을 찾아 줘.\n\n[문서]\n(붙여넣기)\n[내 입장] (예: 임차인, 구매자, 근로자)\n\n형식:\n1) 위험 조항 3~5개 (원문 인용 + 왜 위험한지 + 실제로 생길 수 있는 상황)\n2) 수정 요청 문구 예시 (그대로 보낼 수 있게)\n3) 서명 전 확인 질문 3개\n\n법률 자문이 아니라는 점을 전제로, 조항에 적힌 내용만 근거로 판단해 줘.",
+      tip: "원문을 그대로 인용하게 하면 근거 없는 조언을 걸러낼 수 있습니다." },
+
+    { cat: "생활·행정", title: "2박 3일 여행 일정 초안",
+      purpose: "가고 싶은 곳만 있을 때 동선을 짤 때",
+      prompt: "아래 조건으로 2박 3일 여행 일정 초안을 짜 줘.\n\n[도시] (예: 부산)\n[인원] (예: 성인 2명)\n[이동수단] (예: 기차 + 대중교통)\n[꼭 갈 곳] (2~3개)\n[피하고 싶은 것] (예: 새벽 일정, 긴徒步)\n\n형식:\n- 오전/오후/저녁 3칸 표, 이동 시간 포함\n- 하루에 한 번은 비는 시간(여유 1시간) 넣기\n- 비 오는 날 대체 일정 1개\n- 예약이 필요한 곳은 '(예약 필요)' 표시",
+      tip: "여유 시간을 꼭 넣으세요. 일정이 빡빡하면 첫 일정부터 무너집니다." }
+  ];
+
+  var ICON = { "문서·업무": "📄", "이메일·메시지": "✉️", "엑셀·데이터": "📊", "요약·정리": "🧾", "회의·보고": "🗣️", "생활·행정": "🏛️" };
+  var state = { cat: "전체", q: "" };
+
+  var listEl = document.getElementById("prompts");
+  var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("count");
+  var chipsEl = document.getElementById("chips");
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  function cats(){
+    var out = ["전체"], seen = { "전체": 1 };
+    DATA.forEach(function(d){ if (!seen[d.cat]){ seen[d.cat] = 1; out.push(d.cat); } });
+    return out;
+  }
+
+  function buildChips(){
+    chipsEl.innerHTML = "";
+    cats().forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip" + (state.cat === c ? " on" : "");
+      b.setAttribute("data-cat", c);
+      var n = c === "전체" ? DATA.length : DATA.filter(function(d){ return d.cat === c; }).length;
+      b.innerHTML = (c === "전체" ? "전체" : ICON[c] + " " + esc(c)) + "<small>" + n + "</small>";
+      chipsEl.appendChild(b);
+    });
+  }
+
+  function match(d){
+    if (state.cat !== "전체" && d.cat !== state.cat) return false;
+    if (!state.q) return true;
+    var hay = (d.title + " " + d.purpose + " " + d.prompt + " " + d.cat + " " + d.tip).toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+
+  function cardNode(d, i){
+    var el = document.createElement("article");
+    el.className = "p";
+    el.innerHTML =
+      '<div class="p-head"><span class="p-cat">' + ICON[d.cat] + " " + esc(d.cat) + '</span>' +
+      '<button class="copy" type="button">📋 복사</button></div>' +
+      '<h3>' + esc(d.title) + '</h3>' +
+      '<p class="purpose">' + esc(d.purpose) + '</p>' +
+      '<pre class="p-body">' + esc(d.prompt) + '</pre>' +
+      '<p class="p-tip">💡 ' + esc(d.tip) + '</p>';
+
+    var btn = el.querySelector(".copy");
+    btn.addEventListener("click", function(){
+      copy(d.prompt, btn);
+    });
+    return el;
+  }
+
+  function render(){
+    var items = DATA.filter(match);
+    listEl.innerHTML = "";
+    if (!items.length){
+      emptyEl.hidden = false;
+      countEl.textContent = "0개 프롬프트";
+      return;
+    }
+    emptyEl.hidden = true;
+    var frag = document.createDocumentFragment();
+    items.forEach(function(d, i){ frag.appendChild(cardNode(d, i)); });
+    listEl.appendChild(frag);
+    countEl.textContent = (state.q ? '"' + state.q + '" 검색 결과 ' : "") + items.length + "개 프롬프트";
+  }
+
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(function(){ el.classList.remove("show"); }, 2000);
+  }
+
+  function copy(text, btn){
+    var done = function(){
+      btn.classList.add("done");
+      btn.textContent = "✓ 복사됨";
+      toast("프롬프트를 복사했어요. 채팅창에 붙여넣으세요.");
+      setTimeout(function(){ btn.classList.remove("done"); btn.textContent = "📋 복사"; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  }
+
+  function fallback(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("복사가 막혀 있어요. 프롬프트를 길게 눌러 직접 복사해 주세요."); }
+    document.body.removeChild(ta);
+  }
+
+  chipsEl.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".chip") : null;
+    if (!btn) return;
+    state.cat = btn.getAttribute("data-cat");
+    buildChips();
+    render();
+  });
+
+  var qEl = document.getElementById("q");
+  var timer = null;
+  qEl.addEventListener("input", function(){
+    clearTimeout(timer);
+    var v = qEl.value.trim().toLowerCase();
+    timer = setTimeout(function(){ state.q = v; render(); }, 130);
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    qEl.value = "";
+    state.q = "";
+    render();
+    qEl.focus();
+  });
+
+  buildChips();
+  render();
+})();
+</script>
+</body>
+</html>
