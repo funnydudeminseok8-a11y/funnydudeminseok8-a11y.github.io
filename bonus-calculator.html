@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말 성과급 실수령액 계산기 | 성과급 세금·4대보험 공제</title>
+<meta name="description" content="연말 성과급에서 4대보험과 소득세·지방소득세를 빼고 실제로 받는 금액을 계산합니다. 성과급, 연간 총급여, 부양가족 수만 넣으면 공제 내역이 표로 나옵니다. 2026년 요율 기준, 설치·회원가입 없음.">
+<meta name="keywords" content="성과급 실수령액, 성과급 세금, 성과급 4대보험, 연말 성과급 계산기, 상여금 실수령액">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/bonus-calculator.html">
+<meta property="og:title" content="연말 성과급 실수령액 계산기 — 세금·4대보험 공제 후">
+<meta property="og:description" content="성과급 500만 원이면 실제로 얼마 받을까? 2026년 4대보험·소득세 근사치로 공제 내역과 실수령액을 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/bonus-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef3f9;--card:#fff;--radius:20px;
+    --accent:#1d4ed8;--accent-d:#1e3a8a;--soft:#eff6ff;--line2:#dbeafe;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-ink:#78350f}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#dbeafe 0%,rgba(219,234,254,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1e3a 0%,#123a6b 55%,#1d4ed8 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(11,30,58,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.45),rgba(147,197,253,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#e0f2fe}
+  .hero h1{position:relative;margin:0 0 8px;font-size:30px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#cbd5e1;font-size:14.5px;max-width:36em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px;
+    box-shadow:0 14px 34px -30px rgba(15,23,42,.45)}
+  .card h2{margin:0 0 14px;font-size:17px;letter-spacing:-.02em}
+  .field{display:block;font-size:13px;font-weight:700;color:#334155}
+  .field input,.field select{width:100%;margin-top:6px;padding:12px 13px;font-size:16px;font-family:inherit;color:var(--ink);
+    background:#f8fafc;border:1.5px solid #dbe3ec;border-radius:12px;font-weight:600}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.13)}
+  .field .unit{float:right;font-weight:600;color:#94a3b8;font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .grid2:first-of-type{margin-top:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 12px;font-size:13px;font-weight:700;font-family:inherit;color:#334155;background:#f1f5f9;
+    border:1px solid transparent;border-radius:999px;cursor:pointer}
+  .chip:hover{background:var(--soft);color:var(--accent)}
+  .hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .checkrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px}
+  .chk{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:14px;font-weight:700;color:#334155;cursor:pointer}
+  .chk input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-s,.btn-ghost{min-height:46px;padding:11px 20px;font-size:15px;font-family:inherit;font-weight:800;border-radius:12px;cursor:pointer;border:1px solid transparent}
+  .btn-s{background:var(--accent);color:#fff;box-shadow:0 12px 24px -14px rgba(29,78,216,.9)}
+  .btn-ghost{background:#fff;color:#334155;border-color:#dbe3ec}
+  .btn-s:active,.btn-ghost:active{transform:translateY(1px)}
+  .err{color:#b91c1c;font-weight:700;font-size:13.5px;min-height:1.3em;margin:10px 0 0}
+  .result{margin-top:16px;padding:22px;border-radius:var(--radius);background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bfdbfe}
+  .result .label{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .result .big{font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-.04em;color:#1e3a8a;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .result .sub{font-size:13px;color:#475569;margin-top:4px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+  .stat .k{font-size:12px;color:#64748b;font-weight:700}
+  .stat .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .stat .v.minus{color:#b91c1c}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:#64748b;font-size:12.5px;font-weight:700}
+  tbody tr.total td{font-weight:900;background:#f8fafc}
+  .minus{color:#b91c1c}
+  .tips{margin:0;padding-left:18px;font-size:13.5px;color:#475569}
+  .tips li{margin:7px 0}
+  .note{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:12.5px;color:var(--warn-ink);line-height:1.7}
+  .faqq{margin:0}
+  details{border-bottom:1px solid #eef2f7;padding:12px 0}
+  details:last-child{border-bottom:0}
+  summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:#94a3b8}
+  details[open] summary::after{content:"－"}
+  details p{margin:8px 0 0;font-size:13.5px;color:#475569}
+  .site-foot{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px}
+  .site-foot a{color:#475569;text-decoration:none;font-weight:600}
+  footer{margin-top:22px;border-top:1px solid #dbe3ec;padding-top:16px;font-size:12.5px;color:#94a3b8;text-align:center;line-height:1.8}
+  footer a{color:#64748b}
+  @media(max-width:560px){
+    .grid2{grid-template-columns:1fr}
+    .hero{padding:26px 20px 24px}.hero h1{font-size:25px}.wrap{padding:12px 14px 44px}
+    .result .big{font-size:32px}.card,.result{padding:18px}
+    table{border-collapse:separate;border-spacing:0}
+    thead{display:none}
+    tbody tr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;margin-bottom:8px;background:#fff}
+    tbody tr.total{background:#eff6ff;border-color:#bfdbfe}
+    tbody td{border:0;padding:0;text-align:right;white-space:nowrap}
+    tbody td:first-child{text-align:left;font-weight:700;white-space:normal}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"연말 성과급 실수령액 계산기","url":"https://funnydudeminseok8-a11y.github.io/bonus-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 생활 도구 홈</a>
+    <a href="savings-goal-planner.html">저축 목표 시뮬레이터 →</a>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">💰 4대보험+소득세</span>
+      <span class="pill">2026년 요율</span>
+      <span class="pill">연말정산에서 정산</span>
+    </div>
+    <h1>연말 성과급 실수령액 계산기</h1>
+    <p>성과급 300만 원을 받으면 통장에 얼마가 들어올까요? 국민연금·건강보험·고용보험과 소득세·지방소득세를 빼고 남는 금액을 표로 보여 드립니다. 입력값은 이 브라우저 밖으로 나가지 않습니다.</p>
+  </header>
+
+  <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래) -->
+
+  <form id="f" class="card" novalidate aria-label="성과급 실수령액 입력">
+    <h2>1. 성과급과 급여 정보</h2>
+    <div class="grid2">
+      <label class="field">성과급 지급액 <span class="unit">원</span>
+        <input id="bonus" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,000,000">
+      </label>
+      <label class="field">연간 총급여 (성과급 제외) <span class="unit">원</span>
+        <input id="gross" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50,000,000">
+      </label>
+    </div>
+    <div class="chips" id="bonusChips" aria-label="성과급 금액 빠른 선택"></div>
+
+    <div class="grid2">
+      <label class="field">부양가족 수 (본인 포함)
+        <select id="deps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select>
+      </label>
+      <label class="field">자녀세액공제 대상 자녀 수
+        <select id="kids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </label>
+    </div>
+    <p class="hint">자녀는 부양가족에 포함된 자녀 중 <b>2026년 귀속 기준 9세 이상 20세 이하</b>만 셉니다(소득세법 제59조의2).</p>
+
+    <div class="checkrow">
+      <label class="chk"><input id="np" type="checkbox" checked> 국민연금 가입</label>
+      <label class="chk"><input id="hi" type="checkbox" checked> 건강보험(직장) 가입</label>
+    </div>
+    <p id="err" class="err" role="alert"></p>
+    <div class="btns">
+      <button type="submit" class="btn-s">실수령액 계산</button>
+      <button type="button" id="rst" class="btn-ghost">초기화</button>
+    </div>
+  </form>
+
+  <section id="res" class="result" aria-live="polite" hidden>
+    <div class="label">예상 실수령액</div>
+    <div class="big" id="net">—</div>
+    <div class="sub" id="netsub"></div>
+    <div class="stats">
+      <div class="stat"><div class="k">4대보험 (근로자 부담)</div><div class="v minus" id="sIns">—</div></div>
+      <div class="stat"><div class="k">소득세 (추정)</div><div class="v minus" id="sTax">—</div></div>
+      <div class="stat"><div class="k">지방소득세</div><div class="v minus" id="sLocal">—</div></div>
+      <div class="stat"><div class="k">공제 합계</div><div class="v minus" id="sAll">—</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="detail" hidden>
+    <h2>2. 공제 내역</h2>
+    <table>
+      <thead><tr><th>항목</th><th>금액</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <p class="hint">음수는 성과급에서 빼는 금액입니다. 소득세는 성과급이 있을 때와 없을 때의 연간 소득세 차이로 계산했습니다.</p>
+    <div class="btns">
+      <button type="button" id="cp" class="btn-ghost">결과 복사</button>
+      <button type="button" id="rst2" class="btn-ghost">초기화</button>
+    </div>
+    <p id="cpm" class="hint" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>계산 기준과 주의사항</h2>
+    <ul class="tips">
+      <li><b>4대보험(2026년)</b>: 국민연금 근로자 4.75%(기준소득월액 41만~659만 원), 건강보험 3.595%, 장기요양은 건강보험료의 13.14%, 고용보험(실업급여) 0.9%입니다.</li>
+      <li><b>성과급의 보험료</b>는 지급 월의 보수에 더해져 다음 달 보험료에 반영됩니다. 이 계산기는 성과급에 요율을 곱한 근사값을 씁니다.</li>
+      <li><b>소득세</b>는 연간 총급여에 성과급을 더했을 때와 더하지 않았을 때의 세액 차이로 추정했습니다. 회사의 원천징수(간이세액표·상여 방식)와는 차이가 날 수 있습니다.</li>
+      <li><b>연말정산</b>에서 신용카드·의료비·연금계좌 등 공제를 반영하면 실제 세금은 달라지며, 대부분 환급 또는 추가 납부로 정산됩니다.</li>
+      <li>건강보험 보수월액 상한, 산재·고용안정 보험료, 두루누리 지원은 반영하지 않았습니다.</li>
+    </ul>
+    <div class="note">⚠️ 이 계산 결과는 참고용 추정치이며 세무·노무 자문이 아닙니다. 정확한 금액은 회사 급여 담당자나 국세청 홈택스의 모의계산으로 확인하세요.</div>
+  </section>
+
+  <section class="card">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>성과급에도 4대보험이 떼나요?</summary>
+      <p>네. 성과급은 근로소득으로 보아 국민연금·건강보험·고용보험료 산정에 포함됩니다. 다만 국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 659만 원)이 있어, 월급이 이미 상한을 넘는 경우 성과급에 대한 연금 보험료가 거의 붙지 않습니다.</p>
+    </details>
+    <details>
+      <summary>성과급 세금은 얼마인가요?</summary>
+      <p>지급액의 일정 비율로 정해져 있지 않고, 연간 총급여와 부양가족 수에 따라 달라집니다. 이 계산기에서는 성과급이 있을 때와 없을 때의 연간 소득세 차이로 계산합니다. 예를 들어 성과급 300만 원·총급여 6,000만 원이면 소득세와 지방소득세를 합쳐 약 42만 원 수준입니다.</p>
+    </details>
+    <details>
+      <summary>회사 급여명세서와 금액이 다른 이유는?</summary>
+      <p>회사는 근로소득 간이세액표의 상여 방식으로 원천징수하고, 이 계산기는 연간 누적 기준으로 근사합니다. 또 건강보험 보수월액 상한, 각종 소득공제·세액공제 반영 여부가 달라 차이가 생깁니다. 최종 금액은 다음 해 연말정산에서 정산됩니다.</p>
+    </details>
+    <details>
+      <summary>입력한 급여 정보가 저장되나요?</summary>
+      <p>저장하지 않습니다. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 참고하세요.</p>
+    </details>
+  </section>
+
+  <div class="site-foot">
+    <a href="index.html">전체 도구</a>
+    <a href="year-end-checklist.html">연말 체크리스트</a>
+    <a href="savings-goal-planner.html">저축 시뮬레이터</a>
+    <a href="interest.html">이자 계산기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+
+  <footer>
+    생활 도구 — 무료 웹툴 · 입력한 값은 브라우저 밖으로 나가지 않습니다.<br>
+    © 2026 life-tools
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function digits(el){ var v = String(el.value).replace(/[^0-9]/g, ""); return v === "" ? NaN : Number(v); }
+  function won(v){ return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function attachMoney(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var d = el.value.replace(/[^0-9]/g, "");
+      el.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+    });
+  }
+  function copyText(text, done){
+    var finished = false;
+    function once(){ if (finished) return; finished = true; done(); }
+    function fb(){
+      try {
+        var t = document.createElement("textarea");
+        t.value = text; t.setAttribute("readonly", "");
+        t.style.position = "fixed"; t.style.top = "-1000px"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        if (t.setSelectionRange) t.setSelectionRange(0, t.value.length);
+        document.execCommand("copy");
+        document.body.removeChild(t);
+      } catch(e){}
+      once();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(once, fb); } catch(e){ fb(); }
+      setTimeout(function(){ if (!finished) fb(); }, 600);
+    } else { fb(); }
+  }
+
+  /* 요율 상수 — 2026년 기준
+     국민연금 근로자 4.75% / 기준소득월액 41만~659만 원 (2026.7~2027.6)
+     건강보험 근로자 3.595% (총 7.19%) / 장기요양 = 건강보험료 x 13.14%
+     고용보험(실업급여) 근로자 0.9%
+     근로소득공제 소득세법 제47조 / 기본세율 제55조 / 근로소득세액공제 제59조 / 자녀세액공제 제59조의2 */
+  function annualTax(gross, deps, kids, np, hi){
+    var g = gross, d;
+    if (g <= 5000000) d = g * 0.70;
+    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.40;
+    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+    else d = 14750000 + (g - 100000000) * 0.02;
+    if (d > 20000000) d = 20000000;
+    var earned = Math.max(0, g - d);
+    var personal = 1500000 * Math.max(1, deps);
+    var ins = g * 0.009;
+    if (np) ins += Math.min(Math.max(g / 12, 410000), 6590000) * 12 * 0.0475;
+    if (hi) ins += g * 0.03595 * 1.1314;
+    var pt = Math.max(0, earned - personal - ins);
+    var tax;
+    if (pt <= 14000000) tax = pt * 0.06;
+    else if (pt <= 50000000) tax = 840000 + (pt - 14000000) * 0.15;
+    else if (pt <= 88000000) tax = 6240000 + (pt - 50000000) * 0.24;
+    else if (pt <= 150000000) tax = 15360000 + (pt - 88000000) * 0.35;
+    else if (pt <= 300000000) tax = 37060000 + (pt - 150000000) * 0.38;
+    else if (pt <= 500000000) tax = 94060000 + (pt - 300000000) * 0.40;
+    else if (pt <= 1000000000) tax = 174060000 + (pt - 500000000) * 0.42;
+    else tax = 384060000 + (pt - 1000000000) * 0.45;
+    var eitc = (tax <= 1300000) ? tax * 0.55 : 715000 + (tax - 1300000) * 0.30;
+    var cap;
+    if (g <= 33000000) cap = 740000;
+    else if (g <= 70000000) cap = Math.max(660000, 740000 - (g - 33000000) * 0.008);
+    else if (g <= 120000000) cap = Math.max(500000, 660000 - (g - 70000000) * 0.5);
+    else cap = Math.max(200000, 500000 - (g - 120000000) * 0.5);
+    if (eitc > cap) eitc = cap;
+    var child = 0;
+    if (kids >= 3) child = 550000 + (kids - 2) * 400000;
+    else if (kids === 2) child = 550000;
+    else if (kids === 1) child = 250000;
+    return Math.max(0, tax - eitc - child);
+  }
+
+  function computeBonus(s){
+    var gross = Number(s.gross) || 0, bonus = Number(s.bonus) || 0;
+    var deps = Math.max(1, Math.min(11, Math.floor(Number(s.deps) || 1)));
+    var kids = Math.max(0, Math.min(deps - 1, Math.floor(Number(s.kids) || 0)));
+    var r10 = function(v){ return Math.round(v / 10) * 10; };
+    var npFee = 0, hiFee = 0, ltcFee = 0, empFee = 0;
+    if (s.np) {
+      var mBefore = Math.min(Math.max(gross / 12, 410000), 6590000);
+      var mAfter = Math.min(Math.max((gross + bonus) / 12, 410000), 6590000);
+      npFee = r10((mAfter - mBefore) * 12 * 0.0475);
+    }
+    if (s.hi) { hiFee = r10(bonus * 0.03595); ltcFee = r10(bonus * 0.03595 * 0.1314); }
+    empFee = r10(bonus * 0.009);
+    var insTotal = npFee + hiFee + ltcFee + empFee;
+    var t0 = annualTax(gross, deps, kids, s.np, s.hi), t1 = annualTax(gross + bonus, deps, kids, s.np, s.hi);
+    var incomeTax = Math.round(Math.max(0, t1 - t0) / 10) * 10;
+    var localTax = Math.round(incomeTax * 0.10 / 10) * 10;
+    var net = bonus - insTotal - incomeTax - localTax;
+    return { net: net, npFee: npFee, hiFee: hiFee, ltcFee: ltcFee, empFee: empFee,
+             insTotal: insTotal, incomeTax: incomeTax, localTax: localTax };
+  }
+
+  var last = "";
+  attachMoney("bonus"); attachMoney("gross");
+
+  /* 성과급 빠른 선택 */
+  (function(){
+    var box = $("bonusChips");
+    var opts = [1000000, 3000000, 5000000, 10000000];
+    opts.forEach(function(v){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = (v / 10000) + "만 원";
+      b.addEventListener("click", function(){
+        $("bonus").value = v.toLocaleString("ko-KR");
+        if (!isNaN(digits($("gross")))) run();
+      });
+      box.appendChild(b);
+    });
+  })();
+
+  function show(msg){ $("err").textContent = msg; }
+  function reset(){
+    $("f").reset();
+    $("np").checked = true; $("hi").checked = true;
+    show(""); $("res").hidden = true; $("detail").hidden = true;
+    last = ""; $("cpm").textContent = ""; $("bonus").focus();
+  }
+
+  function run(e){
+    if (e) e.preventDefault();
+    var b = digits($("bonus")), g = digits($("gross"));
+    if (isNaN(b) || isNaN(g)) { show("성과급과 연간 총급여를 숫자로 입력해 주세요."); $("res").hidden = true; $("detail").hidden = true; return; }
+    if (b <= 0) { show("성과급은 0보다 큰 금액이어야 합니다."); $("res").hidden = true; $("detail").hidden = true; return; }
+    if (g <= 0) { show("연간 총급여는 0보다 큰 금액이어야 합니다."); $("res").hidden = true; $("detail").hidden = true; return; }
+    if (g > 3000000000 || b > 3000000000) { show("입력 금액이 너무 큽니다. 30억 원 이하로 입력해 주세요."); $("res").hidden = true; $("detail").hidden = true; return; }
+    show("");
+
+    var r = computeBonus({ bonus: b, gross: g, deps: Number($("deps").value), kids: Number($("kids").value), np: $("np").checked, hi: $("hi").checked });
+    $("net").textContent = won(r.net);
+    $("netsub").textContent = "성과급 " + won(b) + " 중 공제 " + won(b - r.net) + " (" + (Math.round((b - r.net) / b * 1000) / 10) + "%)";
+    $("sIns").textContent = won(r.insTotal);
+    $("sTax").textContent = won(r.incomeTax);
+    $("sLocal").textContent = won(r.localTax);
+    $("sAll").textContent = won(r.insTotal + r.incomeTax + r.localTax);
+
+    var rows = [
+      ["성과급 지급액", b, true],
+      ["국민연금 (4.75%)", -r.npFee, true],
+      ["건강보험 (3.595%)", -r.hiFee, true],
+      ["장기요양보험 (건보료의 13.14%)", -r.ltcFee, true],
+      ["고용보험 (0.9%)", -r.empFee, true],
+      ["소득세 (추정)", -r.incomeTax, true],
+      ["지방소득세 (소득세의 10%)", -r.localTax, true]
+    ];
+    var html = "", txt = "[성과급 실수령액 추정]\n";
+    for (var i = 0; i < rows.length; i++){
+      var v = rows[i][1];
+      html += '<tr><td>' + rows[i][0] + '</td><td class="' + (v < 0 ? "minus" : "") + '">' + (v < 0 ? "-" : "") + won(Math.abs(v)) + "</td></tr>";
+      txt += rows[i][0] + ": " + (v < 0 ? "-" : "") + won(Math.abs(v)) + "\n";
+    }
+    html += '<tr class="total"><td>예상 실수령액</td><td>' + won(r.net) + "</td></tr>";
+    txt += "예상 실수령액: " + won(r.net) + "\n(참고용 추정치, 연말정산에서 정산됩니다)";
+    $("tb").innerHTML = html;
+    $("res").hidden = false;
+    $("detail").hidden = false;
+    last = txt; $("cpm").textContent = "";
+  }
+
+  $("f").addEventListener("submit", run);
+  $("rst").addEventListener("click", reset);
+  $("rst2").addEventListener("click", reset);
+  $("cp").addEventListener("click", function(){
+    if (last) copyText(last, function(){ $("cpm").textContent = "결과를 복사했습니다."; });
+  });
+})();
+</script>
+</body>
+</html>

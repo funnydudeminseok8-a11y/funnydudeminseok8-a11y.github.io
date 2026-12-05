@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저축 목표 시뮬레이터 | 월 저축액·이자 계산 (2027 목표)</title>
+<meta name="description" content="목표 금액과 날짜를 넣으면 지금 필요한 월 저축액, 예상 이자, 3가지 시나리오와 월별 잔액 그래프를 보여 줍니다. 단리·월복리, 이자소득세 15.4% 반영. 설치·회원가입 없이 무료.">
+<meta name="keywords" content="저축 목표 계산기, 월 저축액 계산, 목표 저축 시뮬레이터, 적금 이자 계산, 2027 저축 계획">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/savings-goal-planner.html">
+<meta property="og:title" content="저축 목표 시뮬레이터 — 필요한 월 저축액 계산">
+<meta property="og:description" content="1,000만 원을 2027년까지 모으려면 매달 얼마를 넣어야 할까요? 목표·날짜·이자율로 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/savings-goal-planner.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef6f3;--card:#fff;--radius:20px;
+    --accent:#0f766e;--accent-d:#134e4a;--soft:#f0fdfa;--line2:#99f6e4;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-ink:#78350f;
+    --bar:#0d9488}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#c9f0e2 0%,rgba(201,240,226,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#042f2e 0%,#065f46 55%,#0d9488 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(4,47,46,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(94,234,212,.4),rgba(94,234,212,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#ccfbf1}
+  .hero h1{position:relative;margin:0 0 8px;font-size:30px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#a7f3d0;font-size:14.5px;max-width:36em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px;
+    box-shadow:0 14px 34px -30px rgba(15,23,42,.45)}
+  .card h2{margin:0 0 14px;font-size:17px;letter-spacing:-.02em}
+  .field{display:block;font-size:13px;font-weight:700;color:#334155}
+  .field input,.field select{width:100%;margin-top:6px;padding:12px 13px;font-size:16px;font-family:inherit;color:var(--ink);
+    background:#f8fafc;border:1.5px solid #dbe3ec;border-radius:12px;font-weight:600}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(15,118,110,.13)}
+  .field .unit{float:right;font-weight:600;color:#94a3b8;font-size:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .grid2:first-of-type{margin-top:0}
+  .hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .taxrow{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;border:0;padding:0}
+  .taxrow legend{font-size:13px;font-weight:700;color:#334155;padding:0;margin-bottom:4px}
+  .chk{display:inline-flex;align-items:center;gap:9px;min-height:40px;font-size:14px;font-weight:700;color:#334155;cursor:pointer}
+  .chk input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-s,.btn-ghost{min-height:46px;padding:11px 20px;font-size:15px;font-family:inherit;font-weight:800;border-radius:12px;cursor:pointer;border:1px solid transparent}
+  .btn-s{background:var(--accent);color:#fff;box-shadow:0 12px 24px -14px rgba(15,118,110,.9)}
+  .btn-ghost{background:#fff;color:#334155;border-color:#dbe3ec}
+  .btn-s:active,.btn-ghost:active{transform:translateY(1px)}
+  .err{color:#b91c1c;font-weight:700;font-size:13.5px;min-height:1.3em;margin:10px 0 0}
+  .result{margin-top:16px;padding:22px;border-radius:var(--radius);background:linear-gradient(135deg,#ecfdf5,#f0fdfa);border:1px solid var(--line2)}
+  .result .label{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .result .big{font-size:38px;line-height:1.15;font-weight:900;letter-spacing:-.04em;color:var(--accent-d);font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .result .sub{font-size:13.5px;color:#475569;margin-top:6px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:#fff;border:1px solid #d1fae5;border-radius:14px;padding:12px 14px}
+  .stat .k{font-size:12px;color:#64748b;font-weight:700}
+  .stat .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:#64748b;font-size:12.5px;font-weight:700}
+  td .s{display:block;font-size:12px;color:#94a3b8;font-weight:600}
+  .ok{color:var(--accent);font-weight:900}.no{color:#b91c1c;font-weight:900}
+  #chart{margin-top:6px}
+  #chart svg{width:100%;height:auto;display:block}
+  #chart .bar{fill:var(--bar)}
+  #chart .gl{stroke:#dc2626;stroke-dasharray:5 4;stroke-width:1.5}
+  #chart .ax{fill:#64748b;font-size:11px;font-family:inherit}
+  .tips{margin:0;padding-left:18px;font-size:13.5px;color:#475569}
+  .tips li{margin:7px 0}
+  .note{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:12.5px;color:var(--warn-ink);line-height:1.7}
+  .site-foot{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px}
+  .site-foot a{color:#475569;text-decoration:none;font-weight:600}
+  footer{margin-top:22px;border-top:1px solid #dbe3ec;padding-top:16px;font-size:12.5px;color:#94a3b8;text-align:center;line-height:1.8}
+  footer a{color:#64748b}
+  @media(max-width:560px){
+    .grid2{grid-template-columns:1fr}
+    .hero{padding:26px 20px 24px}.hero h1{font-size:25px}.wrap{padding:12px 14px 44px}
+    .result .big{font-size:30px}.card,.result{padding:18px}
+    table{border-collapse:separate;border-spacing:0}
+    thead{display:none}
+    tbody tr{display:block;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px;margin-bottom:8px;background:#fff}
+    tbody td{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:0;padding:3px 0;text-align:right}
+    tbody td::before{content:attr(data-label);color:#64748b;font-size:12px;font-weight:700;white-space:nowrap}
+    tbody td:first-child::before{display:none}
+    tbody td:first-child{display:block;text-align:left;font-weight:700}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"저축 목표 시뮬레이터","url":"https://funnydudeminseok8-a11y.github.io/savings-goal-planner.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 생활 도구 홈</a>
+    <a href="bonus-calculator.html">성과급 계산기 →</a>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">🎯 목표 역산</span>
+      <span class="pill">단리·월복리</span>
+      <span class="pill">세후 이자 반영</span>
+    </div>
+    <h1>저축 목표 시뮬레이터</h1>
+    <p>“2027년까지 1,000만 원” 같은 목표를 정하면, 지금 필요한 월 저축액과 예상 잔액을 바로 계산합니다. 금액을 더 넣으면 얼마나 빨라지는지도 비교해 보세요.</p>
+  </header>
+
+  <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래) -->
+
+  <form id="f" class="card" novalidate aria-label="저축 목표 입력">
+    <h2>1. 목표와 현재 상황</h2>
+    <div class="grid2">
+      <label class="field">목표 금액 <span class="unit">원</span><input id="goal" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10,000,000"></label>
+      <label class="field">목표 날짜<input id="date" type="date" value="2027-12-31"></label>
+      <label class="field">현재 모은 금액 <span class="unit">원</span><input id="start" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,000,000"></label>
+      <label class="field">월 저축 가능액 <span class="unit">원</span><input id="monthly" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 500,000"></label>
+      <label class="field">예상 연 이자율 <span class="unit">%</span><input id="rate" type="text" inputmode="decimal" autocomplete="off" value="3"></label>
+      <label class="field">이자 방식
+        <select id="mode"><option value="simple">단리 (원금에만 이자)</option><option value="compound">월 복리 (이자에 이자)</option></select>
+      </label>
+    </div>
+    <fieldset class="taxrow">
+      <legend>이자 과세</legend>
+      <label class="chk"><input type="radio" name="tax" value="1" checked> 일반과세 15.4%</label>
+      <label class="chk"><input type="radio" name="tax" value="0"> 비과세 (ISA·청년도약계좌 등)</label>
+    </fieldset>
+    <p class="hint">매월 초에 납입하고 월말에 이자가 붙는다고 가정합니다. 숫자는 천 단위 구분 없이 입력해도 됩니다.</p>
+    <p id="err" class="err" role="alert"></p>
+    <div class="btns">
+      <button type="submit" class="btn-s">계획 계산</button>
+      <button type="button" id="rst" class="btn-ghost">초기화</button>
+    </div>
+  </form>
+
+  <section id="res" class="result" aria-live="polite" hidden>
+    <div class="label">목표까지 필요한 월 저축액</div>
+    <div class="big" id="need">—</div>
+    <div class="sub" id="sum"></div>
+    <div class="stats">
+      <div class="stat"><div class="k">남은 기간</div><div class="v" id="sMonths">—</div></div>
+      <div class="stat"><div class="k">현재 계획 예상 잔액</div><div class="v" id="sBal">—</div></div>
+      <div class="stat"><div class="k">세후 이자</div><div class="v" id="sInt">—</div></div>
+      <div class="stat"><div class="k">도달 시점</div><div class="v" id="sReach">—</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="detail" hidden>
+    <h2>2. 시나리오 비교</h2>
+    <table>
+      <thead><tr><th>시나리오</th><th>예상 잔액(세후)</th><th>달성률</th><th>도달</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <p class="hint">현재 계획 · 월 10만 원 증액 · 목표 6개월 연장을 같은 조건에서 비교합니다. 달성률은 목표 금액 대비 예상 잔액입니다.</p>
+
+    <h2 style="margin-top:20px">3. 월별 예상 잔액</h2>
+    <div id="chart"></div>
+    <p class="hint">목표 날짜까지의 잔액을 24개 이하 막대로 표시합니다. 점선이 목표 금액입니다.</p>
+
+    <div class="btns">
+      <button type="button" id="cp" class="btn-ghost">결과 복사</button>
+      <button type="button" id="rst2" class="btn-ghost">초기화</button>
+    </div>
+    <p id="cpm" class="hint" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>계산 기준과 주의사항</h2>
+    <ul class="tips">
+      <li><b>필요 월 저축액</b>은 목표 날짜까지 남은 개월 수에 맞춰 역산합니다. 단리는 공식으로, 월복리는 이분탐색으로 계산합니다.</li>
+      <li><b>이자</b>는 예상 연 이자율을 12로 나눈 월 이율로 계산하며, 매월 초 납입·월말 이자 가정입니다.</li>
+      <li><b>세금</b>은 이자소득세 15.4%(소득세 14%+지방소득세 1.4%)를 일반과세 기준으로 적용합니다. 비과세 상품을 고르면 세금 없이 계산합니다.</li>
+      <li>실제 금리는 우대조건·중도해지 이율에 따라 달라지고, 이자 2,000만 원 초과 시 금융소득종합과세 대상이 될 수 있습니다. ISA·청년도약계좌는 비과세 한도가 따로 있습니다.</li>
+    </ul>
+    <div class="note">⚠️ 이 계산기는 금융상품을 추천하지 않으며 결과는 참고용 추정치입니다. 가입 전 해당 금융사의 금리·과세·중도해지 조건을 확인하세요.</div>
+  </section>
+
+  <div class="site-foot">
+    <a href="index.html">전체 도구</a>
+    <a href="interest.html">이자 계산기</a>
+    <a href="year-end-checklist.html">연말 체크리스트</a>
+    <a href="bonus-calculator.html">성과급 계산기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+
+  <footer>
+    생활 도구 — 무료 웹툴 · 입력한 값은 브라우저 밖으로 나가지 않습니다.<br>
+    © 2026 life-tools
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function digits(el){ var v = String(el.value).replace(/[^0-9]/g, ""); return v === "" ? NaN : Number(v); }
+  function won(v){ return Math.round(v).toLocaleString("ko-KR") + "원"; }
+  function attachMoney(id){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var d = el.value.replace(/[^0-9]/g, "");
+      el.value = d === "" ? "" : Number(d).toLocaleString("ko-KR");
+    });
+  }
+  function copyText(text, done){
+    var finished = false;
+    function once(){ if (finished) return; finished = true; done(); }
+    function fb(){
+      try {
+        var t = document.createElement("textarea");
+        t.value = text; t.setAttribute("readonly", "");
+        t.style.position = "fixed"; t.style.top = "-1000px"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        if (t.setSelectionRange) t.setSelectionRange(0, t.value.length);
+        document.execCommand("copy");
+        document.body.removeChild(t);
+      } catch(e){}
+      once();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(once, fb); } catch(e){ fb(); }
+      setTimeout(function(){ if (!finished) fb(); }, 600);
+    } else { fb(); }
+  }
+
+  function monthsBetween(y1, m1, d1, y2, m2, d2){
+    var n = (y2 - y1) * 12 + (m2 - m1);
+    if (d2 > d1) n += 1;
+    return n;
+  }
+
+  function computePlan(s){
+    var goal = Number(s.goal) || 0, start = Number(s.start) || 0, m = Number(s.monthly) || 0;
+    var r = (Number(s.rate) || 0) / 100, compound = s.compound === true;
+    var tf = (s.taxed === false) ? 0 : 0.154;
+    var months = Math.max(1, Math.floor(Number(s.months) || 1));
+
+    function netAt(mm, n){
+      if (n <= 0) return start;
+      var bal, principal = start + mm * n, interest;
+      if (compound){
+        bal = start;
+        for (var i = 0; i < n; i++){ bal = (bal + mm) * (1 + r / 12); }
+        interest = bal - principal;
+      } else {
+        interest = 0;
+        for (var t = 1; t <= n; t++){ interest += (start + mm * t) * (r / 12); }
+      }
+      return principal + interest * (1 - tf);
+    }
+    function required(n){
+      if (!compound){
+        var lin = n + (1 - tf) * (r / 12) * n * (n + 1) / 2;
+        var num = goal - start - (1 - tf) * (r / 12) * n * start;
+        if (lin <= 0) return 0;
+        return Math.max(0, Math.ceil(num / lin));
+      }
+      var lo = 0, hi = 1e10;
+      for (var k = 0; k < 70; k++){ var mid = (lo + hi) / 2; if (netAt(mid, n) >= goal) hi = mid; else lo = mid; }
+      return Math.max(0, Math.ceil(hi));
+    }
+    function reach(mm){
+      if (start >= goal) return 0;
+      if (mm <= 0 && r <= 0) return null;
+      for (var n = 1; n <= 600; n++){ if (netAt(mm, n) >= goal) return n; }
+      return null;
+    }
+    function pct(v){ return Math.min(999, Math.round(v / goal * 1000) / 10); }
+    function scen(label, mm, n){
+      var b = netAt(mm, n), p = start + mm * n;
+      return { label: label, monthly: mm, months: n, reached: b >= goal, balance: Math.round(b),
+               interestNet: Math.round(b - p), ratePct: pct(b), reachMonth: reach(mm) };
+    }
+
+    var plan = scen("현재 계획", m, months);
+    var scenarios = [ plan, scen("월 10만 원 증액", m + 100000, months), scen("목표 6개월 연장", m, months + 6) ];
+    var bars = [], step = Math.max(1, Math.ceil(months / 24));
+    for (var b = step; b < months; b += step){ bars.push({ month: b, value: Math.round(netAt(m, b)) }); }
+    bars.push({ month: months, value: Math.round(netAt(m, months)) });
+    return { monthsLeft: months, requiredMonthly: required(months), reachMonth: plan.reachMonth,
+             planBalance: plan.balance, principal: start + m * months, interestNet: plan.interestNet,
+             scenarios: scenarios, bars: bars };
+  }
+
+  var last = "";
+  attachMoney("goal"); attachMoney("start"); attachMoney("monthly");
+
+  function show(m){ $("err").textContent = m; }
+  function ymd(d){ return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월"; }
+  function addM(n){ var t = new Date(); return new Date(t.getFullYear(), t.getMonth() + n, 1); }
+  function reset(){
+    $("f").reset();
+    $("date").value = "2027-12-31";
+    $("rate").value = "3";
+    show(""); $("res").hidden = true; $("detail").hidden = true;
+    last = ""; $("cpm").textContent = ""; $("goal").focus();
+  }
+
+  function chart(bars, goal){
+    var W = 600, H = 240, L = 8, B = 28, T = 14, n = bars.length, max = goal;
+    for (var i = 0; i < n; i++) if (bars[i].value > max) max = bars[i].value;
+    if (max <= 0) max = 1;
+    var bw = (W - L * 2) / n;
+    var s = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="월별 예상 잔액 막대 그래프, 점선은 목표 금액">';
+    for (var j = 0; j < n; j++){
+      var h = Math.max(1, (H - B - T) * bars[j].value / max), x = L + j * bw + bw * 0.12, y = H - B - h;
+      s += '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (bw * 0.76).toFixed(1) + '" height="' + h.toFixed(1) + '"></rect>';
+      if (j % 3 === 2 || j === n - 1) s += '<text class="ax" x="' + (x + bw * 0.38).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + bars[j].month + "개월</text>";
+    }
+    var gy = H - B - (H - B - T) * Math.min(goal, max) / max;
+    s += '<line class="gl" x1="' + L + '" x2="' + (W - L) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '"></line>' +
+         '<text class="ax" x="' + (W - L) + '" y="' + (gy - 4).toFixed(1) + '" text-anchor="end">목표 ' + won(goal) + "</text></svg>";
+    return s;
+  }
+
+  function run(e){
+    if (e) e.preventDefault();
+    var goal = digits($("goal")), start = digits($("start")), mo = digits($("monthly")), rateS = $("rate").value.trim();
+    if (isNaN(goal) || goal <= 0){ show("목표 금액은 0보다 큰 숫자로 입력해 주세요."); $("res").hidden = true; $("detail").hidden = true; return; }
+    if (isNaN(start)) start = 0;
+    if (isNaN(mo)){ show("월 저축 가능액을 숫자로 입력해 주세요(0원도 가능합니다)."); $("res").hidden = true; $("detail").hidden = true; return; }
+    if (!/^[0-9]+(\.[0-9]+)?$/.test(rateS) || Number(rateS) > 100){ show("이자율은 0 이상 100 이하의 숫자로 입력해 주세요."); $("res").hidden = true; $("detail").hidden = true; return; }
+    var dv = $("date").value;
+    if (!dv){ show("목표 날짜를 선택해 주세요."); $("res").hidden = true; $("detail").hidden = true; return; }
+    var p = dv.split("-"), t = new Date();
+    var months = monthsBetween(t.getFullYear(), t.getMonth() + 1, t.getDate(), Number(p[0]), Number(p[1]), Number(p[2]));
+    if (months < 1){ show("목표 날짜는 오늘보다 뒤여야 합니다."); $("res").hidden = true; $("detail").hidden = true; return; }
+    if (months > 600){ show("목표 날짜가 너무 멉니다. 50년 이내로 선택해 주세요."); $("res").hidden = true; $("detail").hidden = true; return; }
+    show("");
+
+    var taxed = document.querySelector("input[name=tax]:checked").value === "1";
+    var r = computePlan({ goal: goal, start: start, monthly: mo, rate: Number(rateS), compound: $("mode").value === "compound", taxed: taxed, months: months });
+
+    $("need").textContent = "월 " + won(r.requiredMonthly);
+    var sum = "현재 계획(월 " + won(mo) + ")" + (start > 0 ? "으로 " : "으로 ") + r.monthsLeft + "개월 뒤 예상 잔액은 <b>" + won(r.planBalance) + "</b>(세후). ";
+    if (r.reachMonth === null) sum += "이 속도로는 50년 안에 목표에 닿지 않습니다.";
+    else if (r.reachMonth === 0) sum += "이미 목표 금액을 넘겼습니다.";
+    else sum += "목표 금액에는 약 " + r.reachMonth + "개월 뒤(" + ymd(addM(r.reachMonth)) + ")에 도달합니다.";
+    $("sum").innerHTML = sum;
+    $("sMonths").textContent = r.monthsLeft + "개월";
+    $("sBal").textContent = won(r.planBalance);
+    $("sInt").textContent = won(r.interestNet);
+    $("sReach").textContent = (r.reachMonth === null ? "50년 내 불가" : (r.reachMonth === 0 ? "이미 달성" : r.reachMonth + "개월 뒤"));
+
+    var lines = ["[저축 목표 계산 결과]", "목표 " + won(goal) + " / " + dv + " (" + r.monthsLeft + "개월 남음)",
+                 "필요한 월 저축액: " + won(r.requiredMonthly)];
+    var rows = "";
+    for (var i = 0; i < r.scenarios.length; i++){
+      var s = r.scenarios[i];
+      rows += "<tr><td data-label=\"시나리오\">" + s.label + '<span class="s">월 ' + won(s.monthly) + " · " + s.months + "개월</span></td>" +
+              '<td data-label="예상 잔액">' + won(s.balance) + "</td>" +
+              '<td data-label="달성률">' + s.ratePct + "%</td>" +
+              '<td data-label="도달">' + (s.reached ? '<span class="ok">달성</span>' : '<span class="no">미달</span>') + "</td></tr>";
+      lines.push(s.label + ": " + won(s.balance) + " (" + s.ratePct + "%, " + (s.reached ? "달성" : "미달") + ")");
+    }
+    lines.push("현재 계획 예상 잔액: " + won(r.planBalance) + (r.reachMonth === null ? " (도달 불가)" : " (도달 약 " + r.reachMonth + "개월 뒤)"));
+    lines.push("(참고용 추정치)");
+
+    $("tb").innerHTML = rows;
+    $("chart").innerHTML = chart(r.bars, goal);
+    $("res").hidden = false; $("detail").hidden = false;
+    last = lines.join("\n"); $("cpm").textContent = "";
+  }
+
+  $("f").addEventListener("submit", run);
+  $("rst").addEventListener("click", reset);
+  $("rst2").addEventListener("click", reset);
+  $("cp").addEventListener("click", function(){
+    if (last) copyText(last, function(){ $("cpm").textContent = "결과를 복사했습니다."; });
+  });
+})();
+</script>
+</body>
+</html>
