@@ -144,7 +144,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  }
  var r=calcGift({rel:rel,amount:amt,prior:isNaN(pr)?0:pr,priorDeduct:isNaN(pd)?0:pd,priorTax:isNaN(pt)?0:pt,marriage:marIn,filed:$('fl').checked,death:$('dc').checked});
  $('r1').textContent=won(r.taxable);
- $('r2').textContent=won(r.ded)+' (한도 '+won(r.limit)+', 잔여 '+won(r.room)+')';
+ $('r2').textContent=won(r.ded)+' (한도 '+won(r.limit)+' · 공제 여력 '+won(r.room)+')';
  $('r3').textContent=won(r.mar);
  $('r4').textContent=won(r.tb);
  $('r5').textContent=Math.round(r.rate*100)+'%'+(r.prog?' (누진공제 '+won(r.prog)+')':'');
