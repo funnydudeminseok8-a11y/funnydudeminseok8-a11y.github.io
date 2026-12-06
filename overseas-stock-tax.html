@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외주식 양도소득세 계산기 | 250만원 공제·22%·중소기업 10%</title>
+<meta name="description" content="해외주식 이익과 손실을 통산하고 기본공제 250만원을 적용해 양도소득세 20%+지방소득세 2%를 계산합니다. 국외 증시에 상장된 국내 중소기업 주식은 10% 세율로 따로 계산합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/overseas-stock-tax.html">
+<meta property="og:title" content="해외주식 양도소득세 계산기 | 250만원 공제·22%·중소기업 10%">
+<meta property="og:description" content="이익·손실 통산, 기본공제 250만원, 20%+2% 세율, 국내 중소기업 주식 10%까지 반영합니다. 신고는 세금이 0원이어도 해야 합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/overseas-stock-tax.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"해외주식 양도소득세 계산기","url":"https://funnydudeminseok8-a11y.github.io/overseas-stock-tax.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"해외주식 양도소득세 세율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"해외주식은 양도소득세 20%에 지방소득세 2%를 더해 22%입니다. 다만 국외 증권시장에 상장된 국내 중소기업 발행 주식은 10%(지방세 포함 11%)입니다. 외국법인이 발행한 주식은 중소기업 주식에 해당하지 않아 22%입니다."}},{"@type":"Question","name":"250만원 공제는 종목마다 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 사람 한 명당 연 250만원이며 국내 과세대상 주식과 해외주식을 합쳐 1회만 적용합니다."}},{"@type":"Question","name":"손실이 난 종목은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"같은 과세기간(1월 1일~12월 31일) 안에서 이익과 손실을 통산합니다. 국내·해외 통산은 2020년 1월 1일 이후 양도분부터 허용됩니다."}},{"@type":"Question","name":"세금이 0원이면 신고하지 않아도 되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 소득세법 제110조 제2항은 과세표준이 없거나 결손금액이 있는 경우에도 확정신고를 하도록 정하고 있습니다. 다음 해 5월 1일부터 31일까지 신고하세요."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);font-size:.9rem}
+@media(max-width:520px){.kv{grid-template-columns:1fr;gap:0}.kv b{text-align:right}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>해외주식 양도소득세 계산기</h1>
+<p class="sub">같은 해 이익과 손실을 합치고 기본공제 250만원을 뺀 뒤 22%(소득세 20% + 지방소득세 2%)를 적용합니다. 국외 증시에 상장된 국내 중소기업 주식은 10%로 따로 계산합니다.</p>
+<form id="f" class="card" novalidate aria-label="해외주식 양도세 입력">
+<div class="row">
+<div><label for="g">해외주식 이익 종목 양도차익 합계 (원)</label><input id="g" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10,000,000"></div>
+<div><label for="l">해외주식 손실 종목 양도차손 합계 (원, 양수로 입력)</label><input id="l" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="fe">필요경비·수수료 (원)</label><input id="fe" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="sme">이 중 국외 상장 국내 중소기업 주식 차익 (원, 10% 세율)</label><input id="sme" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+</div>
+<p class="small">기본공제 250만원은 국내·해외를 합쳐 1회만 적용합니다. <b>국외 상장 국내 중소기업 주식</b>은 위 이익 합계에 포함된 금액 중에서 따로 적어 주세요. 외국법인이 발행한 주식은 중소기업 주식이 아니어서 22% 대상입니다.</p>
+<p class="small"><b>국내 주식은 계산하지 않습니다.</b> 국내 대주주 주식은 과세표준 3억원 이하 20%·3억원 초과 25%(중소기업 외 법인 주식을 1년 미만 보유하면 30%), 대주주가 아닌 사람의 주식은 중소기업 10%·그 밖 20%로 세율 구조가 달라 같은 계산식에 섞을 수 없습니다. 같은 해 국내 주식을 함께 양도했다면 과세표준이 합산되므로 홈택스·증권사 신고 도우미로 두 소득을 함께 계산하세요(소득세법 제104조 제1항 제11호·제12호).</p>
+<p class="small">환율은 양도일·취득일 최초 고시 기준환율을 쓰며 이 계산기는 환산을 대신하지 않습니다. 입력값은 원화로 환산한 금액을 넣으세요.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>결과</h2>
+<div class="kv"><span>통산 양도소득금액</span><b id="r1"></b></div>
+<div class="kv"><span>기본공제</span><b id="r2"></b></div>
+<div class="kv"><span>과세표준</span><b id="r3"></b></div>
+<div class="kv"><span>양도소득세</span><b id="r4"></b></div>
+<div class="kv"><span>지방소득세</span><b id="r5"></b></div>
+<div class="kv"><span>예상 세액 합계</span><b id="r6" class="big"></b></div>
+<div id="breakBox" class="small" hidden></div>
+<div class="small" id="r7"></div>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2>
+<h3 style="font-size:1rem;margin:12px 0 4px">해외주식 양도소득세 세율은 얼마인가요?</h3><p style="margin:0">해외주식은 양도소득세 20%에 지방소득세 2%를 더해 22%입니다(소득세법 제104조 제1항 제12호). 다만 국외 증권시장에 상장된 국내 중소기업 발행 주식은 10%(지방세 포함 11%)입니다. 외국법인이 발행한 주식은 중소기업 주식에 해당하지 않아 22%입니다.</p>
+<h3 style="font-size:1rem;margin:12px 0 4px">250만원 공제는 종목마다 적용되나요?</h3><p style="margin:0">아닙니다. 사람 한 명당 연 250만원이며 국내 과세대상 주식과 해외주식을 합쳐 1회만 적용합니다. 국내 주식과 해외주식은 같은 과세기간 손익을 통산합니다.</p>
+<h3 style="font-size:1rem;margin:12px 0 4px">손실이 난 종목은 어떻게 하나요?</h3><p style="margin:0">같은 과세기간(1월 1일~12월 31일) 안에서 이익과 손실을 통산합니다. 국내·해외 통산은 2020년 1월 1일 이후 양도분부터 허용됩니다.</p>
+<h3 style="font-size:1rem;margin:12px 0 4px">세금이 0원이면 신고하지 않아도 되나요?</h3><p style="margin:0">아닙니다. 소득세법 제110조 제2항은 과세표준이 없거나 결손금액이 있는 경우에도 확정신고를 하도록 정하고 있습니다. 다음 해 5월 1일부터 31일까지 신고하세요. 신고하지 않으면 무신고 가산세가 붙을 수 있습니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 세액은 원 단위 버림으로 단순 계산했고 실제 신고서의 세율별 계산·반올림과 다를 수 있습니다. 10% 대상 금액은 250만원 기본공제를 22% 대상 금액에 먼저 적용해 계산했으므로, 신고 프로그램의 공제 배분 순서에 따라 총액이 조금 달라질 수 있습니다. 특정 종목 매매를 권유하지 않습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a><a href="/gift-tax-calc-2027.html">증여세 면제한도</a><a href="/freelancer-33-refund.html">프리랜서 3.3%</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcStock(o){
+ var net=o.gain-o.loss-o.fee;
+ var taxable=Math.max(0,net-2500000);
+ var sme=Math.min(Math.max(0,o.sme),Math.max(0,net));
+ var net22=Math.max(0,net-sme);
+ var ded22=Math.min(2500000,net22);
+ var dedLeft=2500000-ded22;
+ var base22=net22-ded22;
+ var base10=Math.max(0,sme-dedLeft);
+ var tax22=Math.floor(base22*0.2),local22=Math.floor(tax22*0.1);
+ var tax10=Math.floor(base10*0.1),local10=Math.floor(tax10*0.1);
+ var tax=tax22+tax10,local=local22+local10;
+ return {net:net,taxable:taxable,base22:base22,base10:base10,tax22:tax22,local22:local22,tax10:tax10,local10:local10,tax:tax,local:local,total:tax+local,sme:sme,used10:base10>0};
+}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var g=digits($('g')),l=digits($('l')),fe=digits($('fe')),sme=digits($('sme'));
+ if(isNaN(g)||g<0||isNaN(l)||l<0){$('err').textContent='이익 종목 합계와 손실 종목 합계를 숫자로 입력하세요(없으면 0).';$('res').hidden=true;return}
+ var smeV=isNaN(sme)?0:sme;
+ if(smeV<0){$('err').textContent='10% 대상 금액은 0원 이상으로 입력하세요.';$('res').hidden=true;return}
+ if(smeV>g){$('err').textContent='10% 대상 국내 중소기업 주식 차익은 해외주식 이익 합계('+won(g)+')보다 클 수 없습니다.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcStock({gain:g,loss:isNaN(l)?0:l,fee:isNaN(fe)?0:fe,sme:smeV});
+ $('r1').textContent=won(r.net);
+ $('r2').textContent=won(2500000);
+ $('r3').textContent=won(r.taxable);
+ $('r4').textContent=won(r.tax);
+ $('r5').textContent=won(r.local);
+ $('r6').textContent=won(r.total);
+ if(r.used10){
+   $('breakBox').hidden=false;
+   $('breakBox').innerHTML='<div>22%(20%+2%) 대상 과세표준 '+won(r.base22)+' → 세액 '+won(r.tax22+r.local22)+'</div><div>10%(10%+1%) 대상 과세표준 '+won(r.base10)+' → 세액 '+won(r.tax10+r.local10)+'</div><div>250만원 기본공제는 22% 대상 금액에 먼저 적용했습니다(신고 프로그램의 공제 배분 순서에 따라 총액이 조금 달라질 수 있음).</div>';
+ }else{$('breakBox').hidden=true;$('breakBox').innerHTML='';}
+ var msg;
+ if(r.net<=0){msg='올해 통산 결과가 손실이거나 0원입니다. 납부할 세금은 없지만, 과세표준이 없거나 결손금액이 있어도 다음 해 5월에 양도소득세 확정신고를 해야 합니다(소득세법 제110조 제2항).';}
+ else if(r.taxable===0){msg='기본공제 250만원 안이라 납부할 세액은 0원입니다. 그래도 다음 해 5월에 확정신고를 해야 합니다(소득세법 제110조 제2항).';}
+ else{msg='신고·납부는 다음 해 5월 1일부터 31일까지입니다. 세금이 0원이어도 신고 의무가 있습니다.';}
+ if(r.net>1000000){msg+=' 통산 양도소득금액이 100만원을 넘어 연말정산에서 부양가족 인적공제를 받지 못할 수 있습니다.';}
+ $('r7').textContent=msg;
+ last='해외주식 양도세 예상 '+won(r.total)+' (통산 양도소득 '+won(r.net)+', 과세표준 '+won(r.taxable)+') [참고용 추정치]';
+ $('res').hidden=false});
+['g','l','fe','sme'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent='';$('breakBox').hidden=true}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>
