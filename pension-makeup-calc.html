@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국민연금 추납 손익분기점 계산기 (2026~2033 보험료율)</title>
+<meta name="description" content="기준소득월액, 추납 개월 수, 월 증가 연금액을 넣으면 추납 보험료와 본전 회수 기간을 계산합니다. 2026년 9.5%부터 2033년 13%까지 연도별 요율과 기준소득월액 41만~659만원 상하한을 반영합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/pension-makeup-calc.html">
+<meta property="og:title" content="국민연금 추납 손익분기점 계산기 (2026~2033 보험료율)">
+<meta property="og:description" content="기준소득월액, 추납 개월 수, 월 증가 연금액을 넣으면 추납 보험료와 본전 회수 기간을 계산합니다. 2026년 9.5%부터 2033년 13%까지 연도별 요율 반영.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/pension-makeup-calc.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"국민연금 추납 손익분기 계산기","url":"https://funnydudeminseok8-a11y.github.io/pension-makeup-calc.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"추납 보험료는 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"추납 신청한 달의 기준소득월액 × 납부기한이 속한 달의 보험료율 × 추납 개월 수입니다. 보험료율은 2026년 9.5%에서 매년 0.5%포인트 올라 2033년 13%가 됩니다."}},{"@type":"Question","name":"월 증가 연금액은 어디서 확인하나요?","acceptedAnswer":{"@type":"Answer","text":"국민연금공단 예상 연금액 조회에서 추납 전후 값을 비교해 확인하세요. 인터넷에 도는 어림값(예: 100만원 50개월 약 93,910원)은 2차 자료의 예시일 뿐 공단 공식값이 아닙니다."}},{"@type":"Question","name":"기준소득월액의 범위는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 7월분부터 2027년 6월분까지는 하한 41만원, 상한 659만원입니다. 이 계산기는 범위를 벗어난 값을 상한이나 하한으로 조정해 계산하고, 조정한 사실을 결과에 표시합니다."}},{"@type":"Question","name":"몇 개월까지 추납할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"한 사람이 추납할 수 있는 기간은 10년 미만, 곧 최대 119개월입니다. 금액이 크면 최대 60회까지 나눠 낼 수 있지만 나눠 내는 몫에는 이자가 붙습니다."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828;--warn:#8a5a00;--warnbg:#fff7e0;--warnbd:#f0d79a}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80;--warn:#ffd27a;--warnbg:#2a2314;--warnbd:#4d3f1c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0;word-break:keep-all}h2{font-size:1.1rem;margin:0 0 8px;word-break:keep-all}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0;align-items:baseline}.kv b{text-align:right;font-variant-numeric:tabular-nums;word-break:keep-all;min-width:0}
+.note{background:var(--warnbg);border:1px solid var(--warnbd);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.88rem;margin:10px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>국민연금 추납 손익분기점 계산기</h1>
+<p class="sub">추납 보험료는 <b>추납 신청한 달의 기준소득월액 × 납부기한이 속한 달의 보험료율 × 개월 수</b>입니다. 보험료율은 2026년 9.5%에서 매년 1월분부터 0.5%포인트씩 올라 2033년 13%가 됩니다.</p>
+<form id="f" class="card" novalidate aria-label="추납 손익분기 입력">
+<div class="row">
+<div><label for="inc">기준소득월액 (원, 41만~659만원)</label><input id="inc" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,000,000"></div>
+<div><label for="mo">추납 개월 수 (최대 119개월)</label><input id="mo" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50"></div>
+<div><label for="yr">보험료율 적용 연도 (납부기한이 속한 달)</label><select id="yr"><option value="2026">2026년 (9.5%)</option><option value="2027">2027년 (10%)</option><option value="2028">2028년 (10.5%)</option><option value="2029">2029년 (11%)</option><option value="2030">2030년 (11.5%)</option><option value="2031">2031년 (12%)</option><option value="2032">2032년 (12.5%)</option><option value="2033">2033년 (13%)</option></select></div>
+<div><label for="ga">월 증가 연금액 (원, 공단 예상 연금 조회값)</label><input id="ga" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 93,910"></div>
+</div>
+<p class="small">월 증가 연금액은 국민연금공단 예상 연금액 조회에서 추납 전후 차이를 확인해 넣어 주세요. 인터넷의 어림값(예: 100만원 50개월 약 93,910원)은 공단 공식값이 아니라 2차 자료 예시입니다.</p>
+<p class="note">보험료율은 납부기한이 속한 달 기준입니다. 2026년 12월에 신청하고 같은 달에 납부하면 2026년 9.5%가 적용되는 특례(2025~2032년 12월 신청분)가 있고, 12월에 신청해 2027년 1월에 내면 10%입니다. 같은 달 납부 방법은 신청할 때 공단에 확인하세요.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>결과</h2>
+<div class="kv"><span>추납 보험료 합계</span><b id="r1" class="big"></b></div>
+<div class="kv"><span>적용 보험료율</span><b id="r2"></b></div>
+<div class="kv"><span>본전 회수 예상 기간</span><b id="r3"></b></div>
+<div class="kv"><span>월 증가 연금액(입력 기준)</span><b id="r4"></b></div>
+<p class="small" id="r5"></p>
+<span id="r6" hidden></span>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2><h3 style="font-size:1rem;margin:12px 0 4px">추납 보험료는 어떻게 계산하나요?</h3><p style="margin:0">추납 신청한 달의 기준소득월액 × 납부기한이 속한 달의 보험료율 × 추납 개월 수입니다. 보험료율은 2026년 9.5%에서 매년 0.5%포인트 올라 2033년 13%가 됩니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">월 증가 연금액은 어디서 확인하나요?</h3><p style="margin:0">국민연금공단 예상 연금액 조회에서 추납 전후 값을 비교해 확인하세요. 인터넷에 도는 어림값(예: 100만원 50개월 약 93,910원)은 2차 자료의 예시일 뿐 공단 공식값이 아닙니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">기준소득월액의 범위는 어떻게 되나요?</h3><p style="margin:0">2026년 7월분부터 2027년 6월분까지는 하한 41만원, 상한 659만원입니다. 이 계산기는 범위를 벗어난 값을 상한이나 하한으로 조정해 계산하고, 조정한 사실을 결과에 표시합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">몇 개월까지 추납할 수 있나요?</h3><p style="margin:0">한 사람이 추납할 수 있는 기간은 10년 미만, 곧 최대 119개월입니다. 금액이 크면 최대 60회까지 나눠 낼 수 있지만 나눠 내는 몫에는 이자가 붙습니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 기준소득월액 상·하한은 2026년 7월~2027년 6월 적용값이라 2027년 7월 이후 납부분은 달라질 수 있습니다. 분할 납부 이자와 신청 자격은 계산에 넣지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+var RATES={2026:95,2027:100,2028:105,2029:110,2030:115,2031:120,2032:125,2033:130};
+var LIM={min:410000,max:6590000};
+function RPCT(y){if(RATES[y]!==undefined)return RATES[y];return y<2026?90:130}
+function RATE(y){return RPCT(y)/1000}
+function calcMakeup(o){
+ var inc=o.income,adjusted='';
+ if(inc<LIM.min){inc=LIM.min;adjusted='low'}
+ else if(inc>LIM.max){inc=LIM.max;adjusted='high'}
+ var pct=RPCT(o.year),rate=pct/1000;
+ var fee=Math.round(inc*o.months*pct/1000);
+ var payMonths=o.monthlyGain>0?fee/o.monthlyGain:Infinity;
+ var months=Math.round(payMonths*10)/10;var years=Math.floor(months/12);var rem=Math.round((months-years*12)*10)/10;
+ return {fee:fee,rate:rate,months:months,years:years,remMonths:rem,valid:isFinite(payMonths),adjusted:adjusted,appliedIncome:inc};
+}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var inc=digits($('inc')),mo=digits($('mo')),ga=digits($('ga'));
+ if(isNaN(inc)||inc<=0||isNaN(mo)||mo<=0){$('err').textContent='기준소득월액과 추납 개월 수를 숫자로 입력하세요.';$('res').hidden=true;return}
+ if(mo%1!==0){$('err').textContent='추납 개월 수는 정수로 입력하세요.';$('res').hidden=true;return}
+ if(mo>119){$('err').textContent='추납은 최대 119개월(10년 미만)까지 신청할 수 있습니다. 개월 수를 119 이하로 넣어 주세요.';$('res').hidden=true;return}
+ if(isNaN(ga)||ga<0){$('err').textContent='월 증가 연금액을 숫자로 입력하세요(모르면 국민연금공단 예상 연금 조회값).';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcMakeup({income:inc,months:mo,year:Number($('yr').value),monthlyGain:ga});
+ $('r1').textContent=won(r.fee);$('r2').textContent=Math.round(r.rate*1000)/10+'%';
+ var adjNote='';
+ if(r.adjusted==='high')adjNote='입력한 기준소득월액 '+won(inc)+'은 2026년 7월~2027년 6월 상한 '+won(LIM.max)+'으로 조정해 '+won(r.appliedIncome)+' 기준으로 계산했습니다. ';
+ if(r.adjusted==='low')adjNote='입력한 기준소득월액 '+won(inc)+'은 2026년 7월~2027년 6월 하한 '+won(LIM.min)+'으로 조정해 '+won(r.appliedIncome)+' 기준으로 계산했습니다. ';
+ if(!r.valid){$('r3').textContent='월 증가 연금액이 0원이라 계산할 수 없습니다.';$('r4').textContent=won(ga);$('r5').textContent=adjNote+'월 증가 연금액에 공단 조회값을 넣어 주세요.';$('r6').textContent=adjNote+'추납 보험료 '+won(r.fee)+' / 납부연도 요율 '+Math.round(r.rate*1000)/10+'% [참고용 추정치]'}
+ else{$('r3').textContent=r.months+'개월 (약 '+r.years+'년 '+(r.remMonths||0)+'개월)';
+  $('r4').textContent=won(ga);$('r5').textContent=adjNote+'회수 기간은 낸 돈을 돌려받는 시점일 뿐입니다. 수령 시작 연령과 기대 수령 기간, 현금 사정을 함께 보세요.';
+  $('r6').textContent=adjNote+'추납 보험료 '+won(r.fee)+' / 회수 예상 '+r.months+'개월 [참고용 추정치]'}
+ last=$('r6').textContent;$('res').hidden=false});
+attachMoney('inc');attachMoney('ga');
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

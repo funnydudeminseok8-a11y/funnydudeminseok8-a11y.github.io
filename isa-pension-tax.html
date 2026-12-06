@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISA 만기 연금저축 전환 세액공제 계산기 (추가 300만원)</title>
+<meta name="description" content="ISA 만기 자금을 연금저축·IRP로 옮긴 금액의 10%, 최대 300만원이 추가 세액공제 대상이 됩니다. 옮길 수 있는 기한(만료일부터 60일)과 만기 잔액 한도까지 반영해 절세액을 계산합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/isa-pension-tax.html">
+<meta property="og:title" content="ISA 만기 연금저축 전환 세액공제 계산기 (추가 300만원)">
+<meta property="og:description" content="ISA 만기 자금을 연금저축·IRP로 옮긴 금액의 10%, 최대 300만원이 추가 세액공제 대상이 됩니다. 공제액과 절세액을 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/isa-pension-tax.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ISA 연금 전환 세액공제 계산기","url":"https://funnydudeminseok8-a11y.github.io/isa-pension-tax.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ISA 만기 자금을 언제까지 옮겨야 하나요?","acceptedAnswer":{"@type":"Answer","text":"ISA 계약기간이 만료된 날부터 60일 이내에 계좌 잔액의 전부 또는 일부를 연금계좌로 납입해야 합니다(소득세법 시행령 제118조의2 제3항). 가입일부터 3년이 지났다면 계약기간이 남아 있어도 잔액을 옮기는 날이 만기로 간주되어 그날부터 60일입니다(조세특례제한법 제91조의18 제11항). 60일째가 휴일이면 다음 영업일까지 인정됩니다."}},{"@type":"Question","name":"옮긴 금액 전액이 공제되나요?","acceptedAnswer":{"@type":"Answer","text":"아닙니다. 전환금액의 10%만 추가 공제 대상이 되고 최대 300만원에서 멈춥니다. 3,000만원 이상 옮기면 한도가 가득 찹니다. 또 옮길 수 있는 금액은 ISA 만기일 잔액까지이고, 그해와 다음 해에 걸쳐 나눠 넣으면 두 해를 합쳐 300만원 한도를 나눠 씁니다."}},{"@type":"Question","name":"공제율은 어떻게 정하나요?","acceptedAnswer":{"@type":"Answer","text":"연금계좌 세액공제율은 12%이고, 총급여 5,500만원 이하(종합소득 4,500만원 이하)면 15%입니다. 지방소득세를 합쳐 각각 13.2%와 16.5%로 계산합니다."}},{"@type":"Question","name":"기본 한도를 이미 채웠는데도 되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 추가 한도는 연금저축 600만원·합산 900만원 기본 한도와 별도입니다. 다만 전환금액도 기본 한도를 거치므로, 전부 연금저축계좌에만 넣으면 그해 인정액은 600만원까지이고 나머지를 IRP로 나눠야 900만원이 채워집니다. 누적 1억원 한도는 연금주택·연금부동산 양도차액에만 적용되고 ISA 전환금액에는 없습니다."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828;--warn:#8a5a00;--warnbg:#fff7e0;--warnbd:#f0d79a}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80;--warn:#ffd27a;--warnbg:#2a2314;--warnbd:#4d3f1c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0;word-break:keep-all}h2{font-size:1.1rem;margin:0 0 8px;word-break:keep-all}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0;align-items:baseline}.kv b{text-align:right;font-variant-numeric:tabular-nums;word-break:keep-all;min-width:0}
+.note{background:var(--warnbg);border:1px solid var(--warnbd);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.88rem;margin:10px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>ISA 만기 연금계좌 전환 세액공제 계산기</h1>
+<p class="sub">전환액의 10%가 세액공제 대상 납입액에 더해지고(최대 300만원), 공제율은 소득 구간에 따라 12% 또는 15%입니다(지방세 포함 13.2%·16.5%).</p>
+<form id="f" class="card" novalidate aria-label="ISA 전환 세액공제 입력">
+<div class="row">
+<div><label for="tr">ISA에서 연금계좌로 옮긴 금액 (원)</label><input id="tr" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 30,000,000"></div>
+<div><label for="bal">ISA 만기 잔액 (원, 선택)</label><input id="bal" type="text" inputmode="numeric" autocomplete="off" placeholder="모르면 비워 두세요"></div>
+</div>
+<label class="chk"><input id="lo" type="checkbox">총급여 5,500만원 이하(종합소득 4,500만원 이하) — 공제율 15% 적용</label>
+<p class="small">연금저축 기본 한도 600만원, 퇴직연금 합산 900만원과 별도로 전환액의 10%가 추가됩니다. 옮길 수 있는 때는 ISA 계약기간 만료일부터 60일 이내이고, 계약기간이 남아 있어도 가입일부터 3년이 지났으면 잔액을 옮기는 날이 만기로 간주됩니다. 옮길 수 있는 금액은 만기일 잔액까지입니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>결과</h2>
+<div class="kv"><span>추가 세액공제 대상액</span><b id="r1" class="big"></b></div>
+<div class="kv"><span>공제율 (지방소득세 포함)</span><b id="r2"></b></div>
+<div class="kv"><span>세금 감소 예상액</span><b id="r3" class="big"></b></div>
+<div class="kv"><span>그해 연금계좌 공제 대상 한도(기본 900만원 포함)</span><b id="r4"></b></div>
+<p class="small" id="r5"></p>
+<span id="r6" hidden></span>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2><h3 style="font-size:1rem;margin:12px 0 4px">ISA 만기 자금을 언제까지 옮겨야 하나요?</h3><p style="margin:0">ISA 계약기간이 만료된 날부터 60일 이내에 계좌 잔액의 전부 또는 일부를 연금계좌로 납입해야 합니다(소득세법 시행령 제118조의2 제3항). 가입일부터 3년이 지났다면 계약기간이 남아 있어도 잔액을 옮기는 날이 만기로 간주되어 그날부터 60일입니다(조세특례제한법 제91조의18 제11항). 60일째가 휴일이면 다음 영업일까지 인정됩니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">옮긴 금액 전액이 공제되나요?</h3><p style="margin:0">아닙니다. 전환금액의 10%만 추가 공제 대상이 되고 최대 300만원에서 멈춥니다. 3,000만원 이상 옮기면 한도가 가득 찹니다. 또 옮길 수 있는 금액은 ISA 만기일 잔액까지이고, 그해와 다음 해에 걸쳐 나눠 넣으면 두 해를 합쳐 300만원 한도를 나눠 씁니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">공제율은 어떻게 정하나요?</h3><p style="margin:0">연금계좌 세액공제율은 12%이고, 총급여 5,500만원 이하(종합소득 4,500만원 이하)면 15%입니다. 지방소득세를 합쳐 각각 13.2%와 16.5%로 계산합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">기본 한도를 이미 채웠는데도 되나요?</h3><p style="margin:0">됩니다. 추가 한도는 연금저축 600만원·합산 900만원 기본 한도와 별도입니다. 다만 전환금액도 기본 한도를 거치므로, 전부 연금저축계좌에만 넣으면 그해 인정액은 600만원까지이고 나머지를 IRP로 나눠야 900만원이 채워집니다. 누적 1억원 한도는 연금주택·연금부동산 양도차액에만 적용되고 ISA 전환금액에는 없습니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 세액은 원 단위 버림으로 단순 계산했고, 기본 한도 900만원을 이미 채운 사람을 기준으로 추가분만 보여 줍니다. 실제 공제액은 그해 결정세액과 다른 공제에 따라 달라지고, 연금 수령 요건과 인출 과세는 반영하지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcISA(o){
+ var tr=o.transfer,adjusted='';
+ if(o.balance>0&&tr>o.balance){tr=o.balance;adjusted='balance'}
+ var extra=Math.min(Math.floor(tr/10),3000000);
+ var rate=o.lowIncome?0.165:0.132;
+ var tax=Math.floor(extra*(o.lowIncome?165:132)/1000);
+ return {extra:extra,rate:rate,tax:tax,totalLimit:9000000+extra,full:extra>=3000000,adjusted:adjusted,appliedTransfer:tr};
+}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var tr=digits($('tr')),bal=digits($('bal'));
+ if(isNaN(tr)||tr<=0){$('err').textContent='ISA에서 연금계좌로 옮긴 금액을 숫자로 입력하세요.';$('res').hidden=true;return}
+ if(!isNaN(bal)&&bal<=0){$('err').textContent='ISA 만기 잔액을 모르면 비워 두세요. 넣을 때는 1원 이상으로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcISA({transfer:tr,balance:isNaN(bal)?0:bal,lowIncome:$('lo').checked});
+ $('r1').textContent=won(r.extra);$('r2').textContent=Math.round(r.rate*1000)/10+'%';$('r3').textContent=won(r.tax);
+ $('r4').textContent=won(r.totalLimit);
+ var adj='';
+ if(r.adjusted==='balance')adj='옮길 수 있는 금액은 ISA 만기일 잔액까지입니다. 입력한 '+won(tr)+' 대신 잔액 '+won(r.appliedTransfer)+'을 기준으로 계산했습니다. ';
+ $('r5').textContent=adj+(r.full?'3,000만원 이상을 옮겨 추가 한도 300만원이 가득 찼습니다. ':'3,000만원을 채우면 추가 한도 300만원이 됩니다. ')+'기한은 ISA 만기일부터 60일 이내(60일째가 휴일이면 다음 영업일)입니다.';
+ last=adj+'ISA 전환 추가 세액공제 대상 '+won(r.extra)+'(옮긴 금액 '+won(r.appliedTransfer)+') / 세금 감소 약 '+won(r.tax)+' [참고용 추정치]';
+ $('res').hidden=false});
+attachMoney('tr');attachMoney('bal');
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

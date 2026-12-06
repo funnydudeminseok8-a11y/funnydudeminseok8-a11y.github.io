@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-패스·기후동행패스 환급 비교 계산기 (기본형 vs 정액형)</title>
+<meta name="description" content="월 교통비와 유형을 넣으면 모두의카드(K-패스) 기본형·일반형·플러스형 중 가장 큰 환급액을 계산합니다. 1회 3,000원 이상 통행은 플러스형으로 분리하고, 수도권 기준금액과 손익분기를 함께 보여 줍니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/kpass-climate-compare.html">
+<meta property="og:title" content="K-패스·기후동행패스 환급 비교 계산기 (기본형 vs 정액형)">
+<meta property="og:description" content="월 교통비와 유형을 넣으면 기본형·일반형·플러스형 중 가장 큰 환급액을 계산합니다. 1회 3,000원 이상 통행은 플러스형으로 분리합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/kpass-climate-compare.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"K-패스 환급 비교 계산기","url":"https://funnydudeminseok8-a11y.github.io/kpass-climate-compare.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"환급형과 정액형 중 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"고르지 않습니다. 매달 기본형(정률)·일반형(정액)·플러스형(정액)을 모두 계산해 환급액이 가장 큰 방식 하나가 자동 적용됩니다. 이 계산기는 세 방식을 나란히 보여 줍니다."}},{"@type":"Question","name":"기준금액은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"수도권 기준으로 일반형은 일반 62,000원, 청년·어르신·2자녀 55,000원, 3자녀 이상·저소득 45,000원이고, 플러스형은 각각 100,000원·90,000원·80,000원입니다. 2026년 4~9월 이용분에 적용된 50% 인하는 9월 이용분으로 끝났고 10월 이용분부터 이 금액입니다."}},{"@type":"Question","name":"1회 3,000원 기준이 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"환승을 포함한 1통행 요금이 3,000원 미만인 이용분만 일반형 계산에 들어가고, 3,000원 이상인 광역버스·GTX·신분당선 등은 플러스형에서만 계산됩니다. 그래서 같은 월 이용액이라도 어떤 수단으로 썼는지에 따라 정액형 환급액이 달라집니다."}},{"@type":"Question","name":"기후동행패스와 무엇이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"기후동행패스는 서울시민용 모두의카드로, 환급률과 기준금액은 전국 모두의카드와 같습니다. 대신 서울 청년 유형이 만 39세까지로 넓고 따릉이·서울시 시설 할인이 붙습니다. 기존 기후동행카드 30일권은 2026년 9월 30일 이용분으로 끝났고, 경기·인천 등 다른 지역은 더경기패스 같은 지역 서비스를 봐야 합니다."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828;--warn:#8a5a00;--warnbg:#fff7e0;--warnbd:#f0d79a}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80;--warn:#ffd27a;--warnbg:#2a2314;--warnbd:#4d3f1c}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0;word-break:keep-all}h2{font-size:1.1rem;margin:0 0 8px;word-break:keep-all}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0;word-break:keep-all}@media(max-width:480px){.big{font-size:1.35rem}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:8px 0;align-items:baseline}.kv b{text-align:right;font-variant-numeric:tabular-nums;word-break:keep-all;min-width:0}
+.note{background:var(--warnbg);border:1px solid var(--warnbd);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:.88rem;margin:10px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>K-패스·기후동행패스 환급 비교 계산기</h1>
+<p class="sub">모두의카드(K-패스)는 <b>기본형(이용액 × 환급률)</b>, <b>일반형(1회 3,000원 미만 이용분 − 기준금액)</b>, <b>플러스형(전체 이용액 − 기준금액)</b> 세 가지를 매달 계산해 가장 큰 금액 하나를 자동 지급합니다. 기후동행패스는 서울시민용 모두의카드로 같은 표를 씁니다.</p>
+<form id="f" class="card" novalidate aria-label="K-패스 환급 비교 입력">
+<div class="row">
+<div><label for="m">월 교통비 이용액 (원)</label><input id="m" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 100,000"></div>
+<div><label for="p">이 중 1회 3,000원 이상 통행 (원)</label><input id="p" type="text" inputmode="numeric" autocomplete="off" placeholder="광역버스·GTX 등, 없으면 비움"></div>
+</div>
+<label for="tp">이용자 유형</label><select id="tp"><option value="gen">일반 (환급 20%, 일반형 62,000원·플러스형 100,000원)</option><option value="young">청년·어르신·2자녀 (30%, 55,000원·90,000원)</option><option value="three">3자녀 이상 (50%, 45,000원·80,000원)</option><option value="low">저소득 (53.3%, 45,000원·80,000원)</option></select>
+<label class="chk"><input id="ok15" type="checkbox" checked>이번 달 15회 이상 이용했습니다(가입 첫 달이 아님)</label>
+<p class="small">15회는 승차 횟수가 아니라 통행 단위입니다. 30분 이내 환승은 1회로 셉니다. 1회 3,000원 이상 통행을 넣으면 일반형 계산에서 그 금액이 빠지고 플러스형은 전체 금액으로 계산됩니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>결과</h2>
+<div class="kv"><span>적용 유형</span><b id="r0"></b></div>
+<div class="kv"><span>기본형 (이용액 × 환급률)</span><b id="r1"></b></div>
+<div class="kv"><span>일반형 (3,000원 미만 이용분 − 기준금액)</span><b id="r2"></b></div>
+<div class="kv"><span>플러스형 (전체 이용액 − 플러스 기준금액)</span><b id="r3"></b></div>
+<div class="kv"><span>유리한 방식</span><b id="r4" class="big"></b></div>
+<p class="small" id="r5"></p>
+<p class="small" id="r6"></p>
+<span id="r7" hidden></span>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2><h3 style="font-size:1rem;margin:12px 0 4px">환급형과 정액형 중 골라야 하나요?</h3><p style="margin:0">고르지 않습니다. 매달 기본형(정률)·일반형(정액)·플러스형(정액)을 모두 계산해 환급액이 가장 큰 방식 하나가 자동 적용됩니다. 이 계산기는 세 방식을 나란히 보여 줍니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">기준금액은 얼마인가요?</h3><p style="margin:0">수도권 기준으로 일반형은 일반 62,000원, 청년·어르신·2자녀 55,000원, 3자녀 이상·저소득 45,000원이고, 플러스형은 각각 100,000원·90,000원·80,000원입니다. 2026년 4~9월 이용분에 적용된 50% 인하는 9월 이용분으로 끝났고 10월 이용분부터 이 금액입니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">1회 3,000원 기준이 무엇인가요?</h3><p style="margin:0">환승을 포함한 1통행 요금이 3,000원 미만인 이용분만 일반형 계산에 들어가고, 3,000원 이상인 광역버스·GTX·신분당선 등은 플러스형에서만 계산됩니다. 그래서 같은 월 이용액이라도 어떤 수단으로 썼는지에 따라 정액형 환급액이 달라집니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">기후동행패스와 무엇이 다른가요?</h3><p style="margin:0">기후동행패스는 서울시민용 모두의카드로, 환급률과 기준금액은 전국 모두의카드와 같습니다. 대신 서울 청년 유형이 만 39세까지로 넓고 따릉이·서울시 시설 할인이 붙습니다. 기존 기후동행카드 30일권은 2026년 9월 30일 이용분으로 끝났고, 경기·인천 등 다른 지역은 더경기패스 같은 지역 서비스를 봐야 합니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 기준금액은 수도권(서울·경기·인천 대부분) 기준이고, 주민등록 주소지가 일반 지방권·우대지원지역·특별지원지역이면 기준금액이 더 낮습니다. 지자체 추가 환급과 카드사 혜택은 넣지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+var KT={"gen":{"pct":200,"gen":62000,"plus":100000,"label":"일반"},"young":{"pct":300,"gen":55000,"plus":90000,"label":"청년·어르신·2자녀"},"three":{"pct":500,"gen":45000,"plus":80000,"label":"3자녀 이상"},"low":{"pct":533,"gen":45000,"plus":80000,"label":"저소득"}};
+function beText(v){var v2=Math.round(v*100)/100;var up=Math.ceil(v2/100)*100;var flo=Math.floor(v2);if(Math.abs(v2-flo)<1e-9)return won(flo);return flo.toLocaleString('ko-KR')+'원(100원 올림 '+up.toLocaleString('ko-KR')+'원)'}
+function calcKpass(o){
+ var t=KT[o.type];var rate=t.pct/1000;
+ var plusAmt=o.plus>0?o.plus:0;
+ var under=Math.max(0,o.monthly-plusAmt);
+ var basic=Math.floor(o.monthly*t.pct/1000);
+ var general=Math.max(0,under-t.gen);
+ var plus=Math.max(0,o.monthly-t.plus);
+ var arr=[{k:'basic',v:basic,l:'기본형(정률)'},{k:'general',v:general,l:'일반형(정액)'},{k:'plus',v:plus,l:'플러스형(정액)'}];
+ var top=Math.max(basic,general,plus);
+ var win=arr.filter(function(a){return a.v===top});
+ var method=win.length>1?'tie':win[0].k;
+ var best=top;
+ if(o.ok15===false){basic=0;general=0;plus=0;method='none';best=0}
+ return {basic:basic,general:general,plus:plus,best:best,method:method,plusAmt:plusAmt,
+  rate:rate,label:t.label,genFixed:t.gen,plusFixed:t.plus,
+  beGeneral:t.gen/(1-rate),bePlus:t.plus/(1-rate),under:under};
+}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var m=digits($('m')),p=digits($('p'));
+ if(isNaN(m)||m<=0){$('err').textContent='월 교통비 이용액을 1원 이상 숫자로 입력하세요.';$('res').hidden=true;return}
+ if(!isNaN(p)&&p<0){$('err').textContent='1회 3,000원 이상 통행 금액은 0원 이상으로 입력하세요.';$('res').hidden=true;return}
+ if(!isNaN(p)&&p>m){$('err').textContent='1회 3,000원 이상 통행 금액은 월 이용액보다 클 수 없습니다.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcKpass({monthly:m,plus:isNaN(p)?0:p,type:$('tp').value,ok15:$('ok15').checked});
+ $('r0').textContent=r.label+' 유형';
+ $('r1').textContent=won(r.basic);$('r2').textContent=won(r.general);$('r3').textContent=won(r.plus);
+ if(r.method==='none'){$('r4').textContent='환급 없음 (15회 미만)';$('r5').textContent='-';$('r6').textContent='월 15회 미만이면 그달 적립금은 소멸됩니다. 못 채운 횟수는 다음 달로 넘어가지 않습니다.'}
+ else if(r.method==='tie'){$('r4').textContent='두 방식 동일 · '+won(r.best);}
+ else{var nm={'basic':'기본형','general':'일반형','plus':'플러스형'};$('r4').textContent=nm[r.method]+' · '+won(r.best);}
+ if(r.method!=='none'){
+  $('r5').textContent='정액형이 유리해지는 월 이용액: 일반형 '+beText(r.beGeneral)+' / 플러스형 '+beText(r.bePlus)+' (3,000원 미만 통행만, 시차 할증 없음 기준)';
+  $('r6').textContent='세 방식 중 가장 큰 금액 하나가 자동 적용됩니다. 기준금액 50% 인하는 2026년 9월 이용분으로 끝났습니다. 2026년 12월 이용분까지는 시차출퇴근 시간대(5:30~6:30, 9~10, 16~17, 19~20시 승차) 환급률이 30%포인트 높아 기본형이 이 계산보다 클 수 있습니다.';
+ }
+ last=r.label+' 유형 월 '+won(m)+(r.plusAmt>0?'(3,000원 이상 '+won(r.plusAmt)+' 포함)':'')+' / 유리한 방식: '+(r.method==='none'?'없음(15회 미만)':(r.method==='tie'?'두 방식 동일':{'basic':'기본형','general':'일반형','plus':'플러스형'}[r.method]))+' / 환급 '+won(r.best)+' [참고용 추정치]';
+ $('res').hidden=false});
+attachMoney('m');attachMoney('p');
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>
