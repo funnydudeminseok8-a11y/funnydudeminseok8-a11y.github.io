@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>월세 세액공제 계산기 | 2026년 1,000만·2027년 1,400만원 한도</title>
+<meta name="description" content="총급여와 연 월세액을 넣으면 월세 세액공제액을 계산합니다. 2026년 귀속 1,000만원, 2027년 1월 1일 이후 낸 월세부터 1,400만원 한도와 배우자 추가공제를 반영합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/rent-tax-credit.html">
+<meta property="og:title" content="월세 세액공제 계산기 | 2026년 1,000만·2027년 1,400만원 한도">
+<meta property="og:description" content="총급여와 연 월세액을 넣으면 2026년 귀속 1,000만원, 2027년 지급분 1,400만원 한도로 공제액을 계산합니다. 배우자 추가공제도 반영합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/rent-tax-credit.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"월세 세액공제 계산기","url":"https://funnydudeminseok8-a11y.github.io/rent-tax-credit.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
+<h1>월세 세액공제 계산기</h1>
+<p class="sub">총급여와 1년간 낸 월세를 넣으면 공제액을 계산합니다. 세대주와 다른 시군구에 사는 배우자 추가공제도 선택해서 볼 수 있습니다.</p>
+<form id="f" class="card" novalidate aria-label="월세 세액공제 계산기 입력">
+<div class="row">
+<div><label for="pay">내 총급여 (원)</label><input id="pay" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50,000,000"></div>
+<div><label for="rent">내가 1년간 낸 월세 (원)</label><input id="rent" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 7,200,000"></div>
+<div><label for="yr">언제 낸 월세인가요</label><select id="yr"><option value="2026" selected>2026년에 낸 월세(2026년 귀속)</option><option value="2027">2027년 1월 1일 이후 낸 월세</option></select></div>
+</div>
+<label class="chk"><input id="sp" type="checkbox"> 세대주 배우자 추가공제도 계산(2026년 이후 낸 월세)</label>
+<div id="spbox" class="row" hidden>
+<div><label for="sppay">배우자 총급여 (원)</label><input id="sppay" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 60,000,000"></div>
+<div><label for="sprent">배우자가 낸 월세 (원)</label><input id="sprent" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 6,000,000"></div>
+</div>
+<p class="small">공제율은 총급여 5,500만원 이하 17%, 8,000만원 이하 15%이며 8,000만원 초과는 공제 대상이 아닙니다. 공제 대상 월세 한도는 2026년에 낸 월세가 연 1,000만원, 2027년 1월 1일 이후 낸 월세가 연 1,400만원입니다(2026년 12월 2일 국회 본회의 통과, 공포 전). 한도는 부부 합산으로 적용됩니다. 무주택, 주택 규모·기준시가, 계약서 주소와 전입신고 주소 일치 등 요건은 별도로 확인해야 합니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>계산 결과</h2>
+<div class="kv"><span>내 공제율</span><b id="r1"></b></div>
+<div class="kv"><span>내 공제액</span><b id="r2"></b></div>
+<div class="kv"><span>배우자 공제액</span><b id="r3"></b></div>
+<div class="kv"><span>합계</span><b id="r4" class="big"></b></div>
+<p class="small" id="r5"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<!-- AD SLOT -->
+<section class="card">
+<h2>2026년 귀속과 2027년 지급분의 차이</h2>
+<div class="tbl">
+<table><thead><tr><th>구분</th><th class="n">월세 한도</th><th class="n">17% 최대</th><th class="n">15% 최대</th></tr></thead>
+<tbody>
+<tr><td>2026년 12월 31일까지 낸 월세</td><td class="n">1,000만원</td><td class="n">170만원</td><td class="n">150만원</td></tr>
+<tr><td>2027년 1월 1일 이후 낸 월세</td><td class="n">1,400만원</td><td class="n">238만원</td><td class="n">210만원</td></tr>
+</tbody></table>
+</div>
+<p class="small">한도 상향은 2026년 11월 30일 국회 재정경제기획위원회 의결 → 12월 2일 본회의 통과를 거쳤고, 2027년 1월 1일 이후 지급하는 월세부터 적용됩니다(공포 전이므로 시행령까지 확인 필요). 정부안은 1,200만원이었으나 국회에서 1,400만원으로 늘었고, 부부 합산 한도도 같은 금액입니다. 2027년 지급분부터는 청년(나이는 시행령으로 정함 · 보도상 15~34세)이면 총급여 8,000만원 이하에서 소득 구간과 관계없이 17%가 적용될 예정이며, 시행령이 아직 없어 이 계산기에는 반영하지 않았습니다.</p>
+</section>
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>월세 세액공제는 누가 받을 수 있나요?</summary><p>과세기간 종료일(12월 31일) 현재 무주택 세대의 세대주로서, 총급여 8,000만원 이하(종합소득금액 7,000만원 이하)인 근로자입니다. 주택 규모·기준시가 요건과 임대차계약서 주소·주민등록 주소 일치도 확인해야 합니다.</p></details>
+<details><summary>월세 70만원씩 1년 냈으면 얼마 돌려받나요?</summary><p>연 840만원 × 공제율입니다. 총급여 5,500만원 이하면 17%인 142만 8,000원, 5,500만원 초과~8,000만원 이하면 15%인 126만원을 결정세액에서 뺍니다. 지방소득세 10%도 같은 비율로 줄어 실제 체감은 조금 더 큽니다.</p></details>
+<details><summary>부부가 따로 살면 둘 다 받을 수 있나요?</summary><p>2026년에 낸 월세부터 세대주가 공제를 받은 뒤, 배우자가 스스로 공제 요건을 갖추고 세대주와 주소지의 시·군·자치구가 다르면 배우자도 추가로 공제받을 수 있습니다. 다만 한도는 부부 합산이고, 초과분은 배우자 몫에서 뺍니다. 같은 시 안의 일반구(성남 수정구·분당구 등)는 다른 자치구로 보지 않습니다.</p></details>
+<details><summary>한도가 1,400만원으로 올랐다는데 지금 적용되나요?</summary><p>2026년 귀속 연말정산(2027년 초)에는 1,000만원이 적용되고, 1,400만원은 2027년 1월 1일 이후 지급하는 월세부터입니다. 이 계산기에서 ‘2027년 1월 1일 이후 낸 월세’를 고르면 1,400만원으로 계산합니다.</p></details>
+</section>
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/card-deduction-split.html">12월 카드 소득공제 계산기</a> — 신용·체크카드 배분으로 공제액 비교.</li>
+<li><a href="/year-end-checklist.html">12월 연말 체크리스트 20항목</a> — 연말정산 서류와 소멸 항목 점검.</li>
+</ul>
+</section>
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 월세 세액공제는 표준세액공제(13만원)와 중복해서 받을 수 없습니다. 공제대상 월세 한도는 2026년 1,000만원, 2027년 1월 1일 이후 지급분 1,400만원이며(2026년 12월 2일 국회 본회의 통과 · 공포 전), 배우자 추가공제의 시·군·자치구 요건과 증빙은 시행령으로 정해져 있습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"월세 세액공제는 누가 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"12월 31일 현재 무주택 세대의 세대주로서 총급여 8,000만원 이하(종합소득금액 7,000만원 이하)인 근로자입니다."}},{"@type":"Question","name":"월세 70만원씩 1년 냈으면 얼마 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"연 840만원 × 공제율입니다. 총급여 5,500만원 이하면 17%인 142만 8,000원, 8,000만원 이하면 15%인 126만원을 결정세액에서 뺍니다."}},{"@type":"Question","name":"한도가 1,400만원으로 올랐다는데 지금 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"2026년 귀속은 1,000만원이고, 1,400만원은 2027년 1월 1일 이후 지급하는 월세부터 적용됩니다."}}]}</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcRent(o){
+  function rate(p){return p<=55000000?0.17:(p<=80000000?0.15:0)}
+  var LIM=(o.lim||10000000);
+  var selfRent=Math.min(o.rent,LIM);
+  var self=Math.round(selfRent*rate(o.pay));
+  var sp=0,spRent=0;
+  if(o.spouse){spRent=Math.max(0,Math.min(o.spRent,LIM-selfRent));sp=Math.round(spRent*rate(o.spPay))}
+  return {selfRent:selfRent,self:self,spRent:spRent,sp:sp,total:self+sp,rateSelf:rate(o.pay),rateSp:o.spouse?rate(o.spPay):0};}
+function num(id){var v=digits($(id));return isNaN(v)?0:v}
+$('sp').addEventListener('change',function(){$('spbox').hidden=!$('sp').checked});
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var pay=digits($('pay')),rent=digits($('rent'));
+ if(isNaN(pay)||pay<=0||isNaN(rent)||rent<0){$('err').textContent='총급여와 월세를 숫자로 입력하세요.';$('res').hidden=true;return}
+ var sp=$('sp').checked;
+ if(sp&&(num('sppay')<=0)){$('err').textContent='배우자 총급여를 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var lim=Number($('yr').value)===2027?14000000:10000000, limTxt=(lim/10000).toLocaleString('ko-KR')+'만원';
+ var r=calcRent({pay:pay,rent:rent,spouse:sp,spPay:num('sppay'),spRent:num('sprent'),lim:lim});
+ $('r1').textContent=r.rateSelf>0?(r.rateSelf*100)+'%':'공제 대상 아님(총급여 8,000만원 초과)';
+ $('r2').textContent=won(r.self);$('r3').textContent=sp?won(r.sp):'-';$('r4').textContent=won(r.total);
+ var msg='적용 한도: '+limTxt+'. ';if(rent>lim)msg+='내 월세가 한도를 넘어 '+limTxt+'까지만 인정됩니다. ';
+ if(sp&&num('sprent')>r.spRent)msg+='부부 합산 한도 '+limTxt+' 때문에 배우자 월세는 '+won(r.spRent)+'까지만 인정됩니다. ';
+ msg+='표준세액공제 13만원과 중복 불가이므로 다른 특별공제와 함께 비교하세요.';
+ $('r5').textContent=msg;
+ last='월세 세액공제 합계 '+won(r.total)+' (내 '+won(r.self)+(sp?', 배우자 '+won(r.sp):'')+') [참고용 추정치]';
+ $('res').hidden=false});
+['pay','rent','sppay','sprent'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

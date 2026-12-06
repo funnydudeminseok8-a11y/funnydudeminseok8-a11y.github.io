@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연봉 실수령액·4대보험 계산기</title>
+<meta name="description" content="연봉과 비과세 식대, 부양가족 수를 넣으면 2026년 요율로 4대보험, 소득세, 월 실수령액을 추정하는 무료 계산기입니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/salary-net-2026.html">
+<meta property="og:title" content="2026 연봉 실수령액·4대보험 계산기">
+<meta property="og:description" content="연봉과 비과세 식대, 부양가족 수를 넣으면 2026년 요율로 4대보험, 소득세, 월 실수령액을 추정하는 무료 계산기입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/salary-net-2026.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 연봉 실수령액 계산기","url":"https://funnydudeminseok8-a11y.github.io/salary-net-2026.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
+<h1>2026 연봉 실수령액·4대보험 계산기</h1>
+<p class="sub">연봉을 넣으면 4대보험(근로자 부담)과 소득세·지방소득세를 빼고 월 실수령액을 추정합니다.</p>
+<form id="f" class="card" novalidate aria-label="2026 연봉 실수령액·4대보험 계산기 입력">
+<div class="row">
+<div><label for="an">연봉 (세전, 원)</label><input id="an" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 40,000,000"></div>
+<div><label for="nt">월 비과세액 (식대 등, 원)</label><input id="nt" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="dp">부양가족 수 (본인 포함)</label><select id="dp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+</div>
+<p class="small">2026년 근로자 부담 요율: 국민연금 4.75%(기준소득월액 41만~659만원), 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%. 소득세는 근로소득공제·인적공제·근로소득세액공제·표준세액공제 13만원을 반영한 연간 추정치를 12로 나눈 값이며 간이세액표와 다를 수 있습니다. 2027년부터는 국민연금이 5.0%(전체 10%), 장기요양이 건강보험료의 13.90%로 오르고 건강보험·고용보험은 현행이 유지될 예정입니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>월 예상 내역</h2>
+<div class="kv"><span>월 급여(세전)</span><b id="r1"></b></div>
+<div class="kv"><span>국민연금</span><b id="r2"></b></div>
+<div class="kv"><span>건강보험</span><b id="r3"></b></div>
+<div class="kv"><span>장기요양</span><b id="r4"></b></div>
+<div class="kv"><span>고용보험</span><b id="r5"></b></div>
+<div class="kv"><span>소득세</span><b id="r6"></b></div>
+<div class="kv"><span>지방소득세</span><b id="r7"></b></div>
+<div class="kv"><span>월 예상 실수령액</span><b id="r8" class="big"></b></div>
+<p class="small">신용카드 공제·자녀세액공제·퇴직연금 등은 반영하지 않았습니다. 실제 급여명세서와 다를 수 있습니다.</p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<!-- AD SLOT -->
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>연봉 4,000만원이면 월 실수령액이 얼마인가요?</summary><p>비과세 0원·부양가족 1명 기준으로 국민연금 158,330원, 건강보험 119,830원, 장기요양 15,740원, 고용보험 30,000원, 소득세 119,200원, 지방소득세 11,920원을 빼고 월 2,878,313원입니다. 부양가족이 늘거나 식대 같은 비과세가 있으면 달라집니다.</p></details>
+<details><summary>2026년 4대보험 요율은 얼마인가요?</summary><p>국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 0.9%로 근로자 부담 합계는 보수의 약 9.72%입니다. 2026년부터 국민연금이 9%에서 9.5%로, 건강보험이 7.09%에서 7.19%로 올랐습니다.</p></details>
+<details><summary>월 실수령액이 급여명세서와 다른 이유는?</summary><p>이 계산기는 연간 소득세를 12로 나눈 추정치를 쓰기 때문에 회사가 적용하는 근로소득 간이세액표와 차이가 납니다. 또 신용카드·의료비·자녀세액공제, 퇴직연금, 상여 지급월의 보험료 반영은 넣지 않았습니다. 연말정산에서 대부분 정산됩니다.</p></details>
+<details><summary>비과세 식대는 어떻게 넣나요?</summary><p>월 비과세액에 식대 등 비과세 항목의 월 금액(2026년 식대 비과세 한도 월 20만원)을 넣으세요. 4대보험료와 소득세 산정에서 빠지고, 실제 입금액에는 포함됩니다.</p></details>
+</section>
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/bonus-calculator.html">성과급 실수령액 계산기</a> — 연말 성과급에서 빠지는 금액을 항목별로.</li>
+<li><a href="/min-wage-2027.html">2027 최저임금·주휴수당 계산기</a> — 2027년 최저시급 기준 월급과 공제.</li>
+<li><a href="/freelancer-33-refund.html">프리랜서 3.3% 환급 계산기</a> — 사업소득으로 받을 때의 종합소득세.</li>
+</ul>
+</section>
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 건강보험 보수월액보험료는 근로자 몫 상한 월 4,591,740원·하한 10,080원을 적용했습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연봉 4,000만원이면 월 실수령액이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"비과세 0원·부양가족 1명 기준 월 2,878,313원입니다. 4대보험 323,900원과 소득세·지방소득세 131,120원을 뺀 금액입니다."}},{"@type":"Question","name":"2026년 4대보험 요율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 0.9%로 근로자 부담 합계는 보수의 약 9.72%입니다."}},{"@type":"Question","name":"월 실수령액이 급여명세서와 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"연간 소득세를 12로 나눈 추정치를 쓰기 때문에 근로소득 간이세액표와 차이가 나고, 각종 세액공제와 상여 지급월 보험료 반영이 빠져 있습니다."}}]}</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcSalary(o){
+  var annual=o.annual, nt=Math.max(0,o.nonTax||0)*12;
+  var gross=Math.max(0,annual-nt);
+  var mBase=gross/12;
+  var np=Math.floor(Math.min(Math.max(mBase,410000),6590000)*0.0475/10)*10;
+  var hi=Math.floor(Math.min(Math.max(mBase*0.03595,10080),4591740)/10)*10;
+  var lt=Math.floor(hi*0.1314/10)*10;
+  var ei=Math.floor(mBase*0.009/10)*10;
+  var ins=np+hi+lt+ei;
+  var g=gross,d;
+  if(g<=5000000)d=g*0.70;else if(g<=15000000)d=3500000+(g-5000000)*0.40;else if(g<=45000000)d=7500000+(g-15000000)*0.15;else if(g<=100000000)d=12000000+(g-45000000)*0.05;else d=14750000+(g-100000000)*0.02;
+  if(d>20000000)d=20000000;
+  var earned=Math.max(0,g-d);
+  var personal=1500000*Math.max(1,o.deps||1);
+  var pt=Math.max(0,earned-personal-ins*12);
+  var br=[[14000000,0.06],[50000000,0.15],[88000000,0.24],[150000000,0.35],[300000000,0.38],[500000000,0.40],[1000000000,0.42],[Infinity,0.45]];
+  var tax=0,prev=0;for(var i=0;i<br.length;i++){if(pt>prev){tax+=(Math.min(pt,br[i][0])-prev)*br[i][1]}prev=br[i][0]}
+  var eitc=(tax<=1300000)?tax*0.55:715000+(tax-1300000)*0.30;
+  var cap;if(g<=33000000)cap=740000;else if(g<=70000000)cap=Math.max(660000,740000-(g-33000000)*0.008);else if(g<=120000000)cap=Math.max(500000,660000-(g-70000000)*0.5);else cap=Math.max(200000,500000-(g-120000000)*0.5);
+  if(eitc>cap)eitc=cap;
+  var det=Math.max(0,tax-eitc-130000);
+  var mTax=Math.floor(det/12/10)*10;
+  var mLocal=Math.floor(mTax*0.1/10)*10;
+  var net=annual/12-ins-mTax-mLocal;
+  return {monthly:Math.round(annual/12),np:np,hi:hi,lt:lt,ei:ei,ins:ins,tax:mTax,local:mLocal,net:Math.round(net),annualTax:Math.round(det)};}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var a=digits($('an')),n=digits($('nt'));if(isNaN(n))n=0;
+ if(isNaN(a)||a<=0){$('err').textContent='연봉을 숫자로 입력하세요.';$('res').hidden=true;return}
+ if(n*12>a){$('err').textContent='비과세액이 연봉보다 클 수 없습니다.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcSalary({annual:a,nonTax:n,deps:Number($('dp').value)});
+ $('r1').textContent=won(r.monthly);$('r2').textContent=won(r.np);$('r3').textContent=won(r.hi);$('r4').textContent=won(r.lt);$('r5').textContent=won(r.ei);$('r6').textContent=won(r.tax);$('r7').textContent=won(r.local);$('r8').textContent=won(r.net);
+ last='연봉 '+won(a)+' → 월 예상 실수령액 '+won(r.net)+' (4대보험 '+won(r.ins)+', 소득세·지방소득세 '+won(r.tax+r.local)+') [참고용 추정치]';
+ $('res').hidden=false});
+attachMoney('an');attachMoney('nt');
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

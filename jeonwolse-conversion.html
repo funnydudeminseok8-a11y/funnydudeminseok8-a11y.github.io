@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전월세 전환율 계산기 | 월세 상한 5.25%(2026-11-26 기준)</title>
+<meta name="description" content="보증금을 월세로 바꿀 때 법정 상한 월세를 계산합니다. 기준금리 3.25%에 2%p를 더한 5.25%와 연 10% 중 낮은 값을 적용합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/jeonwolse-conversion.html">
+<meta property="og:title" content="전월세 전환율 계산기 | 월세 상한 5.25%(2026-11-26 기준)">
+<meta property="og:description" content="보증금을 월세로 바꿀 때 법정 상한 월세를 계산합니다. 기준금리 3.25%에 2%p를 더한 5.25%와 연 10% 중 낮은 값을 적용합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/jeonwolse-conversion.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"전월세 전환율 계산기","url":"https://funnydudeminseok8-a11y.github.io/jeonwolse-conversion.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
+<h1>전월세 전환율 계산기</h1>
+<p class="sub">월세로 바꾸는 보증금과 기준금리를 넣으면 법정 상한 월세와 현재 월세의 초과 여부를 알려 줍니다.</p>
+<form id="f" class="card" novalidate aria-label="전월세 전환율 계산기 입력">
+<div class="row">
+<div><label for="amt">월세로 돌리는 금액 (원, 전세금 − 남길 보증금)</label><input id="amt" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 100,000,000"></div>
+<div><label for="base">한국은행 기준금리 (%)</label><input id="base" type="text" inputmode="decimal" autocomplete="off" value="3.25"></div>
+<div><label for="mon">현재 제시된 월세 (원, 선택)</label><input id="mon" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 900,000"></div>
+</div>
+<p class="small">주택임대차보호법 제7조의2와 시행령 제9조에 따라 상한은 연 10%와 (기준금리 + 연 2%p) 중 낮은 비율입니다. 기본값 3.25%는 2026년 11월 26일 금통위 결정 이후 적용 중인 기준금리이며, 금리가 바뀌면 직접 수정하세요. 상한은 계약 기간 중이거나 갱신하면서 보증금을 월세로 바꿀 때 적용되고, 새 임차인과 처음 맺는 계약에는 적용되지 않습니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>계산 결과</h2>
+<div class="kv"><span>적용 상한 전환율</span><b id="r1"></b></div>
+<div class="kv"><span>상한 월세</span><b id="r2" class="big"></b></div>
+<div class="kv"><span>제시 월세의 전환율</span><b id="r3"></b></div>
+<p class="small" id="r4"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<!-- AD SLOT -->
+<section class="card">
+<h2>법정 상한 월세 예시 (기준금리 3.25%)</h2>
+<div class="tbl">
+<table><thead><tr><th>월세로 돌리는 금액</th><th class="n">상한 월세(월)</th></tr></thead>
+<tbody>
+<tr><td>1,000만원</td><td class="n">43,750원</td></tr>
+<tr><td>5,000만원</td><td class="n">218,750원</td></tr>
+<tr><td>1억원</td><td class="n">437,500원</td></tr>
+<tr><td>2억원</td><td class="n">875,000원</td></tr>
+<tr><td>3억원</td><td class="n">1,312,500원</td></tr>
+</tbody></table>
+</div>
+<p class="small">상한가로 보증금의 5.25%를 연간 월세로 바꾼 금액입니다. 갱신할 때는 이 전환과 별도로 임대료 증액 5% 상한도 함께 따져야 합니다.</p>
+</section>
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>지금 전월세 전환율 상한은 얼마인가요?</summary><p>연 5.25%입니다. 한국은행 기준금리 3.25%(2026년 11월 26일 결정)에 연 2%p를 더한 값과 연 10% 중 낮은 쪽입니다.</p></details>
+<details><summary>기준금리가 바뀌면 상한도 바로 바뀌나요?</summary><p>네. 상한이 ‘기준금리 + 연 2%’로 정해져 있어 기준금리가 바뀌는 날부터 달라집니다. 갱신 계약은 계약을 맺는 날의 기준금리를 기준으로 보는 해석이 있으니, 전환을 약정하기 전에 한국은행 발표를 다시 확인하세요.</p></details>
+<details><summary>새로 계약할 때도 이 상한이 적용되나요?</summary><p>아니요. 이 상한은 계약 기간 중이거나 갱신하면서 기존 보증금을 월세로 바꿀 때 적용됩니다. 새 임차인과 처음 맺는 계약의 보증금·월세는 당사자가 시세로 정합니다.</p></details>
+<details><summary>상가는 어떻게 계산하나요?</summary><p>상가건물임대차보호법은 연 12%와 기준금리의 4.5배 중 낮은 비율을 상한으로 두고, 환산보증금이 지역 기준 이하인 임대차에만 적용합니다. 이 계산기는 주택 기준입니다.</p></details>
+</section>
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/rent-tax-credit.html">월세 세액공제 계산기</a> — 낸 월세의 15~17%를 연말정산에서 공제.</li>
+<li><a href="/gas-bill-estimator.html">12월 도시가스 요금 계산기</a> — 월세에 붙는 고정비를 함께 따져 보기.</li>
+</ul>
+</section>
+<footer>
+<p class="small">계산 결과는 참고용입니다. 상한 월세는 원 단위 미만을 버렸습니다. 이 상한은 계약 중·갱신 시 보증금을 월세로 바꾸는 경우의 규정이고, 새 계약이나 5% 증액 상한은 별도로 따져야 합니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"지금 전월세 전환율 상한은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"연 5.25%입니다. 한국은행 기준금리 3.25%(2026년 11월 26일 결정)에 연 2%p를 더한 값과 연 10% 중 낮은 쪽입니다."}},{"@type":"Question","name":"기준금리가 바뀌면 상한도 바로 바뀌나요?","acceptedAnswer":{"@type":"Answer","text":"네. 상한이 기준금리 + 연 2%로 정해져 있어 기준금리가 바뀌는 날부터 달라집니다."}},{"@type":"Question","name":"새로 계약할 때도 이 상한이 적용되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 계약 기간 중이거나 갱신하면서 보증금을 월세로 바꿀 때 적용됩니다."}}]}</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcConv(o){
+  var cap=Math.min(0.10,o.base/100+0.02);
+  var maxMonthly=Math.floor(o.amount*cap/12);
+  var r={cap:cap,maxMonthly:maxMonthly};
+  if(o.monthly!==null&&o.monthly>0){r.actualRate=o.monthly*12/o.amount;r.over=o.monthly>maxMonthly;r.diff=o.monthly-maxMonthly}
+  return r;}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var a=digits($('amt')),b=digits($('base')),m=digits($('mon'));
+ if(isNaN(a)||a<=0){$('err').textContent='월세로 전환하는 보증금을 입력하세요.';$('res').hidden=true;return}
+ if(isNaN(b)||b<0||b>30){$('err').textContent='기준금리는 0~30 사이 숫자로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcConv({amount:a,base:b,monthly:isNaN(m)?null:m});
+ $('r1').textContent=(r.cap*100).toFixed(2)+'%';$('r2').textContent=won(r.maxMonthly);
+ if(r.actualRate!==undefined){$('r3').textContent=(r.actualRate*100).toFixed(2)+'%';$('r4').textContent=r.over?'상한보다 월 '+won(r.diff)+' 높습니다.':'상한 이내입니다.'}else{$('r3').textContent='-';$('r4').textContent=''}
+ last='전환 보증금 '+won(a)+', 상한 월세 '+won(r.maxMonthly)+' (상한 전환율 '+(r.cap*100).toFixed(2)+'%) [참고용]';
+ $('res').hidden=false});
+['amt','mon'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

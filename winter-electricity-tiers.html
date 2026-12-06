@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>겨울 전기요금 누진 계산기 | 난방가전 추가 요금</title>
+<meta name="description" content="지난달 사용량과 전기장판·온풍기 사용시간을 넣으면 겨울 주택용 전기요금과 400kWh 문턱을 넘는지, 난방가전으로 늘어나는 요금을 계산합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/winter-electricity-tiers.html">
+<meta property="og:title" content="겨울 전기요금 누진 계산기 | 난방가전 추가 요금">
+<meta property="og:description" content="지난달 사용량과 전기장판·온풍기 사용시간을 넣으면 겨울 주택용 전기요금과 400kWh 문턱을 넘는지, 난방가전으로 늘어나는 요금을 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/winter-electricity-tiers.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"겨울 전기요금 누진 계산기","url":"https://funnydudeminseok8-a11y.github.io/winter-electricity-tiers.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
+<h1>겨울 전기요금 누진 계산기</h1>
+<p class="sub">월 사용량과 난방가전 사용시간을 넣으면 예상 전기요금과 난방가전으로 늘어나는 금액을 보여 줍니다.</p>
+<form id="f" class="card" novalidate aria-label="겨울 전기요금 누진 계산기 입력">
+<div class="row">
+<div><label for="kwh">월 사용량 (kWh, 난방가전 제외)</label><input id="kwh" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 300"></div>
+<div><label for="w">난방가전 소비전력 (W)</label><input id="w" type="text" inputmode="numeric" autocomplete="off" value="100"></div>
+<div><label for="hr">하루 사용시간 (시간)</label><input id="hr" type="text" inputmode="decimal" autocomplete="off" value="8"></div>
+<div><label for="dy">한 달 사용일수</label><input id="dy" type="text" inputmode="numeric" autocomplete="off" value="30"></div>
+</div>
+<p class="small">전기요금 = 기본요금 + 전력량요금 + 기후환경요금 9원/kWh + 연료비조정 5원/kWh(2026년 10~12월), 여기에 부가세 10%와 전력산업기반기금 2.7%를 더합니다. 주택용 저압 동계(12~2월) 기준이며 누진 구간 경계는 200·400kWh로 기타계절과 같고, 1,000kWh를 넘는 부분에만 동계 슈퍼유저 736.2원/kWh이 붙습니다. 아파트 고압은 단가가 다릅니다. 소비전력 예시: 전기장판 100W, 전기매트 300W, 온풍기 1,500W, 전기히터 2,000W(제품 표기를 확인하세요).</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>계산 결과</h2>
+<div class="kv"><span>난방가전 사용량</span><b id="r1"></b></div>
+<div class="kv"><span>난방가전 포함 총 사용량</span><b id="r2"></b></div>
+<div class="kv"><span>난방가전 제외 요금</span><b id="r3"></b></div>
+<div class="kv"><span>난방가전 포함 요금</span><b id="r4" class="big"></b></div>
+<div class="kv"><span>난방가전으로 늘어난 요금</span><b id="r5"></b></div>
+<p class="small" id="r6"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<!-- AD SLOT -->
+<section class="card">
+<h2>누진 구간과 단가 (2026년 4분기, 주택용 저압)</h2>
+<div class="tbl">
+<table><thead><tr><th>사용량</th><th class="n">기본요금</th><th class="n">전력량 단가</th></tr></thead>
+<tbody>
+<tr><td>200kWh 이하</td><td class="n">910원</td><td class="n">120.0원/kWh</td></tr>
+<tr><td>201~400kWh</td><td class="n">1,600원</td><td class="n">214.6원/kWh</td></tr>
+<tr><td>400kWh 초과</td><td class="n">7,300원</td><td class="n">307.3원/kWh</td></tr>
+<tr><td>1,000kWh 초과분(12~2월·7~8월)</td><td class="n">7,300원</td><td class="n">736.2원/kWh</td></tr>
+</tbody></table>
+</div>
+<p class="small">기본요금은 그달 총사용량이 속한 구간의 금액 하나로 정해지고, 전력량요금은 구간별로 나눠 곱합니다. 그래서 400kWh에서 1kWh만 넘어도 기본요금이 1,600원에서 7,300원으로 뛰어 약 6,780원이 오릅니다(400kWh 83,530원 → 401kWh 90,310원).</p>
+</section>
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>전기장판을 하루 8시간씩 한 달 쓰면 얼마 더 나오나요?</summary><p>100W 기준 월 24kWh를 쓰는 셈입니다. 300kWh를 쓰던 집이면 약 6,190원, 200kWh 근처에서 2단계로 넘어가면 누진 효과로 더 오릅니다. 계산기에 소비전력·하루 사용시간·사용일수를 넣으면 그대로 나옵니다.</p></details>
+<details><summary>온풍기처럼 전력을 많이 쓰는 기기는?</summary><p>1,500W를 하루 4시간씩 30일 쓰면 180kWh로, 그 자체로 400kWh 문턱을 넘길 수 있습니다. 누진제에서는 사용량이 늘어난 구간의 단가가 올라가므로 기기 단가만 곱한 금액보다 더 오릅니다.</p></details>
+<details><summary>아파트는 왜 금액이 다른가요?</summary><p>이 계산기는 주택용 저압 기준입니다. 아파트 세대가 계약 종별을 ‘주택용 고압’으로 쓰면 전력량 단가가 다르고, 단일계약(공동설비 포함)이면 관리사무소 배분 방식에 따라 달라집니다.</p></details>
+<details><summary>2027년 1월 요금으로도 쓸 수 있나요?</summary><p>요금표(기본·전력량·기후환경)는 그대로 쓸 수 있지만, 연료비조정단가는 분기마다 바뀝니다. 2027년 1~3월분은 12월 하순에 공지되므로 그때 한전 공지를 확인해 주세요.</p></details>
+</section>
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/electricity-calculator.html">겨울 전기요금 계산기</a> — 계절·기기별 비교까지 되는 종합 계산기.</li>
+<li><a href="/gas-bill-estimator.html">12월 도시가스 요금 계산기</a> — 난방을 가스로 돌릴 때 비교.</li>
+</ul>
+</section>
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 요금표는 2026년 4분기(10~12월) 주택용 저압 기준(한전 요금표·4분기 연료비조정단가 공지)이며, 2027년 1~3월 연료비조정단가는 12월 하순 공지 전이라 확정 전입니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"전기장판을 하루 8시간씩 한 달 쓰면 얼마 더 나오나요?","acceptedAnswer":{"@type":"Answer","text":"100W 기준 월 24kWh입니다. 300kWh를 쓰던 집이면 약 6,190원 더 나옵니다."}},{"@type":"Question","name":"400kWh를 넘으면 왜 금액이 크게 오르나요?","acceptedAnswer":{"@type":"Answer","text":"기본요금이 1,600원에서 7,300원으로 바뀌고 초과분에 307.3원/kWh이 적용되어, 401kWh 기준 약 6,780원 오릅니다(83,530원 → 90,310원)."}},{"@type":"Question","name":"아파트는 왜 금액이 다른가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 주택용 저압 기준입니다. 주택용 고압 계약이나 단일계약 아파트는 단가와 배분 방식이 다릅니다."}}]}</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcElec(o){
+  var k=o.kwh,base,en;
+  if(k<=200){base=910;en=k*120}
+  else if(k<=400){base=1600;en=200*120+(k-200)*214.6}
+  else if(o.winter&&k>1000){base=7300;en=200*120+200*214.6+600*307.3+(k-1000)*736.2}
+  else{base=7300;en=200*120+200*214.6+(k-400)*307.3}
+  var sub=base+en+k*9+k*5;
+  var vat=Math.round(sub*0.1);
+  var fund=Math.floor(sub*0.027/10)*10;
+  return {base:base,energy:Math.round(en),sub:Math.round(sub),vat:vat,fund:fund,total:Math.floor((sub+vat+fund)/10)*10};}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var k=digits($('kwh')),w=digits($('w')),h=digits($('hr')),d=digits($('dy'));
+ if(isNaN(k)||k<0){$('err').textContent='월 사용량(kWh)을 입력하세요.';$('res').hidden=true;return}
+ if(isNaN(w))w=0;if(isNaN(h))h=0;if(isNaN(d))d=0;
+ if(h>24||d>31){$('err').textContent='하루 사용시간은 24시간 이하, 사용일수는 31일 이하로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var add=w/1000*h*d,a=calcElec({kwh:k,winter:true}),b=calcElec({kwh:k+add,winter:true});
+ $('r1').textContent=add.toFixed(1)+' kWh';$('r2').textContent=(k+add).toFixed(1)+' kWh';
+ $('r3').textContent=won(a.total);$('r4').textContent=won(b.total);$('r5').textContent=won(b.total-a.total);
+ var msg='';if(k<=400&&k+add>400)msg='난방가전 때문에 400kWh를 넘어 3단계 요금이 적용됩니다. ';else if(k<=200&&k+add>200)msg='난방가전 때문에 200kWh를 넘어 2단계 요금이 적용됩니다. ';
+ if(k<=400)msg+='400kWh까지 남은 양: '+Math.max(0,400-k-add).toFixed(1)+' kWh.';
+ $('r6').textContent=msg;
+ last='월 '+(k+add).toFixed(1)+'kWh 예상 요금 '+won(b.total)+' (난방가전 +'+won(b.total-a.total)+') [참고용 추정치]';
+ $('res').hidden=false});
+attachMoney('w');attachMoney('dy');
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

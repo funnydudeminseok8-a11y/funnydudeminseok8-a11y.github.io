@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정기예금 vs 정기적금 세후 이자 비교기</title>
+<meta name="description" content="예금 원금·적금 월 납입액과 금리, 기간을 넣으면 세후 이자와 만기 수령액을 한 번에 비교하는 무료 계산기입니다. 일반과세 15.4%와 비과세 선택.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/deposit-vs-installment.html">
+<meta property="og:title" content="정기예금 vs 정기적금 세후 이자 비교기">
+<meta property="og:description" content="예금 원금·적금 월 납입액과 금리, 기간을 넣으면 세후 이자와 만기 수령액을 한 번에 비교하는 무료 계산기입니다. 일반과세 15.4%와 비과세 선택.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/deposit-vs-installment.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"정기예금 vs 정기적금 세후 비교","url":"https://funnydudeminseok8-a11y.github.io/deposit-vs-installment.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
+<h1>정기예금 vs 정기적금 세후 이자 비교</h1>
+<p class="sub">예금은 목돈 전체, 적금은 매달 넣는 돈으로 이자를 계산합니다. 단리 기준 세후 이자를 비교합니다.</p>
+<form id="f" class="card" novalidate aria-label="정기예금 vs 정기적금 세후 이자 비교 입력">
+<h2>정기예금</h2>
+<div class="row">
+<div><label for="pr">원금 (원)</label><input id="pr" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10,000,000"></div>
+<div><label for="rd">연 이율 (%)</label><input id="rd" type="text" inputmode="decimal" autocomplete="off" value="3"></div>
+<div><label for="md">기간 (개월)</label><input id="md" type="text" inputmode="numeric" autocomplete="off" value="12"></div>
+</div>
+<h2 style="margin-top:12px">정기적금</h2>
+<div class="row">
+<div><label for="mo">월 납입액 (원)</label><input id="mo" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 500,000"></div>
+<div><label for="rs">연 이율 (%)</label><input id="rs" type="text" inputmode="decimal" autocomplete="off" value="3"></div>
+<div><label for="ms">기간 (개월)</label><input id="ms" type="text" inputmode="numeric" autocomplete="off" value="12"></div>
+</div>
+<fieldset style="border:0;padding:0;margin:12px 0 0"><legend style="font-weight:600">이자 과세</legend>
+<label class="chk"><input type="radio" name="tax" value="1" checked> 일반과세 15.4%</label>
+<label class="chk"><input type="radio" name="tax" value="0"> 비과세</label></fieldset>
+<p class="small">적금은 매월 초 납입하는 단리로 가정해 이자 = 월납입액 × 연이율/12 × n(n+1)/2로 계산합니다. 월복리·우대금리·중도해지 이율은 반영하지 않습니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>비교 결과</h2>
+<table><thead><tr><th></th><th class="n">정기예금</th><th class="n">정기적금</th></tr></thead><tbody>
+<tr><td>납입 원금</td><td class="n" id="a1"></td><td class="n" id="b1"></td></tr>
+<tr><td>세전 이자</td><td class="n" id="a2"></td><td class="n" id="b2"></td></tr>
+<tr><td>이자세</td><td class="n" id="a3"></td><td class="n" id="b3"></td></tr>
+<tr><td>세후 이자</td><td class="n" id="a4"></td><td class="n" id="b4"></td></tr>
+<tr><td>만기 수령액</td><td class="n" id="a5"></td><td class="n" id="b5"></td></tr>
+<tr><td>납입 원금 대비 수익률</td><td class="n" id="a6"></td><td class="n" id="b6"></td></tr>
+</tbody></table>
+<p class="small">적금은 평균 예치 기간이 짧아 같은 이율이어도 원금 대비 수익률이 낮습니다.</p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<!-- AD SLOT -->
+<section class="card">
+<h2>같은 금리·같은 기간, 왜 적금이 적을까</h2>
+<div class="tbl">
+<table><thead><tr><th>비교</th><th class="n">1,000만원 예금(연 3%, 12개월)</th><th class="n">월 50만원 적금(연 3%, 12개월)</th></tr></thead>
+<tbody>
+<tr><td>납입 원금</td><td class="n">10,000,000원</td><td class="n">6,000,000원</td></tr>
+<tr><td>세전 이자</td><td class="n">300,000원</td><td class="n">97,500원</td></tr>
+<tr><td>이자소득세 15.4%</td><td class="n">46,200원</td><td class="n">15,015원</td></tr>
+<tr><td>세후 이자</td><td class="n">253,800원</td><td class="n">82,485원</td></tr>
+<tr><td>만기 수령액</td><td class="n">10,253,800원</td><td class="n">6,082,485원</td></tr>
+</tbody></table>
+</div>
+<p class="small">적금은 첫 달에 넣은 돈만 1년치 이자가 붙고 마지막 달에 넣은 돈은 한 달치만 붙어 평균 예치 기간이 절반쯤 됩니다. 그래서 같은 금리라면 원금 대비 수익률은 예금이 높습니다.</p>
+</section>
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>이자소득세는 얼마인가요?</summary><p>일반과세 기준 15.4%입니다(소득세 14% + 지방소득세 1.4%). 그해 이자·배당소득이 2,000만원을 넘으면 금융소득종합과세 대상이 될 수 있고, ISA·청년도약계좌 등 비과세·감면 상품은 세금이 다릅니다.</p></details>
+<details><summary>적금이자 계산식은 어떻게 되나요?</summary><p>매월 초 납입하는 단리로 보면 이자 = 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2(n은 개월 수)입니다. 12개월이면 이자에 78/12(=6.5개월분)가 곱해지는 셈입니다.</p></details>
+<details><summary>금리가 더 높은 적금을 골라야 하나요?</summary><p>같은 기간·같은 금리라면 예금의 수익률이 높습니다. 적금을 고를 때는 금리 차이뿐 아니라 우대금리 조건, 월 납입 한도, 중도해지 이율, 세금 우대 여부를 함께 보세요.</p></details>
+<details><summary>예금과 적금을 반반 나누면?</summary><p>그 계산이 필요하면 예금 원금과 적금 월 납입액을 함께 넣고 결과 표의 ‘납입 원금’과 ‘세후 이자’를 비교하세요. 원금이 다르면 수익률(납입 원금 대비)로 비교하는 것이 공평합니다.</p></details>
+</section>
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/interest.html">예적금·복리 이자 계산기</a> — 복리·월복리와 금리 인상 시나리오까지.</li>
+<li><a href="/savings-goal-planner.html">저축 목표 시뮬레이터</a> — 목표 금액에 필요한 월 저축액 역산.</li>
+</ul>
+</section>
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 이자세는 원 단위 미만을 버렸고, 실제 상품의 우대금리·이자 계산 방식·세금우대 여부는 약관에서 확인해야 합니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"이자소득세는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"일반과세 기준 15.4%입니다(소득세 14% + 지방소득세 1.4%). 그해 이자·배당소득이 2,000만원을 넘으면 금융소득종합과세 대상이 될 수 있습니다."}},{"@type":"Question","name":"적금 이자 계산식은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"매월 초 납입 단리로 이자 = 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2입니다."}},{"@type":"Question","name":"금리가 더 높은 적금을 골라야 하나요?","acceptedAnswer":{"@type":"Answer","text":"같은 기간·같은 금리라면 예금의 수익률이 높습니다. 금리 차이뿐 아니라 우대금리 조건과 중도해지 이율도 함께 보세요."}}]}</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcSave(o){
+  var tf=o.taxed?0.154:0;
+  var dInt=Math.floor(o.principal*(o.rateD/100)*o.monthsD/12);
+  var dTax=Math.floor(dInt*tf);
+  var sInt=Math.floor(o.monthly*(o.rateS/100)/12*o.monthsS*(o.monthsS+1)/2);
+  var sTax=Math.floor(sInt*tf);
+  var sPrin=o.monthly*o.monthsS;
+  return {dInt:dInt,dTax:dTax,dNet:dInt-dTax,dTotal:o.principal+dInt-dTax,dYield:o.principal>0?(dInt-dTax)/o.principal:0,
+    sInt:sInt,sTax:sTax,sNet:sInt-sTax,sPrin:sPrin,sTotal:sPrin+sInt-sTax,sYield:sPrin>0?(sInt-sTax)/sPrin:0};}
+function pc(v){return (v*100).toFixed(2)+'%'}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ function n(id){var v=digits($(id));return isNaN(v)?0:v}
+ var pr=n('pr'),mo=n('mo');
+ if(pr<=0&&mo<=0){$('err').textContent='예금 원금이나 적금 월 납입액 중 하나는 입력하세요.';$('res').hidden=true;return}
+ var rd=n('rd'),rs=n('rs'),md=Math.floor(n('md')),ms=Math.floor(n('ms'));
+ if(rd>50||rs>50||md>120||ms>120){$('err').textContent='이율은 50% 이하, 기간은 120개월 이하로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var taxed=document.querySelector('input[name=tax]:checked').value==='1';
+ var r=calcSave({principal:pr,rateD:rd,monthsD:md,monthly:mo,rateS:rs,monthsS:ms,taxed:taxed});
+ $('a1').textContent=won(pr);$('b1').textContent=won(r.sPrin);
+ $('a2').textContent=won(r.dInt);$('b2').textContent=won(r.sInt);
+ $('a3').textContent=won(r.dTax);$('b3').textContent=won(r.sTax);
+ $('a4').textContent=won(r.dNet);$('b4').textContent=won(r.sNet);
+ $('a5').textContent=won(r.dTotal);$('b5').textContent=won(r.sTotal);
+ $('a6').textContent=pc(r.dYield);$('b6').textContent=pc(r.sYield);
+ last='예금 세후 이자 '+won(r.dNet)+' / 적금 세후 이자 '+won(r.sNet)+' [참고용 추정치]';
+ $('res').hidden=false});
+['pr','mo'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

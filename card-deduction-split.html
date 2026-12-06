@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12월 카드 소득공제 계산기 | 신용 vs 체크카드 배분</title>
+<meta name="description" content="총급여와 올해 카드 사용액을 넣으면 현재 소득공제액과 12월 남은 금액을 신용·체크카드로 쓸 때의 차이를 계산합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/card-deduction-split.html">
+<meta property="og:title" content="12월 카드 소득공제 계산기 | 신용 vs 체크카드 배분">
+<meta property="og:description" content="총급여와 올해 카드 사용액을 넣으면 현재 소득공제액과 12월 남은 금액을 신용·체크카드로 쓸 때의 차이를 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/card-deduction-split.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"카드 소득공제 신용 vs 체크 계산기","url":"https://funnydudeminseok8-a11y.github.io/card-deduction-split.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.tbl{overflow-x:auto}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
+<h1>12월 카드 소득공제: 신용 vs 체크카드</h1>
+<p class="sub">올해 사용액을 넣으면 공제액과 12월 추가 지출을 신용카드·체크카드로 나눠 쓸 때의 공제 차이를 비교합니다(2026년 귀속 기준).</p>
+<form id="f" class="card" novalidate aria-label="12월 카드 소득공제: 신용 vs 체크카드 입력">
+<div class="row">
+<div><label for="pay">총급여 (원)</label><input id="pay" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 40,000,000"></div>
+<div><label for="kids">20세 이하 자녀 수</label><select id="kids"><option value="0">0명</option><option value="1">1명</option><option value="2">2명 이상</option></select></div>
+<div><label for="credit">신용카드 사용액 (원)</label><input id="credit" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="debit">체크카드·현금영수증 (원)</label><input id="debit" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="culture">문화체육 (원)</label><input id="culture" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="market">전통시장 (원)</label><input id="market" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="transit">대중교통 (원)</label><input id="transit" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="extra">12월 추가로 쓸 금액 (원)</label><input id="extra" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="tax">소득세 한계세율</label><select id="tax"><option value="0.06">6%</option><option value="0.15" selected>15%</option><option value="0.24">24%</option><option value="0.35">35%</option><option value="0.38">38%</option><option value="0.40">40%</option><option value="0.42">42%</option><option value="0.45">45%</option></select></div>
+</div>
+<p class="small">총급여의 25%를 넘는 사용액부터 공제됩니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육(도서·공연·영화·박물관·미술관·수영장·체력단련장) 30%(총급여 7천만원 이하). 기본한도는 총급여 7천만원 이하 300만원·초과 250만원이고, 2026년 사용분부터 자녀가 있으면 1명 350만원·2명 이상 400만원(7천만원 초과는 275만·300만)으로 올라간다. 전통시장·대중교통·문화체육은 위 기본한도와 별도로 300만원(7천만원 초과 200만원)을 더 받는다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>계산 결과</h2>
+<div class="kv"><span>최저사용금액(25%)</span><b id="r1"></b></div>
+<div class="kv"><span>현재 예상 공제액</span><b id="r2" class="big"></b></div>
+<div class="kv"><span>공제 한도</span><b id="r3"></b></div>
+<h2 style="margin-top:12px">12월 추가 지출 비교</h2>
+<table><thead><tr><th>방법</th><th class="n">공제액</th><th class="n">증가분</th><th class="n">예상 절세</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="small">예상 절세는 증가분×한계세율이며 지방소득세 10%는 제외했습니다. 소득공제이므로 실제 절세액은 개인 세액에 따라 달라집니다.</p>
+<p class="small" id="note"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<!-- AD SLOT -->
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>12월에는 신용카드와 체크카드 중 뭐가 유리한가요?</summary><p>총급여의 25%(최저사용금액)를 이미 채웠다면 체크카드·현금영수증이 유리합니다. 같은 금액을 써도 공제율이 30%로 신용카드(15%)의 두 배입니다. 문턱을 아직 못 채웠다면 결제수단을 바꿔도 그달 공제는 생기지 않습니다.</p></details>
+<details><summary>12월 31일 결제분도 올해 공제에 들어가나요?</summary><p>들어갑니다. 2026년 1월 1일부터 12월 31일까지 사용한 금액이 2026년 귀속이며, 매출전표 승인일(사용일) 기준입니다. 결제일과 카드사 매출 인식 시점이 다르면 카드사 자료를 기준으로 합니다.</p></details>
+<details><summary>한도를 넘으면 더 써도 소용이 없나요?</summary><p>기본한도를 넘은 금액에 대해서는 전통시장·대중교통(총급여 7천만원 이하면 문화체육 포함) 사용분을 40%·300만원 한도로 추가 공제받을 수 있습니다. 그 외 사용분은 한도를 넘으면 공제되지 않습니다.</p></details>
+<details><summary>카드 소득공제와 연말정산 세액공제는 다른가요?</summary><p>다릅니다. 카드 사용액은 소득공제(과세표준을 줄임)이고, 실제 세금이 줄어드는 금액은 공제액 × 한계세율입니다. 월세·의료비·연금계좌는 세액공제라 세금에서 직접 빠집니다.</p></details>
+</section>
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/rent-tax-credit.html">월세 세액공제 계산기</a> — 총급여 8천만원 이하 무주택 세대주·배우자 공제.</li>
+<li><a href="/year-end-checklist.html">12월 연말 체크리스트 20항목</a> — 연말정산 준비물과 소멸 포인트 점검.</li>
+</ul>
+</section>
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 12월 31일까지의 사용분이 2026년 귀속으로 집계됩니다. 공제 순서는 국세청 연말정산 안내(최저사용금액을 신용카드 → 현금영수증·직불카드 → 전통시장·대중교통 순으로 채움)를 단순화했고, 종합한도(2500만원)와 다른 소득공제는 반영하지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"12월에는 신용카드와 체크카드 중 뭐가 유리한가요?","acceptedAnswer":{"@type":"Answer","text":"총급여의 25%를 이미 채웠다면 체크카드·현금영수증이 유리합니다. 공제율이 30%로 신용카드 15%의 두 배입니다."}},{"@type":"Question","name":"12월 31일 결제분도 올해 공제에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"들어갑니다. 2026년 1월 1일부터 12월 31일까지 사용한 금액이 2026년 귀속이며 매출전표 승인일 기준입니다."}},{"@type":"Question","name":"한도를 넘으면 더 써도 소용이 없나요?","acceptedAnswer":{"@type":"Answer","text":"기본한도를 넘은 금액 중 전통시장·대중교통 사용분은 40%, 300만원 한도로 추가 공제됩니다. 그 외 사용분은 한도를 넘으면 공제되지 않습니다."}}]}</script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcCard(o){
+  var pay=o.pay,th=pay*0.25;
+  var A={credit:o.credit,debit:o.debit,culture:o.culture,market:o.market,transit:o.transit};
+  var rate={credit:0.15,debit:0.30,culture:0.30,market:0.40,transit:0.40};
+  var order=['credit','debit','culture','market','transit'];
+  var left=th,ex={};
+  for(var i=0;i<order.length;i++){var k=order[i];var take=Math.min(A[k],left);left-=take;ex[k]=A[k]-take;}
+  var general=ex.credit*rate.credit+ex.debit*rate.debit;
+  var special=ex.culture*rate.culture+ex.market*rate.market+ex.transit*rate.transit;
+  var high=pay>70000000;
+  var kids=o.kids||0;
+  var L=high?(kids>=2?3000000:kids===1?2750000:2500000):(kids>=2?4000000:kids===1?3500000:3000000);
+  var extraL=high?2000000:3000000;
+  var all=general+special,total;
+  if(all<=L)total=all;else{var over=Math.min(special,all-L);total=L+Math.min(extraL,over)}
+  return {threshold:th,general:general,special:special,limit:L,deduction:Math.round(total)};}
+function num(id){var v=digits($(id));return isNaN(v)?0:v}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var pay=digits($('pay'));
+ if(isNaN(pay)||pay<=0){$('err').textContent='총급여를 숫자로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var o={pay:pay,kids:Number($('kids').value),credit:num('credit'),debit:num('debit'),culture:num('culture'),market:num('market'),transit:num('transit')};
+ var x=num('extra'),tr=Number($('tax').value);
+ if(pay>70000000)o.culture=0;
+ var cur=calcCard(o);
+ var oc={pay:o.pay,kids:o.kids,credit:o.credit+x,debit:o.debit,culture:o.culture,market:o.market,transit:o.transit};
+ var od={pay:o.pay,kids:o.kids,credit:o.credit,debit:o.debit+x,culture:o.culture,market:o.market,transit:o.transit};
+ var a=calcCard(oc),b=calcCard(od);
+ $('r1').textContent=won(cur.threshold);$('r2').textContent=won(cur.deduction);$('r3').textContent=won(cur.limit);
+ function row(n,r){var d=r.deduction-cur.deduction;return '<tr><td>'+n+'</td><td class="n">'+won(r.deduction)+'</td><td class="n">'+won(d)+'</td><td class="n">'+won(d*tr)+'</td></tr>'}
+ $('tb').innerHTML=row('신용카드로 '+won(x),a)+row('체크카드·현금영수증으로 '+won(x),b);
+ document.getElementById('note').textContent=(pay>70000000&&o.culture>0)?'총급여 7천만원 초과라 문화체육 사용분 30% 적용 대상이 아닙니다. 해당 금액은 쓰신 카드 종류(신용/체크)에 합쳐 입력하세요.':'공제 순서는 국세청 안내대로 문턱(총급여 25%)을 신용→체크·현금영수증→전통시장·대중교통 순으로 채우는 방식입니다.';
+ last='현재 공제 '+won(cur.deduction)+' / 12월 '+won(x)+' 신용 +'+won(a.deduction-cur.deduction)+', 체크 +'+won(b.deduction-cur.deduction)+' [참고용 추정치]';
+ $('res').hidden=false});
+['pay','credit','debit','culture','market','transit','extra'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>
