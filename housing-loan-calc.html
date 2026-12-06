@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디딤돌·버팀목 대출 한도 계산기 (2026년 기준)</title>
+<meta name="description" content="주택가격 또는 전세보증금, 부부합산 소득, 순자산을 넣으면 디딤돌·버팀목 대출 예상 한도와 월 이자를 계산합니다. 디딤돌 금리표(소득·만기)와 청년전용 자격요건을 반영합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/housing-loan-calc.html">
+<meta property="og:title" content="디딤돌·버팀목 대출 한도 계산기 (2026년 기준)">
+<meta property="og:description" content="주택가격 또는 전세보증금, 부부합산 소득, 순자산을 넣으면 디딤돌·버팀목 대출 예상 한도와 월 이자를 계산합니다. 디딤돌 금리표(소득·만기)와 청년전용 자격요건을 반영합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/housing-loan-calc.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"디딤돌·버팀목 대출 한도 계산기","url":"https://funnydudeminseok8-a11y.github.io/housing-loan-calc.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"대출 한도는 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"상품별 호당 한도와 가격 대비 비율(디딤돌 LTV, 버팀목 보증금 비율) 중 작은 금액입니다. 실제로는 DTI와 선순위 채권, 담보 평가액이 더 반영될 수 있어 이 계산기 값은 상한 추정입니다."}},{"@type":"Question","name":"디딤돌과 버팀목은 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"디딤돌은 주택을 사는 데 쓰는 구입자금 대출이고, 버팀목은 전세보증금을 빌리는 대출입니다. 대상 소득과 한도 기준이 각각 다릅니다."}},{"@type":"Question","name":"금리는 확정인가요?","acceptedAnswer":{"@type":"Answer","text":"디딤돌 기본금리는 부부합산 소득 4구간×만기 4구간 표에서 정해지고(연 2.85~4.15%), 생애최초 신혼가구는 0.3%p 낮은 별도 표(2.55~3.85%)를 씁니다. 지방 소재 주택은 0.2%p 인하됩니다. 우대금리와 금리 방식(고정·변동) 가산은 반영하지 않았습니다."}},{"@type":"Question","name":"월 이자는 어떻게 계산했나요?","acceptedAnswer":{"@type":"Answer","text":"예상 한도에 금리 범위의 하단과 상단을 각각 곱해 12로 나눈 단순 이자입니다. 원금 상환이나 거치 조건은 반영하지 않았습니다."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>디딤돌·버팀목 대출 한도 계산기</h1>
+<p class="sub">호당 한도와 가격 대비 비율 중 작은 금액을 예상 한도로 보여 줍니다. DTI·선순위 채권은 반영하지 않습니다.</p>
+<form id="f" class="card" novalidate aria-label="디딤돌 버팀목 대출 입력">
+<div class="row">
+<div><label for="pd">상품</label><select id="pd"><option value="didim">디딤돌 일반</option><option value="didim_first">디딤돌 생애최초</option><option value="didim_2kids">디딤돌 2자녀 이상</option><option value="didim_newly">디딤돌 신혼가구</option><option value="jeonse">버팀목 일반</option><option value="jeonse_2kids">버팀목 2자녀 이상</option><option value="jeonse_newly">버팀목 신혼가구</option><option value="jeonse_youth">청년전용 버팀목</option></select></div>
+<div><label for="rg">지역</label><select id="rg"><option value="1">수도권</option><option value="0">수도권 외(지방)</option></select></div>
+<div><label for="tm">만기 (디딤돌 금리 산정)</label><select id="tm"><option value="10">10년</option><option value="15">15년</option><option value="20" selected>20년</option><option value="30">30년</option></select></div>
+<div><label for="ag">만 나이 (청년전용 선택 시)</label><input id="ag" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 30"></div>
+<div><label for="pr">주택가격 또는 임차보증금 (원)</label><input id="pr" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 400,000,000"></div>
+<div><label for="inc">부부합산 연소득 (원)</label><input id="inc" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50,000,000"></div>
+<div><label for="as">순자산 (원, 모르면 0)</label><input id="as" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+</div>
+<p class="small">디딤돌은 주택가격, 버팀목은 임차보증금을 입력하세요. 디딤돌 금리는 부부합산 소득 4구간×만기 4구간 표에서 고르고 지방(수도권 외) 소재 주택은 0.2%p를 인하합니다. 청년전용은 만 19~34세(병역 이행 시 최대 만 39세) 세대주, 임차보증금 3억원 이하가 대상입니다. 2025.6.27. 이후 신규 계약 기준입니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>결과</h2>
+<div class="kv"><span>기준 통과 여부</span><b id="r1" class="big"></b></div>
+<div class="kv"><span>상품 호당 한도</span><b id="r2"></b></div>
+<div class="kv"><span>가격 대비 비율 한도</span><b id="r3"></b></div>
+<div class="kv"><span>예상 최대 한도</span><b id="r4" class="big"></b></div>
+<div class="kv"><span>금리 범위</span><b id="r5"></b></div>
+<div class="kv"><span>월 이자(추정)</span><b id="r6"></b></div>
+<div class="small" id="r7"></div>
+<p class="small" id="r8"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2><h3 style="font-size:1rem;margin:12px 0 4px">대출 한도는 어떻게 정해지나요?</h3><p style="margin:0">상품별 호당 한도와 가격 대비 비율(디딤돌 LTV, 버팀목 보증금 비율) 중 작은 금액입니다. 실제로는 DTI와 선순위 채권, 담보 평가액이 더 반영될 수 있어 이 계산기 값은 상한 추정입니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">디딤돌과 버팀목은 어떻게 다른가요?</h3><p style="margin:0">디딤돌은 주택을 사는 데 쓰는 구입자금 대출이고, 버팀목은 전세보증금을 빌리는 대출입니다. 대상 소득과 한도 기준이 각각 다릅니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">금리는 확정인가요?</h3><p style="margin:0">아닙니다. 디딤돌 기본금리는 부부합산 소득 4구간×만기 4구간 표에서 정해지고(연 2.85~4.15%), 생애최초 신혼가구는 0.3%p 낮은 별도 표(2.55~3.85%)를 씁니다. 지방 소재 주택은 0.2%p 인하되고, 우대금리와 금리 방식(고정·변동) 가산은 반영하지 않았습니다. 버팀목은 상품별 금리 범위만 안내합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">월 이자는 어떻게 계산했나요?</h3><p style="margin:0">예상 한도에 금리 범위의 하단과 상단을 각각 곱해 12로 나눈 단순 이자입니다. 원금 상환이나 거치 조건은 반영하지 않았습니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 소득·순자산·가격 기준과 디딤돌 기본금리(2026년 10월 공시 표)는 마이홈포털·주택도시기금·한국주택금융공사 안내와 대조했습니다. 가구 유형별 세부 조건(2자녀 이상), 버팀목 갱신계약 한도, 우대금리는 반영하지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a><a href="/health-dependent-2027.html">건보 피부양자</a><a href="/jeonwolse-conversion.html">전월세 전환율</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcLoan(o){var T={didim:{inc:60000000,cap:200000000,pmax:500000000,ltv:0.7,rate:'연 2.85~4.15%'},didim_first:{inc:70000000,cap:240000000,pmax:500000000,ltv:o.capital?0.7:0.8,rate:'연 2.85~4.15%'},didim_2kids:{inc:70000000,cap:320000000,pmax:600000000,ltv:0.7,rate:'연 2.85~4.15%'},didim_newly:{inc:85000000,cap:320000000,pmax:600000000,ltv:0.7,rate:'연 2.85~4.15%'},
+ jeonse:{inc:50000000,cap:o.capital?120000000:80000000,pmax:o.capital?300000000:200000000,ltv:0.7,rate:'연 2.5~3.5%'},jeonse_2kids:{inc:60000000,cap:o.capital?250000000:160000000,pmax:o.capital?400000000:300000000,ltv:0.8,rate:'연 2.5~3.5%'},jeonse_newly:{inc:75000000,cap:o.capital?250000000:160000000,pmax:o.capital?400000000:300000000,ltv:0.8,rate:'연 1.9~3.3%'},jeonse_youth:{inc:50000000,cap:150000000,pmax:300000000,ltv:0.8,rate:'연 2.2~3.3%'}};
+ var t=T[o.product];var isD=o.product.indexOf('didim')===0;var assetMax=isD?511000000:345000000;var reasons=[];var ok=true;
+ if(o.income>t.inc){ok=false;reasons.push('부부합산 연소득이 기준 '+t.inc.toLocaleString('ko-KR')+'원을 넘습니다')}
+ if(o.asset>assetMax){ok=false;reasons.push('순자산이 기준 '+assetMax.toLocaleString('ko-KR')+'원을 넘습니다')}
+ if(t.pmax>0&&o.price>t.pmax){ok=false;reasons.push((isD?'주택가격':'임차보증금')+'이 상한 '+t.pmax.toLocaleString('ko-KR')+'원을 넘습니다')}
+ if(o.product==='jeonse_youth'){
+  if(o.age===null){reasons.push('청년전용은 만 19~34세(병역 이행 시 최대 만 39세) 세대주만 신청할 수 있습니다. 나이를 입력하면 확인해 드립니다.')}
+  else if(o.age<19||o.age>39){ok=false;reasons.push('만 '+o.age+'세는 청년전용 대상이 아닙니다(만 19~34세, 병역 이행 시 최대 만 39세).')}
+  else if(o.age>34){reasons.push('만 35~39세는 병역을 이행한 경우에만 청년전용을 신청할 수 있습니다.')}
+ }
+ var byRatio=Math.floor(o.price*t.ltv);var limit=ok?Math.min(t.cap,byRatio):0;
+ var lo,hi,rateText;
+ if(isD){
+  var DT=[[2.85,2.95,3.05,3.10],[3.20,3.30,3.40,3.45],[3.55,3.65,3.75,3.80],[3.90,4.00,4.10,4.15]];
+  var ri=o.income<=20000000?0:o.income<=40000000?1:o.income<=70000000?2:3;
+  var rj=o.term<=10?0:o.term<=15?1:o.term<=20?2:3;
+  var r=DT[ri][rj];if(!o.capital)r=Math.round((r-0.2)*100)/100;
+  lo=hi=r;rateText='연 '+r.toFixed(2)+'%';
+ }else{
+  var ps=t.rate.replace(/[^0-9.~]/g,'').split('~');lo=Number(ps[0]);hi=Number(ps[1]);rateText=t.rate;
+ }
+ return {ok:ok,reasons:reasons,cap:t.cap,ratio:t.ltv,byRatio:byRatio,limit:limit,rate:rateText,monthLo:Math.round(limit*lo/100/12),monthHi:Math.round(limit*hi/100/12),isD:isD};}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var pr=digits($('pr')),inc=digits($('inc')),as=digits($('as'));
+ if(isNaN(pr)||pr<=0||isNaN(inc)||inc<0){$('err').textContent='가격(보증금)과 부부합산 연소득을 숫자로 입력하세요.';$('res').hidden=true;return}
+ if(isNaN(as)||as<0)as=0;
+ var agv=String($('ag').value).trim()===''?null:digits($('ag'));
+ if(agv!==null&&(isNaN(agv)||agv<0||agv>120)){$('err').textContent='만 나이는 0~120 사이 숫자로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcLoan({product:$('pd').value,capital:$('rg').value==='1',term:Number($('tm').value),age:agv,price:pr,income:inc,asset:as});
+ $('r1').textContent=r.ok?'가능성 있음':'기준 초과';$('r1').style.color=r.ok?'var(--ok)':'var(--er)';
+ $('r2').textContent=won(r.cap);$('r3').textContent=won(r.byRatio)+' ('+Math.round(r.ratio*100)+'%)';
+ $('r4').textContent=won(r.limit);$('r5').textContent=r.rate;
+ $('r6').textContent=r.ok?(r.monthLo===r.monthHi?won(r.monthLo):won(r.monthLo)+' ~ '+won(r.monthHi)):'-';
+ $('r7').innerHTML=(r.reasons.length?r.reasons.map(function(x){return '<div>'+x+'</div>'}).join(''):'기준 소득·자산·가격 조건을 통과했습니다.')+(r.isD?'<div>디딤돌 기본금리 표(부부합산 소득·만기) 적용, 생애최초 신혼가구는 0.3%p 낮은 별도 표가 있으니 우대 반영 전 기본값으로 보세요.</div>':'');
+ $('r8').textContent='실제 한도는 ①호당 한도 ②담보 평가액×LTV − 선순위채권 − 임대보증금 ③DTI 60% 중 가장 작은 값입니다. 이 계산기는 ①·②만 반영한 상한 추정이라 선순위 채권·DTI가 걸리면 실제 한도는 더 작습니다. 우대금리(신혼·생애최초·다자녀 등)는 반영하지 않았습니다.';
+ last='예상 한도 '+won(r.limit)+' / 금리 '+r.rate+' / 월 이자 '+(r.ok?won(r.monthLo)+'~'+won(r.monthHi):'-')+' [참고용 추정치]';
+ $('res').hidden=false});
+attachMoney('pr');attachMoney('inc');attachMoney('as');attachMoney('ag');
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

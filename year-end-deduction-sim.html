@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말정산 의료비·교육비·기부금 세액공제 시뮬레이터 (2026년 귀속)</title>
+<meta name="description" content="총급여와 올해 지출한 의료비, 교육비, 기부금을 넣으면 세액공제액을 항목별로 계산합니다. 의료비 총급여 3% 문턱, 기부금 소득금액 30% 한도, 지방소득세 한시조항까지 반영합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/year-end-deduction-sim.html">
+<meta property="og:title" content="연말정산 의료비·교육비·기부금 세액공제 시뮬레이터 (2026년 귀속)">
+<meta property="og:description" content="총급여와 올해 지출한 의료비, 교육비, 기부금을 넣으면 세액공제액을 항목별로 계산합니다. 의료비 총급여 3% 문턱, 기부금 소득금액 30% 한도, 지방소득세 한시조항까지 반영합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/year-end-deduction-sim.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"연말정산 의료비·교육비·기부금 공제 시뮬레이터","url":"https://funnydudeminseok8-a11y.github.io/year-end-deduction-sim.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"의료비는 얼마부터 공제되나요?","acceptedAnswer":{"@type":"Answer","text":"총급여의 3%를 넘는 금액부터 공제됩니다. 총급여 5,000만원이면 150만원까지는 공제되지 않고, 초과분에 15%(난임시술비 30%, 미숙아·선천성이상아 20%)를 적용합니다. 문턱은 한도가 있는 일반 부양가족 의료비에서 먼저 뺍니다."}},{"@type":"Question","name":"의료비 한도는 모두 700만원인가요?","acceptedAnswer":{"@type":"Answer","text":"일반 부양가족의 의료비만 연 700만원 한도입니다. 본인, 과세기간 개시일 현재 6세 이하, 종료일 현재 65세 이상, 장애인, 중증질환자의 의료비는 한도가 없습니다. 한도 없는 대상은 '본인·65세 이상·장애인·6세 이하' 칸에 넣어야 합니다."}},{"@type":"Question","name":"기부금은 얼마나 공제되나요?","acceptedAnswer":{"@type":"Answer","text":"1,000만원 이하 15%, 초과분 30%입니다. 다만 근로소득금액의 30%(종교단체는 별도 10%+20%)가 한도라서 한도를 넘는 금액은 그해 공제되지 않고 10년간 이월됩니다. 이 계산기는 근로소득공제를 뺀 근로소득금액으로 한도를 계산합니다."}},{"@type":"Question","name":"지방소득세 10%도 같이 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"소득세액공제의 10%를 지방소득세에서도 공제하는 근거(지방세특례제한법 제167조의2)는 2026년 12월 31일까지 적용되는 한시 조항입니다. 3년 연장안의 국회 처리 결과가 확인되지 않아, 2026년 귀속분부터 적용되지 않을 수 있습니다. 이 계산기는 지방세 포함·제외 금액을 함께 보여 줍니다."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828;--wn:#ff8c00}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--wn);padding:6px 0 6px 10px;margin:10px 0;font-size:.88rem;color:var(--sub)}
+#r11{border-left:3px solid var(--wn);padding:6px 0 6px 10px;margin:10px 0;font-size:.85rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>연말정산 의료비·교육비·기부금 공제 시뮬레이터</h1>
+<p class="sub">2026년 귀속(2027년 1~2월 정산) 기준으로 항목별 세액공제액을 추정합니다. 12월 31일 전에 더 쓰거나 기부하면 얼마가 달라지는지 비교해 보세요.</p>
+<form id="f" class="card" novalidate aria-label="연말정산 의료비·교육비·기부금 공제 시뮬레이터 입력">
+<div class="row">
+<div><label for="pay">총급여 (원)</label><input id="pay" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50,000,000"></div>
+</div>
+<h2 style="margin-top:12px">의료비 (실손보험금 받은 금액은 뺀 실제 부담액)</h2>
+<div class="row">
+<div><label for="ms">본인·65세 이상·장애인·6세 이하 (원)</label><input id="ms" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="mo">그 밖의 부양가족 (원, 연 700만원 한도)</label><input id="mo" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="mi">난임시술비 (원)</label><input id="mi" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="mp">미숙아·선천성이상아 의료비 (원)</label><input id="mp" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+</div>
+<h2 style="margin-top:12px">교육비</h2>
+<div class="row">
+<div><label for="es">본인 교육비 (원)</label><input id="es" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="ek">취학 전·초중고 교육비 합계 (원)</label><input id="ek" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="kn">취학 전·초중고 자녀 수</label><input id="kn" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="eu">대학생 교육비 합계 (원)</label><input id="eu" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="un">대학생 자녀 수</label><input id="un" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+</div>
+<h2 style="margin-top:12px">기부금</h2>
+<div class="row">
+<div><label for="dg">법정·지정기부금 (원)</label><input id="dg" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="dh">고향사랑기부금 (원, 연 2,000만원 한도)</label><input id="dh" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+</div>
+<p class="small">의료비는 총급여 3%를 넘는 금액만 공제되고 일반 부양가족분은 연 700만원이 한도입니다. 교육비는 취학 전·초중고 1명당 300만원, 대학생 1명당 900만원 한도이며 본인은 한도가 없습니다. 기부금은 근로소득금액의 30%가 한도이고 넘는 금액은 10년간 이월됩니다. 모든 항목은 15%(난임 30%, 미숙아·선천성이상아 20%) 세액공제를 기본으로 합니다.</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>계산 결과</h2>
+<div class="kv"><span>의료비 3% 문턱</span><b id="r1"></b></div>
+<div class="kv"><span>의료비 세액공제</span><b id="r2"></b></div>
+<div class="kv"><span>교육비 세액공제</span><b id="r3"></b></div>
+<div class="kv"><span>법정·지정기부금 세액공제</span><b id="r4"></b></div>
+<div class="kv"><span>고향사랑기부금 세액공제</span><b id="r5"></b></div>
+<div class="kv"><span>세액공제 합계(소득세)</span><b id="r6" class="big"></b></div>
+<div class="kv"><span>지방소득세 10% 포함 환산</span><b id="r7"></b></div>
+<div class="kv"><span>기부금 공제 한도(근로소득금액 30%)</span><b id="r9"></b></div>
+<div class="kv"><span>한도 초과 이월액(10년)</span><b id="r10"></b></div>
+<p class="small" id="r8"></p>
+<p class="small" id="r11"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2><h3 style="font-size:1rem;margin:12px 0 4px">의료비는 얼마부터 공제되나요?</h3><p style="margin:0">총급여의 3%를 넘는 금액부터 공제됩니다. 총급여 5,000만원이면 150만원까지는 공제되지 않고, 초과분에 15%(난임시술비 30%, 미숙아·선천성이상아 20%)를 적용합니다. 문턱은 한도가 있는 일반 부양가족 의료비에서 먼저 뺍니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">의료비 한도는 모두 700만원인가요?</h3><p style="margin:0">일반 부양가족의 의료비만 연 700만원 한도입니다. 본인, 과세기간 개시일 현재 6세 이하, 종료일 현재 65세 이상, 장애인, 중증질환자의 의료비는 한도가 없습니다. 한도 없는 대상은 '본인·65세 이상·장애인·6세 이하' 칸에 넣어야 합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">기부금은 얼마나 공제되나요?</h3><p style="margin:0">1,000만원 이하 15%, 초과분 30%입니다. 다만 근로소득금액의 30%(종교단체는 별도 10%+20%)가 한도라서 한도를 넘는 금액은 그해 공제되지 않고 10년간 이월됩니다. 이 계산기는 근로소득공제를 뺀 근로소득금액으로 한도를 계산합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">지방소득세 10%도 같이 돌려받나요?</h3><p style="margin:0">소득세액공제의 10%를 지방소득세에서도 공제하는 근거(지방세특례제한법 제167조의2)는 2026년 12월 31일까지 적용되는 한시 조항입니다. 3년 연장안의 국회 처리 결과가 확인되지 않아, 2026년 귀속분부터 적용되지 않을 수 있습니다. 이 계산기는 지방세 포함·제외 금액을 함께 보여 줍니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 의료비 3% 문턱은 한도가 있는 부양가족 의료비 → 본인등 → 미숙아·선천성이상아 → 난임 순으로 차감한다고 가정했습니다. 기부금 한도는 근로소득공제만 반영한 근로소득금액 기준이며, 종교단체 기부금의 별도 한도(10%+20%), 기부금 10년 이월의 연도별 처리, 표준세액공제 13만원과의 비교, 초등 저학년 예체능 학원비 공제는 반영하지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a><a href="/severance-pay.html">퇴직소득세</a><a href="/card-deduction-split.html">카드 소득공제</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+/* 근로소득금액 = 총급여 − 근로소득공제 (소득세법 제47조, 공제 한도 2,000만원) */
+function earnedIncome(pay){
+  var d;
+  if(pay<=5000000)d=pay*0.7;
+  else if(pay<=15000000)d=3500000+(pay-5000000)*0.4;
+  else if(pay<=45000000)d=7500000+(pay-15000000)*0.15;
+  else if(pay<=100000000)d=12000000+(pay-45000000)*0.05;
+  else d=14750000+(pay-100000000)*0.02;
+  d=Math.min(d,20000000,pay);
+  return pay-d;
+}
+function calcYE(o){
+  var th=o.pay*0.03;
+  var U=o.medSelf, L=o.medOther, I=o.medInfertile, P=o.medPremature;
+  var left=th;
+  var f=Math.min(L,left);L-=f;left-=f;
+  f=Math.min(U,left);U-=f;left-=f;
+  f=Math.min(P,left);P-=f;left-=f;
+  f=Math.min(I,left);I-=f;left-=f;
+  var med=Math.round((U+Math.min(L,7000000))*0.15+I*0.30+P*0.20);
+  var edu=Math.round((o.eduSelf+Math.min(o.eduKid,3000000*o.kidN)+Math.min(o.eduUni,9000000*o.uniN))*0.15);
+  var ei=earnedIncome(o.pay);
+  var donLimit=ei*0.30;
+  var donAllowed=Math.min(o.donGen,donLimit);
+  var donCarry=Math.max(0,o.donGen-donLimit);
+  var dg=Math.round(Math.min(donAllowed,10000000)*0.15+Math.max(0,donAllowed-10000000)*0.30);
+  var homeIn=Math.min(o.donHome,20000000);
+  var homeOver=Math.max(0,o.donHome-20000000);
+  var hd;
+  if(homeIn<=100000)hd=homeIn*100/110;
+  else if(homeIn<=200000)hd=100000*100/110+(homeIn-100000)*0.40;
+  else hd=100000*100/110+100000*0.40+(homeIn-200000)*0.15;
+  hd=Math.round(hd);
+  return {threshold:Math.round(th),med:med,edu:edu,donGen:dg,donHome:hd,total:med+edu+dg+hd,
+    earned:Math.round(ei),donLimit:Math.round(donLimit),donAllowed:Math.round(donAllowed),donCarry:Math.round(donCarry),homeOver:homeOver};
+}
+function num(id){var v=digits($(id));return isNaN(v)?0:v}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var pay=digits($('pay'));
+ if(isNaN(pay)||pay<=0){$('err').textContent='총급여를 숫자로 입력하세요.';$('res').hidden=true;return}
+ var kn=Math.floor(num('kn')),un=Math.floor(num('un'));
+ if((num('ek')>0&&kn<1)||(num('eu')>0&&un<1)){$('err').textContent='교육비를 입력했다면 해당 자녀 수도 1명 이상 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var r=calcYE({pay:pay,medSelf:num('ms'),medOther:num('mo'),medInfertile:num('mi'),medPremature:num('mp'),eduSelf:num('es'),eduKid:num('ek'),kidN:kn,eduUni:num('eu'),uniN:un,donGen:num('dg'),donHome:num('dh')});
+ $('r1').textContent=won(r.threshold);$('r2').textContent=won(r.med);$('r3').textContent=won(r.edu);$('r4').textContent=won(r.donGen);$('r5').textContent=won(r.donHome);$('r6').textContent=won(r.total);
+ $('r7').textContent=won(r.total*1.1)+' (미포함 '+won(r.total)+')';
+ $('r9').textContent=won(r.donLimit);
+ $('r10').textContent=r.donCarry>0?won(r.donCarry):'없음';
+ var notes=[];
+ notes.push((num('ms')+num('mo')+num('mi')+num('mp'))<=r.threshold?'의료비가 총급여 3% 문턱을 넘지 않아 의료비 공제는 0원입니다.':'세액공제는 산출세액에서 직접 빼므로 소득공제보다 체감 효과가 큽니다. 총 환급액은 원천징수 세액과 비교해 결정됩니다.');
+ if(r.donCarry>0||r.donLimit>0)notes.push('근로소득금액 '+won(r.earned)+'의 30%('+won(r.donLimit)+')가 기부금 공제 한도입니다.');
+ if(r.donCarry>0)notes.push('기부금 '+won(r.donCarry)+'은 근로소득금액 30% 한도를 넘어 이번 연도에 공제되지 않고 10년간 이월됩니다.');
+ if(r.homeOver>0)notes.push('고향사랑기부금은 연 2,000만원까지만 기부할 수 있어 초과분 '+won(r.homeOver)+'은 계산에서 제외했습니다.');
+ $('r8').textContent=notes.join(' ');
+ $('r11').textContent='지방소득세 10% 가산은 지방세특례제한법 제167조의2(2026-12-31까지 한시)에 근거합니다. 3년 연장안의 국회 처리 결과가 2026-12-06 기준 확인되지 않아, 연장되지 않으면 2026년 귀속분부터 지방소득세 공제분(위 "미포함" 금액과의 차액)은 적용되지 않습니다.';
+ last='세액공제 합계 '+won(r.total)+' (의료비 '+won(r.med)+', 교육비 '+won(r.edu)+', 기부금 '+won(r.donGen+r.donHome)+') / 지방세 포함 '+won(r.total*1.1)+' [참고용 추정치]';
+ $('res').hidden=false});
+['pay','ms','mo','mi','mp','es','ek','kn','eu','un','dg','dh'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금·퇴직소득세 계산기 | 평균임금 30일분 간이 계산</title>
+<meta name="description" content="입사일·퇴사일과 최근 3개월 임금으로 퇴직금과 퇴직소득세를 간이 계산합니다. IRP 연금수령 때의 감면 후 세금도 비교합니다.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/severance-pay.html">
+<meta property="og:title" content="퇴직금·퇴직소득세 계산기 | 평균임금 30일분 간이 계산">
+<meta property="og:description" content="입사일·퇴사일과 최근 3개월 임금으로 퇴직금과 퇴직소득세를 간이 계산합니다. IRP 연금수령 때의 감면 후 세금도 비교합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/severance-pay.html">
+<meta name="theme-color" content="#2f6bff">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"퇴직금·퇴직소득세 간이 계산기","url":"https://funnydudeminseok8-a11y.github.io/severance-pay.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"퇴직금은 어떻게 계산하나요?","acceptedAnswer":{"@type":"Answer","text":"30일분 평균임금에 재직일수를 365로 나눈 값을 곱합니다. 평균임금은 퇴직 전 3개월 임금 총액에 상여금과 연차수당의 3/12을 더해 그 3개월의 총일수로 나눕니다."}},{"@type":"Question","name":"중간정산을 받으면 세금이 달라지나요?","acceptedAnswer":{"@type":"Answer","text":"중간정산을 받은 다음 날부터 근속연수를 다시 세므로 퇴직 때 근속연수공제가 작아질 수 있습니다. 퇴직 때 중간정산 원천징수영수증을 회사에 내면 합산해 다시 계산합니다."}},{"@type":"Question","name":"IRP로 받으면 세금을 안 내나요?","acceptedAnswer":{"@type":"Answer","text":"IRP로 이전하면 퇴직소득세를 바로 떼지 않고 미룹니다. 해지해 일시금으로 받으면 그때 퇴직소득세가 부과되고, 55세 이후 연금으로 받으면 연금수령 연차에 따라 30~50% 감면됩니다. 감면율은 법령 확인이 필요합니다."}},{"@type":"Question","name":"퇴직소득세가 실제와 다를 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"근속연수 1년 미만 일수 올림, 제외 기간, 명예퇴직금 등은 반영하지 않은 간이 계산이라 회사 원천징수액과 다를 수 있습니다."}}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.error{color:var(--er);font-weight:600;min-height:1.4em;margin:8px 0 0}.big{font-size:1.9rem;font-weight:800;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--sub)}footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0}.kv b{text-align:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>퇴직금·퇴직소득세 간이 계산기</h1>
+<p class="sub">퇴직금은 30일분 평균임금×재직일수÷365로, 퇴직소득세는 근속연수공제와 환산급여공제 구조로 계산합니다.</p>
+<form id="f" class="card" novalidate aria-label="퇴직금·퇴직소득세 간이 계산기 입력">
+<div class="row">
+<div><label for="d1">입사일</label><input id="d1" type="date"></div>
+<div><label for="d2">퇴사일(마지막 근무일)</label><input id="d2" type="date"></div>
+<div><label for="w3">퇴사 전 3개월 임금 총액 (원)</label><input id="w3" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 9,000,000"></div>
+<div><label for="n3">그 3개월의 총 일수</label><input id="n3" type="text" inputmode="numeric" autocomplete="off" value="92"></div>
+<div><label for="bn">최근 1년 상여금 총액 (원, 3/12 환산)</label><input id="bn" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+<div><label for="lv">최근 1년 연차수당 총액 (원, 3/12 환산)</label><input id="lv" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
+</div>
+<p class="small">상여금·연차수당은 <b>최근 1년 지급총액</b>을 넣으세요. 코드가 3/12로 환산해 평균임금에 더합니다. 3개월분을 넣으면 퇴직금이 1/4로 줄어듭니다. 계속근로 1년 이상, 주 15시간 이상이어야 퇴직금이 나옵니다. 퇴직금을 IRP로 받아 연금으로 수령하면 이연퇴직소득세를 연금수령 연차에 따라 감면받습니다(연금수령 연차에 따라 30~50%).</p>
+<p id="err" class="error" role="alert"></p>
+<div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
+</form>
+<!-- AD SLOT -->
+<section id="res" class="card" aria-live="polite" hidden>
+<h2>계산 결과</h2>
+<div class="kv"><span>재직일수</span><b id="r1"></b></div>
+<div class="kv"><span>1일 평균임금</span><b id="r2"></b></div>
+<div class="kv"><span>퇴직금(세전)</span><b id="r3" class="big"></b></div>
+<div class="kv"><span>근속연수 / 근속연수공제</span><b id="r4"></b></div>
+<div class="kv"><span>환산급여 / 환산급여공제</span><b id="r5"></b></div>
+<div class="kv"><span>퇴직소득 과세표준</span><b id="r6"></b></div>
+<div class="kv"><span>퇴직소득세</span><b id="r7"></b></div>
+<div class="kv"><span>지방소득세(10%)</span><b id="r8"></b></div>
+<div class="kv"><span>세후 수령액(일시금)</span><b id="r9" class="big"></b></div>
+<div class="kv"><span>연금수령 30% 감면 시 세금(참고)</span><b id="r10"></b></div>
+<p class="small" id="r11"></p>
+<div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
+<p id="cpm" class="small" role="status"></p>
+</section>
+<section class="card" aria-label="자주 묻는 질문"><h2>자주 묻는 질문</h2><h3 style="font-size:1rem;margin:12px 0 4px">퇴직금은 어떻게 계산하나요?</h3><p style="margin:0">30일분 평균임금에 재직일수를 365로 나눈 값을 곱합니다. 평균임금은 퇴직 전 3개월 임금 총액에 상여금과 연차수당의 3/12을 더해 그 3개월의 총일수로 나눕니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">중간정산을 받으면 세금이 달라지나요?</h3><p style="margin:0">중간정산을 받은 다음 날부터 근속연수를 다시 세므로 퇴직 때 근속연수공제가 작아질 수 있습니다. 퇴직 때 중간정산 원천징수영수증을 회사에 내면 합산해 다시 계산합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">IRP로 받으면 세금을 안 내나요?</h3><p style="margin:0">IRP로 이전하면 퇴직소득세를 바로 떼지 않고 미룹니다. 해지해 일시금으로 받으면 그때 퇴직소득세가 부과되고, 55세 이후 연금으로 받으면 연금수령 연차에 따라 30~50% 감면됩니다. 감면율은 법령 확인이 필요합니다.</p><h3 style="font-size:1rem;margin:12px 0 4px">퇴직소득세가 실제와 다를 수 있나요?</h3><p style="margin:0">근속연수 1년 미만 일수 올림, 제외 기간, 명예퇴직금 등은 반영하지 않은 간이 계산이라 회사 원천징수액과 다를 수 있습니다.</p></section>
+<!-- AD SLOT -->
+<footer>
+<p class="small">계산 결과는 참고용 추정치입니다. 퇴직소득세는 소득세법상 근속연수공제·환산급여공제·기본세율 구조를 따른 간이 계산이며 지방소득세 10%를 더했습니다. 연금수령 감면은 30%만 적용한 참고값입니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a><a href="/unemployment-benefit.html">실업급여</a><a href="/year-end-deduction-sim.html">연말정산 공제</a>
+</footer>
+</main>
+<script>
+var $=function(id){return document.getElementById(id)};
+function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
+function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var d=el.value.replace(/[^0-9]/g,'');el.value=d===''?'':Number(d).toLocaleString('ko-KR')})}
+function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
+var last='';
+function calcSev(o){var a=(o.wage3m+o.bonus*3/12+o.leave*3/12)/o.days3m;return {avgDaily:a,sev:Math.floor(a*30*o.serviceDays/365)};}
+function calcRetTax(sev,serviceDays){
+  var y=Math.max(1,Math.ceil(serviceDays/365));
+  var d;if(y<=5)d=1000000*y;else if(y<=10)d=5000000+2000000*(y-5);else if(y<=20)d=15000000+2500000*(y-10);else d=40000000+3000000*(y-20);
+  var conv=Math.max(0,sev-d)*12/y;
+  var cd;if(conv<=8000000)cd=conv;else if(conv<=70000000)cd=8000000+(conv-8000000)*0.6;else if(conv<=100000000)cd=45200000+(conv-70000000)*0.55;else if(conv<=300000000)cd=61700000+(conv-100000000)*0.45;else cd=151700000+(conv-300000000)*0.35;
+  var base=Math.max(0,conv-cd);
+  var br=[[14000000,0.06],[50000000,0.15],[88000000,0.24],[150000000,0.35],[300000000,0.38],[500000000,0.40],[1000000000,0.42],[Infinity,0.45]];
+  var t=0,prev=0;for(var i=0;i<br.length;i++){if(base>prev){t+=(Math.min(base,br[i][0])-prev)*br[i][1]}prev=br[i][0]}
+  var tax=Math.floor(t/12*y/10)*10;
+  var local=Math.floor(tax*0.1/10)*10;
+  return {years:y,svcDed:d,conv:Math.round(conv),convDed:Math.round(cd),base:Math.round(base),tax:tax,local:local};}
+function num(id){var v=digits($(id));return isNaN(v)?0:v}
+$('f').addEventListener('submit',function(ev){ev.preventDefault();
+ var a=$('d1').value,b=$('d2').value;
+ if(!a||!b){$('err').textContent='입사일과 퇴사일을 선택하세요.';$('res').hidden=true;return}
+ var da=new Date(a+'T00:00:00'),db=new Date(b+'T00:00:00');
+ var days=Math.round((db-da)/86400000)+1;
+ if(!(days>0)){$('err').textContent='퇴사일은 입사일 이후여야 합니다.';$('res').hidden=true;return}
+ var w=digits($('w3')),n=digits($('n3'));
+ if(isNaN(w)||w<=0){$('err').textContent='최근 3개월 임금 총액을 입력하세요.';$('res').hidden=true;return}
+ if(isNaN(n)||n<80||n>93){$('err').textContent='3개월 총 일수는 80~93 사이로 입력하세요.';$('res').hidden=true;return}
+ $('err').textContent='';
+ var s=calcSev({wage3m:w,bonus:num('bn'),leave:num('lv'),days3m:n,serviceDays:days});
+ var t=calcRetTax(s.sev,days);
+ $('r1').textContent=days.toLocaleString('ko-KR')+'일';$('r2').textContent=won(s.avgDaily);
+ if(days<365){$('r3').textContent='0원(계속근로 1년 미만)';$('r4').textContent='-';$('r5').textContent='-';$('r6').textContent='-';$('r7').textContent='-';$('r8').textContent='-';$('r9').textContent='-';$('r10').textContent='-';$('r11').textContent='재직 1년 미만이면 법정 퇴직금이 발생하지 않습니다.';last='재직 1년 미만이라 퇴직금 0원 [참고용]';$('res').hidden=false;return}
+ $('r3').textContent=won(s.sev);$('r4').textContent=t.years+'년 / '+won(t.svcDed);$('r5').textContent=won(t.conv)+' / '+won(t.convDed);$('r6').textContent=won(t.base);$('r7').textContent=won(t.tax);$('r8').textContent=won(t.local);
+ $('r9').textContent=won(s.sev-t.tax-t.local);
+ $('r10').textContent=won(Math.floor((t.tax+t.local)*0.7/10)*10);
+ $('r11').textContent='재직일수는 입사일과 퇴사일을 모두 포함해 센 값입니다(퇴사일 포함 여부는 회사 규정에 따를 수 있고, 1일 차이는 퇴직금 1일분에 해당합니다). 연금수령 참고값은 이연 퇴직소득세에 70%를 곱한 단순 계산입니다.';
+ last='퇴직금 '+won(s.sev)+', 퇴직소득세+지방소득세 '+won(t.tax+t.local)+', 세후 '+won(s.sev-t.tax-t.local)+' [참고용 추정치]';
+ $('res').hidden=false});
+['w3','n3','bn','lv'].forEach(attachMoney);
+function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
+$('rst').addEventListener('click',reset);$('rst2').addEventListener('click',reset);
+$('cp').addEventListener('click',function(){if(last)copyText(last,function(){$('cpm').textContent='복사했습니다.'})});
+</script>
+</body>
+</html>
