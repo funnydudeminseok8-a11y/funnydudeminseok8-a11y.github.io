@@ -72,6 +72,27 @@
   details[open] summary::after{content:"－"}
   details p{margin:10px 0 0;font-size:13.5px;color:#475569}
   .note{margin-top:16px;background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;font-size:12.5px;color:#78350f}
+  .ext{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    background:linear-gradient(120deg,#fff 0%,#fff8f4 55%,#fdf1ea 100%);border:1px solid #ffd9c2;
+    border-radius:var(--radius);padding:20px 22px;box-shadow:0 16px 34px -32px rgba(217,72,15,.75)}
+  .ext-info{display:flex;gap:14px;align-items:flex-start;min-width:0;flex:1 1 380px}
+  .ext-ic{flex:0 0 48px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(140deg,#ffd9c2,#ffeae0);border:1px solid #ffc7a8;color:#c2410c}
+  .ext-ic svg{width:26px;height:26px;fill:currentColor}
+  .ext-txt{min-width:0}
+  .ext-txt h3{margin:0 0 3px;font-size:16.5px;letter-spacing:-.025em}
+  .ext-txt h3 .ver{display:inline-block;vertical-align:2px;margin-left:5px;font-size:10.5px;font-weight:800;color:#c2410c;background:#fff;border:1px solid #fed7aa;border-radius:999px;padding:1px 7px}
+  .ext-txt p{margin:0;font-size:13.5px;color:#475569;line-height:1.55;max-width:36em;word-break:keep-all}
+  .ext .tag{color:#9a3412;background:#fff7ed;border-color:#fed7aa}
+  .ext-cta{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .ext-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:12px;
+    background:#0060df;color:#fff;font-weight:800;font-size:14px;text-decoration:none;
+    box-shadow:0 12px 24px -16px rgba(0,96,223,.95);transition:background .15s ease}
+  .ext-btn:hover{background:#0250bb}
+  .ext-btn:active{transform:translateY(1px)}
+  .ext-sub{font-size:12px;color:#94a3b8;text-decoration:none;font-weight:600}
+  .ext-sub:hover{color:var(--brand)}
+  @media(max-width:520px){.ext{padding:18px}.ext-cta{width:100%}.ext-btn{width:100%}}
   footer{margin-top:30px;border-top:1px solid #dbe3ec;padding-top:18px;font-size:12.5px;color:#94a3b8;line-height:1.8;text-align:center}
   footer a{color:#64748b;text-decoration:none;font-weight:600}
   footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px;font-size:13px}
@@ -489,6 +510,28 @@
     </a>
   </div>
 
+  <div class="sec-head" id="extension">
+    <h2>🦊 브라우저 확장 프로그램</h2>
+    <span>탭을 열지 않고 팝업에서 바로 계산</span>
+  </div>
+
+  <div class="ext">
+    <div class="ext-info">
+      <span class="ext-ic" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.452 3.445a11.002 11.002 0 00-2.482-1.908C16.944.997 15.098.093 12.477.032c-.734-.017-1.457.03-2.174.144-.72.114-1.398.292-2.118.56-1.017.377-1.996.975-2.574 1.554.583-.349 1.476-.733 2.55-.992a10.083 10.083 0 013.729-.167c2.341.34 4.178 1.381 5.48 2.625a8.066 8.066 0 011.298 1.587c1.468 2.382 1.33 5.376.184 7.142-.85 1.312-2.67 2.544-4.37 2.53-.583-.023-1.438-.152-2.25-.566-2.629-1.343-3.021-4.688-1.118-6.306-.632-.136-1.82.13-2.646 1.363-.742 1.107-.7 2.816-.242 4.028a6.473 6.473 0 01-.59-1.895 7.695 7.695 0 01.416-3.845A8.212 8.212 0 019.45 5.399c.896-1.069 1.908-1.72 2.75-2.005-.54-.471-1.411-.738-2.421-.767C8.31 2.583 6.327 3.061 4.7 4.41a8.148 8.148 0 00-1.976 2.414c-.455.836-.691 1.659-.697 1.678.122-1.445.704-2.994 1.248-4.055-.79.413-1.827 1.668-2.41 3.042C.095 9.37-.2 11.608.14 13.989c.966 5.668 5.9 9.982 11.843 9.982C18.62 23.971 24 18.591 24 11.956a11.93 11.93 0 00-3.548-8.511z"/></svg>
+      </span>
+      <div class="ext-txt">
+        <h3>QuickCalc — Percent, Discount &amp; Units <span class="ver">v1.0.0</span></h3>
+        <p>퍼센트·중복 할인·단위 변환을 팝업 하나에서. 240×15%처럼 식을 그대로 적으면 답이 바로 나오고, 20%+10% 중복 할인은 실제로 깎이는 28%로 계산합니다. 평·℃·oz까지 7종 단위 변환, 계산은 모두 오프라인에서 끝납니다.</p>
+        <span class="tags"><span class="tag">Firefox 115 이상</span><span class="tag">권한 요청 없음</span><span class="tag">데이터 수집 없음</span></span>
+      </div>
+    </div>
+    <div class="ext-cta">
+      <a class="ext-btn" href="https://addons.mozilla.org/addon/quickcalc-funnydude/" target="_blank" rel="noopener">Firefox에 추가</a>
+      <a class="ext-sub" href="quickcalc-privacy.html">설치 전 개인정보 안내</a>
+    </div>
+  </div>
+
   <div class="sec-head">
     <h2>이용 방법</h2>
     <span>3단계, 30초</span>
@@ -557,8 +600,9 @@
       <a href="isa-pension-tax.html">ISA 연금 전환</a>
       <a href="kpass-climate-compare.html">K-패스 환급</a>
       <a href="privacy.html">개인정보처리방침</a>
+      <a href="https://addons.mozilla.org/addon/quickcalc-funnydude/" target="_blank" rel="noopener">QuickCalc 확장</a>
     </div>
-    생활 도구 · 무료 웹 계산기·테스트·프롬프트 · 최종 업데이트 2026-12-06<br>
+    생활 도구 · 무료 웹 계산기·테스트·프롬프트 · 최종 업데이트 2026-12-08<br>
     © 2026 life-tools
   </footer>
 </div>

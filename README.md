@@ -46,6 +46,14 @@
 
 그 밖에 `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll`, `data/daily-benefits.json`이 있습니다.
 
+## 브라우저 확장 프로그램 (QuickCalc)
+
+`index.html`의 `#extension` 섹션에 Firefox 설치 배지가 있습니다. 배지는 인라인 SVG(외부 이미지 없음)로 그려 외부 요청 원칙을 지킵니다.
+
+- 스토어: https://addons.mozilla.org/addon/quickcalc-funnydude/ (`QuickCalc — Percent, Discount & Units` v1.0.0, 2026-12-08 공개)
+- `quickcalc-privacy.html`: 확장의 개인정보 안내(수집 없음, 네트워크 요청 없음) — 허브 배지에서 링크
+- 확장 코드는 이 저장소가 아니라 별도 저장소에서 관리합니다. Edge 스토어 심사가 끝나면 같은 섹션에 배지를 추가합니다.
+
 ## 오늘의 지원금 보드 갱신 방법
 
 `daily-benefits.html`의 목록은 `data/daily-benefits.json` 한 파일에서 나옵니다.
@@ -108,6 +116,7 @@ gh api -X POST repos/funnydudeminseok8-a11y/funnydudeminseok8-a11y.github.io/pag
 
 ## 테스트
 
+2026-12-08, 허브의 QuickCalc Firefox 배지를 Chromium(Playwright)에서 1280·390·360px로 확인했습니다(콘솔 오류 0, 외부 요청 0, 가로 스크롤 0, 링크·문구 정상).
 2026-12-06, Chromium(Playwright)으로 10회차 웹툴 3종(국민연금 추납·ISA 연금 전환·K-패스 환급)을 로컬·라이브에서 197개 항목으로 확인했습니다(전부 통과).
 같은 날 오전에는 신규 10종과 허브를 데스크톱 1280px·모바일 390px에서 90개 항목으로 다시 확인했습니다(전부 통과).
 2026-12-04에는 52개 항목을 확인했다.
