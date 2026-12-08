@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 주휴수당·연차수당 계산기</title>
+<meta name="description" content="2027년 최저임금 10,700원 기준으로 주휴수당과 미사용 연차수당을 계산합니다. 입력값은 저장하지 않습니다.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"주 15시간 미만이면 주휴수당이 없나요?","acceptedAnswer":{"@type":"Answer","text":"1주 소정근로시간이 15시간 미만이면 주휴수당 요건에 해당하지 않는 것으로 알려져 있습니다. 개별 사정은 고용노동부에 문의하세요."}},{"@type":"Question","name":"월급에 주휴수당이 포함되나요?","acceptedAnswer":{"@type":"Answer","text":"월급제는 주휴수당이 포함된 경우가 많습니다. 계약서와 급여명세서를 확인하세요."}},{"@type":"Question","name":"연차수당은 언제 받나요?","acceptedAnswer":{"@type":"Answer","text":"사용하지 않은 연차는 보통 퇴직 또는 연차 사용 기간 종료 후 정산합니다. 회사 규정을 확인하세요."}},{"@type":"Question","name":"입력값이 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 이 페이지 안에서만 계산합니다."}}]}</script>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1d2330;background:#f5f7fa}main{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.4em 0}h2{font-size:1.15rem;margin-top:1.6em}.card{background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:16px;margin:12px 0}label{display:block;margin:10px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:1rem;border:1px solid #b8c2d1;border-radius:8px;background:#fff;color:inherit}button{margin-top:14px;padding:12px 18px;font-size:1rem;border:0;border-radius:8px;background:#1f6feb;color:#fff;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffb703}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e5e9f0;text-align:right}th:first-child,td:first-child{text-align:left}.big{font-size:1.6rem;font-weight:800;color:#1f6feb}.note{font-size:.88rem;color:#4b5565}.warn{background:#fff4e5;border:1px solid #ffd59a;border-radius:8px;padding:10px;font-size:.9rem}.ad{min-height:90px;margin:16px 0;text-align:center;color:#8a93a3;font-size:.8rem}details{margin:8px 0}</style>
+</head>
+<body>
+<main>
+<h1>주휴수당·연차수당 계산기</h1>
+<p>시급과 주 근로시간, 근속기간을 넣으면 주휴수당과 미사용 연차수당을 계산합니다.</p>
+<div class="warn"><b>[공식 원문 직접 확인 필요]</b> 시급 기본값 10,700원은 <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener noreferrer">고용노동부 2027 최저임금 보도자료</a>를 따릅니다. 연차 발생일수와 주휴수당 요건은 근로기준법 기준의 단순화한 계산이며 취업규칙, 회계연도 기준 부여, 1년 미만 근로자 특례, 통상임금 범위에 따라 달라질 수 있으니 고용노동부 안내와 근로기준법 원문을 직접 확인하세요.</div>
+<div class="card">
+<label for="hourly">시급(원)</label><input id="hourly" type="text" inputmode="numeric" value="10,700" ><label for="weekHours">1주 소정근로시간</label><input id="weekHours" type="text" inputmode="numeric" value="40" ><label for="full">그 주 소정근로일을 개근했나요?</label><select id="full"><option value="1">예</option><option value="0">아니오</option></select><label for="years">근속 연수(만 1년 이상일 때)</label><input id="years" type="text" inputmode="numeric" value="3" ><label for="avg4">4주 평균 1주 소정근로시간(선택, 비우면 위 시간과 같음)</label><input id="avg4" type="text" inputmode="numeric" value="" ><span class="note">주휴수당 요건은 4주 평균 1주 15시간 이상입니다.</span><label for="months">근속 개월(1년 미만일 때, 12개월 이상이면 1년 이상 구간으로 계산)</label><input id="months" type="text" inputmode="numeric" value="0" ><label for="used">이미 사용한 연차일수</label><input id="used" type="text" inputmode="numeric" value="5" ><label for="avgDaily">평균임금 기준 1일 금액(선택, 원)</label><input id="avgDaily" type="text" inputmode="numeric" value="" ><span class="note">입력하면 연차수당을 평균임금 기준으로도 보여 줍니다. 어느 쪽을 적용하는지는 취업규칙 등에 따릅니다.</span>
+<button type="button" id="go">계산하기</button>
+</div>
+<div class="card" id="out" aria-live="polite">값을 입력하고 계산하기를 눌러 주세요.</div>
+<!-- AD SLOT 1 -->
+<div class="ad">광고 영역 1</div>
+<h2>계산 방식</h2>
+<ul><li>주휴시간: 4주 평균 1주 소정근로 15시간 이상이고 그 주 소정근로일을 개근할 때, 해당 주 소정근로시간 ÷ 40 × 8시간(최대 8시간). 근거는 근로기준법 제55조①과 시행령 제30조①이며 4주 평균은 직접 입력하세요.</li><li>주휴수당 = 주휴시간 × 시급</li><li>연차: 1년 미만은 1개월 개근마다 1일(최대 11일), 12개월에 도달하면 1년 이상 구간의 15일(1년간 80% 이상 출근 요건)이고 3년 이상부터 2년마다 1일씩 더해 최대 25일. 4주 평균 15시간 미만은 이 도구에서 0일로 처리</li><li>연차수당 = 미사용 일수 × 1일 소정근로시간 × 시급(통상임금 기준). 근로기준법 제60조⑤는 통상임금 또는 평균임금으로 지급하도록 하므로 평균임금이 더 높으면 그쪽이 적용될 수 있습니다. 평균임금 1일 금액을 입력하면 함께 보여 줍니다.</li></ul><p>출처: <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener noreferrer">고용노동부 2027 최저임금 보도자료</a>. 근로기준법 조문은 <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터</a>에서 확인하세요.</p>
+<h2>자주 묻는 질문</h2>
+<details><summary>주 15시간 미만이면 주휴수당이 없나요?</summary><p>4주 평균 1주 소정근로시간이 15시간 미만이면 주휴수당 요건에 해당하지 않습니다(근로기준법 제55조①, 시행령 제30조①). 해당 주가 짧아도 4주 평균이 15시간 이상이면 요건을 채울 수 있으니 4주 평균 칸에 입력하세요. 개별 사정은 고용노동부에 문의하세요.</p></details>
+<details><summary>월급에 주휴수당이 포함되나요?</summary><p>월급제는 주휴수당이 포함된 경우가 많습니다. 계약서와 급여명세서를 확인하세요.</p></details>
+<details><summary>연차수당은 언제 받나요?</summary><p>사용하지 않은 연차는 보통 퇴직 또는 연차 사용 기간 종료 후 정산합니다. 회사 규정을 확인하세요.</p></details>
+<details><summary>입력값이 저장되나요?</summary><p>아니요. 이 페이지 안에서만 계산합니다.</p></details>
+<!-- AD SLOT 2 -->
+<div class="ad">광고 영역 2</div>
+<p class="note">참고용 계산기이며 노무 상담이 아닙니다.</p>
+</main>
+<script>
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원";}
+function num(id){var v=Number(String(document.getElementById(id).value).replace(/,/g,""));return isFinite(v)?v:0;}
+function wageLeave(o){
+  var h=o.weekHours,w=o.hourly;
+  var avg=(o.avg4>0)?o.avg4:h;
+  var yrs=o.years;
+  if(yrs<1&&o.months>=12)yrs=1;
+  var elig=avg>=15;
+  var juhyuHours=(elig&&o.fullWeek)?Math.min(8,h/40*8):0;
+  var weekly=Math.round(juhyuHours*w);
+  var days=!elig?0:(yrs<1?Math.min(11,Math.floor(o.months)):Math.min(25,15+Math.floor((yrs-1)/2)));
+  var daily=Math.round(Math.min(8,h/5)*w);
+  var unused=Math.max(0,days-o.used);
+  var avgPay=(o.avgDaily>0)?Math.round(unused*o.avgDaily):null;
+  return {juhyuHours:juhyuHours,weeklyJuhyu:weekly,monthlyJuhyu:Math.round(weekly*365/7/12),leaveDays:days,dailyWage:daily,unused:unused,leavePay:unused*daily,avgPay:avgPay,avgHigher:avgPay!==null&&avgPay>unused*daily};
+}
+document.getElementById("go").addEventListener("click",function(){var o={hourly:num("hourly"),weekHours:num("weekHours"),avg4:num("avg4"),fullWeek:document.getElementById("full").value==="1",years:num("years"),months:num("months"),used:num("used"),avgDaily:num("avgDaily")};if(o.hourly<=0||o.weekHours<=0){document.getElementById("out").textContent="시급과 주 근로시간을 입력해 주세요.";return;}var r=wageLeave(o);document.getElementById("out").innerHTML="<div>주휴수당(주당)</div><div class=\"big\">"+won(r.weeklyJuhyu)+"</div><p>월 환산 약 "+won(r.monthlyJuhyu)+"</p><table><tr><th>항목</th><th>값</th></tr><tr><td>주휴시간</td><td>"+r.juhyuHours+"시간</td></tr><tr><td>연차 발생일수</td><td>"+r.leaveDays+"일</td></tr><tr><td>미사용 연차</td><td>"+r.unused+"일</td></tr><tr><td>1일 통상임금</td><td>"+won(r.dailyWage)+"</td></tr><tr><th>연차수당(통상임금 기준)</th><th>"+won(r.leavePay)+"</th></tr>"+(r.avgPay!==null?"<tr><th>연차수당(평균임금 기준)</th><th>"+won(r.avgPay)+"</th></tr>":"")+"</table>"+(r.avgPay!==null?"<p class=\"note\">"+(r.avgHigher?"입력한 평균임금 기준 금액이 더 큽니다. 어느 쪽이 적용되는지는 취업규칙 등을 확인하세요.":"통상임금 기준 금액이 같거나 더 큽니다.")+"</p>":"");});
+</script>
+</body>
+</html>
