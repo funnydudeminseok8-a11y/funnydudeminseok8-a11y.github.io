@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숏폼·상품 리서치 3방향 검색어 생성기 | 틱톡·도우인·샤오홍슈 196개</title>
+<meta name="description" content="주방·청소·수납·차량·테크·건강 6개 카테고리 196개 상품 키워드를 고르면 틱톡(영어)·도우인(중국어)·샤오홍슈(중국어) 검색식이 바로 만들어집니다. 한 번 눌러 복사하고 원하는 플랫폼 검색창을 엽니다. 설치·회원가입 없음.">
+<meta name="keywords" content="숏폼 소스 검색어, 틱톡 검색어, 도우인 검색어, 샤오홍슈 검색어, 상품 리서치, 쇼핑쇼츠 소스, tiktokmademebuyit, 测评, 避坑, 沉浸式, 深度体验, 중국어 상품명">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/shortform-source-finder.html">
+<meta property="og:title" content="숏폼·상품 리서치 3방향 검색어 생성기">
+<meta property="og:description" content="상품 키워드 196개로 틱톡·도우인·샤오홍슈 검색식을 한 번에 만들어 복사합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/shortform-source-finder.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%8E%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f0fdfa;--card:#fff;--radius:20px;
+    --accent:#0f766e;--accent-d:#115e59;--soft:#f0fdfa;--line2:#ccfbf1;--warn:#b45309}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -230px,#ccfbf1 0%,rgba(204,251,241,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#042f2e 0%,#115e59 55%,#0f766e 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(4,47,46,.85)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:250px;height:250px;
+    background:radial-gradient(circle at 30% 30%,rgba(94,234,212,.4),rgba(94,234,212,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#ccfbf1}
+  .hero h1{position:relative;margin:0 0 8px;font-size:clamp(23px,6.6vw,31px);line-height:1.28;letter-spacing:-.035em;font-weight:800}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{position:relative;margin:0;color:#a7f3d0;font-size:14.5px;max-width:40em;word-break:keep-all}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;
+    box-shadow:0 16px 34px -32px rgba(15,23,42,.6)}
+  .card h2{margin:0 0 4px;font-size:18px;letter-spacing:-.025em}
+  .card h3{margin:0 0 6px;font-size:15.5px;letter-spacing:-.02em}
+  .card .sub{color:var(--muted);font-size:13px;margin:0 0 14px;word-break:keep-all}
+  label.f{display:block;font-size:13px;font-weight:700;color:#334155;margin:12px 0 5px}
+  input[type=text],input[type=search]{width:100%;font-family:inherit;font-size:16px;color:var(--ink);background:#f8fafc;
+    border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;line-height:1.5;-webkit-appearance:none;appearance:none}
+  input[type=text]:focus,input[type=search]:focus{outline:2px solid #99f6e4;outline-offset:1px;border-color:var(--accent);background:#fff}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;font-size:14px;
+    font-weight:800;font-family:inherit;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--accent-d);border-color:#99f6e4}
+  .btn.sm{min-height:40px;padding:7px 12px;font-size:13px;border-radius:10px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+  .chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 13px;border-radius:999px;background:#fff;
+    border:1px solid #dbe3ec;color:#334155;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;max-width:100%}
+  .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip .n{font-size:11.5px;font-weight:700;opacity:.75}
+  .count{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  .list{margin-top:12px;display:grid;gap:8px}
+  @media(min-width:640px){.list{grid-template-columns:1fr 1fr}}
+  .kw{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:9px 12px;font-family:inherit;font-size:14px;color:var(--ink);cursor:pointer;overflow:hidden}
+  .kw:hover{border-color:#99f6e4;background:#f8fffe}
+  .kw[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#f0fdfa}
+  .kw .no{flex:0 0 auto;font-size:11px;font-weight:800;color:#0f766e;background:#ccfbf1;border-radius:7px;padding:2px 6px}
+  .kw .txt{min-width:0;flex:1 1 auto}
+  .kw .ko{display:block;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .kw .alt{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+  .more{margin-top:12px;text-align:center}
+  .empty{font-size:14px;color:var(--muted);padding:14px 0}
+  .selbox{margin-top:6px;border:1px solid var(--line2);background:linear-gradient(180deg,#f0fdfa,#fff);border-radius:16px;padding:14px}
+  .selhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .selhead .big{font-size:18px;font-weight:900;letter-spacing:-.03em;overflow-wrap:anywhere}
+  .selhead .zh{font-size:13.5px;color:#0f766e;font-weight:700;overflow-wrap:anywhere}
+  .selhead .en{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+  .dirs{display:grid;gap:12px;margin-top:14px}
+  @media(min-width:720px){.dirs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .dir{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff;min-width:0}
+  .dir h4{margin:0 0 2px;font-size:14.5px;letter-spacing:-.02em}
+  .dir .hint{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+  .q{border-top:1px dashed #e2e8f0;padding:9px 0 0;margin-top:9px}
+  .q:first-of-type{border-top:0;margin-top:0;padding-top:0}
+  .q .expr{display:block;font-size:13.5px;font-weight:700;color:#0f172a;overflow-wrap:anywhere;line-height:1.45}
+  .q .acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+  .q .acts .btn{min-height:36px;padding:5px 10px;font-size:12.5px;border-radius:9px}
+  .q .acts a.btn{text-decoration:none}
+  .q .acts a.btn.ghost{background:#fff}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .tip{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:13px 15px;font-size:13px;color:#78350f;margin-top:14px;word-break:keep-all}
+  .tip b{color:#92400e}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;table-layout:fixed}
+  .tbl th,.tbl td{border-bottom:1px solid #eef2f7;padding:8px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .tbl th{color:#334155;font-size:12.5px;background:#f8fafc}
+  .tbl td:first-child,.tbl th:first-child{width:26%}
+  .ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#475569}
+  .ul li{margin:5px 0;word-break:keep-all}
+  .chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#334155;padding:7px 0;border-bottom:1px dashed #eef2f7;word-break:keep-all}
+  .chk:last-child{border-bottom:0}
+  .chk .b{flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:#ccfbf1;color:#0f766e;display:grid;place-items:center;font-size:11px;font-weight:900}
+  footer{margin-top:30px;border-top:1px solid #dbe3ec;padding-top:18px;font-size:12.5px;color:#94a3b8;line-height:1.8;text-align:center}
+  footer a{color:#475569;text-decoration:none;border-bottom:1px solid #cbd5e1}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#0f172a;color:#fff;font-size:13.5px;font-weight:700;
+    padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:99;max-width:88vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:480px){
+    .wrap{padding:12px 14px 44px}
+    .hero{padding:26px 20px 24px}
+    .card{padding:16px}
+    .chip{font-size:12.5px;padding:6px 11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a href="index.html">← 생활 도구</a>
+    <a href="sitemap.xml">전체 도구</a>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">🔎 상품 키워드 196개</span>
+      <span class="pill">🌏 3방향 검색식</span>
+      <span class="pill">📋 원클릭 복사</span>
+      <span class="pill">🔒 서버 전송 없음</span>
+    </div>
+    <h1>숏폼 · 상품 리서치<br><em>3방향 검색어</em> 생성기</h1>
+    <p>주방·청소·수납·차량·테크·건강 6개 카테고리에서 상품을 고르면, 틱톡(영어)·도우인(중국어)·샤오홍슈(중국어)에서 바로 붙여넣을 검색식이 만들어집니다. 내 상품명을 직접 넣어도 됩니다.</p>
+  </header>
+
+  <section class="card" id="pick">
+    <h2>1. 상품 키워드 고르기</h2>
+    <p class="sub">한국어·중국어·영어 어느 쪽으로 검색해도 찾아집니다. 키워드를 누르면 아래에 3방향 검색식이 나옵니다.</p>
+    <label class="f" for="q">키워드 검색</label>
+    <input type="search" id="q" placeholder="예: 냉장고, 收纳, rack" autocomplete="off">
+    <div class="chips" id="cats" role="group" aria-label="카테고리"></div>
+    <p class="count" id="count"></p>
+    <div class="list" id="list"></div>
+    <div class="more" id="moreWrap" hidden><button class="btn ghost sm" type="button" id="more">더 보기</button></div>
+  </section>
+
+  <section class="card" id="result">
+    <h2>2. 3방향 검색식</h2>
+    <p class="sub">같은 상품을 플랫폼마다 다른 말로 찾습니다. 복사해서 각 앱·사이트 검색창에 붙여넣으세요.</p>
+    <div class="selbox" id="selbox" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="own">
+    <h2>3. 내 상품명으로 만들기</h2>
+    <p class="sub">목록에 없는 상품은 직접 넣으세요. 빈 칸은 다른 언어 값으로 대신 채웁니다.</p>
+    <label class="f" for="in-ko">한국어 상품명</label>
+    <input type="text" id="in-ko" placeholder="예: 접이식 빨래 건조대" autocomplete="off">
+    <label class="f" for="in-zh">중국어 상품명 (선택)</label>
+    <input type="text" id="in-zh" placeholder="예: 折叠晾衣架" autocomplete="off">
+    <label class="f" for="in-en">영어 상품명 (선택)</label>
+    <input type="text" id="in-en" placeholder="예: Folding Drying Rack" autocomplete="off">
+    <div class="row">
+      <button class="btn" type="button" id="make">검색식 만들기</button>
+      <button class="btn ghost" type="button" id="clear">비우기</button>
+    </div>
+    <div id="ownOut"></div>
+  </section>
+
+  <section class="card" id="tips">
+    <h2>검색할 때 같이 쓰는 필터</h2>
+    <p class="sub">같은 검색어라도 정렬과 필터를 걸어야 쓸 만한 결과가 남습니다.</p>
+    <table class="tbl">
+      <thead><tr><th>플랫폼</th><th>검색식</th><th>걸 필터</th></tr></thead>
+      <tbody>
+        <tr><td>틱톡</td><td>영어 키워드 + <b>tiktokmademebuyit</b> / <b>amazon finds</b></td><td>최근 1개월 · 좋아요 많은 순</td></tr>
+        <tr><td>도우인</td><td>중국어 키워드 + <b>测评</b>(리뷰) / <b>沉浸式</b>(몰입형)</td><td>공장 홍보 영상 제외, 실제 사용 장면</td></tr>
+        <tr><td>샤오홍슈</td><td>중국어 키워드 + <b>避坑</b>(비추천·비교) / <b>深度体验</b>(심층 사용기)</td><td>실사용 사진·영상, 광고 카드뉴스 제외</td></tr>
+      </tbody>
+    </table>
+    <div class="chk"><span class="b">1</span><span><b>3초 안에 손이 나오는 영상만</b> — 기계와 박스만 도는 납품용 홍보 영상은 걸러냅니다. 사람이 불편을 해결하는 장면이 있는지 봅니다.</span></div>
+    <div class="chk"><span class="b">2</span><span><b>국내 반입이 안 되는 품목은 제외</b> — 220V 고전압 가전, 건강기능식품, 도검류는 통관·인증 문제가 있습니다. USB 충전식·무전원 아이디어 상품 위주로 봅니다.</span></div>
+    <div class="chk"><span class="b">3</span><span><b>영상은 참고만, 재업로드는 금지</b> — 워터마크를 지우거나 좌우 반전해 다시 올리는 방식은 저작권 침해이자 유튜브 '재사용 콘텐츠' 정책 위반입니다. 이 도구는 상품 아이디어와 촬영 구도를 찾는 용도입니다.</span></div>
+    <div class="chk"><span class="b">4</span><span><b>제휴 링크를 붙이면 표시</b> — 쿠팡파트너스 등 제휴 링크가 들어간 글에는 <b>#광고</b> 또는 대가성 문구를 반드시 넣습니다(표시광고법). "품절 임박", "가격 오류", "최저가" 같은 단정·과장 표현은 쓰지 않습니다.</span></div>
+    <div class="tip"><b>키워드 출처:</b> 플랫폼에서 널리 쓰이는 상품 명칭을 한국어·중국어·영어로 정리한 목록입니다. 원문 자료를 그대로 옮기지 않고 검색용으로 다시 정리했으며, 196개 중 일부 번호는 비어 있습니다.</div>
+  </section>
+
+  <footer>
+    <a href="index.html">생활 도구 홈</a> · <a href="privacy.html">개인정보처리방침</a><br>
+    검색 결과와 상품 정보는 플랫폼 사정에 따라 달라집니다. 입력한 값은 브라우저 밖으로 나가지 않습니다.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">복사했습니다</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KW = [{"n":"001","zh":"厨房好物","ko":"주방 꿀템","en":"Kitchen Finds","c":0},{"n":"002","zh":"家居神器","ko":"살림 혁명템","en":"Home Gadgets","c":0},{"n":"003","zh":"厨房收纳","ko":"주방 정리/수납","en":"Kitchen Organization","c":0},{"n":"004","zh":"懒人锅","ko":"다기능 만능 멀티쿠커","en":"Multi Cooker Pot","c":0},{"n":"005","zh":"调料收纳","ko":"양념통 회전 정리대","en":"Spice Rack Organizer","c":0},{"n":"006","zh":"封口神器","ko":"미니 비닐 실링기","en":"Mini Bag Sealer","c":0},{"n":"007","zh":"切菜神器","ko":"다기능 만능 채칼 슬라이서","en":"Vegetable Chopper Mandoline","c":0},{"n":"008","zh":"沥水架","ko":"싱크대 롤업 건조대","en":"Over Sink Dish Drying Rack","c":0},{"n":"009","zh":"抹布架","ko":"싱크대 행주/수세미 건조대","en":"Sponge Holder Sink Caddy","c":0},{"n":"010","zh":"防油贴纸","ko":"주방 벽면 기름때 방지 시트","en":"Oil Proof Wall Sticker","c":0},{"n":"011","zh":"自动开盖油壶","ko":"자동 개폐 오일 디스펜서","en":"Auto Flip Oil Dispenser","c":0},{"n":"012","zh":"压蒜器","ko":"원터치 마늘 다지기","en":"Garlic Press Rocker","c":0},{"n":"013","zh":"旋转调料盘","ko":"회전형 양념 트레이(레이지수잔)","en":"Lazy Susan Turntable","c":0},{"n":"014","zh":"冰箱收纳盒","ko":"냉장고 투명 서랍 정리함","en":"Refrigerator Storage Bins","c":0},{"n":"015","zh":"鸡蛋收纳盒","ko":"자동 롤링 계란 보관함","en":"Rolling Egg Dispenser","c":0},{"n":"016","zh":"磨刀神器","ko":"간편 롤링 칼갈이","en":"Knife Sharpener Tool","c":0},{"n":"017","zh":"硅胶铲","ko":"일체형 내열 실리콘 조리도구","en":"Silicone Spatula Set","c":0},{"n":"018","zh":"锅盖架","ko":"냄비 뚜껑/조리도구 거치대","en":"Pot Lid Rest Holder","c":0},{"n":"019","zh":"厨房小家电","ko":"주방 소형 스마트 가전","en":"Mini Kitchen Appliances","c":0},{"n":"020","zh":"垃圾袋自动收口","ko":"자동 묶음 센서 쓰레기통","en":"Smart Trash Can Auto-Seal","c":0},{"n":"021","zh":"绞肉机","ko":"무선 미니 야채/마늘 다지기","en":"Cordless Mini Food Chopper","c":0},{"n":"022","zh":"隔热垫","ko":"접이식 실리콘 냄비 받침","en":"Foldable Silicone Trivet","c":0},{"n":"023","zh":"淘米器","ko":"손 안 대는 쌀 세척기","en":"Rice Washer Strainer","c":0},{"n":"024","zh":"吐司封口模具","ko":"샌드위치 테두리 커터/밀봉기","en":"Sandwich Cutter and Sealer","c":0},{"n":"025","zh":"硅胶保鲜盖","ko":"만능 늘어나는 실리콘 랩","en":"Stretch Silicone Lids","c":0},{"n":"026","zh":"水槽过滤网","ko":"싱크대 배수구 거름망","en":"Sink Strainer Mesh Bag","c":0},{"n":"027","zh":"喷油壶","ko":"에어프라이어 안개 오일 스프레이","en":"Oil Sprayer for Cooking","c":0},{"n":"028","zh":"压面机","ko":"수제비/생면 제조기","en":"Manual Noodle Maker","c":0},{"n":"029","zh":"碎肉铲","ko":"다진 고기 분쇄 매셔 스푼","en":"Meat Chopper Masher","c":0},{"n":"030","zh":"水果去核器","ko":"사과/대추 간편 씨 빼기 펀치","en":"Fruit Core Remover","c":0},{"n":"031","zh":"快速解冻板","ko":"항공 알루미늄 급속 해동 도마","en":"Rapid Thawing Tray","c":0},{"n":"032","zh":"桌面垃圾桶","ko":"싱크대 미니 원터치 쓰레기통","en":"Desktop Mini Trash Can","c":0},{"n":"033","zh":"厨房防溅水","ko":"싱크대 물막이 가드","en":"Sink Splash Guard","c":0},{"n":"034","zh":"蛋清分离器","ko":"계란 노른자 원터치 분리기","en":"Egg Yolk White Separator","c":0},{"n":"035","zh":"厨房计时器","ko":"마그네틱 디지털 타이머","en":"Magnetic Kitchen Timer","c":0},{"n":"036","zh":"清洁神器","ko":"만능 청소 치트키","en":"Deep Cleaning Hacks","c":1},{"n":"037","zh":"卫生间好物","ko":"욕실/화장실 꿀템","en":"Bathroom Must Haves","c":1},{"n":"038","zh":"擦玻璃神器","ko":"자석 양면 창문 청소기","en":"Double-Sided Window Cleaner","c":1},{"n":"039","zh":"去油污神器","ko":"주방 기름때 폼 클리너","en":"Heavy Duty Degreaser Spray","c":1},{"n":"040","zh":"下水道疏通","ko":"배수구 머리카락 청소기","en":"Snake Drain Clog Remover","c":1},{"n":"041","zh":"浴室置物架","ko":"욕실 무타공 코너 선반","en":"Corner Shower Caddy Shelf","c":1},{"n":"042","zh":"自动挤牙膏器","ko":"벽걸이 자동 치약 디스","en":"펜서 Automatic Toothpaste Squeezer","c":1},{"n":"043","zh":"缝隙刷","ko":"창틀/줄눈 틈새 브러시","en":"Hard Bristle Crevice Brush","c":1},{"n":"044","zh":"旋转拖把","ko":"360도 회전 자립형 물","en":"걸레 Spin Mop with Bucket","c":1},{"n":"045","zh":"一次性马桶刷","ko":"세제 내장 일회용 변기","en":"솔 Disposable Toilet Wand Brush","c":1},{"n":"046","zh":"洗衣凝珠","ko":"3in1 고농축 세탁 캡슐","en":"Laundry Detergent Pods","c":1},{"n":"047","zh":"防堵地漏","ko":"머리카락 방지 실리콘","en":"패드 Hair Catcher Shower Drain","c":1},{"n":"048","zh":"硅胶马桶刷","ko":"벽걸이 실리콘 변기 브","en":"러시 Silicone Toilet Bowl Brush","c":1},{"n":"049","zh":"刮水器","ko":"바닥 매직 스퀴지 빗자","en":"루 Magic Broom Floor Squeegee","c":1},{"n":"050","zh":"纳米海绵","ko":"고밀도 매직블럭 지우개","en":"Melamine Magic Sponges","c":1},{"n":"051","zh":"烘鞋器","ko":"살균 자외선 신발 건조","en":"기 Electric Boot Shoe Dryer","c":1},{"n":"052","zh":"除螨仪","ko":"침구 무선 진드기 청소","en":"기 Bed Dust Mite Cleaner","c":1},{"n":"053","zh":"粘毛神器","ko":"롤러형 반려동물 털 제","en":"거기 Pet Hair Roller Remover","c":1},{"n":"054","zh":"锅底黑垢清洁","ko":"탄 자국 제거제 페이스","en":"트 Stainless Steel Cleaner Paste","c":1},{"n":"055","zh":"伸缩除尘掸","ko":"정전기 극세사 먼지털이","en":"Extendable Microfiber Duster","c":1},{"n":"056","zh":"超声波清洗机","ko":"안경/귀금속 초음파 세","en":"척기 Ultrasonic Cleaner Machine","c":1},{"n":"057","zh":"浴室防滑垫","ko":"규조토 빠른 흡수 발매","en":"트 Diatomaceous Earth Bath Mat","c":1},{"n":"058","zh":"管道除臭","ko":"하수구 냄새 차단 트랩","en":"Drain Backflow Valve","c":1},{"n":"059","zh":"静电拖把","ko":"일회용 정전기 청소포","en":"밀대 Dry Disposable Dust Mop","c":1},{"n":"060","zh":"纱窗刷","ko":"방충망 전용 세척 브러","en":"시 Screen Window Cleaner Brush","c":1},{"n":"061","zh":"键盘清洁胶","ko":"키보드 틈새 젤리 클리","en":"너 Keyboard Cleaning Gel Putty","c":1},{"n":"062","zh":"毛球修剪器","ko":"충전식 보풀 제거기","en":"Fabric Shaver Lint Remover","c":1},{"n":"063","zh":"洗鞋袋","ko":"세탁기 전용 운동화 세","en":"탁망 Shoe Washing Machine Bag","c":1},{"n":"064","zh":"镜子防雾贴","ko":"욕실 거울 김서림 방지","en":"필름 Anti-Fog Mirror Film Sheet","c":1},{"n":"065","zh":"增压花洒","ko":"수압 상승 필터 샤워기","en":"헤드 High Pressure Shower Head","c":1},{"n":"066","zh":"水龙头防溅头","ko":"720도 회전 수도꼭지","en":"Faucet Aerator Extender","c":1},{"n":"071","zh":"收纳神器","ko":"정리 수납 치트키","en":"Organization Hacks","c":2},{"n":"072","zh":"衣柜收纳","ko":"옷장 공간 2배 압축 수납","en":"Closet Space Saver","c":2},{"n":"073","zh":"抽屉分格","ko":"서랍 칸막이 조립 정리함","en":"Adjustable Drawer Dividers","c":2},{"n":"074","zh":"免打孔挂钩","ko":"무타공 초강력 투명 후크","en":"Adhesive Heavy Duty Hooks","c":2},{"n":"075","zh":"裤架多功能","ko":"6단 접이식 바지걸이","en":"Multi Layer Pants Hangers","c":2},{"n":"076","zh":"鞋架简易","ko":"공간절약 수직 적층 신발장","en":"Vertical Shoe Stack Rack","c":2},{"n":"077","zh":"桌面收纳盒","ko":"데스크탑 다단 정리 서랍","en":"Desk Organizer with Drawers","c":2},{"n":"078","zh":"门后收纳","ko":"도어 걸이식 다용도 포켓 선반","en":"Over the Door Organizer","c":2},{"n":"079","zh":"真空压缩袋","ko":"전동 펌프 의류 진공 압축팩","en":"Vacuum Storage Bags","c":2},{"n":"080","zh":"夹缝置物架","ko":"냉장고 틈새 바퀴 선반","en":"Slim Rolling Storage Cart","c":2},{"n":"081","zh":"护角防撞","ko":"가구 모서리 실리콘 쿠션","en":"Baby Corner Guards","c":2},{"n":"082","zh":"线缆收纳","ko":"멀티탭 전선 정리함 케이스","en":"Cable Management Box","c":2},{"n":"083","zh":"折叠脏衣篮","ko":"벽걸이 접이식 빨래 바구니","en":"Collapsible Laundry Hamper","c":2},{"n":"084","zh":"旋转书架","ko":"360도 원형 3단 회전 책꽂이","en":"360 Rotating Bookshelf","c":2},{"n":"085","zh":"穿衣镜收纳","ko":"전신 거울 악세서리 수납장","en":"Full-Length Mirror Armoire","c":2},{"n":"086","zh":"壁挂垃圾桶","ko":"싱크대 문걸이 쓰레기통","en":"Hanging Compost Trash Bin","c":2},{"n":"087","zh":"纸巾盒免打孔","ko":"다기능 벽걸이 휴지 케이스","en":"Wall Mounted Paper Holder","c":2},{"n":"088","zh":"隔板置物架","ko":"옷장 압축 확장 선반","en":"Expandable Closet Shelf","c":2},{"n":"089","zh":"床底收纳箱","ko":"침대 밑 투명 수납함 롤러형","en":"Underbed Storage with Wheels","c":2},{"n":"090","zh":"多功能衣架","ko":"9구 회전 공간 절약 옷걸이","en":"9-Hole Magic Clothes Hanger","c":2},{"n":"091","zh":"遥控器收纳","ko":"벽걸이 리모컨 거치함","en":"Wall Remote Control Holder","c":2},{"n":"092","zh":"帽子收纳","ko":"캡모자 도어 행거 클립","en":"Baseball Cap Rack Organizer","c":2},{"n":"093","zh":"床单固定器","ko":"침대 시트 집게 클립","en":"Bed Sheet Fastener Clips","c":2},{"n":"094","zh":"洞洞板收纳","ko":"데스크 타공판 벽면 수납 세트","en":"Pegboard Wall Organizer","c":2},{"n":"095","zh":"被子固定器","ko":"이불 속통 무바늘 고정 핀","en":"Duvet Cover Fastener Clips","c":2},{"n":"096","zh":"抽绳收纳袋","ko":"방수 투명 신발 여행 파우치","en":"Drawstring Travel Shoe Bags","c":2},{"n":"097","zh":"充电线保护套","ko":"케이블 꺾임 방지 실리콘 캡","en":"Cable Protector Cord Saver","c":2},{"n":"098","zh":"钥匙收纳盒","ko":"자석 부착 벽걸이 키 홀더","en":"Magnetic Key Holder Rack","c":2},{"n":"099","zh":"饰品收纳盒","ko":"투명 회전 귀걸이 케이스","en":"Clear Acrylic Jewelry Box","c":2},{"n":"100","zh":"面膜收纳盒","ko":"아크릴 마스크팩 스탠드 정리함","en":"Sheet Mask Organizer Case","c":2},{"n":"101","zh":"伞架沥水","ko":"현관 자석 부착 우산 꽂이","en":"Magnetic Umbrella Stand","c":2},{"n":"102","zh":"药箱家庭装","ko":"2단 대용량 가정용 구급약 상자","en":"First Aid Medicine Box","c":2},{"n":"103","zh":"书本固定架","ko":"책장 책 쓰러짐 방지 북엔드","en":"Metal Bookends for Shelves","c":2},{"n":"104","zh":"窗帘磁吸绑带","ko":"자석 커튼 홀더 끈","en":"Magnetic Curtain Tiebacks","c":2},{"n":"105","zh":"包包收纳挂袋","ko":"핸드백 먼지 방지 행거백","en":"Hanging Handbag Organizer","c":2},{"n":"106","zh":"车载好物","ko":"차량용 필수 꿀템","en":"Car Gadgets TikTok","c":3},{"n":"107","zh":"汽车用品","ko":"자동차 실내외 필수품","en":"Cool Car Accessories","c":3},{"n":"108","zh":"车载手机支架","ko":"맥세이프 고속 무선 충전 거치대","en":"MagSafe Car Wireless Mount","c":3},{"n":"109","zh":"车载吸尘器","ko":"휴대용 강력 흡입 미니 청소기","en":"Cordless Handheld Car Vacuum","c":3},{"n":"110","zh":"车载香薰","ko":"송풍구 고체 향수 디퓨저","en":"Car Vent Air Freshener","c":3},{"n":"111","zh":"车载充气泵","ko":"디지털 휴대용 타이어 펌프","en":"Portable Tire Inflator Pump","c":3},{"n":"112","zh":"汽车防晒隔热","ko":"우산형 앞유리 햇빛가리개","en":"Windshield Sunshade Umbrella","c":3},{"n":"113","zh":"车载垃圾桶","ko":"방수 가죽 미니 쓰레기통","en":"Mini Waterproof Car Trash Can","c":3},{"n":"114","zh":"汽车缝隙防漏条","ko":"시트 틈새 낙하 방지 쿠션","en":"Car Seat Gap Filler Pad","c":3},{"n":"115","zh":"车载挂钩","ko":"헤드레스트 가방/옷 걸이 후크","en":"Headrest Bag Hanger Hooks","c":3},{"n":"116","zh":"汽车玻璃去油膜","ko":"자동차 유리 유막/물때 제거제","en":"Glass Oil Film Remover","c":3},{"n":"117","zh":"临时停车牌","ko":"롤러 회전 숨김형 주차 번호판","en":"Temporary Parking Phone Card","c":3},{"n":"118","zh":"车载折叠桌","ko":"스티어링 휠 핸들 테이블 식판","en":"Steering Wheel Laptop Desk","c":3},{"n":"119","zh":"汽车头枕腰靠","ko":"차량용 메모리폼 목/허리 쿠션","en":"Memory Foam Car Neck Pillow","c":3},{"n":"120","zh":"汽车补漆笔","ko":"잔기스 스크래치 복원 리페어 펜","en":"Car Scratch Remover Pen","c":3},{"n":"121","zh":"车载氛围灯","ko":"음악 반응형 USB LED 무드등","en":"Car Ambient Interior Lights","c":3},{"n":"122","zh":"汽车雨刮修复器","ko":"와이퍼 고무날 재생 연마기","en":"Wiper Blade Repair Tool","c":3},{"n":"123","zh":"车载应急电源","ko":"자동차 방전 긴급 점프스타터","en":"Car Jump Starter Battery Pack","c":3},{"n":"124","zh":"汽车防雾喷雾","ko":"김서림 방지 윈도우 스프레이","en":"Anti-Fog Glass Spray for Car","c":3},{"n":"125","zh":"车门防撞胶条","ko":"문콕 방지 도어 보호 가드","en":"Car Door Edge Guards Bumper","c":3},{"n":"126","zh":"汽车遮阳帘","ko":"창문 자석 암막 선쉐이드","en":"Magnetic Car Window Sun Shades","c":3},{"n":"127","zh":"车载蓝牙接收器","ko":"무선 블루투스 AUX 수신기","en":"Bluetooth FM Transmitter","c":3},{"n":"128","zh":"汽车洗车水枪","ko":"고압 무선 충전 세차건","en":"Cordless Pressure Car Washer","c":3},{"n":"129","zh":"车载破窗器","ko":"비상 탈출 안전벨트 커터 망치","en":"Emergency Glass Breaker Hammer","c":3},{"n":"130","zh":"汽车吸水毛巾","ko":"세차 드라잉 극세사 대형 타월","en":"Microfiber Car Drying Towel","c":3},{"n":"131","zh":"汽车密封条","ko":"풍절음 방지 도어 고무 몰딩","en":"Car Door Rubber Seal Strip","c":3},{"n":"132","zh":"车载充气床","ko":"SUV 차박 캠핑 에어 매트리스","en":"Inflatable Car Air Mattress","c":3},{"n":"133","zh":"车载加热杯","ko":"12V 차량용 텀블러 전기포트","en":"12V Electric Car Travel Mug","c":3},{"n":"134","zh":"轮胎防滑链","ko":"겨울용 스노우 스파이크 체인","en":"Emergency Snow Tire Chains","c":3},{"n":"135","zh":"汽车内饰清洁软胶","ko":"대시보드 먼지 클리닝 젤","en":"Car Detailing Cleaning Gel","c":3},{"n":"136","zh":"懒人神器","ko":"만능 자취 치트키","en":"Smart Lazy Gadgets","c":4},{"n":"137","zh":"科技好物","ko":"이색 스마트 아이디어템","en":"Cool Tech Gadgets Amazon","c":4},{"n":"138","zh":"解压神器","ko":"직장인 힐링 피젯 토이","en":"Fidget Stress Relief Toys","c":4},{"n":"139","zh":"迷你打印机","ko":"무선 잉크리스 포토 라벨기","en":"Bluetooth Thermal Label Printer","c":4},{"n":"140","zh":"自动吸水花盆","ko":"저면관수 자동 수분 화분","en":"Self-Watering Pots for Plants","c":4},{"n":"141","zh":"声控小夜灯","ko":"음성인식 USB 스마트 무드등","en":"Voice Control Night Light","c":4},{"n":"142","zh":"便携折叠椅","ko":"초경량 수축 망원 의자","en":"Telescoping Portable Stool","c":4},{"n":"143","zh":"自动搅拌杯","ko":"마그네틱 자동 믹싱 텀블러","en":"Self-Stirring Coffee Mug","c":4},{"n":"144","zh":"暖杯垫","ko":"머그컵 55도 항온 보온 코스터","en":"Smart Mug Warmer Plate","c":4},{"n":"145","zh":"防丢定位器","ko":"스마트 트래커 위치 추적 태그","en":"Smart Bluetooth Tracker Tag","c":4},{"n":"146","zh":"迷你小熨斗","ko":"여행용 핸디 스팀 다리미","en":"Mini Travel Steam Iron","c":4},{"n":"147","zh":"桌面迷你风扇","ko":"탁상용 저소음 충전 선풍기","en":"USB Rechargeable Desk Fan","c":4},{"n":"148","zh":"自动感应洗手液机","ko":"모션인식 자동 거품기","en":"Automatic Soap Dispenser","c":4},{"n":"149","zh":"智能感应灯","ko":"현관 충전식 인체감지 조명","en":"Motion Sensor Wardrobe Light","c":4},{"n":"150","zh":"便携封口夹","ko":"유통기한 날짜 밀봉 클립","en":"Sealing Clips with Spout","c":4},{"n":"151","zh":"自动吸尘机器人","ko":"초슬림 스마트 로봇청소기","en":"Slim Smart Robot Vacuum","c":4},{"n":"152","zh":"手机支架折叠","ko":"각도조절 메탈 폰 거치대","en":"Foldable Desktop Phone Stand","c":4},{"n":"153","zh":"多功能插座","ko":"큐브형 회전 USB 멀티탭 타워","en":"Power Strip Tower Cube USB","c":4},{"n":"154","zh":"指纹挂锁","ko":"USB 충전 지문인식 자물쇠","en":"Smart Fingerprint Padlock","c":4},{"n":"155","zh":"蓝牙防丢自拍杆","ko":"삼각대 결합 무선 짐벌 셀카봉","en":"Selfie Stick Tripod Remote","c":4},{"n":"156","zh":"太阳能感应庭院灯","ko":"야외 방수 태양광 벽부등","en":"Solar Motion Sensor Wall Lights","c":4},{"n":"157","zh":"水质检测笔","ko":"수돗물 간이 수질 측정기","en":"TDS Digital Water Tester","c":4},{"n":"158","zh":"便携折叠水壶","ko":"캠핑용 접이식 전기포트","en":"Collapsible Electric Kettle","c":4},{"n":"159","zh":"桌面吸尘器","ko":"지우개 가루 미니 청소기","en":"Mini Desktop Tabletop Vacuum","c":4},{"n":"160","zh":"电子量勺","ko":"주방 고정밀 전자 계량 스푼","en":"Digital Food Scale Spoon","c":4},{"n":"161","zh":"智能防盗门铃","ko":"비디오 무선 스마트 도어벨","en":"Wireless Video Smart Doorbell","c":4},{"n":"162","zh":"无叶挂脖风扇","ko":"넥밴드 날개 없는 휴대용 선풍기","en":"Portable Neck Fan Bladeless","c":4},{"n":"163","zh":"迷你吸塑封口机","ko":"열선 진공 비닐 포장기","en":"Household Vacuum Food Sealer","c":4},{"n":"164","zh":"纳米双面胶","ko":"재사용 나노 실리콘 테이프","en":"Washable Nano Double Tape","c":4},{"n":"165","zh":"自动挤牙膏置物架","ko":"자외선 칫솔 살균기 거치대","en":"UV Toothbrush Sanitizer Rack","c":4},{"n":"166","zh":"投影小夜灯","ko":"우주비행사 오로라 무드등","en":"Astronaut Galaxy Projector","c":4},{"n":"167","zh":"智能定时插座","ko":"카운트다운 타이머 콘센트","en":"Digital Outlet Timer Switch","c":4},{"n":"168","zh":"电热毯便携","ko":"USB 보조배터리 온열 무릎담요","en":"Heated Blanket Throw USB","c":4},{"n":"169","zh":"激光测距仪","ko":"포켓용 레이저 거리측정기","en":"Mini Laser Tape Measure","c":4},{"n":"170","zh":"隔音耳塞","ko":"수면 소음 차단 실리콘 귀마개","en":"Noise Cancelling Sleep Ear Plugs","c":4},{"n":"171","zh":"颈椎按摩仪","ko":"저주파 EMS 온열 목 마사지기","en":"Neck Shoulder Massager Heat","c":5},{"n":"172","zh":"膝盖保暖贴","ko":"쑥 성분 무릎 관절 온열 패치","en":"Knee Pain Relief Patches","c":5},{"n":"173","zh":"宠物梳毛神器","ko":"원터치 털 분리 펫 브러시","en":"Self Cleaning Pet Slicker Brush","c":5},{"n":"174","zh":"宠物饮水机","ko":"센서 무소음 고양이 정수기","en":"Wireless Pet Fountain Water","c":5},{"n":"175","zh":"暖宫带","ko":"생리통 완화 온열 허리 벨트","en":"Menstrual Heating Pad Belt","c":5},{"n":"176","zh":"随身榨汁杯","ko":"휴대용 무선 텀블러 믹서기","en":"Portable Blender for Smoothies","c":5},{"n":"177","zh":"泡脚桶折叠","ko":"마사지 접이식 족욕기 버킷","en":"Collapsible Foot Spa Basin","c":5},{"n":"178","zh":"拔罐神器","ko":"스마트 전동 음압 부항기","en":"Electric Cupping Massager","c":5},{"n":"179","zh":"假睫毛贴神器","ko":"풀 없는 노글루 자석 속눈썹","en":"Magnetic Eyelashes Kit","c":5},{"n":"180","zh":"防滑鞋底贴","ko":"미끄럼 방지 고무 밑창 패치","en":"Anti Slip Shoe Grip Protectors","c":5},{"n":"181","zh":"伞骨加固折叠伞","ko":"12K 방풍 역방향 자동 우산","en":"Windproof Inverted Umbrella","c":5},{"n":"182","zh":"防蚊手环","ko":"식물성 천연 모기퇴치 밴드","en":"Mosquito Repellent Bracelet","c":5},{"n":"183","zh":"暖手宝充电宝","ko":"2in1 양면 급속 발열 손난로","en":"Rechargeable Hand Warmers Bank","c":5},{"n":"184","zh":"冰凉贴","ko":"즉각 쿨링 해열 하이드로겔 패치","en":"Cooling Gel Relief Sheets","c":5},{"n":"185","zh":"矫正坐姿器","ko":"거북목 자세 교정 밴드","en":"Posture Corrector Support","c":5},{"n":"186","zh":"筋膜枪","ko":"휴대용 미니 진동 마사지건","en":"Mini Muscle Massage Gun","c":5},{"n":"187","zh":"睡眠眼罩","ko":"3D 블루투스 음악 수면 안대","en":"3D Bluetooth Sleep Eye Mask","c":5},{"n":"188","zh":"腰椎牵引器","ko":"허리 지압 스트레칭 보드","en":"Back Cracker Spine Stretcher","c":5},{"n":"189","zh":"宠物指甲剪","ko":"혈선 방지 LED 반려동물 발톱깎이","en":"Pet Nail Clipper with LED","c":5},{"n":"190","zh":"宠物去毛手套","ko":"마사지 실리콘 털장갑","en":"Pet Hair Grooming Glove","c":5},{"n":"191","zh":"假发蓬松夹","ko":"정수리 볼륨 헤어 집게","en":"Hair Root Volumizing Clips","c":5},{"n":"192","zh":"刮痧板","ko":"얼굴 윤곽 리프팅 세라믹 괄사","en":"Guasha Facial Stone Tool","c":5},{"n":"193","zh":"去黑头仪器","ko":"모공 피지 흡입 배큠 클리너","en":"Blackhead Remover Pore Vacuum","c":5},{"n":"194","zh":"卷发神器","ko":"열 손상 없는 실크 노히트 롤러","en":"Heatless Hair Curler Headband","c":5},{"n":"195","zh":"瘦脸绷带","ko":"V라인 이중턱 탄력 밴드","en":"V Line Chin Slimming Strap","c":5},{"n":"196","zh":"电热睫毛夹","ko":"온열 고데기 속눈썹 컬링기","en":"Heated Eyelash Curler","c":5},{"n":"197","zh":"宠物便携水杯","ko":"산책용 원터치 반려견 물병","en":"Portable Dog Water Bottle","c":5},{"n":"198","zh":"猫咪逗猫棒","ko":"자동 회전 레이저 스마트 캣토이","en":"Interactive Laser Cat Toys","c":5},{"n":"199","zh":"防打鼾神器","ko":"코골이 완화 비강 확장 클립","en":"Anti Snoring Nose Vents Clips","c":5},{"n":"200","zh":"足底穴位按摩垫","ko":"발바닥 지압판 매트","en":"Foot Massage Acupressure Mat","c":5}];
+  var CATS = [{"name":"주방·요리","n":35},{"name":"청소·욕실","n":31},{"name":"수납·인테리어","n":35},{"name":"차량·아웃도어","n":30},{"name":"스마트·테크","n":35},{"name":"건강·뷰티·반려동물","n":30}];
+  var PAGE = 30;
+
+  var state = { cat: -1, q: "", limit: PAGE, sel: null };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var listEl = $("list"), countEl = $("count"), catsEl = $("cats"), selBox = $("selbox");
+  var moreWrap = $("moreWrap"), moreBtn = $("more"), qEl = $("q");
+  var toastEl = $("toast"), toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg || "복사했습니다";
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 1600);
+  }
+
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- 검색식 ---------- */
+  var TIKTOK = ["tiktokmademebuyit", "amazon finds"];
+  var DOUYIN = ["测评", "沉浸式"];
+  var XHS = ["避坑", "深度体验"];
+
+  function join(a, b){ return (a + " " + b).replace(/\s+/g, " ").trim(); }
+
+  function build(text){
+    var out = [];
+    TIKTOK.forEach(function(s){ out.push({ p: "tiktok", q: join(text.en, s) }); });
+    DOUYIN.forEach(function(s){ out.push({ p: "douyin", q: join(text.zh, s) }); });
+    XHS.forEach(function(s){ out.push({ p: "xhs", q: join(text.zh, s) }); });
+    return out;
+  }
+
+  function openUrl(p, q){
+    var e = encodeURIComponent(q);
+    if (p === "tiktok") return "https://www.tiktok.com/search?q=" + e;
+    if (p === "douyin") return "https://www.douyin.com/search/" + e + "?type=general";
+    return "https://www.xiaohongshu.com/search_result?keyword=" + e;
+  }
+
+  function labels(p){
+    if (p === "tiktok") return { t: "틱톡", h: "영어 키워드 + 영어 해시태그", b: "TikTok에서 열기" };
+    if (p === "douyin") return { t: "도우인", h: "중국어 키워드 + 리뷰/몰입형", b: "도우인에서 열기" };
+    return { t: "샤오홍슈", h: "중국어 키워드 + 비추천/심층 사용기", b: "샤오홍슈에서 열기" };
+  }
+
+  /* ---------- 목록 ---------- */
+  function matches(r){
+    if (state.cat >= 0 && r.c !== state.cat) return false;
+    var q = state.q;
+    if (!q) return true;
+    return (r.ko + " " + r.zh + " " + r.en + " " + r.n).toLowerCase().indexOf(q) >= 0;
+  }
+
+  function subset(){
+    var out = [];
+    for (var i = 0; i < KW.length; i++) if (matches(KW[i])) out.push(KW[i]);
+    return out;
+  }
+
+  function renderList(){
+    var rows = subset();
+    var shown = rows.slice(0, state.limit);
+    var frag = document.createDocumentFragment();
+    listEl.textContent = "";
+    if (!rows.length) {
+      var d = document.createElement("p");
+      d.className = "empty";
+      d.textContent = "검색 결과가 없습니다. 다른 단어로 찾거나 아래 ‘내 상품명으로 만들기’를 쓰세요.";
+      frag.appendChild(d);
+    }
+    shown.forEach(function(r){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "kw";
+      b.setAttribute("aria-pressed", state.sel && state.sel.n === r.n ? "true" : "false");
+      var no = document.createElement("span"); no.className = "no"; no.textContent = r.n;
+      var txt = document.createElement("span"); txt.className = "txt";
+      var ko = document.createElement("span"); ko.className = "ko"; ko.textContent = r.ko;
+      var alt = document.createElement("span"); alt.className = "alt"; alt.textContent = r.zh + " · " + r.en;
+      txt.appendChild(ko); txt.appendChild(alt);
+      b.appendChild(no); b.appendChild(txt);
+      b.addEventListener("click", function(){ select(r); });
+      frag.appendChild(b);
+    });
+    listEl.appendChild(frag);
+    countEl.textContent = state.cat < 0 && !state.q
+      ? "전체 " + KW.length + "개"
+      : CATS[state.cat] ? CATS[state.cat].name + " · " + rows.length + "개" : rows.length + "개 찾음";
+    if (state.cat < 0 && !state.q) countEl.textContent = "전체 " + KW.length + "개 · 카테고리를 고르면 좁혀집니다";
+    moreWrap.hidden = rows.length <= state.limit;
+  }
+
+  function renderCats(){
+    CATS.forEach(function(c, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", state.cat === i ? "true" : "false");
+      b.innerHTML = "";
+      b.appendChild(document.createTextNode(c.name + " "));
+      var n = document.createElement("span"); n.className = "n"; n.textContent = c.n;
+      b.appendChild(n);
+      b.addEventListener("click", function(){
+        state.cat = (state.cat === i) ? -1 : i;
+        state.limit = PAGE;
+        renderCats(); renderList();
+      });
+      catsEl.appendChild(b);
+    });
+  }
+
+  /* ---------- 선택 결과 ---------- */
+  function block(p, qs, text){
+    var L = labels(p);
+    var wrap = document.createElement("div");
+    wrap.className = "dir";
+    var h = document.createElement("h4"); h.textContent = L.t;
+    var hint = document.createElement("p"); hint.className = "hint"; hint.textContent = L.h;
+    wrap.appendChild(h); wrap.appendChild(hint);
+    qs.forEach(function(q, i){
+      var box = document.createElement("div"); box.className = "q";
+      var ex = document.createElement("span"); ex.className = "expr"; ex.textContent = q;
+      var acts = document.createElement("div"); acts.className = "acts";
+      var cp = document.createElement("button");
+      cp.type = "button"; cp.className = "btn sm"; cp.textContent = "복사";
+      cp.addEventListener("click", function(){ copyText(q, function(ok){ toast(ok ? "복사했습니다" : "길게 눌러 직접 복사해 주세요"); }); });
+      var op = document.createElement("a");
+      op.className = "btn ghost sm"; op.href = openUrl(p, q); op.target = "_blank"; op.rel = "noopener noreferrer";
+      op.textContent = "열기 ↗";
+      op.setAttribute("aria-label", L.t + "에서 ‘" + q + "’ 검색 열기");
+      acts.appendChild(cp); acts.appendChild(op);
+      box.appendChild(ex); box.appendChild(acts);
+      wrap.appendChild(box);
+    });
+    return wrap;
+  }
+
+  function renderSel(r){
+    selBox.textContent = "";
+    if (!r) {
+      var p = document.createElement("p");
+      p.className = "empty";
+      p.textContent = "위 목록에서 상품 키워드를 하나 고르면 여기에 틱톡·도우인·샤오홍슈 검색식 6개가 나옵니다.";
+      selBox.appendChild(p);
+      return;
+    }
+    var head = document.createElement("div"); head.className = "selhead";
+    var big = document.createElement("span"); big.className = "big"; big.textContent = r.ko;
+    var zh = document.createElement("span"); zh.className = "zh"; zh.textContent = r.zh;
+    var en = document.createElement("span"); en.className = "en"; en.textContent = "#" + r.n + " · " + r.en;
+    head.appendChild(big); head.appendChild(zh); head.appendChild(en);
+    var dirs = document.createElement("div"); dirs.className = "dirs";
+
+    var all = build(r);
+    [["tiktok", all.filter(function(x){ return x.p === "tiktok"; })],
+     ["douyin", all.filter(function(x){ return x.p === "douyin"; })],
+     ["xhs", all.filter(function(x){ return x.p === "xhs"; })]].forEach(function(pair){
+      dirs.appendChild(block(pair[0], pair[1].map(function(x){ return x.q; }), r));
+    });
+    selBox.appendChild(head); selBox.appendChild(dirs);
+
+    var row = document.createElement("div"); row.className = "row";
+    var allBtn = document.createElement("button");
+    allBtn.type = "button"; allBtn.className = "btn"; allBtn.textContent = "3방향 6개 한번에 복사";
+    allBtn.addEventListener("click", function(){
+      var lines = ["[" + r.ko + "] 검색어"];
+      all.forEach(function(x){
+        var L = labels(x.p);
+        lines.push(L.t + ": " + x.q);
+      });
+      copyText(lines.join("\n"), function(ok){ toast(ok ? "6개 검색식을 복사했습니다" : "길게 눌러 직접 복사해 주세요"); });
+    });
+    var tip = document.createElement("span");
+    tip.style.fontSize = "12.5px"; tip.style.color = "#64748b";
+    tip.textContent = "영상은 참고만 하고, 원본을 다시 올리지는 마세요.";
+    row.appendChild(allBtn); row.appendChild(tip);
+    selBox.appendChild(row);
+  }
+
+  function select(r){
+    state.sel = r;
+    renderList();
+    renderSel(r);
+    if (window.matchMedia && window.matchMedia("(max-width: 719px)").matches) {
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ---------- 내 상품명 ---------- */
+  function ownText(){
+    var ko = $("in-ko").value.trim();
+    var zh = $("in-zh").value.trim();
+    var en = $("in-en").value.trim();
+    return { ko: ko, zh: zh || ko, en: en || ko };
+  }
+
+  function renderOwn(){
+    var t = ownText();
+    var out = $("ownOut");
+    out.textContent = "";
+    var any = $("in-ko").value.trim() || $("in-zh").value.trim() || $("in-en").value.trim();
+    if (!any) { toast("상품명을 하나 이상 넣어 주세요"); return; }
+    var head = document.createElement("div"); head.className = "selhead";
+    var big = document.createElement("span"); big.className = "big"; big.textContent = t.ko;
+    var zh = document.createElement("span"); zh.className = "zh"; zh.textContent = t.zh;
+    var en = document.createElement("span"); en.className = "en"; en.textContent = t.en;
+    head.appendChild(big); head.appendChild(zh); head.appendChild(en);
+    var dirs = document.createElement("div"); dirs.className = "dirs";
+    var all = build(t);
+    dirs.appendChild(block("tiktok", all.filter(function(x){ return x.p === "tiktok"; }).map(function(x){ return x.q; }), t));
+    dirs.appendChild(block("douyin", all.filter(function(x){ return x.p === "douyin"; }).map(function(x){ return x.q; }), t));
+    dirs.appendChild(block("xhs", all.filter(function(x){ return x.p === "xhs"; }).map(function(x){ return x.q; }), t));
+    out.appendChild(head); out.appendChild(dirs);
+    var row = document.createElement("div"); row.className = "row";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn"; b.textContent = "3방향 6개 한번에 복사";
+    b.addEventListener("click", function(){
+      var lines = ["[" + t.ko + "] 검색어"];
+      all.forEach(function(x){ lines.push(labels(x.p).t + ": " + x.q); });
+      copyText(lines.join("\n"), function(ok){ toast(ok ? "6개 검색식을 복사했습니다" : "길게 눌러 직접 복사해 주세요"); });
+    });
+    row.appendChild(b);
+    out.appendChild(row);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  qEl.addEventListener("input", function(){
+    state.q = qEl.value.trim().toLowerCase();
+    state.limit = PAGE;
+    renderList();
+  });
+  moreBtn.addEventListener("click", function(){ state.limit += PAGE; renderList(); });
+  $("make").addEventListener("click", renderOwn);
+  $("clear").addEventListener("click", function(){
+    $("in-ko").value = ""; $("in-zh").value = ""; $("in-en").value = "";
+    $("ownOut").textContent = "";
+  });
+  ["in-ko", "in-zh", "in-en"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); renderOwn(); } });
+  });
+
+  renderCats();
+  state.sel = KW.length ? KW[0] : null;
+  renderList();
+  renderSel(state.sel);
+})();
+</script>
+</body>
+</html>
