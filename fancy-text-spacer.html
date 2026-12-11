@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특수문자·인스타 줄바꿈·닉네임 꾸미기 | 원클릭 복사</title>
+<meta name="description" content="인스타그램에서 사라지는 빈 줄을 살리는 줄바꿈 변환, 특수문자·이모지 팔레트, 영문 닉네임을 12가지 유니코드 스타일로 바꾸는 꾸미기 도구. 버튼 한 번으로 복사하고 붙여넣기만 하면 됩니다. 설치·회원가입 없음.">
+<meta name="keywords" content="인스타 줄바꿈, 인스타 빈 줄, 특수문자 복사, 닉네임 꾸미기, 유니코드 닉네임, fancy text, 이모지 복사, 카톡 특수문자">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/fancy-text-spacer.html">
+<meta property="og:title" content="특수문자·인스타 줄바꿈·닉네임 꾸미기">
+<meta property="og:description" content="인스타 빈 줄 살리기, 특수문자 팔레트, 닉네임 유니코드 꾸미기까지 한 화면에서 복사합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/fancy-text-spacer.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f5f3ff;--card:#fff;--radius:20px;
+    --accent:#7c3aed;--accent-d:#5b21b6;--soft:#f5f3ff;--line2:#ede9fe}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#ede9fe 0%,rgba(237,233,254,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#2e1065 0%,#4c1d95 55%,#7c3aed 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(46,16,101,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(196,181,253,.45),rgba(196,181,253,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#ede9fe}
+  .hero h1{position:relative;margin:0 0 8px;font-size:29px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#ddd6fe;font-size:14.5px;max-width:36em}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 4px 0;font-size:13px}
+  .jump a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;background:#fff;
+    border:1px solid #dbe3ec;color:#334155;text-decoration:none;font-weight:700}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;
+    box-shadow:0 16px 34px -32px rgba(15,23,42,.6)}
+  .card h2{margin:0 0 4px;font-size:18px;letter-spacing:-.025em}
+  .card h3{margin:0 0 6px;font-size:15.5px;letter-spacing:-.02em}
+  .card .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  label.f{display:block;font-size:13px;font-weight:700;color:#334155;margin:12px 0 5px}
+  textarea,input[type=text]{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:#f8fafc;
+    border:1px solid #cbd5e1;border-radius:12px;padding:11px 12px;line-height:1.55;resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid #c4b5fd;outline-offset:1px;border-color:var(--accent);background:#fff}
+  textarea{min-height:96px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;font-size:14px;
+    font-weight:800;font-family:inherit;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--accent-d);border-color:#ddd6fe}
+  .btn.sm{min-height:38px;padding:7px 12px;font-size:13px;border-radius:10px}
+  .out{position:relative;margin-top:12px;border:1px dashed #c4b5fd;background:#faf5ff;border-radius:14px;padding:12px 12px 12px;
+    min-height:64px;white-space:pre-wrap;word-break:break-word;font-size:15px;line-height:1.7}
+  .out .count{position:absolute;right:10px;bottom:6px;font-size:11.5px;color:#7c3aed;background:#f3e8ff;border-radius:999px;padding:1px 8px}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .seg button{font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid #ddd6fe;
+    background:#fff;color:#5b21b6;cursor:pointer;min-height:34px}
+  .seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:8px}
+  .pal button{font-size:19px;line-height:1;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;
+    cursor:pointer;font-family:inherit;color:#0f172a}
+  .pal button:active{background:#f3e8ff}
+  .pal-title{font-size:12px;font-weight:800;color:#7c3aed;margin:14px 0 2px;letter-spacing:.02em}
+  .styles{display:grid;gap:8px;margin-top:10px}
+  .srow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .srow .txt{flex:1;min-width:0;font-size:16px;line-height:1.4;word-break:break-all}
+  .srow .lb{font-size:11px;font-weight:800;color:var(--muted);flex:0 0 78px;letter-spacing:.01em}
+  .frame-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:560px){.frame-in{grid-template-columns:1fr}}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0f172a;color:#fff;font-size:13.5px;
+    font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .tips{display:grid;gap:10px;margin-top:12px}
+  .tips div{font-size:13.5px;color:#334155;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .tips b{color:var(--accent-d)}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 2px}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14px;color:#1e293b}
+  .faq p{margin:8px 0 0;font-size:13.5px;color:#475569}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:#475569;text-decoration:none;border-bottom:1px solid #cbd5e1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav">
+    <a href="index.html">← 생활 도구</a>
+    <a href="sitemap.xml">전체 도구</a>
+  </nav>
+
+  <header class="hero">
+    <div class="pills"><span class="pill">✨ 원클릭 복사</span><span class="pill">📱 폰에서도 OK</span><span class="pill">🔒 서버 전송 없음</span></div>
+    <h1>특수문자 · 인스타 줄바꿈 ·<br>닉네임 꾸미기</h1>
+    <p>인스타그램에서 사라지는 빈 줄을 살리고, 특수문자·이모지를 골라 복사하고, 영문 닉네임을 12가지 스타일로 바꿉니다.</p>
+    <div class="jump">
+      <a href="#linebreak">줄바꿈 변환</a>
+      <a href="#nick">닉네임 꾸미기</a>
+      <a href="#palette">특수문자 팔레트</a>
+    </div>
+  </header>
+
+  <!-- 1. 줄바꿈 -->
+  <section class="card" id="linebreak">
+    <h2>1. 인스타 줄바꿈 (빈 줄 살리기)</h2>
+    <p class="sub">인스타그램·스레드는 빈 줄을 지워 버립니다. 빈 줄 자리에 보이지 않는 공백 문자를 넣으면 간격이 유지됩니다.</p>
+    <label class="f" for="inText">원문 붙여넣기</label>
+    <textarea id="inText" placeholder="첫 줄&#10;&#10;빈 줄을 넣은 둘째 문단&#10;셋째 줄">오늘의 기록 ✍️
+
+빈 줄이 사라지지 않게
+간격을 넣어 봅니다
+#일상 #기록</textarea>
+    <div class="row">
+      <button class="btn" id="btnConvert">빈 줄 살리기 →</button>
+      <button class="btn ghost" id="btnClear">지우기</button>
+    </div>
+    <label class="f" for="outText">변환 결과 (그대로 붙여넣기)</label>
+    <div class="out" id="outText" aria-live="polite"></div>
+    <div class="row">
+      <button class="btn" id="btnCopyLine">결과 복사</button>
+      <button class="btn ghost sm" id="btnAppendAll">줄 끝에도 공백 넣기</button>
+      <button class="btn ghost sm" id="btnRestore">원래대로</button>
+    </div>
+    <p class="note">쓰는 문자: <b>U+2800</b>(점자 공백, 화면에서 보이지 않음). 복사한 뒤 인스타 캡션에 붙여넣으면 빈 줄이 유지됩니다. 빈 줄이 한 번 더 벌어지면 <b>줄 끝에도 공백 넣기</b>는 끄고 쓰세요.</p>
+  </section>
+
+  <!-- 2. 닉네임 -->
+  <section class="card" id="nick">
+    <h2>2. 닉네임 꾸미기</h2>
+    <p class="sub">영문·숫자는 유니코드 모양으로 바꿀 수 있습니다. 한글은 모양 변환이 없어서 꾸미개(테두리 기호)와 띄어쓰기 문자로 꾸밉니다.</p>
+    <label class="f" for="nickIn">닉네임 입력 (영문·숫자·한글 모두 가능)</label>
+    <input type="text" id="nickIn" value="funnydude" maxlength="40" autocomplete="off" spellcheck="false">
+    <p class="note" style="margin-top:6px">한글 닉네임은 3번 섹션의 <b>꾸미개</b>에서 테두리를 골라 입히면 가장 자연스럽습니다.</p>
+    <div class="styles" id="styleList"></div>
+    <div class="row">
+      <button class="btn" id="btnCopyAll">전체 목록 복사</button>
+    </div>
+
+    <h3 style="margin-top:22px">꾸미개 (한글 닉네임에 잘 맞음)</h3>
+    <div class="seg" id="frameSeg" role="group" aria-label="꾸미개 선택"></div>
+    <div class="row" style="margin-top:10px">
+      <div class="out" id="frameOut" style="flex:1 1 260px;margin-top:0">꧁funnydude꧂</div>
+      <button class="btn sm" id="btnCopyFrame">복사</button>
+    </div>
+  </section>
+
+  <!-- 3. 팔레트 -->
+  <section class="card" id="palette">
+    <h2>3. 특수문자 · 이모지 팔레트</h2>
+    <p class="sub">누르면 바로 복사됩니다. 여러 개를 이어서 누르면 <b>이어 붙이기</b>가 켜져 있을 때 한 줄로 모입니다.</p>
+    <div class="row" style="margin-top:6px">
+      <button class="btn ghost sm" id="btnBuildToggle" aria-pressed="true">이어 붙이기: 켜짐</button>
+      <button class="btn ghost sm" id="btnBuildClear">모은 글자 지우기</button>
+    </div>
+    <div class="out" id="buildOut" style="min-height:52px">—</div>
+    <div id="paletteHost"></div>
+  </section>
+
+  <section class="card">
+    <h2>잘 쓰는 법</h2>
+    <div class="tips">
+      <div><b>인스타 빈 줄</b> — 문단 사이에 빈 줄이 사라지면, 빈 줄 하나에 공백 문자를 넣습니다. 줄 간격이 너무 넓으면 빈 줄을 하나 줄이세요.</div>
+      <div><b>스레드·X·카카오톡</b> — 같은 방법이 통합니다. 다만 카카오톡 프로필 이름은 길이 제한(약 20자)이 있어 꾸미개를 1개만 쓰는 편이 좋습니다.</div>
+      <div><b>닉네임 스타일</b> — 유니코드 모양 문자는 검색이 잘 되지 않습니다. 사람을 찾게 하는 계정이라면 원래 글자를 유지하세요.</div>
+      <div><b>복사가 안 되면</b> — 결과 영역을 길게 눌러 직접 선택·복사하면 됩니다. 모든 처리는 브라우저 안에서 끝납니다.</div>
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>인스타에서 정말 빈 줄이 유지되나요?</summary>
+      <p>빈 줄에 보이지 않는 문자(U+2800)를 넣으면 인스타그램이 빈 줄로 지우지 않습니다. 앱 버전에 따라 간격이 조금 다를 수 있으니, 처음 한 번은 미리보기로 확인하세요.</p></details>
+    <details><summary>한글 닉네임은 왜 모양이 안 바뀌나요?</summary>
+      <p>유니코드에 한글의 굵게·기울임 전용 문자가 없습니다. 그래서 한글은 꾸미개(꧁꧂, ✧, ♡)로 감싸거나 자간 공백 문자로 띄우는 방식이 일반적입니다.</p></details>
+    <details><summary>입력한 내용이 저장되나요?</summary>
+      <p>아니요. 서버로 보내지 않고 브라우저 안에서만 변환합니다. 페이지를 닫으면 입력값은 사라집니다.</p></details>
+  </section>
+
+  <footer>
+    <a href="index.html">생활 도구 홈</a> · <a href="privacy.html">개인정보처리방침</a><br>
+    결과는 참고용이며, 각 서비스의 글자 수 제한과 표시 방식은 앱 버전에 따라 다를 수 있습니다.
+  </footer>
+</div>
+<div class="toast" id="toast">복사했습니다</div>
+
+<script>
+(function(){
+  "use strict";
+  var ZW = "\u2800"; // ⠀ 점자 공백
+
+  /* ---------- 복사 ---------- */
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg || "복사했습니다";
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.classList.remove("on"); }, 1500);
+  }
+  function copyText(text){
+    if(!text){ toast("복사할 내용이 없습니다"); return; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta); ta.select();
+      var ok=false;
+      try{ ok = document.execCommand("copy"); }catch(e){ ok=false; }
+      document.body.removeChild(ta);
+      toast(ok ? "복사했습니다" : "직접 선택해 복사해 주세요");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("복사했습니다"); }, fallback);
+    } else { fallback(); }
+  }
+
+  /* ---------- 1. 줄바꿈 ---------- */
+  var inText = document.getElementById("inText");
+  var outEl = document.getElementById("outText");
+  var lastConverted = "";
+
+  function countBlank(src){
+    var lines = src.replace(/\r\n?/g,"\n").split("\n");
+    var n=0;
+    for(var i=0;i<lines.length;i++){ if(lines[i].replace(/[\s\u2800]/g,"")==="") n++; }
+    return n;
+  }
+  function convert(src, appendAll){
+    var lines = src.replace(/\r\n?/g,"\n").split("\n");
+    var out = [];
+    for(var i=0;i<lines.length;i++){
+      var ln = lines[i];
+      var blank = ln.replace(/[\s\u2800]/g,"")==="";
+      if(blank){ out.push(ZW); }
+      else { out.push(appendAll && i>0 ? ln + ZW : ln); }
+    }
+    return out.join("\n");
+  }
+  function render(){
+    lastConverted = convert(inText.value, appendAllMode);
+    outEl.textContent = lastConverted;
+    var badge = document.createElement("span");
+    badge.className = "count";
+    badge.textContent = lastConverted.length + "자";
+    outEl.appendChild(badge);
+  }
+  var appendAllMode = false;
+  document.getElementById("btnConvert").addEventListener("click", function(){
+    render();
+    if(!outEl.textContent.trim()){ toast("먼저 원문을 입력하세요"); }
+  });
+  document.getElementById("btnClear").addEventListener("click", function(){
+    inText.value=""; outEl.textContent=""; appendAllMode=false;
+    document.getElementById("btnAppendAll").setAttribute("aria-pressed","false");
+  });
+  document.getElementById("btnCopyLine").addEventListener("click", function(){
+    if(!lastConverted) render();
+    copyText(lastConverted);
+  });
+  document.getElementById("btnAppendAll").addEventListener("click", function(){
+    appendAllMode = !appendAllMode;
+    this.setAttribute("aria-pressed", appendAllMode ? "true":"false");
+    this.textContent = appendAllMode ? "줄 끝 공백: 켜짐" : "줄 끝에도 공백 넣기";
+    render();
+  });
+  document.getElementById("btnRestore").addEventListener("click", function(){
+    var lines = inText.value.replace(/\r\n?/g,"\n").split("\n");
+    inText.value = lines.map(function(l){
+      return l.replace(/\u2800/g, function(m){ return ""; });
+    }).join("\n");
+    appendAllMode=false;
+    document.getElementById("btnAppendAll").textContent="줄 끝에도 공백 넣기";
+    render();
+    toast("공백 문자를 지웠습니다");
+  });
+
+  /* ---------- 유니코드 스타일 ---------- */
+  function codeMap(spec){
+    return function(ch){
+      var c = ch.charCodeAt(0);
+      if(spec.exc && spec.exc[ch]) return spec.exc[ch];
+      if(c>=65 && c<=90 && spec.up) return String.fromCodePoint(spec.up + (c-65));
+      if(c>=97 && c<=122 && spec.low) return String.fromCodePoint(spec.low + (c-97));
+      if(c>=48 && c<=57 && spec.dig) return String.fromCodePoint(spec.dig + (c-48));
+      return ch;
+    };
+  }
+  var cirL = "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ";
+  var cirU = "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ";
+  var cirD = "⓪①②③④⑤⑥⑦⑧⑨";
+  var sqU = "🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉";
+  var sqL = "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉";
+  var smallCaps = {a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ꜰ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ꞯ",r:"ʀ",s:"ꜱ",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"};
+
+  var STYLES = [
+    {id:"bold", name:"굵게", fn:codeMap({up:0x1D400, low:0x1D41A, dig:0x1D7CE})},
+    {id:"italic", name:"기울임", fn:codeMap({up:0x1D434, low:0x1D44E, exc:{"h":"ℎ"}})},
+    {id:"bolditalic", name:"굵은 기울임", fn:codeMap({up:0x1D468, low:0x1D482})},
+    {id:"script", name:"필기체", fn:codeMap({up:0x1D49C, low:0x1D4B6, exc:{"B":"ℬ","E":"ℰ","F":"ℱ","H":"ℋ","I":"ℐ","L":"ℒ","M":"ℳ","R":"ℛ","e":"ℯ","g":"ℊ","o":"ℴ"}})},
+    {id:"boldscript", name:"굵은 필기", fn:codeMap({up:0x1D4D0, low:0x1D4EA})},
+    {id:"fraktur", name:"고딕", fn:codeMap({up:0x1D504, low:0x1D51E, exc:{"C":"ℭ","H":"ℌ","I":"ℑ","R":"ℜ","Z":"ℨ"}})},
+    {id:"double", name:"겹줄", fn:codeMap({up:0x1D538, low:0x1D552, dig:0x1D7D8, exc:{"C":"ℂ","H":"ℍ","N":"ℕ","P":"ℙ","Q":"ℚ","R":"ℝ","Z":"ℤ"}})},
+    {id:"sans", name:"산세리프", fn:codeMap({up:0x1D5A0, low:0x1D5BA, dig:0x1D7E2})},
+    {id:"sansbold", name:"산세리프 굵게", fn:codeMap({up:0x1D5D4, low:0x1D5EE, dig:0x1D7EC})},
+    {id:"mono", name:"타자기", fn:codeMap({up:0x1D670, low:0x1D68A, dig:0x1D7F6})},
+    {id:"full", name:"전각", fn:codeMap({up:0xFF21, low:0xFF41, dig:0xFF10})},
+    {id:"circ", name:"동그라미", fn:function(ch){
+        var c=ch.charCodeAt(0);
+        if(c>=65&&c<=90) return cirU[c-65];
+        if(c>=97&&c<=122) return cirL[c-97];
+        if(c>=48&&c<=57) return cirD[c-48];
+        return ch;
+      }},
+    {id:"sq", name:"네모", fn:function(ch){
+        var c=ch.charCodeAt(0);
+        if(c>=65&&c<=90) return sqU[c-65];
+        if(c>=97&&c<=122) return sqL[c-97];
+        return ch;
+      }},
+    {id:"sc", name:"작은 대문자", fn:function(ch){
+        var c=ch.charCodeAt(0);
+        if(c>=97&&c<=122) return smallCaps[ch] || ch;
+        if(c>=65&&c<=90) return smallCaps[ch.toLowerCase()] || ch;
+        return ch;
+      }}
+  ];
+
+  var nickIn = document.getElementById("nickIn");
+  var styleList = document.getElementById("styleList");
+  var styleTexts = [];
+
+  function applyStyle(text, fn){
+    var out="";
+    for(var i=0;i<text.length;i++){
+      var ch = text[i];
+      if(ch===" "){ out += " "; continue; }
+      out += fn(ch);
+    }
+    return out;
+  }
+  function renderStyles(){
+    var raw = nickIn.value || "";
+    styleList.innerHTML = "";
+    styleTexts = [];
+    if(!raw.trim()){
+      styleList.innerHTML = '<p class="note">닉네임을 입력하면 14가지 스타일이 바로 만들어집니다.</p>';
+      return;
+    }
+    STYLES.forEach(function(s){
+      var t = applyStyle(raw, s.fn);
+      styleTexts.push(t);
+      var row = document.createElement("div");
+      row.className = "srow";
+      var lb = document.createElement("span"); lb.className="lb"; lb.textContent = s.name;
+      var tx = document.createElement("span"); tx.className="txt"; tx.textContent = t;
+      var bt = document.createElement("button"); bt.className="btn ghost sm"; bt.type="button"; bt.textContent="복사";
+      bt.addEventListener("click", function(){ copyText(t); });
+      row.appendChild(lb); row.appendChild(tx); row.appendChild(bt);
+      styleList.appendChild(row);
+    });
+  }
+  nickIn.addEventListener("input", renderStyles);
+  document.getElementById("btnCopyAll").addEventListener("click", function(){
+    if(!styleTexts.length) renderStyles();
+    if(!styleTexts.length){ toast("닉네임을 먼저 입력하세요"); return; }
+    var lines = STYLES.map(function(s,i){ return s.name + ": " + styleTexts[i]; }).join("\n");
+    copyText(lines);
+  });
+
+  /* ---------- 꾸미개 ---------- */
+  var FRAMES = [
+    function(t){ return "꧁" + t + "꧂"; },
+    function(t){ return "✧ " + t + " ✧"; },
+    function(t){ return "♡ " + t + " ♡"; },
+    function(t){ return "⋆｡°✩ " + t + " ✩°｡⋆"; },
+    function(t){ return "「" + t + "」"; },
+    function(t){ return "▸" + t + "◂"; },
+    function(t){ return "୨୧ " + t + " ୨୧"; },
+    function(t){ return "★彡 " + t + " 彡★"; },
+    function(t){ return "❀" + t + "❀"; },
+    function(t){ return "⊹₊⟡⋆ " + t + " ⋆⟡₊⊹"; }
+  ];
+  var frameSeg = document.getElementById("frameSeg");
+  var frameOut = document.getElementById("frameOut");
+  var frameIdx = 0;
+  function renderFrame(){
+    var raw = (nickIn.value || "").trim() || "닉네임";
+    // 한글은 그대로, 영문은 굵게 한 번 더 감싸 선택 가능? -> 원문 그대로 사용
+    frameOut.textContent = FRAMES[frameIdx](raw);
+  }
+  FRAMES.forEach(function(f, i){
+    var b = document.createElement("button");
+    b.type="button";
+    b.textContent = f("가나").replace("가나","닉");
+    b.setAttribute("aria-pressed", i===0 ? "true":"false");
+    b.addEventListener("click", function(){
+      frameIdx = i;
+      Array.prototype.forEach.call(frameSeg.children, function(c,j){ c.setAttribute("aria-pressed", j===i ? "true":"false"); });
+      renderFrame();
+    });
+    frameSeg.appendChild(b);
+  });
+  document.getElementById("btnCopyFrame").addEventListener("click", function(){ copyText(frameOut.textContent); });
+
+  // 닉네임 입력 바뀌면 꾸미개도 갱신
+  nickIn.addEventListener("input", renderFrame);
+
+  /* ---------- 팔레트 ---------- */
+  var GROUPS = [
+    {title:"하트·별", chars:"♡♥❤❥❣♤♠✩✧✦✫✬✭✮✯✰⋆★☆❇❈✴✳⊹✿❀❁"},
+    {title:"구분선·꾸밈", chars:"·•⋯…‥━─═╌┄┈∞§¶†‡※⁂⁎⁑⌘♦"},
+    {title:"화살표", chars:"→←↑↓↔↕⇒⇐⇔➜➤➔▸◂▲▼◆◇○●◎□■△▽"},
+    {title:"괄호·테두리", chars:"「」『』《》〈〉【】〖〗〔〕（）［］｛｝꧁꧂⸜⸝ᐟᐠ"},
+    {title:"꽃·자연", chars:"✿❀❁✾✽❃❋☘🍀🌱🌷🌸🌼🌻🌹💐"},
+    {title:"날씨·시간", chars:"☀☁☂☃❄❅❆⛅🌤🌧⏰⏳⌛🕐✨"},
+    {title:"표정", chars:"◕‿◕ ʕ•ᴥ•ʔ (๑>ᴗ<๑) (｡•̀ᴗ-)✧ ʚɞ ˶ᵔᵕᵔ˶ ᕕ( ᐛ )ᕗ"},
+    {title:"손·제스처", chars:"✌✋👏🙏👍👌💪🤞☝️🤙"},
+    {title:"기타", chars:"✓✔✗✘♨♲♻⚡☯☮♬♪♩♭♯⌚⌛⏱"},
+    {title:"이모지", chars:"😀😍🥰😎🤔😭😂🥳🔥💯🎉🎁💡📌📝✅❌⭐🌈🍀☕🍰"}
+  ];
+  var host = document.getElementById("paletteHost");
+  var buildOn = true, buildBuf = "";
+  var buildOut = document.getElementById("buildOut");
+  function renderBuild(){
+    buildOut.textContent = buildBuf || "—";
+  }
+  function pushBuild(ch){
+    if(!buildOn) return;
+    buildBuf += ch;
+    renderBuild();
+  }
+  GROUPS.forEach(function(g){
+    var t = document.createElement("div"); t.className="pal-title"; t.textContent = g.title;
+    var wrap = document.createElement("div"); wrap.className="pal";
+    var chars = Array.from(g.chars);
+    chars.forEach(function(ch){
+      if(ch === " ") return;
+      var b = document.createElement("button");
+      b.type="button"; b.textContent = ch; b.title = "복사";
+      b.addEventListener("click", function(){ copyText(ch); pushBuild(ch); });
+      wrap.appendChild(b);
+    });
+    host.appendChild(t); host.appendChild(wrap);
+  });
+  var bt = document.getElementById("btnBuildToggle");
+  bt.addEventListener("click", function(){
+    buildOn = !buildOn;
+    bt.setAttribute("aria-pressed", buildOn ? "true":"false");
+    bt.textContent = "이어 붙이기: " + (buildOn ? "켜짐" : "꺼짐");
+  });
+  document.getElementById("btnBuildClear").addEventListener("click", function(){ buildBuf=""; renderBuild(); });
+
+  /* ---------- 시작 ---------- */
+  renderStyles();
+  renderFrame();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1페이지 이력서 템플릿 사용법 | 복사·수정·GitHub Pages 배포·PDF 저장</title>
+<meta name="description" content="무료 MIT 이력서 템플릿을 내 것으로 만드는 방법을 단계별로 정리했습니다. 브라우저에서 바로 고치기, HTML 복사해 GitHub Pages에 올리기, A4 한 장 PDF로 저장하기, 채용 담당자가 읽기 좋은 구성까지.">
+<meta name="keywords" content="이력서 템플릿, 1페이지 이력서, 무료 이력서 양식, GitHub Pages 이력서, PDF 이력서 만들기, 포트폴리오 템플릿, MIT 라이선스">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/resume-template-guide.html">
+<meta property="og:title" content="1페이지 이력서 템플릿 사용법 — 복사·수정·배포">
+<meta property="og:description" content="브라우저에서 고치고 PDF로 저장, HTML을 복사해 GitHub Pages에 올리는 방법까지.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/resume-template-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#1f2937">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--radius:20px;
+    --accent:#1f2937;--accent2:#0f766e;--line2:#cbd5e1}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#e2e8f0 0%,rgba(226,232,240,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent2)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1220 0%,#1f2937 58%,#0f766e 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(11,18,32,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(94,234,212,.32),rgba(94,234,212,0) 65%);border-radius:50%}
+  .hero h1{position:relative;margin:0 0 8px;font-size:28px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#cbd5e1;font-size:14.5px;max-width:38em}
+  .hero .cta{position:relative;display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:11px 17px;font-size:14px;
+    font-weight:800;font-family:inherit;border-radius:12px;border:1px solid #fff;background:#fff;color:#0b1220;text-decoration:none;cursor:pointer}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#e2e8f0;border-color:rgba(255,255,255,.3)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;
+    box-shadow:0 16px 34px -32px rgba(15,23,42,.6)}
+  .card h2{margin:0 0 6px;font-size:18px;letter-spacing:-.025em}
+  .card p{font-size:14px;color:#334155;margin:0 0 10px}
+  .card p:last-child{margin-bottom:0}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 0}
+  .steps li{position:relative;padding-left:38px;margin-bottom:16px;font-size:13.8px;color:#334155}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:9px;
+    background:#0f766e;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+  .steps b{display:block;color:#0f172a;font-size:14.5px;margin-bottom:2px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f5f9;border:1px solid var(--line);
+    border-radius:6px;padding:1px 5px}
+  pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:13px 15px;overflow-x:auto;font-size:12.5px;line-height:1.6;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:10px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:800}
+  td.ok{color:#166534;font-weight:700}
+  td.no{color:#9f1239;font-weight:700}
+  .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.65;margin-top:14px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 2px}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14px;color:#1e293b}
+  .faq p{margin:8px 0 0;font-size:13.5px;color:#475569}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:#475569;text-decoration:none;border-bottom:1px solid #cbd5e1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← 생활 도구</a><a href="resume-template/">템플릿 열기 →</a></nav>
+  <header class="hero">
+    <h1>1페이지 이력서 템플릿<br>가져다 쓰는 방법</h1>
+    <p>브라우저에서 바로 고치고 PDF로 저장하거나, HTML을 복사해 GitHub Pages에 내 이력서 주소로 올릴 수 있습니다. 라이선스는 MIT라 출처만 남기면 상업적 사용도 가능합니다.</p>
+    <div class="cta">
+      <a class="btn" href="resume-template/">템플릿 열어서 쓰기</a>
+      <a class="btn ghost" href="#deploy">GitHub Pages에 올리기</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>1. 가장 빠른 길 — 3분</h2>
+    <ol class="steps">
+      <li><b>템플릿을 연다</b> <a href="resume-template/">resume-template/</a> 를 엽니다. 설치도 회원가입도 없습니다.</li>
+      <li><b>글자를 눌러 고친다</b> 이름·연락처·경력·기술을 차례로 눌러 내 내용으로 바꿉니다. 입력한 값은 이 브라우저에 자동 저장됩니다.</li>
+      <li><b>PDF로 저장한다</b> 위의 <b>인쇄 · PDF 저장</b>을 누르고, 인쇄 대상에서 'PDF로 저장'을 고릅니다. 용지는 A4, 여백은 기본값이면 한 장으로 나옵니다.</li>
+    </ol>
+    <p class="note">영어 이력서가 필요하면 상단 <b>EN / KO</b>를 눌러 제목만 영어로 바꿀 수 있습니다. 내용은 직접 영어로 고쳐 쓰세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. 인쇄가 어긋날 때 확인할 것</h2>
+    <table>
+      <thead><tr><th>증상</th><th>해결</th></tr></thead>
+      <tbody>
+        <tr><td>2장으로 넘어간다</td><td>브라우저 인쇄 설정의 <b>배율</b>을 95%로 낮추거나, 경력 항목을 2~3개로 줄입니다. A4 기준으로 한 장에 약 45~55줄이 들어갑니다.</td></tr>
+        <tr><td>위아래에 주소·날짜가 찍힌다</td><td>인쇄 설정에서 <b>머리글/바닥글</b>을 끕니다.</td></tr>
+        <tr><td>회색 배경·선이 안 보인다</td><td><b>배경 그래픽</b>을 켭니다. 선은 인쇄 시 검게 나오도록 되어 있습니다.</td></tr>
+        <tr><td>글자가 깨지거나 넓게 퍼진다</td><td>Chrome·Edge에서 인쇄하면 가장 안정적입니다. 모바일은 '인쇄' 대신 PDF 앱으로 저장하세요.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" id="deploy">
+    <h2>3. GitHub Pages에 내 이력서 주소로 올리기</h2>
+    <p>PDF 파일 대신 링크로 보내고 싶다면 이 방법이 편합니다. 무료이고, 수정하면 주소는 그대로 baru 내용만 바뀝니다.</p>
+    <ol class="steps">
+      <li><b>저장소를 만든다</b> GitHub에서 새 저장소를 만들고 이름을 <code>my-resume</code>처럼 정합니다. Public으로 두어야 Pages가 무료로 열립니다.</li>
+      <li><b>파일을 올린다</b> 이 템플릿 페이지에서 <code>Ctrl+U</code>(또는 페이지 소스 보기)로 HTML을 복사해 <code>index.html</code>로 저장한 뒤 저장소에 업로드합니다. 내용은 템플릿에서 고친 뒤 소스를 복사하면 그대로 반영됩니다.</li>
+      <li><b>Pages를 켠다</b> 저장소 <b>Settings → Pages</b>에서 Source를 <code>Deploy from a branch</code>, Branch를 <code>main</code> / <code>/ (root)</code>로 저장합니다.</li>
+      <li><b>주소 확인</b> 1~2분 뒤 <code>https://내아이디.github.io/my-resume/</code> 가 열립니다. 안 열리면 Actions 탭에서 배포가 끝났는지 확인합니다.</li>
+    </ol>
+    <pre>my-resume/
+└── index.html   ← 템플릿 HTML을 붙여넣은 파일</pre>
+    <p class="note">커스텀 도메인을 쓰려면 Settings → Pages → Custom domain에 도메인을 넣고 DNS를 설정합니다. 이 경우 저장소에 <code>CNAME</code> 파일이 자동으로 생깁니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. 채용 담당자가 먼저 보는 것</h2>
+    <p>이력서는 예쁜 것보다 <b>10초 안에 읽히는 것</b>이 중요합니다. 아래 순서로 다듬으면 훨씬 나아집니다.</p>
+    <table>
+      <thead><tr><th>항목</th><th>권장</th><th>피할 것</th></tr></thead>
+      <tbody>
+        <tr><td>분량</td><td class="ok">A4 1장(경력 10년 이상은 2장까지)</td><td class="no">3장 이상, 사진·주민번호</td></tr>
+        <tr><td>경력 기술</td><td class="ok">행동 + 수치 + 결과 ("전환율 1.8%→2.6%")</td><td class="no">"열심히 했습니다", 담당 업무 나열만</td></tr>
+        <tr><td>직무명</td><td class="ok">채용 공고와 같은 표현</td><td class="no">회사 내부 직급만 표기</td></tr>
+        <tr><td>파일</td><td class="ok">PDF, 파일명 <code>홍길동_이력서_2026.pdf</code></td><td class="no">한글·워드 원본, 이름 없는 파일</td></tr>
+        <tr><td>링크</td><td class="ok">포트폴리오·GitHub 등 바로 열리는 주소</td><td class="no">로그인 필요한 링크</td></tr>
+      </tbody>
+    </table>
+    <div class="warn">주민등록번호·가족관계·사진은 요구하지 않는 회사가 많습니다. 채용 공고에 요구가 없으면 넣지 않는 편이 안전합니다. 지원하는 회사의 지원 양식이 따로 있으면 그 양식을 우선하세요.</div>
+  </section>
+
+  <section class="card">
+    <h2>5. 라이선스 (MIT)</h2>
+    <p>이 템플릿은 MIT 라이선스로 배포합니다. 개인·상업적 사용, 수정, 재배포가 자유롭고, 조건은 <b>저작권 표시와 라이선스 문구를 남기는 것</b> 하나입니다. HTML 맨 위 주석에 그 문구가 들어 있습니다.</p>
+    <p class="note">템플릿의 <b>예시 내용</b>(회사명·수치)은 이해를 돕기 위한 가상의 값입니다. 그대로 제출하면 사실과 달라지므로 반드시 본인 경력으로 바꾸세요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>한글이 아닌 다른 프로그램(한글·워드) 파일로 받을 수 있나요?</summary>
+      <p>이 템플릿은 HTML 한 파일입니다. PDF로 저장한 뒤 한글·워드에서 불러오면 서식이 일부 깨질 수 있어, 수정은 HTML에서 하는 편이 안전합니다.</p></details>
+    <details><summary>입력한 내용이 어디로 가나요?</summary>
+      <p>서버로 보내지 않습니다. 브라우저 저장소(localStorage)에만 남고, '내용 초기화'를 누르면 지워집니다. 공용 컴퓨터에서는 사용 후 초기화하세요.</p></details>
+    <details><summary>사진을 넣고 싶어요.</summary>
+      <p>요즘은 사진 없는 이력서가 일반적이고, 일부 기업은 차별 방지를 위해 사진 항목을 받지 않습니다. 꼭 필요하면 이름 옆에 작은 원형 이미지를 넣는 정도가 무난합니다.</p></details>
+    <details><summary>경력이 없는데 어떻게 채우나요?</summary>
+      <p>경력 대신 <b>프로젝트·교육·활동</b>을 같은 형식으로 적습니다. 학교 과제도 '무엇을 했고 어떤 결과가 나왔는지'로 쓰면 충분한 경력 기술이 됩니다.</p></details>
+  </section>
+
+  <footer><a href="index.html">생활 도구 홈</a> · <a href="privacy.html">개인정보처리방침</a><br>MIT License © 2026 life-tools · 예시 내용은 가상입니다.</footer>
+</div>
+</body>
+</html>

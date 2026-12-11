@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀·구글시트 함수 치트시트 | 예제 클릭 복사 28종</title>
+<meta name="description" content="XLOOKUP·VLOOKUP·INDEX/MATCH·SUMIFS·COUNTIFS·QUERY·IMPORTRANGE·FILTER·TEXTSPLIT·IFERROR 등 실무 함수 28종을 검색·카테고리로 찾고, 예제 수식을 눌러 그대로 복사합니다. Excel과 Google 스프레드시트 지원 여부를 표시합니다.">
+<meta name="keywords" content="엑셀 함수, 구글시트 함수, XLOOKUP, VLOOKUP, INDEX MATCH, SUMIFS, COUNTIFS, QUERY 함수, IMPORTRANGE, FILTER 함수, TEXTSPLIT, IFERROR, 함수 치트시트">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/excel-sheets-cheatsheet.html">
+<meta property="og:title" content="엑셀·구글시트 함수 치트시트 — 예제 클릭 복사">
+<meta property="og:description" content="실무 함수 28종, 검색하고 눌러서 복사. Excel·Sheets 지원 여부 표시.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/excel-sheets-cheatsheet.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#15803d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f0fdf4;--card:#fff;--radius:20px;
+    --accent:#15803d;--accent-d:#14532d;--line2:#bbf7d0}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#dcfce7 0%,rgba(220,252,231,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#052e16 0%,#14532d 55%,#15803d 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(5,46,22,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(134,239,172,.4),rgba(134,239,172,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#dcfce7}
+  .hero h1{position:relative;margin:0 0 8px;font-size:29px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#bbf7d0;font-size:14.5px;max-width:36em}
+  .tools{position:sticky;top:0;z-index:5;background:rgba(240,253,244,.94);backdrop-filter:blur(8px);
+    padding:12px 0 10px;margin-top:14px;border-bottom:1px solid var(--line2)}
+  .searchwrap{position:relative}
+  input#q{width:100%;font-family:inherit;font-size:15px;padding:12px 14px 12px 40px;border-radius:14px;border:1px solid #cbd5e1;background:#fff}
+  input#q:focus{outline:2px solid #86efac;outline-offset:1px;border-color:var(--accent)}
+  .searchwrap::before{content:"🔍";position:absolute;left:13px;top:11px;font-size:16px;opacity:.6}
+  .cats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .cats button{font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid #bbf7d0;
+    background:#fff;color:#166534;cursor:pointer;min-height:34px}
+  .cats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .count{font-size:12.5px;color:var(--muted);margin:10px 2px 0;font-weight:700}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:10px;
+    box-shadow:0 12px 26px -26px rgba(15,23,42,.6)}
+  .fcard .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .fcard h3{margin:0;font-size:16px;letter-spacing:-.02em;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .badge{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid}
+  .b-both{color:#166534;background:#f0fdf4;border-color:#bbf7d0}
+  .b-excel{color:#1e40af;background:#eff6ff;border-color:#bfdbfe}
+  .b-sheets{color:#9a3412;background:#fff7ed;border-color:#fed7aa}
+  .fcard .desc{font-size:13.5px;color:#334155;margin:6px 0 0}
+  .fx{position:relative;margin-top:10px;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 44px 12px 13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;
+    overflow-x:auto;white-space:pre;word-break:normal}
+  .fx .k{color:#86efac}
+  .copybtn{position:absolute;right:6px;top:6px;width:34px;height:34px;border-radius:9px;border:1px solid #334155;
+    background:#1e293b;color:#e2e8f0;cursor:pointer;font-size:14px;font-family:inherit}
+  .copybtn:active{background:#334155}
+  .fcard .ex{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .fcard .ex b{color:#166534;font-weight:800}
+  .empty{text-align:center;color:var(--muted);font-size:14px;padding:30px 10px}
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:22px}
+  .sec h2{margin:0 0 10px;font-size:18px;letter-spacing:-.025em}
+  .sec p{font-size:13.5px;color:#334155;margin:0 0 10px}
+  .sec li{font-size:13.5px;color:#334155;margin-bottom:7px}
+  .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.6}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0f172a;color:#fff;font-size:13.5px;
+    font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:#475569;text-decoration:none;border-bottom:1px solid #cbd5e1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← 생활 도구</a><a href="index.html#content">자료 모음</a></nav>
+  <header class="hero">
+    <div class="pills"><span class="pill">📋 28개 함수</span><span class="pill">🖱 예제 클릭 복사</span><span class="pill">🔎 이름·용도 검색</span></div>
+    <h1>엑셀 · 구글시트 함수 치트시트</h1>
+    <p>실무에서 자주 쓰는 함수만 모았습니다. 이름이나 하고 싶은 일로 검색하고, 예제 수식을 눌러 복사한 뒤 값만 바꿔 쓰세요.</p>
+  </header>
+
+  <div class="tools">
+    <div class="searchwrap"><input id="q" type="text" placeholder="함수 이름 또는 하는 일 (예: 찾기, 조건합계, 중복제거)" autocomplete="off" aria-label="함수 검색"></div>
+    <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div id="list"></div>
+
+  <section class="sec">
+    <h2>복사한 수식이 안 될 때</h2>
+    <ul>
+      <li><b>구분자</b> — 수식의 쉼표(,)는 한국어 Excel에서 세미콜론(;)일 수 있습니다. 오류가 나면 , 를 ; 로 바꿔 보세요.</li>
+      <li><b>범위</b> — 예제의 A2:D100 같은 범위는 내 표 크기에 맞게 늘리거나 줄여야 합니다.</li>
+      <li><b>동적 배열 함수</b> — FILTER·SORT·UNIQUE·XLOOKUP은 Excel 365·2021 이상 또는 Google 스프레드시트 기준입니다. 그보다 오래된 Excel은 배열 수식(Ctrl+Shift+Enter)이 필요할 수 있습니다.</li>
+      <li><b>#SPILL!</b> — 결과가 들어갈 아래·옆 칸에 값이 있으면 납니다. 빈 칸을 확보하세요.</li>
+      <li><b>#REF!</b> — 참조한 시트나 범위가 지워졌을 때 납니다. 범위를 다시 지정하세요.</li>
+    </ul>
+    <div class="warn">지원 여부는 2026-12 기준 공개된 함수 목록으로 표시했습니다. 회사·학교에서 쓰는 버전이 오래됐다면 해당 함수가 없을 수 있으니, 먼저 한 칸에서 시험해 보세요.</div>
+  </section>
+
+  <section class="sec">
+    <h2>자주 하는 실수 5가지</h2>
+    <ul>
+      <li><b>VLOOKUP 4번째 인수 생략</b> — 생략하면 대략 일치(TRUE)로 동작해 엉뚱한 값이 나옵니다. 정확히 찾을 때는 FALSE를 꼭 씁니다.</li>
+      <li><b>찾는 값의 형식 불일치</b> — 숫자 1001과 텍스트 "1001"은 다른 값입니다. TRIM·VALUE로 형식을 맞춥니다.</li>
+      <li><b>SUMIFS 범위 크기 불일치</b> — 합계 범위와 조건 범위의 행 수가 같아야 합니다.</li>
+      <li><b>텍스트 조건에 따옴표 누락</b> — "서울"처럼 따옴표로 감싸야 합니다. 부등호 조건은 ">=100"처럼 따옴표 안에 씁니다.</li>
+      <li><b>IMPORTRANGE 권한</b> — 처음 한 번은 셀에 마우스를 올려 '액세스 허용'을 눌러야 값이 들어옵니다.</li>
+    </ul>
+  </section>
+
+  <footer><a href="index.html">생활 도구 홈</a> · <a href="privacy.html">개인정보처리방침</a><br>예제는 이해를 돕기 위한 가상의 표(A열 이름, B열 지역, C열 수량, D열 금액)를 기준으로 작성했습니다.</footer>
+</div>
+<div class="toast" id="toast">복사했습니다</div>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = [
+    {n:"XLOOKUP", cat:"찾기·참조", apps:"both",
+     d:"찾는 값을 한 번만 지정하면 오른쪽·왼쪽 어느 열에서든 값을 가져옵니다. VLOOKUP의 열 번호를 세지 않아도 됩니다.",
+     f:'=XLOOKUP(F2, A2:A100, D2:D100, "없음")',
+     ex:"F2에 찾을 이름, A열에서 찾아 D열(금액)을 반환. 네 번째 인수는 못 찾았을 때 표시할 값입니다."},
+    {n:"VLOOKUP", cat:"찾기·참조", apps:"both",
+     d:"표의 첫 열에서 값을 찾아 지정한 열의 값을 가져옵니다. 오래된 파일과의 호환성이 가장 좋습니다.",
+     f:'=VLOOKUP($F2, $A$2:$D$100, 4, FALSE)',
+     ex:"A열에서 F2를 찾아 4번째 열(D열) 값을 정확히(FALSE) 가져옵니다. 범위는 $로 고정하세요."},
+    {n:"INDEX / MATCH", cat:"찾기·참조", apps:"both",
+     d:"MATCH가 위치(몇 번째 행)를 찾고 INDEX가 그 위치의 값을 꺼냅니다. 왼쪽 열을 찾을 수 있고, 열을 끼워 넣어도 덜 깨집니다.",
+     f:'=INDEX($D$2:$D$100, MATCH($F2, $A$2:$A$100, 0))',
+     ex:"A열에서 F2가 몇 번째인지 찾아(0=정확히) D열의 같은 행 값을 가져옵니다."},
+    {n:"XMATCH", cat:"찾기·참조", apps:"both",
+     d:"MATCH의 개선판. 정확히/작은값/큰값, 뒤에서부터 찾기 등 방향을 인수로 고릅니다.",
+     f:'=XMATCH("서울", B2:B100, 0, -1)',
+     ex:"B열에서 '서울'을 뒤에서부터 찾아 위치를 반환합니다(마지막으로 나온 값 기준)."},
+    {n:"SUMIFS", cat:"조건 집계", apps:"both",
+     d:"여러 조건을 모두 만족하는 값만 더합니다. 실무에서 가장 많이 쓰는 조건 합계입니다.",
+     f:'=SUMIFS($D$2:$D$100, $B$2:$B$100, "서울", $D$2:$D$100, ">=10000")',
+     ex:"B열이 서울이면서 D열이 1만 이상인 행의 금액 합계."},
+    {n:"SUMIF", cat:"조건 집계", apps:"both",
+     d:"조건이 하나일 때 쓰는 간단한 합계입니다.",
+     f:'=SUMIF($B$2:$B$100, "서울", $D$2:$D$100)',
+     ex:"B열이 서울인 행의 D열 합계."},
+    {n:"COUNTIFS", cat:"조건 집계", apps:"both",
+     d:"여러 조건을 모두 만족하는 행의 개수를 셉니다.",
+     f:'=COUNTIFS($B$2:$B$100, "서울", $D$2:$D$100, ">0")',
+     ex:"B열이 서울이고 금액이 0보다 큰 행 수."},
+    {n:"COUNTIF", cat:"조건 집계", apps:"both",
+     d:"조건에 맞는 셀 개수를 셉니다. 중복 확인, 특정 단어 포함 개수에도 씁니다.",
+     f:'=COUNTIF($B$2:$B$100, "서울")',
+     ex:"B열에서 '서울' 개수. 와일드카드는 \"*서울*\"처럼 씁니다."},
+    {n:"AVERAGEIFS", cat:"조건 집계", apps:"both",
+     d:"조건에 맞는 값의 평균을 구합니다.",
+     f:'=AVERAGEIFS($D$2:$D$100, $B$2:$B$100, "서울")',
+     ex:"B열이 서울인 행의 D열 평균."},
+    {n:"SUMPRODUCT", cat:"조건 집계", apps:"both",
+     d:"곱한 뒤 더합니다. 조건을 곱셈으로 조합하는 옛 방식 계산에도 씁니다.",
+     f:'=SUMPRODUCT(($B$2:$B$100="서울")*$D$2:$D$100)',
+     ex:"B열이 서울인 행의 금액 합계(조건을 TRUE/FALSE 곱으로 처리)."},
+    {n:"FILTER", cat:"동적 배열", apps:"both",
+     d:"조건에 맞는 행만 골라 새 표로 뽑습니다. 원본을 건드리지 않고 결과만 나옵니다.",
+     f:'=FILTER(A2:D100, B2:B100="서울", "해당 없음")',
+     ex:"B열이 서울인 행 전체를 반환. 세 번째 인수는 결과가 없을 때 표시할 문구."},
+    {n:"SORT", cat:"동적 배열", apps:"both",
+     d:"범위를 정렬한 결과를 새로 만듭니다. 정렬 기준 열 번호와 오름/내림차순을 지정합니다.",
+     f:'=SORT(A2:D100, 4, -1)',
+     ex:"4번째 열(D열 금액) 기준 내림차순(-1) 정렬."},
+    {n:"UNIQUE", cat:"동적 배열", apps:"both",
+     d:"중복을 제거한 목록을 만듭니다. 명단 정리·지역 목록 뽑기에 씁니다.",
+     f:'=UNIQUE(B2:B100)',
+     ex:"B열의 서로 다른 값만 한 번씩 나열."},
+    {n:"IFERROR", cat:"오류 처리", apps:"both",
+     d:"오류(#N/A, #DIV/0! 등)가 나면 다른 값이나 빈 문자열로 바꿉니다. 보고서 모양을 깔끔하게 유지합니다.",
+     f:'=IFERROR(A2/B2, 0)',
+     ex:"B2가 0이거나 비어 오류가 나면 0을 표시."},
+    {n:"IF", cat:"논리", apps:"both",
+     d:"조건이 참이면 A, 거짓이면 B를 돌려줍니다.",
+     f:'=IF(D2>=10000, "달성", "미달")',
+     ex:"D2가 1만 이상이면 '달성', 아니면 '미달'."},
+    {n:"IFS", cat:"논리", apps:"both",
+     d:"여러 조건을 위에서부터 검사해 처음 맞는 값을 돌려줍니다. IF 중첩을 줄여 줍니다.",
+     f:'=IFS(D2>=100000, "A", D2>=50000, "B", TRUE, "C")',
+     ex:"10만 이상 A, 5만 이상 B, 나머지 C."},
+    {n:"AND / OR", cat:"논리", apps:"both",
+     d:"여러 조건을 묶습니다. AND는 모두 참, OR는 하나라도 참.",
+     f:'=IF(AND(B2="서울", D2>0), "포함", "제외")',
+     ex:"서울이면서 금액이 0보다 클 때만 '포함'."},
+    {n:"TEXTJOIN", cat:"텍스트", apps:"both",
+     d:"범위의 글자를 구분자로 이어 붙입니다. 공백 셀을 건너뛸 수 있습니다.",
+     f:'=TEXTJOIN(", ", TRUE, A2:A10)',
+     ex:"A2:A10을 쉼표+공백으로 연결하고 빈 셀은 건너뜀."},
+    {n:"SPLIT", cat:"텍스트", apps:"sheets",
+     d:"한 셀의 글자를 구분자로 나눠 옆 칸으로 펼칩니다. 구글 스프레드시트 전용입니다.",
+     f:'=SPLIT(A2, " ")',
+     ex:"A2의 '홍길동 서울'을 공백 기준으로 두 칸에 나눔."},
+    {n:"TEXTSPLIT", cat:"텍스트", apps:"excel",
+     d:"SPLIT과 같은 일을 Excel에서 합니다. 열/행 구분자를 따로 줄 수 있습니다. Excel 365·2024 기준입니다.",
+     f:'=TEXTSPLIT(A2, " ", ",")',
+     ex:"공백으로 열을 나누고 쉼표로 행을 나눔."},
+    {n:"REGEXEXTRACT", cat:"텍스트", apps:"sheets",
+     d:"정규식으로 원하는 부분만 뽑습니다. 전화번호·사업자번호 뒤 4자리 추출에 유용합니다.",
+     f:'=REGEXEXTRACT(A2, "\\d{3}-\\d{2}-\\d{3}")',
+     ex:"A2에서 000-00-000 형태의 숫자만 추출(구글 스프레드시트)."},
+    {n:"TEXT", cat:"날짜·표시형식", apps:"both",
+     d:"숫자·날짜를 원하는 모양의 글자로 바꿉니다. 보고서 제목, 파일명 만들 때 씁니다.",
+     f:'=TEXT(TODAY(), "yyyy-mm-dd")',
+     ex:"오늘 날짜를 2026-12-11 형태의 글자로."},
+    {n:"EOMONTH", cat:"날짜·표시형식", apps:"both",
+     d:"해당 달의 마지막 날을 구합니다. 월말 정산·마감일 계산에 씁니다.",
+     f:'=EOMONTH(TODAY(), 0)',
+     ex:"이번 달 마지막 날. 1을 넣으면 다음 달 마지막 날."},
+    {n:"NETWORKDAYS", cat:"날짜·표시형식", apps:"both",
+     d:"두 날짜 사이의 평일 수를 셉니다. 주말·공휴일을 뺀 영업일 계산에 씁니다.",
+     f:'=NETWORKDAYS(A2, B2, $F$2:$F$20)',
+     ex:"A2~B2 사이 평일 수(세 번째 인수는 공휴일 목록 범위)."},
+    {n:"QUERY", cat:"구글시트 전용", apps:"sheets",
+     d:"SQL처럼 조건·그룹·정렬을 한 수식으로 처리합니다. 구글 스프레드시트 전용입니다.",
+     f:'=QUERY(A2:D100, "select B, sum(D) where D > 0 group by B order by sum(D) desc label sum(D) \'합계\'", 1)',
+     ex:"B열(지역)별로 D열 합계를 내림차순 정리. 마지막 1은 머리글 1줄."},
+    {n:"IMPORTRANGE", cat:"구글시트 전용", apps:"sheets",
+     d:"다른 스프레드시트의 범위를 가져옵니다. 처음 한 번은 액세스 허용을 눌러야 합니다.",
+     f:'=IMPORTRANGE("스프레드시트 주소", "시트1!A1:D100")',
+     ex:"주소는 브라우저 주소창의 /d/ 뒤 긴 문자열을 넣어도 됩니다."},
+    {n:"ARRAYFORMULA", cat:"구글시트 전용", apps:"sheets",
+     d:"한 수식을 범위 전체에 적용합니다. 아래로 끌어 채우지 않아도 됩니다.",
+     f:'=ARRAYFORMULA(IF(A2:A100="", "", A2:A100*1.1))',
+     ex:"A2:A100이 비어 있으면 빈칸, 아니면 1.1을 곱한 값을 한 번에."},
+    {n:"SPARKLINE", cat:"구글시트 전용", apps:"sheets",
+     d:"셀 안에 작은 그래프를 그립니다. 추세를 한눈에 보여 줄 때 유용합니다.",
+     f:'=SPARKLINE(D2:D30, {"charttype","line";"color","#15803d"})',
+     ex:"D2:D30의 추세를 초록 꺾은선으로 셀 하나에 표시."}
+  ];
+
+  var CATS = ["전체","찾기·참조","조건 집계","동적 배열","텍스트","날짜·표시형식","논리","오류 처리","구글시트 전용"];
+
+  var qEl = document.getElementById("q");
+  var catsEl = document.getElementById("cats");
+  var listEl = document.getElementById("list");
+  var countEl = document.getElementById("count");
+  var curCat = "전체";
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("on"); }, 1400);
+  }
+  function copy(text){
+    function fb(){
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.top="-1000px";
+      document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); toast(ok?"수식을 복사했습니다":"직접 선택해 복사해 주세요");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("수식을 복사했습니다"); }, fb);
+    } else fb();
+  }
+
+  CATS.forEach(function(c, i){
+    var b=document.createElement("button");
+    b.type="button"; b.textContent=c;
+    b.setAttribute("aria-pressed", i===0?"true":"false");
+    b.addEventListener("click", function(){
+      curCat=c;
+      Array.prototype.forEach.call(catsEl.children, function(x,j){ x.setAttribute("aria-pressed", j===i?"true":"false"); });
+      render();
+    });
+    catsEl.appendChild(b);
+  });
+
+  function render(){
+    var kw = qEl.value.trim().toLowerCase();
+    var shown = DATA.filter(function(d){
+      var catOk = (curCat==="전체") || d.cat.indexOf(curCat)===0 || (curCat==="구글시트 전용" && d.apps==="sheets");
+      if(!catOk) return false;
+      if(!kw) return true;
+      var hay = (d.n+" "+d.d+" "+d.f+" "+d.ex+" "+d.cat).toLowerCase();
+      return hay.indexOf(kw)>=0;
+    });
+    listEl.innerHTML="";
+    countEl.textContent = shown.length + "개 함수" + (kw ? " · '" + qEl.value.trim() + "' 검색" : "");
+    if(!shown.length){
+      listEl.innerHTML = '<div class="empty">찾는 함수가 없습니다. 영어 이름이나 하는 일로 다시 검색해 보세요.<br>예: lookup, 합계, 중복, 날짜, 조건</div>';
+      return;
+    }
+    shown.forEach(function(d){
+      var card=document.createElement("div"); card.className="fcard";
+      var badge = d.apps==="both" ? '<span class="badge b-both">Excel + Sheets</span>'
+                : d.apps==="excel" ? '<span class="badge b-excel">Excel 전용</span>'
+                : '<span class="badge b-sheets">Sheets 전용</span>';
+      var head=document.createElement("div"); head.className="head";
+      head.innerHTML = "<h3>"+d.n+"</h3>"+badge;
+      var desc=document.createElement("p"); desc.className="desc"; desc.textContent=d.d;
+      var fx=document.createElement("div"); fx.className="fx";
+      fx.textContent=d.f;
+      var cb=document.createElement("button"); cb.className="copybtn"; cb.type="button"; cb.textContent="⧉";
+      cb.title="수식 복사"; cb.setAttribute("aria-label", d.n+" 수식 복사");
+      cb.addEventListener("click", function(){ copy(d.f); });
+      fx.appendChild(cb);
+      var ex=document.createElement("p"); ex.className="ex";
+      ex.innerHTML = "<b>예</b> " + d.ex;
+      card.appendChild(head); card.appendChild(desc); card.appendChild(fx); card.appendChild(ex);
+      listEl.appendChild(card);
+    });
+  }
+  qEl.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

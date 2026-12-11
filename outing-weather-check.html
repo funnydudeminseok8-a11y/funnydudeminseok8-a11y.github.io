@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 외출 체크 | 미세먼지·자외선 준비물 체크리스트</title>
+<meta name="description" content="비·미세먼지·자외선·한파·더위 상황을 고르면 필요한 준비물 목록이 바로 만들어집니다. 오늘 챙길 것을 체크하고, 기상청 날씨누리·에어코리아·자외선지수 공식 페이지에서 실시간 값을 확인하세요. 설치·회원가입 없음.">
+<meta name="keywords" content="외출 준비물, 미세먼지 마스크, 자외선 차단, 우산 챙기기, 외출 체크리스트, 에어코리아, 날씨누리, 자외선지수">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/outing-weather-check.html">
+<meta property="og:title" content="오늘의 외출 체크 — 미세먼지·자외선 준비물">
+<meta property="og:description" content="상황 5가지를 고르면 준비물이 자동으로 정리됩니다. 실시간 값은 기상청·에어코리아 공식 페이지에서 확인하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/outing-weather-check.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0e7490">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%A4%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eff8fb;--card:#fff;--radius:20px;
+    --accent:#0e7490;--accent-d:#155e75;--line2:#cffafe}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#cffafe 0%,rgba(207,250,254,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#082f49 0%,#0e5a73 55%,#0e7490 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(8,47,73,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(165,243,252,.4),rgba(165,243,252,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#cffafe}
+  .hero h1{position:relative;margin:0 0 8px;font-size:29px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#bae6fd;font-size:14.5px;max-width:36em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;
+    box-shadow:0 16px 34px -32px rgba(15,23,42,.6)}
+  .card h2{margin:0 0 4px;font-size:18px;letter-spacing:-.025em}
+  .card p.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .conds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .cond{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;
+    background:#fff;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;color:#1e293b;text-align:left;min-height:52px}
+  .cond .em{font-size:20px;line-height:1}
+  .cond[aria-pressed=true]{border-color:var(--accent);background:#ecfeff;color:var(--accent-d);box-shadow:inset 0 0 0 1px var(--accent)}
+  .bar{height:8px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:14px 0 6px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#0e7490);transition:width .25s}
+  .barrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:700}
+  ul.checklist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  ul.checklist li{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:11px 13px;background:#fff}
+  ul.checklist li.on{background:#f0fdfa;border-color:#99f6e4}
+  ul.checklist input{margin:3px 0 0;width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+  ul.checklist .t{flex:1;min-width:0}
+  ul.checklist .t b{display:block;font-size:14.5px;letter-spacing:-.01em}
+  ul.checklist .t span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .why{font-size:11.5px;font-weight:800;color:#0e7490;background:#ecfeff;border:1px solid #a5f3fc;border-radius:999px;padding:1px 7px;margin-left:5px;white-space:nowrap}
+  .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;font-size:14px;
+    font-weight:800;font-family:inherit;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--accent-d);border-color:#bae6fd}
+  .btn:active{transform:translateY(1px)}
+  .links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+  @media(max-width:600px){.links{grid-template-columns:1fr}}
+  a.lk{display:block;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit;background:#fff}
+  a.lk:hover{border-color:#67e8f9;background:#f7feff}
+  a.lk b{display:block;font-size:14.5px;letter-spacing:-.01em}
+  a.lk span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+  a.lk em{font-style:normal;font-size:11.5px;font-weight:800;color:#0e7490;display:block;margin-top:7px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.65}
+  .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:13px;padding:12px 14px;font-size:13px;margin-top:14px;line-height:1.6}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 2px}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14px;color:#1e293b}
+  .faq p{margin:8px 0 0;font-size:13.5px;color:#475569}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:#475569;text-decoration:none;border-bottom:1px solid #cbd5e1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← 생활 도구</a><a href="index.html#content">체크리스트 모음</a></nav>
+
+  <header class="hero">
+    <div class="pills"><span class="pill">🌤 상황 고르면 자동 목록</span><span class="pill">✅ 오늘 체크 저장</span><span class="pill">🔒 입력값 전송 없음</span></div>
+    <h1>오늘의 외출 체크</h1>
+    <p>비·미세먼지·자외선·한파·더위 중 해당하는 것을 고르면 챙길 준비물이 정리됩니다. 실시간 수치는 아래 공식 페이지에서 확인하세요.</p>
+  </header>
+
+  <section class="card">
+    <h2>1. 오늘 상황 고르기</h2>
+    <p class="sub">여러 개를 동시에 고를 수 있습니다. 고른 상황만큼 목록이 늘어납니다.</p>
+    <div class="conds" id="conds" role="group" aria-label="오늘 상황 선택"></div>
+  </section>
+
+  <section class="card">
+    <h2>2. 챙길 것 체크</h2>
+    <p class="sub" id="listSub">상황을 고르면 목록이 만들어집니다.</p>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="barrow"><span id="prog">0 / 0</span><span id="progPct">0%</span></div>
+    <ul class="checklist" id="items"></ul>
+    <div class="row">
+      <button class="btn" id="btnCopy">목록 복사</button>
+      <button class="btn ghost" id="btnReset">체크 초기화</button>
+      <button class="btn ghost" id="btnAll">전체 선택</button>
+    </div>
+    <p class="note" id="saveNote">체크 상태는 이 브라우저에만 저장됩니다. 날짜가 바뀌면 자동으로 새로 시작합니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. 실시간 값은 공식 페이지에서</h2>
+    <p class="sub">이 페이지는 값을 대신 가져오지 않습니다. 아래 공식 페이지에서 내 동네를 검색해 직접 확인하세요. 설치나 로그인이 필요 없습니다.</p>
+    <div class="links">
+      <a class="lk" href="https://www.weather.go.kr/w/forecast/overall/short-term.do" target="_blank" rel="noopener">
+        <b>기상청 날씨누리 — 단기예보</b>
+        <span>오늘·내일 기온, 강수확률, 풍속. 첫 화면에서 지역(동네)을 선택하면 우리 동네 예보가 나옵니다.</span>
+        <em>weather.go.kr</em>
+      </a>
+      <a class="lk" href="https://www.airkorea.or.kr/web/main" target="_blank" rel="noopener">
+        <b>에어코리아 — 실시간 대기정보</b>
+        <span>미세먼지(PM10)·초미세먼지(PM2.5) 농도와 '좋음/보통/나쁨/매우나쁨' 등급, 시도별 대기정보.</span>
+        <em>airkorea.or.kr</em>
+      </a>
+      <a class="lk" href="https://www.weather.go.kr/w/uv-index/main.do" target="_blank" rel="noopener">
+        <b>기상청 — 자외선지수</b>
+        <span>지역별 자외선지수(0~11+)와 단계별 안내. 한낮 외출 전에 확인합니다.</span>
+        <em>weather.go.kr</em>
+      </a>
+      <a class="lk" href="https://www.weather.go.kr/w/warning/overview.do" target="_blank" rel="noopener">
+        <b>기상청 — 기상특보</b>
+        <span>호우·대설·한파·폭염·강풍 등 특보 발효 현황. 특보가 있으면 예보보다 이 페이지를 먼저 봅니다.</span>
+        <em>weather.go.kr</em>
+      </a>
+    </div>
+    <div class="warn">이 도구는 날씨나 대기질 값을 직접 보여주지 않습니다. 실제 수치·등급은 위 공식 페이지의 현재 값이 기준입니다. 마스크 착용, 야외활동 자제 같은 판단은 지자체·기관 안내를 따르세요.</div>
+  </section>
+
+  <section class="card">
+    <h2>준비물 기준을 정할 때</h2>
+    <p class="sub">목록에 붙는 '왜' 표시의 근거입니다. 수치 기준은 기관 안내가 바뀔 수 있어, 판단은 공식 페이지의 현재 등급을 따르세요.</p>
+    <div class="note" style="margin-top:0">
+      · <b>비</b> — 강수확률·강수량은 날씨누리 단기예보에서 확인. 우산은 강수확률이 낮아도 챙기면 손해가 없습니다.<br>
+      · <b>미세먼지</b> — 에어코리아 등급(좋음·보통·나쁨·매우나쁨)이 기준입니다. '나쁨' 이상이면 보건용 마스크(KF 계열)를 안내하는 지자체가 많습니다.<br>
+      · <b>자외선</b> — 기상청 자외선지수는 0~2 낮음, 3~5 보통, 6~7 높음, 8~10 매우높음, 11+ 위험으로 안내됩니다. '높음' 이상이면 자외선 차단제·모자·긴소매를 권합니다.<br>
+      · <b>한파</b> — 한파특보 발효 여부와 체감온도를 함께 봅니다. 노약자는 외출 시간을 줄이는 편이 안전합니다.<br>
+      · <b>더위</b> — 폭염특보와 습도를 함께 봅니다. 물은 한 번에 많이보다 자주 마시는 쪽이 낫습니다.
+    </div>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>날씨를 자동으로 불러오지 않나요?</summary>
+      <p>불러오지 않습니다. 날씨·대기질 값은 기관 API 키가 필요하고, 키를 페이지에 넣으면 누구나 볼 수 있게 됩니다. 그래서 이 도구는 준비물 정리만 하고, 값은 공식 페이지 링크로 확인하도록 만들었습니다.</p></details>
+    <details><summary>체크한 내용이 저장되나요?</summary>
+      <p>이 브라우저의 저장소에만 남고 서버로 보내지 않습니다. 날짜가 바뀌면 자동으로 초기화됩니다.</p></details>
+    <details><summary>미세먼지 '나쁨'이면 마스크를 꼭 써야 하나요?</summary>
+      <p>호흡기 질환이 있거나 노약자라면 착용을 권합니다. 판단 기준은 에어코리아 등급과 질병관리청·지자체 안내를 따르세요. 이 페이지는 준비물을 빠뜨리지 않게 돕는 용도입니다.</p></details>
+  </section>
+
+  <footer><a href="index.html">생활 도구 홈</a> · <a href="privacy.html">개인정보처리방침</a><br>공식 링크는 기상청·한국환경공단(에어코리아) 페이지이며, 각 기관 사정으로 주소가 바뀔 수 있습니다.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var CONDITIONS = [
+    {id:"rain", em:"🌧", name:"비·눈", items:[
+      {k:"우산", d:"접이식이면 가방에, 장우산이면 외출 내내 들고 다닙니다."},
+      {k:"방수 신발·여분 양말", d:"젖은 양말은 발을 차갑게 만듭니다. 짧은 외출에도 여분이 있으면 편합니다."},
+      {k:"휴대폰 방수 파우치", d:"지하철·버스에서 젖은 손으로 만지면 화면이 잘 안 눌립니다."}
+    ]},
+    {id:"dust", em:"😷", name:"미세먼지 나쁨", items:[
+      {k:"보건용 마스크(KF80·KF94)", d:"에어코리아 등급이 '나쁨' 이상일 때 지자체가 권고하는 준비물입니다."},
+      {k:"여분 마스크 1장", d:"습기 차면 교체가 필요합니다."},
+      {k:"실내 일정으로 바꾸기", d:"야외 운동은 줄이고, 환기는 짧게 여러 번 합니다."}
+    ]},
+    {id:"uv", em:"☀️", name:"자외선 강함", items:[
+      {k:"자외선 차단제", d:"외출 20~30분 전에 바르고, 2~3시간마다 덧바릅니다."},
+      {k:"모자·선글라스", d:"한낮(11~15시)에는 그늘 쪽으로 걷습니다."},
+      {k:"긴소매 얇은 옷", d:"차단제만으로 부족할 때 피부를 가립니다."}
+    ]},
+    {id:"cold", em:"🥶", name:"한파", items:[
+      {k:"장갑·목도리", d:"손끝·목을 가리면 체감온도 차이가 큽니다."},
+      {k:"핫팩", d:"야외 대기 시간이 길 때 유용합니다."},
+      {k:"따뜻한 물병", d:"실내외 온도차가 클 때 목을 보호합니다."}
+    ]},
+    {id:"heat", em:"🥵", name:"더위·폭염", items:[
+      {k:"물 500ml 이상", d:"한 번에 많이보다 자주 나눠 마십니다."},
+      {k:"양산·쿨링 타월", d:"한낮 직사광선을 피합니다."},
+      {k:"이온 음료", d:"땀을 많이 흘린 뒤 염분 보충용으로 챙깁니다."}
+    ]},
+    {id:"fine", em:"🙂", name:"평범한 날", items:[
+      {k:"휴대폰·지갑·열쇠", d:"기본 3종은 목록 맨 위에 두고 매번 확인합니다."},
+      {k:"물 한 병", d:"날씨와 무관하게 가장 자주 빠뜨리는 물건입니다."}
+    ]}
+  ];
+
+  var state = {picked:{}, checked:{}};
+  var KEY = "outingCheck_v1";
+  var todayStr = new Date().toISOString().slice(0,10);
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return;
+      var o = JSON.parse(raw);
+      if(o.date === todayStr){ state.picked = o.picked||{}; state.checked = o.checked||{}; }
+    }catch(e){}
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify({date:todayStr, picked:state.picked, checked:state.checked})); }catch(e){}
+  }
+
+  var condsEl = document.getElementById("conds");
+  CONDITIONS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type="button"; b.className="cond"; b.dataset.id = c.id;
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = '<span class="em" aria-hidden="true">'+c.em+'</span><span>'+c.name+'</span>';
+    b.addEventListener("click", function(){
+      state.picked[c.id] = !state.picked[c.id];
+      b.setAttribute("aria-pressed", state.picked[c.id] ? "true":"false");
+      if(!state.picked[c.id]){
+        // 해당 상황 항목 체크 해제
+        c.items.forEach(function(it){ delete state.checked[it.k]; });
+      }
+      render(); save();
+    });
+    condsEl.appendChild(b);
+  });
+
+  var itemsEl = document.getElementById("items");
+
+  function buildList(){
+    var pickedIds = Object.keys(state.picked).filter(function(k){ return state.picked[k]; });
+    var list = [], seen = {};
+    // 기본 3종 먼저
+    CONDITIONS[CONDITIONS.length-1].items.forEach(function(it){ list.push({k:it.k,d:it.d,why:"기본"}); seen[it.k]=1; });
+    pickedIds.forEach(function(id){
+      var c = CONDITIONS.filter(function(x){ return x.id===id; })[0];
+      if(!c) return;
+      c.items.forEach(function(it){
+        if(seen[it.k]) return;
+        seen[it.k]=1;
+        list.push({k:it.k, d:it.d, why:c.name});
+      });
+    });
+    return {list:list, pickedIds:pickedIds};
+  }
+
+  function render(){
+    var built = buildList();
+    var list = built.list;
+    itemsEl.innerHTML = "";
+    if(built.pickedIds.length===0){
+      document.getElementById("listSub").textContent = "상황을 고르지 않아 기본 3종만 표시합니다. 위에서 오늘 상황을 골라 보세요.";
+    } else {
+      document.getElementById("listSub").textContent = built.pickedIds.length + "가지 상황에 맞춘 준비물입니다. 챙긴 것만 체크하세요.";
+    }
+    list.forEach(function(it, i){
+      var li = document.createElement("li");
+      var id = "it"+i;
+      var cb = document.createElement("input");
+      cb.type="checkbox"; cb.id=id; cb.checked = !!state.checked[it.k];
+      cb.addEventListener("change", function(){
+        state.checked[it.k] = cb.checked;
+        li.classList.toggle("on", cb.checked);
+        prog(); save();
+      });
+      var t = document.createElement("label");
+      t.className="t"; t.setAttribute("for", id);
+      t.innerHTML = "<b>" + it.k + '<span class="why">' + it.why + "</span></b><span>" + it.d + "</span>";
+      li.appendChild(cb); li.appendChild(t);
+      if(cb.checked) li.classList.add("on");
+      itemsEl.appendChild(li);
+    });
+    prog();
+  }
+
+  function prog(){
+    var boxes = itemsEl.querySelectorAll("input[type=checkbox]");
+    var total = boxes.length, done = 0;
+    boxes.forEach(function(b){ if(b.checked) done++; });
+    document.getElementById("prog").textContent = done + " / " + total;
+    var pct = total ? Math.round(done*100/total) : 0;
+    document.getElementById("progPct").textContent = pct + "%";
+    document.getElementById("barFill").style.width = pct + "%";
+  }
+
+  document.getElementById("btnReset").addEventListener("click", function(){
+    state.checked = {}; render(); save();
+  });
+  document.getElementById("btnAll").addEventListener("click", function(){
+    itemsEl.querySelectorAll("input[type=checkbox]").forEach(function(b){ b.checked = true; });
+    // state 동기화
+    var built = buildList();
+    built.list.forEach(function(it){ state.checked[it.k]=true; });
+    render(); save();
+  });
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var built = buildList();
+    var lines = ["오늘의 외출 준비물 (" + todayStr + ")"];
+    built.list.forEach(function(it){
+      lines.push((state.checked[it.k] ? "[v] " : "[ ] ") + it.k);
+    });
+    var text = lines.join("\n");
+    function done(ok){ document.getElementById("saveNote").textContent = ok ? "목록을 복사했습니다. 메모·카톡에 붙여넣으세요." : "복사가 막혔습니다. 목록을 직접 선택해 복사해 주세요."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(false); });
+    } else {
+      var ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+
+  load();
+  // 버튼 상태 복원
+  Array.prototype.forEach.call(condsEl.children, function(b){
+    var id = b.dataset.id;
+    b.setAttribute("aria-pressed", state.picked[id] ? "true":"false");
+  });
+  render();
+})();
+</script>
+</body>
+</html>

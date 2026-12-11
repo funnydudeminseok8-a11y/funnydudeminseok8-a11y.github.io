@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구글 폼 자동 채점·결과 메일 템플릿 | Apps Script 복사해서 바로 쓰기</title>
+<meta name="description" content="구글 폼 응답을 자동으로 채점하고 점수·정오표를 메일로 보내는 무료 Apps Script 템플릿. 코드 복사 버튼 하나로 설치하고, 정답 시트에 문제와 답만 적으면 끝납니다. 비용 0원, 외부 서비스 불필요.">
+<meta name="keywords" content="구글 폼 자동 채점, 구글 폼 퀴즈, Apps Script 메일 자동 발송, 구글 설문 결과 메일, onFormSubmit, 자가진단 템플릿, 무료 퀴즈 만들기">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/google-form-grader-guide.html">
+<meta property="og:title" content="구글 폼 자동 채점·결과 메일 템플릿">
+<meta property="og:description" content="폼 응답을 자동 채점해 점수와 정오표를 메일로. 코드 복사 한 번이면 설치 끝.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/google-form-grader-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0b57d0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9D%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef4ff;--card:#fff;--radius:20px;
+    --accent:#0b57d0;--accent-d:#0b3d91;--line2:#c7d7fe}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#dbe7ff 0%,rgba(219,231,255,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.62;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#08203c 0%,#0b3d91 55%,#0b57d0 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(8,32,60,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.4),rgba(147,197,253,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#dbe7ff}
+  .hero h1{position:relative;margin:0 0 8px;font-size:28px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#bfdbfe;font-size:14.5px;max-width:38em}
+  .hero .cta{position:relative;display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:11px 18px;font-size:14.5px;
+    font-weight:800;font-family:inherit;border-radius:12px;border:1px solid #fff;background:#fff;color:#08203c;text-decoration:none;cursor:pointer}
+  .btn.ghost{background:rgba(255,255,255,.12);color:#dbe7ff;border-color:rgba(255,255,255,.3)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:16px;
+    box-shadow:0 16px 34px -32px rgba(15,23,42,.6)}
+  .card h2{margin:0 0 6px;font-size:18px;letter-spacing:-.025em}
+  .card p{font-size:14px;color:#334155;margin:0 0 10px}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+  .steps li{position:relative;padding-left:38px;margin-bottom:15px;font-size:13.8px;color:#334155}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:9px;
+    background:var(--accent);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+  .steps b{display:block;color:#0f172a;font-size:14.5px;margin-bottom:2px}
+  .codehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 0;flex-wrap:wrap}
+  .codehead b{font-size:13.5px}
+  .codehead .small{font-size:12px;color:var(--muted)}
+  pre{background:#0b1220;color:#e2e8f0;border-radius:14px;padding:16px;overflow:auto;max-height:520px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.3px;line-height:1.6;margin:8px 0 0;
+    white-space:pre;tab-size:2}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f1f5f9;
+    border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);font-weight:800;background:#f8fafc}
+  .warn{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:13px;padding:12px 14px;font-size:13px;line-height:1.65;margin-top:14px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+  .faq details{border-bottom:1px solid var(--line);padding:11px 2px}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:14px;color:#1e293b}
+  .faq p{margin:8px 0 0;font-size:13.5px;color:#475569}
+  footer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  footer a{color:#475569;text-decoration:none;border-bottom:1px solid #cbd5e1}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0f172a;color:#fff;font-size:13.5px;
+    font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">← 생활 도구</a><a href="#code">코드 보기</a></nav>
+  <header class="hero">
+    <div class="pills"><span class="pill">📝 Apps Script</span><span class="pill">🆓 비용 0원</span><span class="pill">📧 결과 메일 자동</span></div>
+    <h1>구글 폼 자동 채점 · 결과 메일</h1>
+    <p>설문 응답이 들어오면 점수를 계산해 정오표까지 메일로 보내는 템플릿입니다. 정답 시트에 문제와 답만 적으면 되고, 코딩은 복사·붙여넣기 한 번입니다.</p>
+    <div class="cta">
+      <a class="btn" href="#code">코드 복사하기</a>
+      <a class="btn ghost" href="#setup">설치 5단계</a>
+    </div>
+  </header>
+
+  <section class="card" id="setup">
+    <h2>설치 5단계 (약 10분)</h2>
+    <ol class="steps">
+      <li><b>폼을 만든다</b> 문항 제목을 <b>번호 + 짧은 질문</b>으로 통일합니다. 예: <code>1. 1/2 + 1/3 = ?</code> 자동 채점은 이 제목으로 정답을 찾습니다.</li>
+      <li><b>응답 시트를 연결한다</b> 폼 편집 화면에서 <b>응답 → 스프레드시트에 연결</b> → 새 스프레드시트 만들기.</li>
+      <li><b>시트에서 Apps Script를 연다</b> 메뉴 <b>확장 프로그램 → Apps Script</b>. 폼 화면이 아니라 <b>스프레드시트</b>에서 여는 것이 중요합니다(제출 행 위치를 알기 위해).</li>
+      <li><b>코드를 붙여넣고 두 함수를 실행한다</b> 아래 코드를 붙여넣고 저장한 뒤, <code>setupAnswerSheet()</code>를 실행해 정답 시트를 만들고, <code>installTrigger()</code>로 자동 실행을 켭니다. 처음엔 권한 승인 창이 뜹니다.</li>
+      <li><b>테스트 제출</b> 폼 미리보기에서 1건 제출하면 시트의 <b>점수·결과</b> 열과 메일을 확인할 수 있습니다.</li>
+    </ol>
+    <div class="warn">응답자에게 메일을 보내려면 폼 설정에서 <b>이메일 주소 수집</b>을 켜야 합니다. 켜지 않으면 채점·기록만 되고 메일은 나가지 않습니다.</div>
+  </section>
+
+  <section class="card" id="code">
+    <div class="codehead">
+      <b>코드 — MIT 라이선스</b>
+      <button class="btn ghost" id="btnCopy" style="border-color:#cbd5e1;color:#0b3d91;background:#fff;min-height:38px;padding:8px 14px;font-size:12.5px">전체 코드 복사</button>
+    </div>
+    <p class="small" style="font-size:12px;color:#64748b;margin:4px 0 0">응답 스프레드시트의 Apps Script 편집기에 그대로 붙여넣으면 됩니다. 정답 시트의 예시 문항은 실제 문항으로 바꿔 쓰세요.</p>
+    <pre id="codeBlock">/**
+ * 구글 폼 자가진단 + 자동 채점·결과 메일
+ * MIT License © 2026 life-tools
+ *
+ * 준비: 응답 스프레드시트의 확장 프로그램 → Apps Script 에 붙여넣기
+ *      1) setupAnswerSheet()  — 정답 시트 만들기
+ *      2) installTrigger()    — 제출 시 자동 실행 트리거 설치
+ */
+
+const CFG = {
+  sheetName: &#x27;정답&#x27;,              // 정답을 적어 두는 시트 이름
+  scoreHeader: &#x27;점수&#x27;,            // 응답 시트에 자동으로 추가할 열
+  resultHeader: &#x27;결과&#x27;,
+  passScore: 60,                  // 합격 기준(%)
+  showAnswersToRespondent: true,  // 오답의 정답을 메일 본문에 표시할지
+  notifyOwner: true,              // 담당자에게 요약 메일 보낼지
+  ownerEmail: &#x27;&#x27;                  // 비우면 스크립트 실행 계정(폼 소유자)으로
+};
+
+/** 폼 제출 시 자동 실행 (설치형 트리거) */
+function onFormSubmit(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const form = e.source;
+    const resp = e.response;
+    const key = readAnswerKey_(form);
+    if (Object.keys(key).length === 0) {
+      console.warn(&#x27;정답 시트가 비어 있습니다: &#x27; + CFG.sheetName);
+      return;
+    }
+
+    let total = 0;
+    let correct = 0;
+    const details = [];
+
+    resp.getItemResponses().forEach(function (ir) {
+      const title = ir.getItem().getTitle().trim();
+      if (!Object.prototype.hasOwnProperty.call(key, title)) return;
+      total += 1;
+      const got = String(ir.getResponse() === null ? &#x27;&#x27; : ir.getResponse());
+      const want = String(key[title]);
+      const ok = norm_(got) === norm_(want);
+      if (ok) correct += 1;
+      details.push({ title: title, got: got, want: want, ok: ok });
+    });
+
+    if (total === 0) {
+      console.warn(&#x27;채점할 문항이 없습니다. 문항 제목과 정답 시트의 제목이 같은지 확인하세요.&#x27;);
+      return;
+    }
+
+    const pct = Math.round((correct / total) * 100);
+    const passed = pct &gt;= CFG.passScore;
+
+    writeBack_(e, pct, passed);
+    sendResult_(resp, form.getTitle(), correct, total, pct, passed, details);
+    if (CFG.notifyOwner) sendOwnerSummary_(form.getTitle(), correct, total, pct, passed);
+  } catch (err) {
+    // 오류가 나도 폼 제출 자체는 실패하지 않습니다. 로그를 확인하세요.
+    console.error(&#x27;자동 채점 실패: &#x27; + err.message + &#x27;\n&#x27; + (err.stack || &#x27;&#x27;));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* ------------------------------------------------------------------ 정답 시트 */
+
+/** 정답 시트를 만들고 예시 문항을 채웁니다. 한 번만 실행하세요. */
+function setupAnswerSheet() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(CFG.sheetName);
+  if (!sh) sh = ss.insertSheet(CFG.sheetName);
+
+  const sample = [
+    [&#x27;문항 제목(폼과 동일하게)&#x27;, &#x27;정답&#x27;, &#x27;해설(선택)&#x27;],
+    [&#x27;1. 1/2 + 1/3 = ?&#x27;, &#x27;5/6&#x27;, &#x27;분모를 통일해 더합니다.&#x27;],
+    [&#x27;2. 2x + 3 = 11 일 때 x = ?&#x27;, &#x27;4&#x27;, &#x27;양변에서 3을 빼고 2로 나눕니다.&#x27;],
+    [&#x27;3. 3 : 5 = 12 : x 일 때 x = ?&#x27;, &#x27;20&#x27;, &#x27;비례식의 외항·내항 곱이 같습니다.&#x27;],
+    [&#x27;4. 밑변 8cm, 높이 5cm인 삼각형의 넓이?&#x27;, &#x27;20cm²&#x27;, &#x27;밑변×높이÷2&#x27;],
+    [&#x27;5. 주사위를 한 번 던져 짝수가 나올 확률?&#x27;, &#x27;1/2&#x27;, &#x27;2,4,6 세 가지 / 전체 여섯 가지&#x27;]
+  ];
+  sh.clear();
+  sh.getRange(1, 1, sample.length, 3).setValues(sample);
+  sh.getRange(1, 1, 1, 3).setFontWeight(&#x27;bold&#x27;).setBackground(&#x27;#e8f0fe&#x27;);
+  sh.setColumnWidth(1, 320);
+  sh.setColumnWidth(2, 160);
+  sh.setColumnWidth(3, 320);
+  sh.setFrozenRows(1);
+  sh.activate();
+  return &#x27;정답 시트 준비 완료: &#x27; + CFG.sheetName;
+}
+
+/** 정답 시트를 읽어 {문항제목: 정답} 객체로 반환합니다. */
+function readAnswerKey_(form) {
+  let ss = null;
+  try { ss = SpreadsheetApp.getActiveSpreadsheet(); } catch (err) { ss = null; }
+  if (!ss &amp;&amp; form &amp;&amp; form.getDestinationSpreadsheet) {
+    try { ss = form.getDestinationSpreadsheet(); } catch (err) { ss = null; }
+  }
+  const out = {};
+  if (!ss) return out;
+  const sh = ss.getSheetByName(CFG.sheetName);
+  if (!sh) return out;
+  const last = sh.getLastRow();
+  if (last &lt; 2) return out;
+  const rows = sh.getRange(2, 1, last - 1, 2).getValues();
+  rows.forEach(function (r) {
+    const q = String(r[0]).trim();
+    const a = String(r[1]).trim();
+    if (q &amp;&amp; a) out[q] = a;
+  });
+  return out;
+}
+
+/* ------------------------------------------------------------------ 기록·메일 */
+
+function writeBack_(e, pct, passed) {
+  if (!e || !e.range) return;          // 폼에 붙은 스크립트에서는 행 위치를 알 수 없습니다.
+  const sh = e.range.getSheet();
+  const row = e.range.getRow();
+  if (row &lt; 2) return;
+  const scoreCol = ensureCol_(sh, CFG.scoreHeader);
+  const resCol = ensureCol_(sh, CFG.resultHeader);
+  sh.getRange(row, scoreCol).setValue(pct);
+  sh.getRange(row, resCol).setValue(passed ? &#x27;통과&#x27; : &#x27;재응시 권장&#x27;);
+}
+
+function ensureCol_(sh, name) {
+  const last = sh.getLastColumn();
+  const headers = last &gt; 0 ? sh.getRange(1, 1, 1, last).getValues()[0] : [];
+  for (let i = 0; i &lt; headers.length; i++) {
+    if (String(headers[i]).trim() === name) return i + 1;
+  }
+  if (last &gt;= sh.getMaxColumns()) sh.insertColumnsAfter(last, 1);
+  const col = last + 1;
+  sh.getRange(1, col).setValue(name).setFontWeight(&#x27;bold&#x27;);
+  return col;
+}
+
+function sendResult_(resp, formTitle, correct, total, pct, passed, details) {
+  const to = resp.getRespondentEmail() || findEmail_(resp);
+  if (!to) return;                     // 이메일 미수집 폼이면 응답자 메일을 보낼 수 없습니다.
+
+  const subject = &#x27;[채점 결과] &#x27; + formTitle + &#x27; — &#x27; + pct + &#x27;점 (&#x27; +
+                  (passed ? &#x27;통과&#x27; : &#x27;재응시 권장&#x27;) + &#x27;)&#x27;;
+  const lines = details.map(function (d) {
+    const mark = d.ok ? &#x27;O&#x27; : &#x27;X&#x27;;
+    let line = mark + &#x27;  &#x27; + d.title + &#x27;\n    내 답: &#x27; + (d.got || &#x27;(무응답)&#x27;);
+    if (!d.ok &amp;&amp; CFG.showAnswersToRespondent) line += &#x27;\n    정답: &#x27; + d.want;
+    return line;
+  }).join(&#x27;\n&#x27;);
+
+  const body = &#x27;응답해 주셔서 감사합니다.\n\n&#x27; +
+    &#x27;점수: &#x27; + correct + &#x27; / &#x27; + total + &#x27; (&#x27; + pct + &#x27;점)\n&#x27; +
+    &#x27;판정: &#x27; + (passed ? &#x27;통과&#x27; : &#x27;재응시 권장&#x27;) + &#x27;\n\n&#x27; +
+    &#x27;문항별 결과\n&#x27; + lines + &#x27;\n\n&#x27; +
+    &#x27;이 메일은 응답 제출 시 자동으로 발송되었습니다. 문의는 이 메일에 회신해 주세요.&#x27;;
+
+  MailApp.sendEmail({ to: to, subject: subject, body: body, name: formTitle });
+}
+
+function sendOwnerSummary_(formTitle, correct, total, pct, passed) {
+  const to = CFG.ownerEmail || Session.getEffectiveUser().getEmail();
+  if (!to) return;
+  MailApp.sendEmail({
+    to: to,
+    subject: &#x27;[응답 도착] &#x27; + formTitle + &#x27; — &#x27; + pct + &#x27;점&#x27;,
+    body: &#x27;새 응답 1건이 채점되었습니다.\n\n&#x27; +
+          &#x27;폼: &#x27; + formTitle + &#x27;\n&#x27; +
+          &#x27;점수: &#x27; + correct + &#x27; / &#x27; + total + &#x27; (&#x27; + pct + &#x27;점)\n&#x27; +
+          &#x27;판정: &#x27; + (passed ? &#x27;통과&#x27; : &#x27;재응시 권장&#x27;) + &#x27;\n\n&#x27; +
+          &#x27;자세한 내용은 응답 스프레드시트를 확인하세요.&#x27;
+  });
+}
+
+function findEmail_(resp) {
+  const found = resp.getItemResponses().filter(function (ir) {
+    const t = ir.getItem().getTitle().toLowerCase();
+    return t.indexOf(&#x27;이메일&#x27;) &gt;= 0 || t.indexOf(&#x27;email&#x27;) &gt;= 0 || t.indexOf(&#x27;메일&#x27;) &gt;= 0;
+  })[0];
+  if (!found) return &#x27;&#x27;;
+  const v = String(found.getResponse() || &#x27;&#x27;).trim();
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) ? v : &#x27;&#x27;;
+}
+
+/* ------------------------------------------------------------------ 트리거 */
+
+/** 제출 시 onFormSubmit이 실행되도록 트리거를 설치합니다. */
+function installTrigger() {
+  const form = FormApp.getActiveForm();
+  if (!form) throw new Error(&#x27;이 스크립트를 폼에 연결된 시트에서 실행했는지 확인하세요.&#x27;);
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;onFormSubmit&#x27;) ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger(&#x27;onFormSubmit&#x27;).forForm(form).onFormSubmit().create();
+  return &#x27;트리거 설치 완료&#x27;;
+}
+
+/** 트리거를 제거합니다. */
+function removeTrigger() {
+  let n = 0;
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === &#x27;onFormSubmit&#x27;) { ScriptApp.deleteTrigger(t); n += 1; }
+  });
+  return n + &#x27;개 트리거 제거&#x27;;
+}
+
+/* ------------------------------------------------------------------ 도우미 */
+
+function ss_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error(&#x27;응답 스프레드시트에서 실행하세요. (확장 프로그램 → Apps Script)&#x27;);
+  return ss;
+}
+
+/** 비교용 정규화: 앞뒤 공백 제거, 모든 공백 삭제, 소문자화, 전각 숫자·기호 정리 */
+function norm_(v) {
+  return String(v === null || v === undefined ? &#x27;&#x27; : v)
+    .replace(/\u00a0/g, &#x27; &#x27;)
+    .replace(/\s+/g, &#x27;&#x27;)
+    .replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+    .replace(/[－﹣]/g, &#x27;-&#x27;)
+    .toLowerCase();
+}</pre>
+    <p class="note">코드가 길어 보이지만, 손대는 곳은 위쪽 <code>CFG</code> 몇 줄뿐입니다. 합격 기준(<code>passScore</code>), 응답자에게 정답을 보여 줄지(<code>showAnswersToRespondent</code>), 담당자 요약 메일(<code>notifyOwner</code>)만 바꾸면 됩니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>정답 시트 형식</h2>
+    <p><code>setupAnswerSheet()</code>가 만드는 <b>정답</b> 시트는 A열이 문항 제목, B열이 정답, C열은 해설(선택)입니다. A열은 폼의 문항 제목과 <b>글자까지 같아야</b> 합니다.</p>
+    <table>
+      <thead><tr><th>A · 문항 제목</th><th>B · 정답</th><th>C · 해설</th></tr></thead>
+      <tbody>
+        <tr><td>1. 1/2 + 1/3 = ?</td><td>5/6</td><td>분모를 통일</td></tr>
+        <tr><td>2. 2x + 3 = 11 일 때 x = ?</td><td>4</td><td>이항 후 나눗셈</td></tr>
+        <tr><td>3. 3 : 5 = 12 : x 일 때 x = ?</td><td>20</td><td>외항·내항의 곱</td></tr>
+      </tbody>
+    </table>
+    <p class="note">채점은 공백을 모두 지우고 소문자로 바꾼 뒤 비교합니다. <code>5/6</code>과 <code>5 / 6</code>은 같은 답으로 처리되지만, <code>5/6</code>과 <code>0.83</code>은 다른 답입니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>문항은 이렇게 (10문항 예시)</h2>
+    <p>자가진단은 10문항 안팎이 응답률과 정확도의 균형이 좋습니다. 아래는 중학 수학 기초 진단 예시입니다.</p>
+    <table>
+      <thead><tr><th>#</th><th>문항</th><th>정답</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1/2 + 1/3 = ?</td><td>5/6</td></tr>
+        <tr><td>2</td><td>2x + 3 = 11 일 때 x = ?</td><td>4</td></tr>
+        <tr><td>3</td><td>3 : 5 = 12 : x 일 때 x = ?</td><td>20</td></tr>
+        <tr><td>4</td><td>밑변 8cm, 높이 5cm 삼각형의 넓이?</td><td>20cm²</td></tr>
+        <tr><td>5</td><td>주사위 한 번에 짝수가 나올 확률?</td><td>1/2</td></tr>
+        <tr><td>6</td><td>(-3) × (-4) = ?</td><td>12</td></tr>
+        <tr><td>7</td><td>0.25를 분수로?</td><td>1/4</td></tr>
+        <tr><td>8</td><td>반지름 4cm 원의 넓이(π=3.14)?</td><td>50.24cm²</td></tr>
+        <tr><td>9</td><td>y = 2x + 1 에서 x = 3일 때 y?</td><td>7</td></tr>
+        <tr><td>10</td><td>100의 15%?</td><td>15</td></tr>
+      </tbody>
+    </table>
+    <p class="note">객관식(라디오 버튼)만 자동 채점합니다. 체크박스·서술형 문항은 정답 시트에 넣지 않으면 자동으로 건너뜁니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>막혔을 때</h2>
+    <table>
+      <thead><tr><th>증상</th><th>원인 · 해결</th></tr></thead>
+      <tbody>
+        <tr><td>점수 열이 비어 있다</td><td>폼 화면에서 스크립트를 열어 제출 행을 알 수 없는 경우입니다. 응답 시트에서 스크립트를 열고 트리거를 다시 설치하세요.</td></tr>
+        <tr><td>모두 0점</td><td>문항 제목과 정답 시트 A열이 다릅니다. 제목을 복사해 붙여 정확히 맞추세요.</td></tr>
+        <tr><td>메일이 안 온다</td><td>폼에서 이메일 수집이 꺼져 있거나, 하루 발송 한도를 넘었습니다. 시트에 점수가 기록됐는지 먼저 확인하세요.</td></tr>
+        <tr><td>같은 응답에 메일이 두 번</td><td>트리거가 중복 설치됐습니다. <code>removeTrigger()</code> 실행 후 <code>installTrigger()</code> 한 번만.</td></tr>
+        <tr><td>체크박스 문항이 늘 오답</td><td>복수 선택은 응답 문자열이 달라 비교가 안 됩니다. 정답 시트에서 빼세요.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Apps Script의 메일 발송량·실행 시간 한도는 계정 종류와 구글 정책에 따라 달라집니다. 대량 발송 전에는 <a href="https://developers.google.com/apps-script/guides/services/quotas" target="_blank" rel="noopener">Apps Script 할당량 문서</a>를 확인하세요.</p>
+  </section>
+
+  <section class="card faq">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>왜 구글 폼 기본 '퀴즈' 기능을 안 쓰나요?</summary>
+      <p>폼의 퀴즈 모드는 점수와 피드백을 보여 주지만, 응답자에게 <b>정오표를 메일로 보내는</b> 기능은 없습니다. 이 템플릿은 메일 발송과 시트 기록을 함께 처리합니다. 간단한 퀴즈라면 폼 기본 퀴즈 기능만으로도 충분합니다.</p></details>
+    <details><summary>정답을 응답자에게 보여 주고 싶지 않아요.</summary>
+      <p>코드 위쪽 <code>CFG.showAnswersToRespondent</code>를 <code>false</code>로 바꾸면 결과 메일에 점수와 정오 개수만 표시됩니다.</p></details>
+    <details><summary>주관식 단답도 채점되나요?</summary>
+      <p>됩니다. 다만 정답 문자열이 정확히 같아야 해서, 띄어쓰기·동의어 처리는 직접 확장해야 합니다. 숫자 답안이면 대체로 잘 맞습니다.</p></details>
+    <details><summary>수백 명이 응답하면 어떻게 되나요?</summary>
+      <p>채점·시트 기록은 잘 되지만 메일 발송에 하루 한도가 걸릴 수 있습니다. 대규모라면 메일을 끄고(<code>notifyOwner: false</code>) 시트 점수만 쓰거나, 별도 발송 도구를 쓰세요.</p></details>
+    <details><summary>개인정보는 괜찮나요?</summary>
+      <p>응답과 이메일은 내 구글 계정(스프레드시트·Gmail) 안에서만 처리됩니다. 외부 서버로 보내지 않습니다. 다만 응답자에게 수집 항목과 보관 기간은 폼 첫 화면에 안내하세요.</p></details>
+  </section>
+
+  <footer><a href="index.html">생활 도구 홈</a> · <a href="privacy.html">개인정보처리방침</a><br>MIT License © 2026 life-tools · 구글·Google Forms는 Google LLC의 상표입니다. 이 페이지는 구글과 무관한 안내입니다.</footer>
+</div>
+<div class="toast" id="toast">코드를 복사했습니다</div>
+<script>
+(function(){
+  "use strict";
+  var pre = document.getElementById("codeBlock");
+  document.getElementById("btnCopy").addEventListener("click", function(){
+    var text = pre.textContent;
+    function fb(){
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+      s.removeAllRanges();
+      toast(ok ? "코드를 복사했습니다" : "코드 영역을 직접 선택해 복사해 주세요");
+    }
+    function toast(m){
+      var t=document.getElementById("toast"); t.textContent=m; t.classList.add("on");
+      clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove("on");},1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("코드를 복사했습니다"); }, fb);
+    } else fb();
+  });
+})();
+</script>
+</body>
+</html>
