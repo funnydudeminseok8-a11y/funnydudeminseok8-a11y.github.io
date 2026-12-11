@@ -5,7 +5,7 @@
 <link>https://funnydudeminseok8-a11y.github.io</link>
 <description>공모전·지원사업 공개 소식을 모은 통합 피드입니다. 제목·링크만 수집합니다.</description>
 <language>ko</language>
-<lastBuildDate>Fri, 11 Dec 2026 12:08:37 +0000</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 22:14:15 +0000</lastBuildDate>
 <atom:link href="https://funnydudeminseok8-a11y.github.io/feeds/rss.xml" rel="self" type="application/rss+xml"/>
 <generator>update_opportunities_feed (GitHub Actions)</generator>
 <item>
@@ -33,17 +33,9 @@
 <description>데일리한국 · 공모전</description>
 </item>
 <item>
-<title>한눈에 보는 2027년 중소기업 수출지원사업 통합공고</title>
-<link>https://news.google.com/rss/articles/CBMiUEFVX3lxTE16X2duRmhvWHNDMjJzZ2JkZXh1TWp1WEdBaE9kb1g4cnBTNmN1ckNLU2hQam5EdVh4bjJseGVlNV9xQ3RCblJOdVVMMGFneEQz?oc=5</link>
-<guid isPermaLink="false">712459d7fcbb</guid>
-<pubDate>Thu, 10 Dec 2026 21:00:00 +0000</pubDate>
-<category>지원사업</category>
-<description>경남포스트 · 지원사업</description>
-</item>
-<item>
 <title>2027년 중소기업 수출지원사업 통합공고</title>
-<link>https://news.google.com/rss/articles/CBMiTEFVX3lxTE1YVW01bXpXVG8wQk5BQjZfVFVaVmh1azcwSkNZWWQyTE0zWnVsOVZZbzVXbmo0cm84T2ZEcmtYaTY4eWZCZ2F2MHg5MDY?oc=5</link>
-<guid isPermaLink="false">e350ecce8f51</guid>
+<link>https://news.google.com/rss/articles/CBMiR0FVX3lxTFAzZ0VfZ3hUQlRNODlJMzkzbDRhV2lhcUZBczdqN1dtNDlqcUI1OUdRLTdtNDQ2VWh4ejJkeUdwX25jMjVMRWFF?oc=5</link>
+<guid isPermaLink="false">db8a6eb53fc0</guid>
 <pubDate>Thu, 10 Dec 2026 16:09:31 +0000</pubDate>
 <category>지원사업</category>
 <description>브런치 · 지원사업</description>
@@ -63,6 +55,14 @@
 <pubDate>Thu, 10 Dec 2026 14:00:00 +0000</pubDate>
 <category>공모전</category>
 <description>Vietnam.vn · 공모전</description>
+</item>
+<item>
+<title>2027년 중소기업 수출 지원 사업 공고</title>
+<link>https://news.google.com/rss/articles/CBMiRkFVX3lxTE1YQjVsYldoQXIzcVAzc1lOdk82QkQ5TU8wWmYwb2RKMWxOX0xnWHhwOWlzN3JMd0FJWFJmZnNhT2VmS2ZHbEE?oc=5</link>
+<guid isPermaLink="false">e116cd6cb5d7</guid>
+<pubDate>Thu, 10 Dec 2026 07:11:00 +0000</pubDate>
+<category>지원사업</category>
+<description>TIN뉴스 · 지원사업</description>
 </item>
 <item>
 <title>한미일 청년 미래협력 공모전 34건 접수…6개 팀 결선</title>
@@ -89,14 +89,6 @@
 <description>GeekNews · 지원사업</description>
 </item>
 <item>
-<title>[지원사업 공고] 12월 9일 새 정부 지원사업 공고 16건… 경영 8건·수출 4건</title>
-<link>https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TckRqQnI3b2hfNGhqaW42RUxZLUwtaGRzUUFFZlcwdmJHZk5ZbjRNQUVzVzY5NEFwWXkxSmhnenE3M1BILUhfRFZzbDBmTHFTT0xacVJ3NU5hS3FuV3E3c3Nn?oc=5</link>
-<guid isPermaLink="false">25b183dd5276</guid>
-<pubDate>Wed, 09 Dec 2026 11:16:25 +0000</pubDate>
-<category>지원사업</category>
-<description>CEO Economy · 지원사업</description>
-</item>
-<item>
 <title>공공기관 공모전, 단순 행사 넘어 ‘브랜드’로 만들어야</title>
 <link>https://news.google.com/rss/articles/CBMiY0FVX3lxTE9XdEs5cnZiaTZySWtJN21sXzVHTVVqS25UYk9UQlBiNVh1QUtSSDVZb2JGY0w4T0NEYy1SUG9JUHBheC16dG9QZklFV2g0eXV2aEhxa1VweXhZa3VDSkp3dG1hSQ?oc=5</link>
 <guid isPermaLink="false">a0fb2ce557fa</guid>
@@ -105,12 +97,20 @@
 <description>더테크 · 공모전</description>
 </item>
 <item>
-<title>중소벤처기업부 스마트공장 구축지원사업 참여기업 모집 : Packnet</title>
-<link>https://news.google.com/rss/articles/CBMiX0FVX3lxTE5wSDNpZjZUa0tqYWo5Q0VDTl80Mzl3UHc0b1Z0S0c3T3lTRjlFY2FsOUVObEhNQ291RG1VOHFROF9weDdxRlhzX0hnWlRkVmZORlFPRC1UVm4zUGpYUmIw?oc=5</link>
-<guid isPermaLink="false">f261b5c70a1d</guid>
-<pubDate>Wed, 09 Dec 2026 06:08:28 +0000</pubDate>
+<title>[지원사업 공고] 12월 9일 새 정부 지원사업 공고 16건… 경영 8건·수출 4건</title>
+<link>https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TckRqQnI3b2hfNGhqaW42RUxZLUwtaGRzUUFFZlcwdmJHZk5ZbjRNQUVzVzY5NEFwWXkxSmhnenE3M1BILUhfRFZzbDBmTHFTT0xacVJ3NU5hS3FuV3E3c3Nn?oc=5</link>
+<guid isPermaLink="false">25b183dd5276</guid>
+<pubDate>Wed, 09 Dec 2026 06:35:49 +0000</pubDate>
 <category>지원사업</category>
-<description>월간포장 · 지원사업</description>
+<description>CEO Economy · 지원사업</description>
+</item>
+<item>
+<title>교육부, 2027년 첨단산업 특성화대학 재정지원 사업 공고 안내</title>
+<link>https://news.google.com/rss/articles/CBMifEFVX3lxTFBFRHBuczltMFpPdDAwdldoRUlDOUpEZW52amw4dE9vWmltam94R0ItR2d0ZkhGRHNSMVQ4N1dDdmd2UVkyRVh3T0pCQ3EwSGYzMXFLS3FaZ0JvQ2VwNGxGdEF1a25yLXgyOTFuQXpwS3liRHpLcnQ3dkhNcGo?oc=5</link>
+<guid isPermaLink="false">fc6619eebc96</guid>
+<pubDate>Wed, 09 Dec 2026 05:25:02 +0000</pubDate>
+<category>교육·행사</category>
+<description>코리아 이슈저널 · 교육·행사</description>
 </item>
 <item>
 <title>전라북도 사회단체보조금사업 신청 접수</title>
@@ -119,14 +119,6 @@
 <pubDate>Wed, 09 Dec 2026 05:21:02 +0000</pubDate>
 <category>지원사업</category>
 <description>시사전북닷컴 · 지원사업</description>
-</item>
-<item>
-<title>교육부, 2027년 첨단산업 특성화대학 재정지원 사업 공고 안내</title>
-<link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE5EUEdJamJuWHUwb0pXcm4zMXhvQ21hYjU0Qzg2Mm5OTXZoVzFhdjUxNzQwcThNd0NhTXFLb3h2RGw4dFVxVlBEcFg0RW1DVzRZd3RNdW1XVHl0WDZjTEFkcE14YWs?oc=5</link>
-<guid isPermaLink="false">e8d3f53d7da8</guid>
-<pubDate>Wed, 09 Dec 2026 05:03:04 +0000</pubDate>
-<category>교육·행사</category>
-<description>kotn.kr · 교육·행사</description>
 </item>
 <item>
 <title>교육부, 2027년 첨단산업 특성화대학 재정지원 사업 공고 안내</title>
@@ -265,14 +257,6 @@
 <description>연합뉴스 · 지원사업</description>
 </item>
 <item>
-<title>한국문학세상, 2027 신춘문예 1월 31일까지 접수</title>
-<link>https://news.google.com/rss/articles/CBMiakFVX3lxTE5IRGZicWVHVHJ3alAzRHpOTDJKRzJxdWNPdHZVZE5ZUUU5WFhza0VTSWluNVE0Skg5WHMxQWVlSlE1dm14WGNFakJkaHRDb3ItbVpuNDBGU2I4ZExLbFVhTURBUjJRUFZhcGc?oc=5</link>
-<guid isPermaLink="false">df533d2d9a54</guid>
-<pubDate>Tue, 08 Dec 2026 01:25:25 +0000</pubDate>
-<category>공모전</category>
-<description>뉴스앤넷 · 공모전</description>
-</item>
-<item>
 <title>[지원사업] 신성장 분야 참여기업 모집, 접수부터 신청까지 절차 정리</title>
 <link>https://news.google.com/rss/articles/CBMilAFBVV95cUxNU3lJNkJZQVJ6b2ltRXlPeWZHLUZuQVl3NmpzN3hiNmhDU05SRHhhQllLd1hJY3kyWDRYU1g1eTl0eG9kaVlQWHFQa2xBUWRUUkY4UUN3bjB6ZVZUZXpWZHdvUmwtMjlJQlFqQVBWblo0S1NrZDAtbFB5YWVuRnhFWV9DQl9yS3UzRGFRdXFTcUNCdENL?oc=5</link>
 <guid isPermaLink="false">15eb9ff3ed1f</guid>
@@ -321,14 +305,6 @@
 <description>willawip.com · 지원사업</description>
 </item>
 <item>
-<title>12월 접수 중인 AI 공모전 11곳…영상부터 앱 개발까지</title>
-<link>https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TeDNWenRXNUVoM21TNG1VY1BBOFMwU3p5bjQwTDlmbmVCMm5UTVY1WHFycFV3cngzVUV3d19wTWJ6OFRmamlhSGtfTHd2MUxmQ1VUNQ?oc=5</link>
-<guid isPermaLink="false">3ed3af8a842a</guid>
-<pubDate>Mon, 07 Dec 2026 06:40:22 +0000</pubDate>
-<category>공모전</category>
-<description>AI 매터스 · 공모전</description>
-</item>
-<item>
 <title>함안군, 장애인 의료·요양 통합돌봄 사례 공모전 우수상</title>
 <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE9qdUFzOS13c3dmTUNsT0F2U1V1YVZQZzZSY3hFM1BkZnRuMDNabG52aXNzaUlFeEVGelJLOW1TV3VCZlRjWnI2SXZBMHJBdWJqeFFyZmh4VGpWU0RNa29Za3hYTXVDUUtsV1E?oc=5</link>
 <guid isPermaLink="false">aa853f16d71c</guid>
@@ -351,14 +327,6 @@
 <pubDate>Sun, 06 Dec 2026 00:53:48 +0000</pubDate>
 <category>공모전</category>
 <description>PRESS9 · 공모전</description>
-</item>
-<item>
-<title>롯데, 한일 청년 대상 첫 디자인 공모전…내년 1월 접수</title>
-<link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5</link>
-<guid isPermaLink="false">f159dbaf65f8</guid>
-<pubDate>Sun, 06 Dec 2026 00:34:00 +0000</pubDate>
-<category>공모전</category>
-<description>브릿지경제 · 공모전</description>
 </item>
 <item>
 <title>가나초콜릿·칠성사이다 새 디자인 모집한다...롯데, 한일 청년 공모전 개최</title>
@@ -393,6 +361,22 @@
 <description>에이블뉴스 · 창업</description>
 </item>
 <item>
+<title>경남창조경제혁신센터, 동부권 창업지원거점 입주기업 15개사 모집</title>
+<link>https://news.google.com/rss/articles/CBMiaEFVX3lxTE1CZHctNUpNYnpDRTE4UUtmTjAzTnJRVV9EY05qZjZ5bHpHYjZ1VHRaa3BUU1hFSWZnUWhGVDJEaENxNEM2Zm5mNFhfcUpTYUxzakdsRFVLRy1aQURkXy1CZEpXMXRXTExO?oc=5</link>
+<guid isPermaLink="false">7df65f0559e7</guid>
+<pubDate>Fri, 04 Dec 2026 08:00:00 +0000</pubDate>
+<category>창업</category>
+<description>더쎈뉴스 · 창업</description>
+</item>
+<item>
+<title>중랑구, 2027년 상반기 중랑창업지원센터 입주기업 모집</title>
+<link>https://news.google.com/rss/articles/CBMia0FVX3lxTE9CRklIbVlqT1JLMjJlVWJCRzc3TU5MUzJjaXV6RU82dFN0YVAySUJtNl93OG81TXo3bmdyZlhYblFqQ18wWXN5RldORzNQeXhlVjA5ZGVrUkNhcjZVS0laeFowS2dqREdrZkVB?oc=5</link>
+<guid isPermaLink="false">60055a20a309</guid>
+<pubDate>Fri, 04 Dec 2026 04:39:03 +0000</pubDate>
+<category>창업</category>
+<description>시정일보 · 창업</description>
+</item>
+<item>
 <title>중랑구, 창업지원센터 신규 입주기업 10개사 모집…18일까지 접수</title>
 <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE84cmxjNk02cTUzbE9XMEZuekVUb0wzN3lCT0ktdEtTN1J5cHZWYW1wbkVVNWUzZDZQclJMbk1lYlZiQ1VWMHRZak1mQlpFbkZ6c2VUZHF3UFVvblVITm5pNll3aElDTU1oc2xudGpR0gFyQVVfeXFMTmRpbTJxMjN3TmZqTVAzMW5rWUVwWk5pbGR4TUwxc2JmTWVZelAzRmdzb29fNUpQVVhELUxPZm5lVThvSXM3TDR3a29RZzlOS1ZzV1dyMDYwX1lncVJhNDVsUlNub19tR2c4M1dUU2xwZEh3?oc=5</link>
 <guid isPermaLink="false">1d47e8e5d815</guid>
@@ -415,14 +399,6 @@
 <pubDate>Fri, 04 Dec 2026 03:39:51 +0000</pubDate>
 <category>공모전</category>
 <description>직썰 · 공모전</description>
-</item>
-<item>
-<title>중랑구, 2027년 상반기 중랑창업지원센터 입주기업 모집</title>
-<link>https://news.google.com/rss/articles/CBMibkFVX3lxTFByVTJMb1FqUnczNnE1djFJY0dEX0RCQkE3SElBMTNVbFZoMTJ6dEgtcGtuZWNVcm43WEZ3NmN3YjU1ZEtEaFNjRzV0ZVp5d0t5ZVFuYWhLZGpPUVZkSVVNLVotd0ZvTy1yMF9pVkNR?oc=5</link>
-<guid isPermaLink="false">3d4ed6030ab8</guid>
-<pubDate>Fri, 04 Dec 2026 01:06:40 +0000</pubDate>
-<category>창업</category>
-<description>중랑신문 · 창업</description>
 </item>
 <item>
 <title>중랑구, 내년 상반기 중랑창업지원센터 입주기업 모집</title>
@@ -484,9 +460,33 @@
 <title>&quot;공고 뜬 날 시작하면 늦는다&quot;… 가람행정사사무소, 2027년 정부지원사업 대비 '3대 사전점검 체크리스트' 공개</title>
 <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE1tWjZBb1VlZC1xQ2htbVhZUjhRNUtiMXE4T0VuVVR4SHRUOXV5QTBwSjQ2R1F4QVpQQzFzdnNzenlJRkFLT1lVUkRKaXlmMTFDalVRYzhWZzBRSkc4R3dhM2ZsTzZnaG5sNDdJYzdR0gFyQVVfeXFMT3VKSVJmSFlibkowOThySmU0Vkw2MFptMkZLLTFQcjN0QTljQURGbXp0UGE0WnBWa2UxMFNUM0d2ak9sOE80cjNjSUlvMDBYazlMUXpncDk0MW5VY0F3aGFaWllKTF9jOHZjZEtRWWRZenln?oc=5</link>
 <guid isPermaLink="false">e35d6c51ee5d</guid>
-<pubDate>Tue, 01 Dec 2026 05:40:59 +0000</pubDate>
+<pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
 <category>지원사업</category>
 <description>스타트업데일리 · 지원사업</description>
+</item>
+<item>
+<title>철원군, 창업지원 문자 알림 서비스 도입…매주 모집공고 안내</title>
+<link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE1OMDl2cFpKVjRmN2RmaDJUeWkzRTVsZzRJb18yN2g3MVM5TVBISFV6SWVhUXY0V29QOGdLTnVmQmhMNzM5NTdJdUdCWjlIS2FnSEF2eTI5N3VYNDZqaHVqN2hSa0c?oc=5</link>
+<guid isPermaLink="false">4ed337cec993</guid>
+<pubDate>Tue, 01 Dec 2026 08:00:00 +0000</pubDate>
+<category>창업</category>
+<description>매일일보 · 창업</description>
+</item>
+<item>
+<title>정부 지원사업부터 상권 분석까지…'소상공인 전용 AI' 나온다</title>
+<link>https://news.google.com/rss/articles/CBMiWkFVX3lxTFBBTktNUXVpOUQtSzBVRlVNcmlmeTM0cjlGaFBQdlRuRm5sX0ZPSWVHUU16V1hQV0VKdXNGelM3N1hPaUtDMjdiQkFVeGZaemdoSXhPaS10c0FZZw?oc=5</link>
+<guid isPermaLink="false">5a1de7684c4a</guid>
+<pubDate>Tue, 01 Dec 2026 03:00:01 +0000</pubDate>
+<category>지원사업</category>
+<description>한국경제 · 지원사업</description>
+</item>
+<item>
+<title>지원사업 찾고 상권 정보 확인...중기부, 소상공인 전용 AI 시범운영</title>
+<link>https://news.google.com/rss/articles/CBMiXEFVX3lxTE0xRzI3VE5GNTZpOS1ISmhoQWNkeEZHandKbTlEZ19ub0E2c1ZTdEEzdVBSczF4eTNvRGJOV3UxXzNBa2pHQTV5LU9HMmtDbmtGdzZvTVN5RHFTaEU0?oc=5</link>
+<guid isPermaLink="false">74d3df823fb6</guid>
+<pubDate>Tue, 01 Dec 2026 03:00:00 +0000</pubDate>
+<category>지원사업</category>
+<description>뉴스핌 · 지원사업</description>
 </item>
 </channel>
 </rss>
