@@ -217,7 +217,7 @@ gh workflow run update-opportunities-feed.yml</pre>
       errBox.innerHTML = '<div class="err"><b>피드를 불러오지 못했습니다.</b> (' + e.message + ')<br>' +
         '브라우저에서 파일을 직접 열었거나(주소가 file://), 수집 파일이 아직 없을 수 있습니다. ' +
         '<a href="feeds/opportunities.json">feeds/opportunities.json</a> 을 직접 열어 확인하세요.<br>' +
-        '수집 전이라면 서버에서 <code>oracle-rss-curator.py</code>를 한 번 실행하면 파일이 만들어집니다.</div>';
+        '수집 전이라면 GitHub Actions에서 <code>update-opportunities-feed</code> 워크플로를 한 번 실행하면 파일이 만들어집니다.</div>';
       document.getElementById("genAt").textContent = "없음";
     });
 })();
