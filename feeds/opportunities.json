@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-11T12:03:34+00:00",
+ "generated_at": "2026-12-11T12:08:37+00:00",
  "site": "https://funnydudeminseok8-a11y.github.io",
  "source_note": "공개 RSS의 제목·링크만 수집합니다. 본문은 저장하지 않으며, 저작권은 각 원문에 있습니다.",
  "count": 60,
@@ -18,7 +18,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "229de5b6121d",
@@ -33,7 +33,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "93fe1f0ef556",
@@ -48,7 +48,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "712459d7fcbb",
@@ -63,7 +63,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "e350ecce8f51",
@@ -78,7 +78,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "d345d5516db7",
@@ -93,7 +93,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "beea29a3780a",
@@ -108,7 +108,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "6d6267204402",
@@ -123,7 +123,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "6f9ed34ffdc8",
@@ -138,7 +138,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "8bacfff4846e",
@@ -152,7 +152,7 @@
    "keywords": [
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "25b183dd5276",
@@ -167,7 +167,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "a0fb2ce557fa",
@@ -181,7 +181,7 @@
    "keywords": [
     "공모"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "f261b5c70a1d",
@@ -196,7 +196,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "eb110d62856f",
@@ -211,16 +211,16 @@
     "접수",
     "신청"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
-   "id": "6c5ff3f401e9",
+   "id": "e8d3f53d7da8",
    "title": "교육부, 2027년 첨단산업 특성화대학 재정지원 사업 공고 안내",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YeXM1ZG9SSVBuYjhMRnFQTGJmUVpUeUpPYzVIcllwZjV0SElCcWV1X3k5SE1kZGUyMXNRTVJTcThnVnNWMkVHQlB3NTFPMzJfSDlDTEZvV1hubndLRzdBZUpOUWs1NTA?oc=5",
-   "source": "한경일보",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5EUEdJamJuWHUwb0pXcm4zMXhvQ21hYjU0Qzg2Mm5OTXZoVzFhdjUxNzQwcThNd0NhTXFLb3h2RGw4dFVxVlBEcFg0RW1DVzRZd3RNdW1XVHl0WDZjTEFkcE14YWs?oc=5",
+   "source": "kotn.kr",
    "feed": "구글뉴스 · 지원사업 공고",
    "published": "2026-12-09T05:03:04+00:00",
-   "first_seen": "2026-12-11T12:03:34+00:00",
+   "first_seen": "2026-12-11T12:08:37+00:00",
    "category": "교육·행사",
    "keywords": [
     "지원",
@@ -241,7 +241,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "5f09a30b98d5",
@@ -257,7 +257,7 @@
     "접수",
     "선정"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "51c438fa2c75",
@@ -272,7 +272,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "e0e78d02b8c9",
@@ -287,7 +287,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "6c9d6117dd2a",
@@ -302,7 +302,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "8e8c76acadf5",
@@ -317,7 +317,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "4be87194eb1b",
@@ -332,7 +332,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "16d798d5a0c9",
@@ -346,7 +346,7 @@
    "keywords": [
     "모집"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "505d252decfe",
@@ -362,7 +362,7 @@
     "신청",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "4eac6e64c6dc",
@@ -377,7 +377,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "32f2e0937f67",
@@ -392,7 +392,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "c54ef26d9bee",
@@ -407,7 +407,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "372dbe3157a4",
@@ -423,7 +423,7 @@
     "지원",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "80c87516370c",
@@ -438,7 +438,7 @@
     "공모",
     "모집"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "819bc90ebbbf",
@@ -453,7 +453,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "9056cb62f5fd",
@@ -468,7 +468,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "7cbf924de590",
@@ -482,7 +482,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "df533d2d9a54",
@@ -496,7 +496,7 @@
    "keywords": [
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "15eb9ff3ed1f",
@@ -513,7 +513,7 @@
     "접수",
     "신청"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "50fe632fa8bf",
@@ -528,7 +528,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "7c8b698c7989",
@@ -543,7 +543,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "e82d48179312",
@@ -557,7 +557,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "7666bf562896",
@@ -571,7 +571,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "737ea2a7ec7b",
@@ -587,7 +587,7 @@
     "지원",
     "신청"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "3ed3af8a842a",
@@ -602,7 +602,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "aa853f16d71c",
@@ -616,7 +616,7 @@
    "keywords": [
     "공모"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "d71df32a5a3b",
@@ -631,22 +631,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
-  },
-  {
-   "id": "0fc670446de1",
-   "title": "롯데, 한일 대학생 대상 첫 공동 디자인 공모전…내달 18일부터 접수",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43dk1TU1A3M0FqREY5aUpRcjVrcHBfQ2VjdjllWmQyZmdWZ2Z1RlFwNkMzclh6QzhSU044X0pmRHBNeGdEbV8zSzQ0aWl0LWxGYXB1VDlZaXNZbF9Ock1qREVieTJ5YlQxV1N2c0JhQdIBc0FVX3lxTFBscnVPclRhV2JOSElKYXBWU2pDRFp1ejlqbzNGamgtc1BQVU51UGRDMHVTN3lQREdjUFhhSzhRRGR6SFJRRFp3emJ2TzA2NWhNZmlJalA3azZzZ2F0QklFTlREVUxTcjhyNG5kcUE2QnhndFU?oc=5",
-   "source": "뉴스웍스",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-12-06T02:31:28+00:00",
-   "first_seen": "2026-12-11T12:03:34+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "접수"
-   ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "6c33f0131394",
@@ -659,6 +644,21 @@
    "category": "공모전",
    "keywords": [
     "공모"
+   ],
+   "is_new": false
+  },
+  {
+   "id": "f159dbaf65f8",
+   "title": "롯데, 한일 청년 대상 첫 디자인 공모전…내년 1월 접수",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xNFB5OFkzU1hyWTlLYm42b3RVY0JHRjJ4TlZiT2JhWmFyMkswSWx1TFppRS1SbFRmeDdCRkdERXhOcTRrM2p6WVRMZS1Vd0QyMTZDZjdqLWFsUQ?oc=5",
+   "source": "브릿지경제",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-06T00:34:00+00:00",
+   "first_seen": "2026-12-11T12:08:37+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모",
+    "접수"
    ],
    "is_new": true
   },
@@ -675,7 +675,7 @@
     "공모",
     "모집"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "fa95809d88d6",
@@ -692,7 +692,7 @@
     "신청",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "0cf6732316aa",
@@ -708,7 +708,7 @@
     "신청",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "debf9369c274",
@@ -724,7 +724,7 @@
     "지원",
     "참가"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "1d47e8e5d815",
@@ -740,7 +740,7 @@
     "지원",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "3ff249a54f1e",
@@ -755,7 +755,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "eefd07f775ec",
@@ -770,7 +770,7 @@
     "공모",
     "모집"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "3d4ed6030ab8",
@@ -785,7 +785,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "fb7a92720ca9",
@@ -800,7 +800,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "1603d8cb048a",
@@ -816,7 +816,7 @@
     "모집",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "c21b1b520c08",
@@ -831,7 +831,7 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "ff98f8d51c37",
@@ -845,7 +845,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "48717855a41a",
@@ -859,7 +859,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "191816b11768",
@@ -873,7 +873,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "404a0d6d92d0",
@@ -888,7 +888,7 @@
     "지원",
     "선정"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "e35d6c51ee5d",
@@ -903,7 +903,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   }
  ]
 }
