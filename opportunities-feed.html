@@ -96,21 +96,25 @@
 
   <section class="card">
     <h2>이 피드는 어떻게 갱신되나요</h2>
-    <p class="sub">서버에서 스크립트를 주기적으로 돌려 <code>feeds/opportunities.json</code>과 <code>feeds/rss.xml</code>을 다시 씁니다. 사이트는 그 파일을 읽기만 하므로 별도 데이터베이스가 필요 없습니다.</p>
+    <p class="sub">GitHub Actions가 매일 한국시간 06:10에 <code>scripts/update_opportunities_feed.py</code>를 실행해 <code>feeds/opportunities.json</code>과 <code>feeds/rss.xml</code>을 다시 쓰고 자동 커밋합니다. 사이트는 그 파일을 읽기만 하므로 별도 서버·데이터베이스가 필요 없습니다.</p>
     <table>
       <thead><tr><th>항목</th><th>내용</th></tr></thead>
       <tbody>
-        <tr><td>수집 스크립트</td><td><code>oracle-rss-curator.py</code> (파이썬 표준 라이브러리만 사용)</td></tr>
+        <tr><td>수집 스크립트</td><td><code>scripts/update_opportunities_feed.py</code> (파이썬 표준 라이브러리만 사용)</td></tr>
+        <tr><td>자동 갱신</td><td><code>.github/workflows/update-opportunities-feed.yml</code> — 매일 06:10 KST(<code>cron: "10 21 * * *"</code>, UTC) + 수동 실행(<code>workflow_dispatch</code>)</td></tr>
         <tr><td>수집 대상</td><td>공모전·지원사업 키워드의 공개 RSS 5개 (목록은 스크립트의 <code>FEEDS</code>에서 수정)</td></tr>
         <tr><td>산출물</td><td><code>feeds/opportunities.json</code>, <code>feeds/rss.xml</code></td></tr>
         <tr><td>중복 처리</td><td>링크 기준 중복 제거, 최대 60건 유지, 첫 수집 시각 기록(<code>.state.json</code>)</td></tr>
         <tr><td>실패 처리</td><td>일부 피드가 실패해도 나머지로 진행. 전부 실패하면 기존 파일을 덮어쓰지 않음</td></tr>
       </tbody>
     </table>
-    <pre># 매일 06:10 갱신 (오라클 클라우드 Ubuntu 예시)
-10 6 * * * /usr/bin/python3 /home/ubuntu/curator/oracle-rss-curator.py \
-           --out /var/www/html/feeds &gt;&gt; /home/ubuntu/curator/run.log 2&gt;&amp;1</pre>
-    <p class="note">cron에 넣기 전에 <code>python3 oracle-rss-curator.py --out ./feeds --dry-run</code>으로 수집이 되는지 먼저 확인하고, <code>--selftest</code>로 네트워크 없이 파서를 점검하세요.</p>
+    <pre># 수동으로 한 번 돌려 보기 (저장소 루트에서)
+python3 scripts/update_opportunities_feed.py --out feeds --dry-run   # 수집만 확인
+python3 scripts/update_opportunities_feed.py --selftest              # 네트워크 없이 파서 점검
+
+# GitHub Actions로 즉시 실행 (gh CLI)
+gh workflow run update-opportunities-feed.yml</pre>
+    <p class="note">워크플로는 <code>feeds/</code>에 변경이 있을 때만 <code>github-actions[bot]</code> 명의로 커밋·푸시합니다. 첫 수집 시각(<code>feeds/.state.json</code>)도 함께 커밋해 'NEW' 표시가 유지됩니다.</p>
   </section>
 
   <section class="card">
