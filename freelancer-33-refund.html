@@ -54,7 +54,9 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <div><label for="dp">부양가족 수 (본인 포함)</label><select id="dp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
 <div><label for="ins">국민연금·건강보험 연 납부액 (소득공제, 원)</label><input id="ins" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
 </div>
-<p class="small">경비율은 단순경비율·기준경비율·장부 경비 등 본인에게 해당하는 값을 직접 넣으세요(적용 대상은 홈택스 안내 확인). 기납부세액은 수입의 3%(소득세)와 0.3%(지방소득세)로 가정합니다. 근로소득 등 다른 소득이 있으면 합산되어 결과가 달라집니다.</p>
+<p class="small">경비율은 단순경비율·기준경비율·장부 경비 등 본인에게 해당하는 값을 직접 넣으세요(적용 대상은 홈택스 안내 확인). 기납부세액은 수입의 3%(소득세)와 그 10%(지방소득세)로 가정합니다. 근로소득 등 다른 소득이 있으면 합산되어 결과가 달라집니다.</p>
+<p class="small">기준경비율을 적용하는 경우 소득금액은 경비율로 계산한 값과 '수입금액×기준경비율 + 수입금액×0.028' 중 큰 금액입니다(소득세법 시행령 제143조④). 단순경비율에는 이 2.8배 상한이 없습니다. 세액공제 기본값 7만원은 표준세액공제로, 근로소득이 없는 사업소득자 기준이고 성실사업자는 12만원, 근로소득이 있으면 표준세액공제 대상이 아닙니다(소득세법 제59조의4⑨).</p>
+<p class="small">2027년 귀속 종합소득세율도 6%~45% 8단계 그대로입니다(2026-12-02 통과 소득세법 개정에 기본세율 조항 없음). 다만 연말 법령 공포본을 다시 확인하세요.</p>
 <p id="err" class="error" role="alert"></p>
 <div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
 </form>
@@ -80,7 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <li><b>기준경비율</b> — 단순경비율 대상이 아니면 기본 적용되며, 주요경비 증명이 일정 비율을 넘으면 경비율이 달라집니다.</li>
 <li><b>장부 경비율</b> — 실제 쓴 비용을 장부로 증명합니다. 경비가 많은 업종은 이쪽이 유리합니다.</li>
 </ul>
-<p class="small">해당 업종코드와 경비율은 홈택스 ‘모의계산’·국세청 경비율 고시로 확인해 직접 넣으세요. 3.3%는 소득세 3% + 지방소득세 0.3%이고, 반드시 5월에 종합소득세를 신고해 정산해야 합니다.</p>
+<p class="small">해당 업종코드와 경비율은 홈택스 ‘모의계산’·국세청 경비율 고시로 확인해 직접 넣으세요. 3.3%는 소득세 3% + 지방소득세 0.3%(소득세의 10%)이고, 반드시 5월에 종합소득세를 신고해 정산해야 합니다. 원천징수·결정세액 모두 10원 미만 끝수는 버립니다(국고금 관리법 제47조①).</p>
 </section>
 <section class="card faq">
 <h2>자주 묻는 질문</h2>
@@ -117,9 +119,9 @@ function calcFree(o){
   var br=[[14000000,0.06],[50000000,0.15],[88000000,0.24],[150000000,0.35],[300000000,0.38],[500000000,0.40],[1000000000,0.42],[Infinity,0.45]];
   var tax=0,prev=0;for(var i=0;i<br.length;i++){if(base>prev){tax+=(Math.min(base,br[i][0])-prev)*br[i][1]}prev=br[i][0]}
   var det=Math.max(0,tax-70000);
-  var paid=Math.floor(income*0.03),paidLocal=Math.floor(income*0.003);
+  det=Math.floor(det/10)*10;
   var local=Math.floor(det*0.1/10)*10;
-  det=Math.round(det);
+  var paid=Math.floor(income*0.03/10)*10,paidLocal=Math.floor(paid*0.1/10)*10;
   return {income:income,expense:Math.round(exp),incomeAmt:Math.round(inc),base:Math.round(base),tax:Math.round(tax),det:det,paid:paid,diff:paid-det,local:local,paidLocal:paidLocal,diffLocal:paidLocal-local,total:(paid-det)+(paidLocal-local)};}
 function num(id){var v=digits($(id));return isNaN(v)?0:v}
 $('f').addEventListener('submit',function(ev){ev.preventDefault();
