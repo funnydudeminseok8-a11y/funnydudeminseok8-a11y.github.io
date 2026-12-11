@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가세·마진율 계산기 | VAT 10% 정산·역산, 판매 손익분기</title>
+<meta name="description" content="부가세 10%를 공급가액에서 더하거나 합계금액에서 역산하고, 판매가·매입원가·마켓 수수료·배송비로 예상 순수익과 마진율, 손익분기 판매가, 목표 마진 판매가를 한 번에 계산합니다. 설치·회원가입 없음.">
+<meta name="keywords" content="부가세 계산기, 부가세 역산, VAT 계산, 마진율 계산기, 마진 계산, 손익분기 판매가, 쇼핑몰 수수료 계산">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/vat-margin-calculator.html">
+<meta property="og:title" content="부가세·마진율 계산기 — VAT 10% 정산·역산과 판매 마진">
+<meta property="og:description" content="공급가액 10만 원이면 부가세 1만 원·합계 11만 원. 판매가·원가·수수료를 넣으면 순수익과 손익분기 판매가까지 바로 나옵니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/vat-margin-calculator.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#eef3f9;--card:#fff;--radius:20px;
+    --accent:#1d4ed8;--accent-d:#1e3a8a;--soft:#eff6ff;--line2:#dbeafe;--warn-bg:#fffbeb;--warn-line:#fde68a;--warn-ink:#78350f}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:radial-gradient(1100px 460px at 50% -220px,#dbeafe 0%,rgba(219,234,254,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 56px}
+  .topnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 2px 14px;font-size:13.5px}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--accent)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1e3a 0%,#123a6b 55%,#1d4ed8 100%);
+    color:#fff;border-radius:26px;padding:30px 26px 26px;box-shadow:0 24px 50px -28px rgba(11,30,58,.8)}
+  .hero::after{content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+    background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.45),rgba(147,197,253,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#e0f2fe}
+  .hero h1{position:relative;margin:0 0 8px;font-size:30px;line-height:1.25;letter-spacing:-.035em;font-weight:800}
+  .hero p{position:relative;margin:0;color:#cbd5e1;font-size:14.5px;max-width:36em}
+  .jump{display:flex;gap:8px;flex-wrap:wrap;margin:14px 4px 0;font-size:13px}
+  .jump a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;background:#fff;
+    border:1px solid #dbe3ec;color:#334155;text-decoration:none;font-weight:700}
+  .jump a:hover{border-color:var(--accent);color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:16px;
+    box-shadow:0 14px 34px -30px rgba(15,23,42,.45)}
+  .card h2{margin:0 0 6px;font-size:17px;letter-spacing:-.02em}
+  .card .lead{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .seg{display:flex;gap:6px;padding:5px;background:#f1f5f9;border-radius:14px;margin:0 0 14px}
+  .seg button{flex:1;min-height:44px;padding:8px 10px;font-family:inherit;font-size:14px;font-weight:800;color:#475569;
+    background:transparent;border:1px solid transparent;border-radius:10px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--accent);border-color:#dbe3ec;box-shadow:0 6px 14px -10px rgba(15,23,42,.5)}
+  .seg button:focus-visible{outline:3px solid rgba(29,78,216,.35);outline-offset:1px}
+  .field{display:block;font-size:13px;font-weight:700;color:#334155}
+  .field input,.field select{width:100%;margin-top:6px;padding:12px 13px;font-size:16px;font-family:inherit;color:var(--ink);
+    background:#f8fafc;border:1.5px solid #dbe3ec;border-radius:12px;font-weight:600}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(29,78,216,.13)}
+  .field .unit{float:right;font-weight:600;color:#94a3b8;font-size:12px}
+  .field.big input{font-size:22px;font-weight:800;letter-spacing:-.02em;padding:14px 15px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .grid2:first-of-type{margin-top:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{padding:8px 12px;font-size:13px;font-weight:700;font-family:inherit;color:#334155;background:#f1f5f9;
+    border:1px solid transparent;border-radius:999px;cursor:pointer}
+  .chip:hover{background:var(--soft);color:var(--accent)}
+  .hint{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn-s,.btn-ghost{min-height:46px;padding:11px 20px;font-size:15px;font-family:inherit;font-weight:800;border-radius:12px;cursor:pointer;border:1px solid transparent}
+  .btn-s{background:var(--accent);color:#fff;box-shadow:0 12px 24px -14px rgba(29,78,216,.9)}
+  .btn-ghost{background:#fff;color:#334155;border-color:#dbe3ec}
+  .btn-s:active,.btn-ghost:active{transform:translateY(1px)}
+  .err{color:#b91c1c;font-weight:700;font-size:13.5px;min-height:1.3em;margin:10px 0 0}
+  .result{margin-top:16px;padding:22px;border-radius:var(--radius);background:linear-gradient(135deg,#eff6ff,#f0f9ff);border:1px solid #bfdbfe}
+  .result .label{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .result .big{font-size:40px;line-height:1.1;font-weight:900;letter-spacing:-.04em;color:#1e3a8a;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .result .big.minus{color:#b91c1c}
+  .result .sub{font-size:13px;color:#475569;margin-top:4px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+  .stat .k{font-size:12px;color:#64748b;font-weight:700}
+  .stat .v{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .stat .v.minus{color:#b91c1c}
+  .stat .v.small{font-size:14.5px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{padding:10px 8px;border-bottom:1px solid #eef2f7;text-align:right;font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{color:#64748b;font-size:12.5px;font-weight:700}
+  tbody tr.total td{font-weight:900;background:#f8fafc}
+  .minus{color:#b91c1c}
+  .tips{margin:0;padding-left:18px;font-size:13.5px;color:#475569}
+  .tips li{margin:7px 0}
+  .note{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:12.5px;color:var(--warn-ink);line-height:1.7}
+  details{border-bottom:1px solid #eef2f7;padding:12px 0}
+  details:last-child{border-bottom:0}
+  summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:#94a3b8}
+  details[open] summary::after{content:"－"}
+  details p{margin:8px 0 0;font-size:13.5px;color:#475569}
+  .site-foot{margin-top:22px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;font-size:13px}
+  .site-foot a{color:#475569;text-decoration:none;font-weight:600}
+  footer{margin-top:22px;border-top:1px solid #dbe3ec;padding-top:16px;font-size:12.5px;color:#94a3b8;text-align:center;line-height:1.8}
+  footer a{color:#64748b}
+  @media(max-width:560px){
+    .grid2{grid-template-columns:1fr}
+    .hero{padding:26px 20px 24px}.hero h1{font-size:25px}.wrap{padding:12px 14px 44px}
+    .result .big{font-size:32px}.card,.result{padding:18px}
+    table{border-collapse:separate;border-spacing:0}
+    thead{display:none}
+    tbody tr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px;margin-bottom:8px;background:#fff}
+    tbody tr.total{background:#eff6ff;border-color:#bfdbfe}
+    tbody td{border:0;padding:0;text-align:right;white-space:nowrap}
+    tbody td:first-child{text-align:left;font-weight:700;white-space:normal}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부가세·마진율 계산기","url":"https://funnydudeminseok8-a11y.github.io/vat-margin-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topnav">
+    <a href="index.html">← 생활 도구 홈</a>
+    <a href="freelancer-33-refund.html">프리랜서 3.3% 환급 →</a>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">🧾 부가세 10%</span>
+      <span class="pill">정산·역산</span>
+      <span class="pill">마켓 수수료 반영</span>
+    </div>
+    <h1>부가세·마진율 계산기</h1>
+    <p>부가세 10%를 더하거나(정산) 합계금액에서 거꾸로 빼고(역산), 판매가와 매입원가·마켓 수수료·배송비로 실제로 남는 순수익과 마진율, 손익분기 판매가를 계산합니다. 입력값은 이 브라우저 밖으로 나가지 않습니다.</p>
+  </header>
+
+  <nav class="jump" aria-label="계산기 바로가기">
+    <a href="#vat">부가세 계산기</a>
+    <a href="#margin">마진율 계산기</a>
+    <a href="#basis">계산 기준</a>
+  </nav>
+
+  <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래) -->
+
+  <section class="card" id="vat">
+    <h2>1. 부가세 계산기 (VAT 10%)</h2>
+    <p class="lead">정산은 공급가액에 부가세를 더하고, 역산은 부가세 포함 합계금액에서 공급가액을 뽑아냅니다.</p>
+
+    <div class="seg" role="group" aria-label="계산 방식">
+      <button type="button" id="modeSupply" data-mode="supply" aria-pressed="true">정산 (공급가액 → 합계)</button>
+      <button type="button" id="modeTotal" data-mode="total" aria-pressed="false">역산 (합계 → 공급가액)</button>
+    </div>
+
+    <label class="field big" id="vatFieldLabel">공급가액 (부가세 제외) <span class="unit">원</span>
+      <input id="vatAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 1,000,000" aria-describedby="vatHint">
+    </label>
+    <div class="chips" id="vatChips" aria-label="금액 빠른 선택"></div>
+
+    <div class="grid2">
+      <label class="field">단위 처리
+        <select id="vatRound">
+          <option value="round" selected>1원 미만 반올림</option>
+          <option value="floor">1원 미만 절사 (버림)</option>
+          <option value="ceil">1원 미만 올림</option>
+        </select>
+      </label>
+      <label class="field">부가세율
+        <select id="vatRate">
+          <option value="10" selected>10% (일반과세)</option>
+          <option value="0">0% (면세·영세)</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint" id="vatHint">정산 모드에서는 입력한 금액이 공급가액입니다. 역산 모드에서는 입력한 금액이 부가세 포함 합계금액입니다.</p>
+
+    <div class="result" aria-live="polite">
+      <div class="label" id="vatBigLabel">부가세 포함 합계금액</div>
+      <div class="big" id="vatBig">—</div>
+      <div class="sub" id="vatSub">금액을 입력하면 바로 계산됩니다.</div>
+      <div class="stats">
+        <div class="stat"><div class="k">공급가액</div><div class="v" id="vatSupply">—</div></div>
+        <div class="stat"><div class="k">부가세</div><div class="v" id="vatTax">—</div></div>
+      </div>
+    </div>
+
+    <table aria-label="부가세 계산 내역">
+      <thead><tr><th>항목</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td>공급가액 (매출)</td><td id="tbSupply">—</td></tr>
+        <tr><td>부가세</td><td id="tbTax">—</td></tr>
+        <tr class="total"><td>합계금액</td><td id="tbTotal">—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="btns">
+      <button type="button" class="btn-ghost" id="vatCopy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="vatReset">초기화</button>
+    </div>
+    <p class="hint" id="vatCopyMsg" role="status"></p>
+  </section>
+
+  <section class="card" id="margin">
+    <h2>2. 쇼핑몰·판매 마진율 계산기</h2>
+    <p class="lead">판매가·매입원가·수수료·배송비를 넣으면 세금과 비용을 모두 빼고 실제로 남는 돈을 보여 줍니다.</p>
+
+    <div class="seg" role="group" aria-label="부가세 과세 여부">
+      <button type="button" id="mTaxYes" data-tax="1" aria-pressed="true">부가세 과세 (일반과세자)</button>
+      <button type="button" id="mTaxNo" data-tax="0" aria-pressed="false">면세·간이과세</button>
+    </div>
+
+    <div class="grid2">
+      <label class="field">판매가 (고객 결제금액) <span class="unit">원</span>
+        <input id="mSale" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 30,000">
+      </label>
+      <label class="field">매입원가 <span class="unit">원</span>
+        <input id="mCost" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 15,000">
+      </label>
+    </div>
+    <div class="grid2">
+      <label class="field">마켓·결제 수수료 <span class="unit">%</span>
+        <input id="mFee" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 10">
+      </label>
+      <label class="field">배송비·기타 비용 <span class="unit">원</span>
+        <input id="mExtra" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,000">
+      </label>
+    </div>
+    <div class="grid2">
+      <label class="field">목표 마진율 <span class="unit">%</span>
+        <input id="mTarget" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 20">
+      </label>
+      <label class="field">수수료 기준
+        <select id="mFeeBase">
+          <option value="sale" selected>판매가(결제금액) 기준</option>
+          <option value="supply">공급가액(VAT 제외) 기준</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint" id="mHint">과세 모드에서는 매입원가를 부가세 포함 매입가로 보고 매입세액공제를 반영합니다. 판매가도 부가세 포함 금액으로 계산합니다.</p>
+
+    <div class="result" aria-live="polite">
+      <div class="label">예상 순수익 (부가세·수수료·비용 차감 후)</div>
+      <div class="big" id="mNet">—</div>
+      <div class="sub" id="mSub">판매가와 매입원가를 입력하면 바로 계산됩니다.</div>
+      <div class="stats">
+        <div class="stat"><div class="k">마진율 (매출 대비)</div><div class="v" id="mMargin">—</div></div>
+        <div class="stat"><div class="k">손익분기 판매가</div><div class="v" id="mBe">—</div></div>
+        <div class="stat"><div class="k">목표 마진 판매가</div><div class="v small" id="mTargetPrice">—</div></div>
+        <div class="stat"><div class="k">납부할 부가세</div><div class="v small" id="mTaxAmt">—</div></div>
+      </div>
+    </div>
+
+    <table aria-label="마진 계산 내역">
+      <thead><tr><th>항목</th><th>금액</th></tr></thead>
+      <tbody>
+        <tr><td>판매가 (결제금액)</td><td id="mbSale">—</td></tr>
+        <tr><td>공급가액 (매출, VAT 제외)</td><td id="mbSupply">—</td></tr>
+        <tr><td>매입원가 (부가세 공제 후)</td><td id="mbCost">—</td></tr>
+        <tr><td>마켓·결제 수수료</td><td id="mbFee">—</td></tr>
+        <tr><td>배송비·기타</td><td id="mbExtra">—</td></tr>
+        <tr class="total"><td>순수익</td><td id="mbNet">—</td></tr>
+      </tbody>
+    </table>
+    <p class="err" id="mErr" role="alert"></p>
+    <div class="btns">
+      <button type="button" class="btn-ghost" id="mCopy">결과 복사</button>
+      <button type="button" class="btn-ghost" id="mReset">초기화</button>
+    </div>
+    <p class="hint" id="mCopyMsg" role="status"></p>
+  </section>
+
+  <section class="card" id="basis">
+    <h2>계산 기준과 주의사항</h2>
+    <ul class="tips">
+      <li><b>부가세율</b>: 일반과세자 10%(부가가치세법 제30조). 공급가액 × 10%가 부가세이고, 합계금액은 공급가액 × 1.1입니다. 역산은 합계금액 ÷ 1.1입니다.</li>
+      <li><b>단위 처리</b>: 실제 신고·계산서에서는 1원 미만을 반올림하거나 절사해 씁니다. 이 계산기는 선택한 방식으로 1원 단위까지 맞추고, 역산에서는 합계금액에서 공급가액을 뺀 나머지를 부가세로 표시해 합계가 어긋나지 않게 합니다.</li>
+      <li><b>마진율</b>: 순수익 ÷ 공급가액(매출, VAT 제외) × 100입니다. 판매가 대비로 보면 값이 조금 낮게 나옵니다.</li>
+      <li><b>수수료</b>: 오픈마켓·결제대행 수수료는 보통 결제금액(부가세 포함) 기준으로 부과됩니다. 계약에 따라 공급가액 기준이면 ‘수수료 기준’을 바꿔 주세요.</li>
+      <li><b>매입세액공제</b>: 과세 모드에서 매입원가를 부가세 포함으로 입력하면 원가의 1/11을 공제된 것으로 보고 실질 원가를 낮춰 계산합니다. 세금계산서를 받지 못한 매입은 공제되지 않으니 실제와 차이가 날 수 있습니다.</li>
+      <li><b>간이과세자</b>는 업종별 부가율(15~40%)과 연매출 1억 400만 원 미만 여부에 따라 계산이 달라지므로, 이 계산기의 ‘면세·간이과세’ 모드는 부가세를 0으로 두는 단순 계산입니다.</li>
+    </ul>
+    <div class="note">⚠️ 이 계산기는 일반과세자 부가세 10% 기준 참고용 계산기이며, 실제 세무 신고·간이과세·업종별 공제는 세무사 또는 홈택스 기준으로 확인해야 합니다. 계산 결과로 인한 신고·거래 판단의 책임은 사용자에게 있습니다.</div>
+  </section>
+
+  <section class="card">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>합계금액 110,000원이면 공급가액은 얼마인가요?</summary>
+      <p>110,000 ÷ 1.1 = 100,000원이고 부가세는 10,000원입니다. 1원 단위에서 나누어떨어지지 않으면 선택한 단위 처리(반올림·절사·올림)에 따라 1원 정도 차이가 날 수 있습니다.</p>
+    </details>
+    <details>
+      <summary>마진율 20%면 판매가를 얼마로 정해야 하나요?</summary>
+      <p>원가와 비용을 회수하고 매출의 20%를 남기려면 ‘목표 마진 판매가’ 값을 쓰면 됩니다. 수수료율이 높을수록, 목표 마진율이 높을수록 필요한 판매가는 가파르게 올라갑니다.</p>
+    </details>
+    <details>
+      <summary>손익분기 판매가보다 싸게 팔면 어떻게 되나요?</summary>
+      <p>수수료와 배송비를 포함한 모든 비용을 회수하지 못해 팔수록 손해가 납니다. 계산 결과의 순수익이 빨간색(마이너스)이면 그 가격 아래입니다.</p>
+    </details>
+    <details>
+      <summary>입력한 판매가·원가가 저장되거나 전송되나요?</summary>
+      <p>아니요. 모든 계산은 이 페이지의 자바스크립트 안에서 끝나고, 서버·광고 스크립트로 값이 전송되지 않습니다. 새로고침하면 입력값은 사라집니다.</p>
+    </details>
+  </section>
+
+  <div class="site-foot">
+    <a href="index.html">생활 도구 홈</a>
+    <a href="freelancer-33-refund.html">프리랜서 3.3% 환급</a>
+    <a href="bonus-calculator.html">성과급 계산기</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+
+  <footer>
+    생활 도구 · 무료 웹 계산기·테스트·프롬프트 · 부가세·마진율 계산기<br>
+    © 2026 life-tools
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var won = function(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원"; };
+  var num = function(v){ var s = String(v == null ? "" : v).replace(/[^0-9.]/g, ""); if (s === "" || s === ".") return null; var n = parseFloat(s); return isFinite(n) ? n : null; };
+  var digits = function(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); };
+  var pct = function(v){ return String(v == null ? "" : v).replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1"); };
+  var tidy = function(n, mode){
+    if (mode === "floor") return Math.floor(n);
+    if (mode === "ceil") return Math.ceil(n);
+    return Math.round(n);
+  };
+  var comma = function(el){
+    el.addEventListener("input", function(){
+      var raw = digits(el.value);
+      el.value = raw ? raw.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : "";
+    });
+  };
+  function copyText(text, msgEl){
+    var done = function(){ msgEl.textContent = "복사했습니다."; setTimeout(function(){ msgEl.textContent = ""; }, 2200); };
+    var fail = function(){ msgEl.textContent = "복사가 막혔습니다. 화면의 금액을 직접 선택해 주세요."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(done, fail); } catch(e){ fail(); }
+    } else { fail(); }
+  }
+
+  /* ---------------- 부가세 ---------------- */
+  var vatMode = "supply";
+  var vatAmount = document.getElementById("vatAmount");
+  var vatRound = document.getElementById("vatRound");
+  var vatRate = document.getElementById("vatRate");
+  var vatBig = document.getElementById("vatBig");
+  var vatBigLabel = document.getElementById("vatBigLabel");
+  var vatSub = document.getElementById("vatSub");
+  var vatSupplyEl = document.getElementById("vatSupply");
+  var vatTaxEl = document.getElementById("vatTax");
+  var tbSupply = document.getElementById("tbSupply");
+  var tbTax = document.getElementById("tbTax");
+  var tbTotal = document.getElementById("tbTotal");
+  var vatFieldLabel = document.getElementById("vatFieldLabel");
+  var vatHint = document.getElementById("vatHint");
+  var vatCopyMsg = document.getElementById("vatCopyMsg");
+  var vatLast = null;
+
+  function setVatMode(m){
+    vatMode = m;
+    document.getElementById("modeSupply").setAttribute("aria-pressed", m === "supply" ? "true" : "false");
+    document.getElementById("modeTotal").setAttribute("aria-pressed", m === "total" ? "true" : "false");
+    if (m === "supply") {
+      vatFieldLabel.firstChild.nodeValue = "공급가액 (부가세 제외) ";
+      vatHint.textContent = "정산 모드에서는 입력한 금액이 공급가액입니다. 여기에 부가세 10%를 더해 합계금액을 구합니다.";
+    } else {
+      vatFieldLabel.firstChild.nodeValue = "합계금액 (부가세 포함) ";
+      vatHint.textContent = "역산 모드에서는 입력한 금액이 부가세 포함 합계금액입니다. 1.1로 나눠 공급가액과 부가세를 구합니다.";
+    }
+    calcVat();
+  }
+
+  function calcVat(){
+    var n = num(vatAmount.value);
+    var rate = (parseFloat(vatRate.value) || 0) / 100;
+    var mode = vatRound.value;
+    vatLast = null;
+    if (n === null || n < 0) {
+      vatBig.textContent = "—"; vatSub.textContent = "금액을 입력하면 바로 계산됩니다.";
+      vatSupplyEl.textContent = "—"; vatTaxEl.textContent = "—";
+      tbSupply.textContent = "—"; tbTax.textContent = "—"; tbTotal.textContent = "—";
+      return;
+    }
+    var supply, tax, total;
+    if (vatMode === "supply") {
+      supply = tidy(n, "round");
+      tax = tidy(supply * rate, mode);
+      total = supply + tax;
+    } else {
+      total = tidy(n, "round");
+      if (rate === 0) { supply = total; tax = 0; }
+      else { supply = tidy(total / (1 + rate), mode); tax = total - supply; }
+    }
+    vatLast = { supply: supply, tax: tax, total: total };
+    vatBigLabel.textContent = vatMode === "supply" ? "부가세 포함 합계금액" : "공급가액 (부가세 제외)";
+    vatBig.textContent = won(vatMode === "supply" ? total : supply);
+    vatSub.textContent = rate === 0
+      ? "부가세율 0%(면세)로 계산했습니다."
+      : (vatMode === "supply"
+        ? "공급가액 " + won(supply) + " + 부가세 " + won(tax)
+        : "합계 " + won(total) + " − 부가세 " + won(tax) + " = 공급가액");
+    vatSupplyEl.textContent = won(supply);
+    vatTaxEl.textContent = won(tax);
+    tbSupply.textContent = won(supply);
+    tbTax.textContent = won(tax);
+    tbTotal.textContent = won(total);
+  }
+
+  [["modeSupply","supply"],["modeTotal","total"]].forEach(function(p){
+    document.getElementById(p[0]).addEventListener("click", function(){ setVatMode(p[1]); });
+  });
+  comma(vatAmount);
+  vatAmount.addEventListener("input", calcVat);
+  vatRound.addEventListener("change", calcVat);
+  vatRate.addEventListener("change", calcVat);
+
+  var vatChipData = [100000, 1000000, 11000000];
+  var vatChips = document.getElementById("vatChips");
+  vatChipData.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip";
+    b.textContent = won(v);
+    b.addEventListener("click", function(){
+      vatAmount.value = v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      calcVat();
+    });
+    vatChips.appendChild(b);
+  });
+
+  document.getElementById("vatReset").addEventListener("click", function(){
+    vatAmount.value = ""; vatRound.value = "round"; vatRate.value = "10"; setVatMode("supply"); calcVat();
+  });
+  document.getElementById("vatCopy").addEventListener("click", function(){
+    if (!vatLast) { vatCopyMsg.textContent = "먼저 금액을 입력해 주세요."; return; }
+    copyText("공급가액 " + won(vatLast.supply) + " / 부가세 " + won(vatLast.tax) + " / 합계 " + won(vatLast.total), vatCopyMsg);
+  });
+
+  /* ---------------- 마진 ---------------- */
+  var mTaxable = true;
+  var mSale = document.getElementById("mSale");
+  var mCost = document.getElementById("mCost");
+  var mFee = document.getElementById("mFee");
+  var mExtra = document.getElementById("mExtra");
+  var mTarget = document.getElementById("mTarget");
+  var mFeeBase = document.getElementById("mFeeBase");
+  var mNet = document.getElementById("mNet");
+  var mSub = document.getElementById("mSub");
+  var mMargin = document.getElementById("mMargin");
+  var mBe = document.getElementById("mBe");
+  var mTargetPrice = document.getElementById("mTargetPrice");
+  var mTaxAmt = document.getElementById("mTaxAmt");
+  var mbSale = document.getElementById("mbSale");
+  var mbSupply = document.getElementById("mbSupply");
+  var mbCost = document.getElementById("mbCost");
+  var mbFee = document.getElementById("mbFee");
+  var mbExtra = document.getElementById("mbExtra");
+  var mbNet = document.getElementById("mbNet");
+  var mErr = document.getElementById("mErr");
+  var mCopyMsg = document.getElementById("mCopyMsg");
+  var mLast = null;
+
+  function setTaxMode(t){
+    mTaxable = t;
+    document.getElementById("mTaxYes").setAttribute("aria-pressed", t ? "true" : "false");
+    document.getElementById("mTaxNo").setAttribute("aria-pressed", t ? "false" : "true");
+    document.getElementById("mHint").textContent = t
+      ? "과세 모드에서는 매입원가를 부가세 포함 매입가로 보고 매입세액공제를 반영합니다. 판매가도 부가세 포함 금액으로 계산합니다."
+      : "면세·간이과세 모드에서는 부가세를 빼지 않고 판매가를 그대로 매출로 봅니다.";
+    calcMargin();
+  }
+
+  function calcMargin(){
+    var sale = num(mSale.value), cost = num(mCost.value);
+    var feePct = num(mFee.value), extra = num(mExtra.value), targetPct = num(mTarget.value);
+    mLast = null; mErr.textContent = "";
+    if (sale === null || cost === null) {
+      mNet.textContent = "—"; mNet.classList.remove("minus");
+      mSub.textContent = "판매가와 매입원가를 입력하면 바로 계산됩니다.";
+      mMargin.textContent = "—"; mBe.textContent = "—"; mTargetPrice.textContent = "—"; mTaxAmt.textContent = "—";
+      mbSale.textContent = "—"; mbSupply.textContent = "—"; mbCost.textContent = "—";
+      mbFee.textContent = "—"; mbExtra.textContent = "—"; mbNet.textContent = "—";
+      return;
+    }
+    if (sale < 0 || cost < 0) { mErr.textContent = "금액은 0원 이상으로 입력해 주세요."; return; }
+    var f = Math.max(0, feePct === null ? 0 : feePct) / 100;
+    var E = Math.max(0, extra === null ? 0 : extra);
+    var m = Math.max(0, targetPct === null ? 0 : targetPct) / 100;
+    var vatRateN = mTaxable ? 0.1 : 0;
+
+    var supply = mTaxable ? Math.round(sale / 1.1) : sale;
+    var costReal = mTaxable ? Math.round(cost / 1.1) : cost;
+    var feeBaseAmt = (mFeeBase.value === "supply") ? supply : sale;
+    var fee = Math.round(feeBaseAmt * f);
+    var tax = mTaxable ? Math.round(sale - supply) : 0;
+    var net = supply - costReal - fee - Math.round(E);
+    var margin = supply > 0 ? (net / supply) * 100 : null;
+
+    /* 판매가 P = k × 공급가액 (과세 k=1.1, 면세 k=1)
+       수수료 기준 b: 공급가액 기준 1, 판매가 기준 k
+       순수익 = 공급가액 − 수수료(f×b×공급가액) − 원가 − 비용
+       목표: 순수익 = m × 공급가액 → 공급가액 = (원가+비용) / (1 − f×b − m) */
+    var k = mTaxable ? 1.1 : 1;
+    var b = (mFeeBase.value === "supply") ? 1 : k;
+    var beBase = costReal + Math.round(E);
+    var beDen = 1 - f * b;
+    var be = beDen > 0 ? (k * beBase) / beDen : null;
+
+    var tDen = 1 - f * b - m;
+    var tp = tDen > 0 ? (k * beBase) / tDen : null;
+
+    mLast = { sale: sale, supply: supply, cost: costReal, fee: fee, extra: Math.round(E), net: net, margin: margin, be: be, tp: tp, tax: tax };
+
+    mNet.textContent = won(net);
+    mNet.classList.toggle("minus", net < 0);
+    if (net < 0) {
+      mSub.textContent = "이 가격에서는 " + won(-net) + " 손해입니다. 손익분기 판매가는 " + (be === null ? "계산 불가" : won(Math.ceil(be / 10) * 10)) + "입니다.";
+    } else {
+      mSub.textContent = "판매 1건에 " + won(net) + "이 남습니다. 결제금액의 " + (sale > 0 ? ((net / sale) * 100).toFixed(1) : "00.0") + "%입니다.";
+    }
+    mMargin.textContent = margin === null ? "—" : margin.toFixed(1) + "%";
+    mMargin.classList.toggle("minus", margin !== null && margin < 0);
+    mBe.textContent = be === null ? "수수료율이 너무 높음" : won(Math.ceil(be / 10) * 10);
+    mTargetPrice.textContent = tp === null ? "도달 불가" : won(Math.ceil(tp / 10) * 10);
+    mTaxAmt.textContent = won(tax);
+
+    mbSale.textContent = won(sale);
+    mbSupply.textContent = won(supply);
+    mbCost.textContent = won(costReal) + (mTaxable && costReal !== Math.round(cost) ? " (" + won(Math.round(cost)) + "의 공제 후)" : "");
+    mbFee.textContent = "−" + won(fee) + " (" + (feePct === null ? 0 : feePct) + "%)";
+    mbExtra.textContent = "−" + won(Math.round(E));
+    mbNet.textContent = won(net);
+    mbNet.classList.toggle("minus", net < 0);
+
+    if (mTargetPrice && m > 0 && tp !== null) {
+      /* 목표 마진 판매가가 손익분기보다 낮게 나오면 계산식을 점검 */ 
+      if (tp < be) { mErr.textContent = "목표 마진율과 수수료율 조합을 다시 확인해 주세요."; }
+    }
+  }
+
+  document.getElementById("mTaxYes").addEventListener("click", function(){ setTaxMode(true); });
+  document.getElementById("mTaxNo").addEventListener("click", function(){ setTaxMode(false); });
+  [mSale, mCost, mExtra].forEach(comma);
+  mFee.addEventListener("input", function(){ mFee.value = pct(mFee.value); });
+  mTarget.addEventListener("input", function(){ mTarget.value = pct(mTarget.value); });
+  [mSale, mCost, mFee, mExtra, mTarget].forEach(function(el){ el.addEventListener("input", calcMargin); });
+  mFeeBase.addEventListener("change", calcMargin);
+
+  document.getElementById("mReset").addEventListener("click", function(){
+    [mSale, mCost, mFee, mExtra, mTarget].forEach(function(el){ el.value = ""; });
+    mFeeBase.value = "sale"; setTaxMode(true); calcMargin();
+  });
+  document.getElementById("mCopy").addEventListener("click", function(){
+    if (!mLast) { mCopyMsg.textContent = "먼저 판매가와 매입원가를 입력해 주세요."; return; }
+    copyText("판매 " + won(mLast.sale) + " / 원가 " + won(mLast.cost) + " / 수수료 " + won(mLast.fee) + " / 비용 " + won(mLast.extra) + " / 순수익 " + won(mLast.net) + " / 마진율 " + (mLast.margin === null ? "—" : mLast.margin.toFixed(1) + "%"), mCopyMsg);
+  });
+
+  setVatMode("supply");
+  setTaxMode(true);
+})();
+</script>
+</body>
+</html>
