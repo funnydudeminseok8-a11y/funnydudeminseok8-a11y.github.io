@@ -89,7 +89,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <h3 style="font-size:1rem;margin:12px 0 4px">신고세액공제는 어떻게 계산되나요?</h3><p style="margin:0">기한 내에 신고하면 산출세액에 세대생략 할증액을 더한 금액에서 징수유예·감면액을 뺀 금액의 3%를 공제합니다(상속세 및 증여세법 제69조 제2항). 계산기에서는 감면이 없다고 보고 산출세액과 할증액 합계의 3%를 적용하고, 이미 낸 증여세는 납부할 세액에서 뺍니다.</p></section>
 <!-- AD SLOT -->
 <footer>
-<p class="small">계산 결과는 참고용 추정치입니다. 세율은 상속세 및 증여세법 세율표(10%~50%, 누진공제 포함)를 적용했고 재산 평가, 채무 인수액, 창업자금·가업승계 등 특례는 반영하지 않았습니다. 10년 내 합산에 부모로부터 받은 증여가 섞여 있으면 세대생략 할증은 조부모분만 안분해 가산해야 합니다(상속세 및 증여세법 시행령 제46조의3). 입력값은 브라우저 안에서만 처리합니다.</p>
+<p class="small">계산 결과는 참고용 추정치입니다. 세율은 상속세 및 증여세법 세율표(10%~50%, 누진공제 포함)를 적용했고, 과세표준이 50만원 미만이면 증여세를 부과하지 않습니다(같은 법 제55조②). 재산 평가, 채무 인수액, 창업자금·가업승계 등 특례는 반영하지 않았습니다. 10년 내 합산에 부모로부터 받은 증여가 섞여 있으면 세대생략 할증은 조부모분만 안분해 가산해야 합니다(상속세 및 증여세법 시행령 제46조의3). 입력값은 브라우저 안에서만 처리합니다.</p>
 <a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a><a href="/overseas-stock-tax.html">해외주식 양도소득세</a><a href="/child-allowance-2027.html">부모급여·아동수당</a>
 </footer>
 </main>
@@ -112,7 +112,8 @@ function calcGift(o){
  var mar=Math.min(Math.max(0,o.marriage),100000000,Math.max(0,taxable-ded));
  var tb=Math.max(0,taxable-ded-mar);
  var rt=giftRate(tb);
- var tax=Math.max(0,Math.floor(tb*rt[0]-rt[1]));
+ var minExempt=(tb>0&&tb<500000);
+ var tax=minExempt?0:Math.max(0,Math.floor(tb*rt[0]-rt[1]));
  var pct=0;
  if(skip&&!o.death){pct=(o.rel==='skipMinor'&&taxable>2000000000)?0.40:0.30;}
  var sur=Math.floor(tax*pct);
@@ -120,7 +121,7 @@ function calcGift(o){
  var credit=o.filed?Math.floor(total*0.03):0;
  var payable=Math.max(0,total-o.priorTax);
  var final=Math.max(0,payable-credit);
- return {skip:skip,pct:pct,limit:lim,taxable:taxable,room:room,ded:ded,mar:mar,tb:tb,rate:rt[0],prog:rt[1],tax:tax,sur:sur,credit:credit,payable:payable,final:final,remain:Math.max(0,lim-o.priorDeduct-ded)};
+ return {skip:skip,pct:pct,limit:lim,taxable:taxable,room:room,ded:ded,mar:mar,tb:tb,rate:rt[0],prog:rt[1],minExempt:minExempt,tax:tax,sur:sur,credit:credit,payable:payable,final:final,remain:Math.max(0,lim-o.priorDeduct-ded)};
 }
 function calcDeadline(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;var y=Number(m[1]),mo=Number(m[2]);
  var d=new Date(Date.UTC(y,mo-1+4,0));var iso=d.toISOString().slice(0,10);var wd=d.getUTCDay();
@@ -147,7 +148,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  $('r2').textContent=won(r.ded)+' (한도 '+won(r.limit)+' · 공제 여력 '+won(r.room)+')';
  $('r3').textContent=won(r.mar);
  $('r4').textContent=won(r.tb);
- $('r5').textContent=Math.round(r.rate*100)+'%'+(r.prog?' (누진공제 '+won(r.prog)+')':'');
+ $('r5').textContent=r.minExempt?'— (과세최저한 적용)':Math.round(r.rate*100)+'%'+(r.prog?' (누진공제 '+won(r.prog)+')':'');
  $('r6').textContent=won(r.tax);
  if(r.pct>0){$('surRow').hidden=false;$('r7').textContent=won(r.sur)+' (산출세액의 '+Math.round(r.pct*100)+'%)';}
  else{$('surRow').hidden=true;$('r7').textContent=won(0);}
@@ -156,6 +157,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  $('r10').textContent=won(r.remain);
  var dl=calcDeadline(dtv);
  $('r11').textContent=dl?(dl.date+' ('+dl.wdName+')'+(dl.weekend?' · 주말이라 다음 영업일까지':'')):'증여일을 넣으면 표시됩니다';
+ if(r.minExempt){warns.push('과세표준이 '+won(r.tb)+'으로 50만원 미만이라 증여세를 부과하지 않습니다(상속세 및 증여세법 제55조②).');}
  if(r.skip&&!$('dc').checked){warns.push('손자녀·증손녀 증여라 산출세액의 '+Math.round(r.pct*100)+'%를 세대생략 할증으로 더했습니다(상증법 제57조). 10년 내 합산에 부모로부터 받은 증여가 섞여 있으면 조부모분만 안분해 가산합니다.');}
  if(r.skip&&$('dc').checked){warns.push('대습 증여로 선택해 할증과세를 적용하지 않았습니다. 실제로 자녀가 사망한 경우에만 해당합니다.');}
  if(r.priorTax>r.tax+r.sur){warns.push('10년 내 이미 낸 증여세가 이번 산출세액보다 커서 납부할 세액이 0원으로 표시됩니다. 초과액 환급 여부는 세무서 확인이 필요합니다.');}

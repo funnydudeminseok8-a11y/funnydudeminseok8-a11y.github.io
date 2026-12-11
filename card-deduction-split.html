@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <div><label for="extra">12월 추가로 쓸 금액 (원)</label><input id="extra" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
 <div><label for="tax">소득세 한계세율</label><select id="tax"><option value="0.06">6%</option><option value="0.15" selected>15%</option><option value="0.24">24%</option><option value="0.35">35%</option><option value="0.38">38%</option><option value="0.40">40%</option><option value="0.42">42%</option><option value="0.45">45%</option></select></div>
 </div>
-<p class="small">총급여의 25%를 넘는 사용액부터 공제됩니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육(도서·공연·영화·박물관·미술관·수영장·체력단련장) 30%(총급여 7천만원 이하). 기본한도는 총급여 7천만원 이하 300만원·초과 250만원이고, 2026년 사용분부터 자녀가 있으면 1명 350만원·2명 이상 400만원(7천만원 초과는 275만·300만)으로 올라간다. 전통시장·대중교통·문화체육은 위 기본한도와 별도로 300만원(7천만원 초과 200만원)을 더 받는다.</p>
+<p class="small">총급여의 25%를 넘는 사용액부터 공제됩니다. 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40%, 문화체육(도서·공연·영화·박물관·미술관·수영장·체력단련장) 30%(총급여 7천만원 이하). 총급여가 7천만원을 넘으면 문화체육 사용액은 30% 특별공제 대신 신용카드 사용액 15%로 계산합니다. 기본한도는 총급여 7천만원 이하 300만원·초과 250만원이고, 2026년 사용분부터 자녀가 있으면 1명 350만원·2명 이상 400만원(7천만원 초과는 275만·300만)으로 올라간다. 전통시장·대중교통·문화체육은 위 기본한도와 별도로 300만원(7천만원 초과 200만원)을 더 받는다.</p>
 <p id="err" class="error" role="alert"></p>
 <div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
 </form>
@@ -107,14 +107,15 @@ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.write
 var last='';
 function calcCard(o){
   var pay=o.pay,th=pay*0.25;
+  var high=pay>70000000;
   var A={credit:o.credit,debit:o.debit,culture:o.culture,market:o.market,transit:o.transit};
+  if(high){A.credit+=A.culture;A.culture=0;}
   var rate={credit:0.15,debit:0.30,culture:0.30,market:0.40,transit:0.40};
   var order=['credit','debit','culture','market','transit'];
   var left=th,ex={};
   for(var i=0;i<order.length;i++){var k=order[i];var take=Math.min(A[k],left);left-=take;ex[k]=A[k]-take;}
   var general=ex.credit*rate.credit+ex.debit*rate.debit;
   var special=ex.culture*rate.culture+ex.market*rate.market+ex.transit*rate.transit;
-  var high=pay>70000000;
   var kids=o.kids||0;
   var L=high?(kids>=2?3000000:kids===1?2750000:2500000):(kids>=2?4000000:kids===1?3500000:3000000);
   var extraL=high?2000000:3000000;
@@ -128,7 +129,6 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  $('err').textContent='';
  var o={pay:pay,kids:Number($('kids').value),credit:num('credit'),debit:num('debit'),culture:num('culture'),market:num('market'),transit:num('transit')};
  var x=num('extra'),tr=Number($('tax').value);
- if(pay>70000000)o.culture=0;
  var cur=calcCard(o);
  var oc={pay:o.pay,kids:o.kids,credit:o.credit+x,debit:o.debit,culture:o.culture,market:o.market,transit:o.transit};
  var od={pay:o.pay,kids:o.kids,credit:o.credit,debit:o.debit+x,culture:o.culture,market:o.market,transit:o.transit};
@@ -136,7 +136,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  $('r1').textContent=won(cur.threshold);$('r2').textContent=won(cur.deduction);$('r3').textContent=won(cur.limit);
  function row(n,r){var d=r.deduction-cur.deduction;return '<tr><td>'+n+'</td><td class="n">'+won(r.deduction)+'</td><td class="n">'+won(d)+'</td><td class="n">'+won(d*tr)+'</td></tr>'}
  $('tb').innerHTML=row('신용카드로 '+won(x),a)+row('체크카드·현금영수증으로 '+won(x),b);
- document.getElementById('note').textContent=(pay>70000000&&o.culture>0)?'총급여 7천만원 초과라 문화체육 사용분 30% 적용 대상이 아닙니다. 해당 금액은 쓰신 카드 종류(신용/체크)에 합쳐 입력하세요.':'공제 순서는 국세청 안내대로 문턱(총급여 25%)을 신용→체크·현금영수증→전통시장·대중교통 순으로 채우는 방식입니다.';
+ document.getElementById('note').textContent=(pay>70000000&&o.culture>0)?'총급여 7천만원 초과라 문화체육 사용분 30% 특별공제 대신 신용카드 15% 공제로 계산했습니다(조특법 제126조의2②). 7천만원 이하라면 문화체육 30%가 적용됩니다.':'공제 순서는 국세청 안내대로 문턱(총급여 25%)을 신용→체크·현금영수증→전통시장·대중교통 순으로 채우는 방식입니다.';
  last='현재 공제 '+won(cur.deduction)+' / 12월 '+won(x)+' 신용 +'+won(a.deduction-cur.deduction)+', 체크 +'+won(b.deduction-cur.deduction)+' [참고용 추정치]';
  $('res').hidden=false});
 ['pay','credit','debit','culture','market','transit','extra'].forEach(attachMoney);
