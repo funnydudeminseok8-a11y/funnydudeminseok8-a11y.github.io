@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Markdown Editor & HTML Exporter</title>
+<meta name="description" content="Write Markdown and see a live HTML preview as you type, then copy or download the HTML. Free, with tables, code blocks, lists and links — all in your browser.">
+<meta name="keywords" content="markdown editor, markdown preview, markdown to html, live markdown, free markdown tool">
+<meta property="og:title" content="Live Markdown Editor & HTML Exporter">
+<meta property="og:description" content="Write Markdown and see a live HTML preview as you type, then copy or download the HTML. Free, with tables, code blocks, lists and links — all in your browser.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/markdown-preview-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/markdown-preview-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What Markdown is supported?", "acceptedAnswer": {"@type": "Answer", "text": "Headings, bold, italic, strikethrough, inline code, fenced code blocks, links, images, blockquotes, ordered and unordered lists, horizontal rules, and simple tables."}}, {"@type": "Question", "name": "Can I export the result as HTML?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Copy HTML copies the rendered HTML to your clipboard, and Download HTML saves it as a standalone .html file."}}, {"@type": "Question", "name": "Is my writing uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Editing and previewing happen entirely in your browser."}}, {"@type": "Question", "name": "Does it sanitize HTML in my Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Raw HTML tags in your input are escaped and shown as text, so pasted content cannot run scripts in the preview."}}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
+[data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:.2em 0}
+.lede{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}
+button{cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 14px;font-size:1rem}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Live Markdown Editor & HTML Exporter</h1><p class="lede">Write Markdown and see a live HTML preview as you type, then copy or download the HTML. Free, with tables, code blocks, lists and links — all in your browser.</p></div><button id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<div class="card"><div class="row">
+ <div><label for="mdIn">Markdown</label><textarea id="mdIn" style="min-height:320px" placeholder="# Hello&#10;&#10;Write **Markdown** here..."># Welcome
+
+Write **bold**, *italic*, and `inline code` here.
+
+## Lists
+
+- First item
+- Second item
+
+1. Numbered one
+2. Numbered two
+
+> A blockquote with a [link](https://www.wikipedia.org).
+
+```
+const hello = "world";
+```
+
+| Name | Role |
+| --- | --- |
+| Ada | Engineer |
+| Grace | Designer |</textarea></div>
+ <div><label>Preview</label><div id="mdOut" class="output" style="min-height:320px"></div></div></div>
+ <div class="row"><button class="primary" id="mdCopyHtml" type="button">Copy HTML</button><button id="mdDlHtml" type="button">Download HTML</button><button id="mdCopyMd" type="button">Copy Markdown</button><button id="mdClear" type="button">Clear</button></div></div>
+</main>
+<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>What Markdown is supported?</summary><p>Headings, bold, italic, strikethrough, inline code, fenced code blocks, links, images, blockquotes, ordered and unordered lists, horizontal rules, and simple tables.</p></details><details><summary>Can I export the result as HTML?</summary><p>Yes. Copy HTML copies the rendered HTML to your clipboard, and Download HTML saves it as a standalone .html file.</p></details><details><summary>Is my writing uploaded anywhere?</summary><p>No. Editing and previewing happen entirely in your browser.</p></details><details><summary>Does it sanitize HTML in my Markdown?</summary><p>Yes. Raw HTML tags in your input are escaped and shown as text, so pasted content cannot run scripts in the preview.</p></details></section>
+<footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</div>
+<script>
+
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wt-theme',t);}catch(e){}b.textContent=t==='dark'?'Light mode':'Dark mode';}
+var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+set(saved||'light');b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1200);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function downloadText(name,text,mime){var b=new Blob([text],{type:mime||'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},500);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function inlineMd(s){s=esc(s);
+s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,'<img src="$2" alt="$1" style="max-width:100%">');
+s=s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_]+)__/g,'<strong>$1</strong>');
+s=s.replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/_([^_]+)_/g,'<em>$1</em>');
+s=s.replace(/~~([^~]+)~~/g,'<del>$1</del>').replace(/`([^`]+)`/g,'<code>$1</code>');return s;}
+function mdToHtml(src){var lines=src.replace(/\r\n/g,'\n').split('\n');var html='',i=0,inCode=false,codeLang='',list=null;
+function closeList(){if(list){html+='</'+list+'>';list=null;}}
+while(i<lines.length){var line=lines[i];
+if(line.trim().startsWith('```')){if(!inCode){inCode=true;codeLang=line.trim().slice(3).trim();html+='<pre><code>';}else{inCode=false;html+='</code></pre>';}i++;continue;}
+if(inCode){html+=esc(line)+'\n';i++;continue;}
+if(/^\s*$/.test(line)){closeList();i++;continue;}
+var hm=line.match(/^(#{1,6})\s+(.*)$/);if(hm){closeList();var lv=hm[1].length;html+='<h'+lv+'>'+inlineMd(hm[2])+'</h'+lv+'>';i++;continue;}
+if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){closeList();html+='<hr>';i++;continue;}
+if(/^\s*>\s?/.test(line)){closeList();var q=[];while(i<lines.length&&/^\s*>\s?/.test(lines[i])){q.push(lines[i].replace(/^\s*>\s?/,''));i++;}html+='<blockquote>'+q.map(function(x){return '<p>'+inlineMd(x)+'</p>';}).join('')+'</blockquote>';continue;}
+if(/^\s*\|.*\|\s*$/.test(line)&&i+1<lines.length&&/^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1])){closeList();var rows=[];while(i<lines.length&&/^\s*\|.*\|\s*$/.test(lines[i])){rows.push(lines[i].trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim();}));i++;}i--;var th=rows[0],tb=rows.slice(2);html+='<table><thead><tr>'+th.map(function(c){return '<th>'+inlineMd(c)+'</th>';}).join('')+'</tr></thead><tbody>'+tb.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+inlineMd(c)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';i++;continue;}
+var ul=line.match(/^\s*[-*+]\s+(.*)$/);if(ul){if(list!=='ul'){closeList();html+='<ul>';list='ul';}html+='<li>'+inlineMd(ul[1])+'</li>';i++;continue;}
+var ol=line.match(/^\s*\d+[.)]\s+(.*)$/);if(ol){if(list!=='ol'){closeList();html+='<ol>';list='ol';}html+='<li>'+inlineMd(ol[1])+'</li>';i++;continue;}
+closeList();var para=[line];while(i+1<lines.length&&lines[i+1].trim()!==''&&!/^(#{1,6}\s|```|\s*[-*+]\s|\s*\d+[.)]\s|\s*>|\s*\|)/.test(lines[i+1])){i++;para.push(lines[i]);}
+html+='<p>'+para.map(inlineMd).join('<br>')+'</p>';i++;}
+if(inCode)html+='</code></pre>';closeList();return html;}
+var mdIn=document.getElementById('mdIn'),mdOut=document.getElementById('mdOut');
+function renderMd(){mdOut.innerHTML=mdToHtml(mdIn.value)||'<p style="color:var(--muted)">Preview will appear here.</p>';}
+mdIn.addEventListener('input',renderMd);
+document.getElementById('mdCopyHtml').addEventListener('click',function(e){copyText(mdToHtml(mdIn.value),e.currentTarget);});
+document.getElementById('mdCopyMd').addEventListener('click',function(e){copyText(mdIn.value,e.currentTarget);});
+document.getElementById('mdDlHtml').addEventListener('click',function(){var doc='<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Exported Markdown</title></head><body>\n'+mdToHtml(mdIn.value)+'\n</body></html>';downloadText('markdown-export.html',doc,'text/html');});
+document.getElementById('mdClear').addEventListener('click',function(){mdIn.value='';renderMd();});
+renderMd();
+
+</script>
+</body>
+</html>

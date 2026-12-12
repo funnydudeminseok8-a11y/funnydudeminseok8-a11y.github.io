@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Payment & Amortization Schedule Calculator | Free Online Calculator</title>
+<meta name="description" content="Free mortgage calculator with a full amortization schedule. Monthly payment, total interest, and how extra payments shorten your loan.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/mortgage-amortization-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/mortgage-amortization-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mortgage Payment & Amortization Schedule Calculator">
+<meta property="og:description" content="Free mortgage calculator with a full amortization schedule. Monthly payment, total interest, and how extra payments shorten your loan.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a mortgage payment calculated?", "acceptedAnswer": {"@type": "Answer", "text": "With the amortization formula above. For a $320,000 loan at 6.5% over 30 years, principal and interest are about $2,023 per month. Taxes, insurance, PMI, and HOA are added on top by your lender."}}, {"@type": "Question", "name": "How much does an extra $100 a month save?", "acceptedAnswer": {"@type": "Answer", "text": "On the example loan above, an extra $100/month saves roughly $33,000 in interest and pays the loan off about 4 years early. Try your own numbers in the calculator."}}, {"@type": "Question", "name": "What is amortization?", "acceptedAnswer": {"@type": "Answer", "text": "Amortization is the schedule of how each payment is split between interest and principal. Early on, most of your payment is interest; by the final years, almost all of it is principal."}}, {"@type": "Question", "name": "Should I choose a 15-year or 30-year mortgage?", "acceptedAnswer": {"@type": "Answer", "text": "A 15-year loan has much lower total interest but a higher monthly payment. A 30-year loan costs more overall but gives lower, more flexible payments. Compare both terms here before deciding."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.85rem}
+.bar-row .lbl{width:110px;flex:none;text-align:right;color:var(--muted)}
+.bar{height:14px;background:var(--accent2);border-radius:4px;min-width:2px}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Mortgage Payment & Amortization Schedule Calculator</h1><p class="lede">Your monthly payment, total interest, and a full amortization schedule — plus what extra payments save you.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙 Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card"><h2 style="margin-top:0">Your numbers</h2><form id="calcForm" onsubmit="return false;">
+<div class="grid">
+<div><label for="home">Home price ($)</label><input id="home" type="number" min="0" step="any" value="400000"></div>
+<div><label for="down">Down payment ($)</label><input id="down" type="number" min="0" step="any" value="80000"></div>
+<div><label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" step="any" value="6.5"></div>
+<div><label for="term">Loan term (years)</label><input id="term" type="number" min="1" max="40" step="1" value="30"></div>
+<div><label for="extra">Extra payment per month ($)</label><input id="extra" type="number" min="0" step="any" value="0"></div>
+<div><label for="tax">Property tax + insurance per month ($, optional)</label><input id="tax" type="number" min="0" step="any" value="0"></div>
+</div><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>Monthly principal &amp; interest is calculated with the standard amortization formula:</p>
+<p><code>M = P × [i(1+i)<sup>n</sup>] / [(1+i)<sup>n</sup> − 1]</code></p>
+<p>where <code>P</code> is the loan amount, <code>i</code> the monthly rate (annual rate ÷ 12), and <code>n</code> the number of monthly payments. Early payments are mostly interest; the principal share grows over time. Extra monthly payments go straight to principal and shorten the loan.</p>
+<p>This calculator does not include PMI, HOA fees, or closing costs — add those to the tax/insurance field if you want a fuller monthly estimate.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>How is a mortgage payment calculated?</summary><p>With the amortization formula above. For a $320,000 loan at 6.5% over 30 years, principal and interest are about $2,023 per month. Taxes, insurance, PMI, and HOA are added on top by your lender.</p></details>
+<details><summary>How much does an extra $100 a month save?</summary><p>On the example loan above, an extra $100/month saves roughly $33,000 in interest and pays the loan off about 4 years early. Try your own numbers in the calculator.</p></details>
+<details><summary>What is amortization?</summary><p>Amortization is the schedule of how each payment is split between interest and principal. Early on, most of your payment is interest; by the final years, almost all of it is principal.</p></details>
+<details><summary>Should I choose a 15-year or 30-year mortgage?</summary><p>A 15-year loan has much lower total interest but a higher monthly payment. A 30-year loan costs more overall but gives lower, more flexible payments. Compare both terms here before deciding.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'☀️ Light mode':'🌙 Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function calculate(){
+ var loan=Math.max(0,num('home')-num('down')), r=num('rate')/100, term=Math.max(1,Math.round(num('term')));
+ var extra=num('extra'), tax=num('tax'), i=r/12, n=term*12;
+ var base = r===0 ? loan/n : loan*i*Math.pow(1+i,n)/(Math.pow(1+i,n)-1);
+ function schedule(pmt){
+   var bal=loan, totalInt=0, months=0, rows='', yrInt=0, yrPrin=0, yr=0;
+   while(bal>0.005 && months<600){
+     var intPart=bal*i, prin=Math.min(pmt-intPart,bal);
+     if(prin<=0) break;
+     bal-=prin; totalInt+=intPart; months++; yrInt+=intPart; yrPrin+=prin;
+     if(months%12===0){yr++;rows+='<tr><td>Year '+yr+'</td><td>'+money(yrPrin)+'</td><td>'+money(yrInt)+'</td><td>'+money(Math.max(0,bal))+'</td></tr>';yrInt=0;yrPrin=0;}
+   }
+   if(months%12!==0){yr++;rows+='<tr><td>Year '+yr+' (partial)</td><td>'+money(yrPrin)+'</td><td>'+money(yrInt)+'</td><td>'+money(Math.max(0,bal))+'</td></tr>';}
+   return {months:months,totalInt:totalInt,rows:rows};
+ }
+ var s0=schedule(base), s1=schedule(base+extra);
+ var h='<p class="big">'+money(base+tax)+'</p><p class="note">Monthly payment (principal &amp; interest '+money(base)+(tax>0?' + tax/insurance '+money(tax):'')+')</p>'
+  +stat('Loan amount',money(loan))
+  +stat('Total interest over the loan',money(s0.totalInt))
+  +stat('Total paid (principal + interest)',money(loan+s0.totalInt))
+  +stat('Payoff time (no extra payment)',Math.floor(s0.months/12)+' years '+ (s0.months%12) +' months');
+ if(extra>0){
+   h+=stat('With extra '+money(extra)+'/mo — payoff',Math.floor(s1.months/12)+' years '+(s1.months%12)+' months')
+    +stat('Interest saved',money(s0.totalInt-s1.totalInt))
+    +stat('Time saved',((s0.months-s1.months)/12).toFixed(1)+' years');
+ }
+ h+='<h3>Amortization schedule (yearly)</h3><table><thead><tr><th>Year</th><th>Principal paid</th><th>Interest paid</th><th>Remaining balance</th></tr></thead><tbody>'+s0.rows+'</tbody></table>';
+ show(h);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){});
+calculate();
+</script>
+</body>
+</html>

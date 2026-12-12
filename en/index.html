@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Calculators &amp; Converters — 20 Browser Tools | Life Tools</title>
+<meta name="description" content="20 free English online tools that run entirely in your browser: compound interest, mortgage, 401(k), freelance rate, invoice, BMI/TDEE, JSON formatter, CSV to JSON, regex tester, QR code, UUID, hash, base64, markdown, date and age calculators. No sign-up, nothing uploaded.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://funnydudeminseok8-a11y.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://funnydudeminseok8-a11y.github.io/en/">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Free Online Calculators &amp; Converters — 20 Browser Tools">
+<meta property="og:description" content="20 free English online tools that run entirely in your browser. Finance, health, developer utilities and everyday calculators. No sign-up, nothing uploaded.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b1e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#5b6470;--line:#e2e8f0;--bg:#eef3f9;--card:#fff;--radius:20px;
+    --brand:#2563eb;--brand2:#0e7490;--soft:#eef4ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#d7e7ff 0%,rgba(215,231,255,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#0f172a;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0e7490);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#64748b;font-weight:600}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1e3a 0%,#123a6b 52%,#0e7490 100%);
+    color:#fff;border-radius:26px;padding:34px 28px 30px;box-shadow:0 26px 56px -34px rgba(11,30,58,.85)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.42),rgba(147,197,253,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);color:#e0f2fe}
+  .hero h1{position:relative;margin:0 0 10px;font-size:32px;line-height:1.2;letter-spacing:-.035em;font-weight:900}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#7dd3fc,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{position:relative;margin:0;color:#cbd5e1;font-size:15px;max-width:44em}
+  .search{position:relative;margin-top:20px;max-width:420px}
+  .search input{width:100%;padding:13px 16px 13px 40px;border-radius:12px;border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.14);color:#fff;font-size:15px;font-family:inherit;outline:none}
+  .search input::placeholder{color:#bfdbfe}
+  .search input:focus{background:rgba(255,255,255,.2);border-color:#7dd3fc}
+  .search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.85}
+  .sec{margin-top:36px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 12px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:20px;letter-spacing:-.03em}
+  .sec-head span{font-size:13px;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
+  a.card{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:17px;text-decoration:none;color:inherit;box-shadow:0 14px 30px -30px rgba(15,23,42,.6);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+  a.card:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:0 22px 38px -30px rgba(37,99,235,.55)}
+  .ic{flex:0 0 42px;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+    background:linear-gradient(140deg,#dbeafe,#e0f2fe);border:1px solid #c7e0ff}
+  a.card>span:last-child{min-width:0}
+  a.card h3{margin:0 0 3px;font-size:16px;letter-spacing:-.02em;overflow-wrap:anywhere}
+  a.card p{margin:0;font-size:13.5px;color:#475569;line-height:1.55;overflow-wrap:anywhere}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .tag{font-size:11.5px;font-weight:700;color:#1d4ed8;background:var(--soft);border:1px solid #dbe6ff;border-radius:999px;padding:2px 9px}
+  .tag.g{color:#047857;background:#e7f8f1;border-color:#c9f0e1}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:34px;box-shadow:0 14px 30px -30px rgba(15,23,42,.5)}
+  .note h2{margin:0 0 6px;font-size:18px;letter-spacing:-.02em}
+  .note p{margin:6px 0;color:#475569;font-size:14.5px}
+  .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+  .three div{background:#f8fbff;border:1px solid #e3edfa;border-radius:14px;padding:14px 16px}
+  .three h3{margin:0 0 4px;font-size:14.5px}
+  .three p{margin:0;font-size:13px;color:#64748b}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:14.5px}
+  summary{cursor:pointer;font-weight:700}
+  details p{margin:8px 0 0;color:#475569}
+  #noresult{display:none;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:#64748b;font-size:14.5px}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#475569;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:520px){.hero{padding:28px 20px 24px}.hero h1{font-size:26px}.wrap{padding:12px 14px 44px}a.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="index.html"><span class="dot">🧰</span> Life Tools</a>
+    <div class="topnav">
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="ko" href="../index.html" hreflang="ko">한국어 도구</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">No sign-up</span>
+      <span class="pill">Runs in your browser</span>
+      <span class="pill">Nothing uploaded</span>
+      <span class="pill">Mobile friendly</span>
+    </div>
+    <h1>Everyday calculators and converters,<br><em>free and instant.</em></h1>
+    <p>Money, health, code and dates — 20 single-page tools that work the moment you open them. Type your numbers, get an answer, close the tab. No account, no install, and no data leaves your device.</p>
+    <div class="search">
+      <span class="ico">🔎</span>
+      <input id="q" type="search" placeholder="Search tools — try “mortgage”, “JSON”, “BMI”" aria-label="Search tools">
+    </div>
+  </header>
+
+  <!-- AD-SLOT-A: AdSense ad slot (below header) -->
+
+  <section class="sec" data-sec>
+    <div class="sec-head"><h2>💰 Money &amp; business</h2><span>8 tools</span></div>
+    <div class="grid">
+      <a class="card" href="compound-interest-en.html" data-k="compound interest savings apy investing monthly contribution growth">
+        <span class="ic">📈</span><span>
+        <h3>Compound Interest &amp; APY</h3>
+        <p>See what a savings balance becomes with monthly contributions, any compounding frequency, and a year-by-year table.</p>
+        <span class="tags"><span class="tag">Savings</span><span class="tag">APY</span></span>
+        </span></a>
+      <a class="card" href="mortgage-amortization-en.html" data-k="mortgage home loan amortization schedule monthly payment extra payment interest">
+        <span class="ic">🏠</span><span>
+        <h3>Mortgage &amp; Amortization</h3>
+        <p>Monthly payment, total interest, and a full amortization schedule — plus how extra payments cut years off the loan.</p>
+        <span class="tags"><span class="tag">Loan</span><span class="tag">Schedule</span></span>
+        </span></a>
+      <a class="card" href="401k-retirement-en.html" data-k="401k roth ira retirement nest egg employer match pension savings">
+        <span class="ic">🌴</span><span>
+        <h3>401(k) &amp; Roth IRA Growth</h3>
+        <p>Project a retirement balance from contributions, employer match and return rate, with 2026 IRS limits noted.</p>
+        <span class="tags"><span class="tag">Retirement</span><span class="tag">US</span></span>
+        </span></a>
+      <a class="card" href="freelance-hourly-rate-calc-en.html" data-k="freelance hourly rate contractor day rate income goal billable hours tax">
+        <span class="ic">🧾</span><span>
+        <h3>Freelance Hourly Rate</h3>
+        <p>Work back from your income goal through billable hours, overhead, time off and tax to the rate you should quote.</p>
+        <span class="tags"><span class="tag">Freelance</span><span class="tag">Pricing</span></span>
+        </span></a>
+      <a class="card" href="invoice-simple-en.html" data-k="invoice generator printable line items tax discount freelancer billing pdf">
+        <span class="ic">📄</span><span>
+        <h3>Invoice Generator</h3>
+        <p>Fill in client details and line items, then print or save a clean invoice. Nothing is stored and no account is needed.</p>
+        <span class="tags"><span class="tag">Billing</span><span class="tag">Print</span></span>
+        </span></a>
+      <a class="card" href="amazon-fba-margin-en.html" data-k="amazon fba profit margin roi ecommerce seller fees break even">
+        <span class="ic">📦</span><span>
+        <h3>E-commerce Margin &amp; ROI</h3>
+        <p>Enter price, cost, referral and fulfilment fees to see profit per unit, margin, ROI and your break-even price.</p>
+        <span class="tags"><span class="tag">E-commerce</span><span class="tag">Margin</span></span>
+        </span></a>
+      <a class="card" href="tip-split-en.html" data-k="tip calculator bill splitter restaurant tax rounding group">
+        <span class="ic">🍽️</span><span>
+        <h3>Tip &amp; Bill Splitter</h3>
+        <p>Tip on the pre-tax or post-tax amount, round up or down, and see exactly what each person owes.</p>
+        <span class="tags"><span class="tag">Dining</span><span class="tag">Split</span></span>
+        </span></a>
+      <a class="card" href="percentage-change-en.html" data-k="percentage increase decrease discount calculator percent off sale price">
+        <span class="ic">％</span><span>
+        <h3>Percentage Calculator</h3>
+        <p>Percent increase or decrease, sale price after a discount, percent of a number, and what percent one number is of another.</p>
+        <span class="tags"><span class="tag">Everyday</span><span class="tag">Discount</span></span>
+        </span></a>
+    </div>
+  </section>
+
+  <section class="sec" data-sec>
+    <div class="sec-head"><h2>💪 Health &amp; fitness</h2><span>2 tools</span></div>
+    <div class="grid">
+      <a class="card" href="bmi-bmr-tdee-en.html" data-k="bmi bmr tdee calorie needs weight height body mass index metabolism">
+        <span class="ic">⚖️</span><span>
+        <h3>BMI, BMR &amp; TDEE</h3>
+        <p>Body mass index, basal metabolic rate and daily calorie needs for maintenance, loss or gain — with activity levels.</p>
+        <span class="tags"><span class="tag">Health</span><span class="tag">Calories</span></span>
+        </span></a>
+      <a class="card" href="calorie-macro-tdee-planner.html" data-k="macros protein carbs fat tdee meal plan nutrition calories split">
+        <span class="ic">🥗</span><span>
+        <h3>TDEE &amp; Macro Planner</h3>
+        <p>Turn a calorie target into grams of protein, carbs and fat for cutting, maintaining or bulking.</p>
+        <span class="tags"><span class="tag">Nutrition</span><span class="tag">Macros</span></span>
+        </span></a>
+    </div>
+  </section>
+
+  <section class="sec" data-sec>
+    <div class="sec-head"><h2>🛠️ Developer &amp; data</h2><span>8 tools</span></div>
+    <div class="grid">
+      <a class="card" href="json-formatter-en.html" data-k="json formatter validator minifier pretty print sort syntax error">
+        <span class="ic">{ }</span><span>
+        <h3>JSON Formatter &amp; Validator</h3>
+        <p>Pretty-print, minify, sort keys and find the exact line and column of a syntax error. Copy or download the result.</p>
+        <span class="tags"><span class="tag g">Developer</span><span class="tag">JSON</span></span>
+        </span></a>
+      <a class="card" href="csv-to-json-en.html" data-k="csv to json converter json to csv delimiter quoted fields download">
+        <span class="ic">⇄</span><span>
+        <h3>CSV ⇄ JSON Converter</h3>
+        <p>Convert between CSV and JSON in both directions, with header handling, quoted fields and file download.</p>
+        <span class="tags"><span class="tag g">Developer</span><span class="tag">CSV</span></span>
+        </span></a>
+      <a class="card" href="regex-tester-en.html" data-k="regex regular expression tester match highlighter capture groups replace javascript">
+        <span class="ic">.*</span><span>
+        <h3>Regex Tester</h3>
+        <p>Test JavaScript regular expressions live: highlighted matches, capture groups, replace preview and common presets.</p>
+        <span class="tags"><span class="tag g">Developer</span><span class="tag">Regex</span></span>
+        </span></a>
+      <a class="card" href="base64-url-en.html" data-k="base64 url encoder decoder encode decode unicode percent encoding">
+        <span class="ic">🔐</span><span>
+        <h3>Base64 &amp; URL Encoder</h3>
+        <p>Encode and decode Base64, Base64URL and URL-encoded text with full Unicode support and clear error messages.</p>
+        <span class="tags"><span class="tag g">Developer</span><span class="tag">Encoding</span></span>
+        </span></a>
+      <a class="card" href="hash-sha256-en.html" data-k="sha256 sha512 sha1 hash generator checksum file text web crypto">
+        <span class="ic">#</span><span>
+        <h3>SHA-256 / SHA-512 Hash</h3>
+        <p>Hash text or a file with SHA-1, SHA-256, SHA-384 or SHA-512 and compare against an expected checksum.</p>
+        <span class="tags"><span class="tag g">Developer</span><span class="tag">Checksum</span></span>
+        </span></a>
+      <a class="card" href="uuid-passgen-en.html" data-k="uuid v4 generator password generator passphrase random secure crypto">
+        <span class="ic">🆔</span><span>
+        <h3>UUID &amp; Password Generator</h3>
+        <p>Generate UUID v4 in batches, strong random passwords with entropy shown, or memorable passphrases.</p>
+        <span class="tags"><span class="tag g">Developer</span><span class="tag">Security</span></span>
+        </span></a>
+      <a class="card" href="qr-code-gen-en.html" data-k="qr code generator url wifi svg png download">
+        <span class="ic">▦</span><span>
+        <h3>QR Code Generator</h3>
+        <p>Turn a URL or any text into a QR code, pick the size and colours, then download SVG or PNG.</p>
+        <span class="tags"><span class="tag g">Utility</span><span class="tag">QR</span></span>
+        </span></a>
+      <a class="card" href="markdown-preview-en.html" data-k="markdown editor preview html export tables code blocks copy">
+        <span class="ic">📝</span><span>
+        <h3>Markdown Editor &amp; HTML Export</h3>
+        <p>Write Markdown with a live HTML preview — tables, code blocks and lists included — then copy or download the HTML.</p>
+        <span class="tags"><span class="tag g">Writing</span><span class="tag">Markdown</span></span>
+        </span></a>
+    </div>
+  </section>
+
+  <section class="sec" data-sec>
+    <div class="sec-head"><h2>📅 Everyday</h2><span>2 tools</span></div>
+    <div class="grid">
+      <a class="card" href="date-diff-workdays-en.html" data-k="date difference business days workdays weekends holidays add days">
+        <span class="ic">🗓️</span><span>
+        <h3>Business Days &amp; Date Difference</h3>
+        <p>Count calendar days, weekdays and weekends between two dates, skip holidays, or add business days to a date.</p>
+        <span class="tags"><span class="tag">Dates</span><span class="tag">Workdays</span></span>
+        </span></a>
+      <a class="card" href="age-exact-en.html" data-k="age calculator birthday countdown exact age years months days">
+        <span class="ic">🎂</span><span>
+        <h3>Exact Age &amp; Birthday Countdown</h3>
+        <p>Your age in years, months and days, total days lived, and how long until the next birthday.</p>
+        <span class="tags"><span class="tag">Dates</span><span class="tag">Age</span></span>
+        </span></a>
+    </div>
+  </section>
+
+  <div id="noresult">No tool matches that search. Try “loan”, “JSON”, “date” or “health”, or browse the sections above.</div>
+
+  <section class="note">
+    <h2>Why these tools are different</h2>
+    <p>Every page here is a single HTML file with its own CSS and JavaScript. There is no server, no tracking pixel, and no third-party library to load.</p>
+    <div class="three">
+      <div><h3>Nothing is uploaded</h3><p>Calculations run on your device. Numbers, text and files you paste never reach a server.</p></div>
+      <div><h3>No account, ever</h3><p>No sign-up wall or trial. Open the page, use it, close it — settings you save stay in your own browser.</p></div>
+      <div><h3>Honest limits</h3><p>Results are estimates for planning. Rates, tax rules and limits change, so each page points to the official source.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Common questions</h2></div>
+    <details>
+      <summary>Are these tools really free?</summary>
+      <p>Yes. Every calculator and converter is free and has no usage limit. Page hosting is covered by ads; the tools themselves have no ads inside the results, and blocking ads does not change any calculation.</p>
+    </details>
+    <details>
+      <summary>Is my data sent anywhere when I use a tool?</summary>
+      <p>No. Each tool is self-contained JavaScript running in your browser. Files you pick for hashing, JSON you paste, or numbers you type stay on your device. See the <a href="privacy.html">privacy policy</a>.</p>
+    </details>
+    <details>
+      <summary>Can I use the results for a loan application or medical decision?</summary>
+      <p>Use them as a first estimate, not as professional advice. Lenders, tax offices and clinicians apply rules and individual circumstances that a general calculator cannot capture — confirm the numbers with them before you sign or decide anything.</p>
+    </details>
+    <details>
+      <summary>Do the tools work on a phone?</summary>
+      <p>Yes. Every page uses a responsive layout tested at a 390 px wide viewport, so inputs, tables and results fit a small screen without sideways scrolling.</p>
+    </details>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="../daily-benefits.html" hreflang="ko" lang="ko">지원금 보드</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools · free browser calculators &amp; converters · updated 2026-12-13<br>
+    © 2026 life-tools
+  </footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('[data-sec]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('a.card'));
+  var none = document.getElementById('noresult');
+  function run(){
+    var v = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var hay = (c.getAttribute('data-k') + ' ' + c.textContent).toLowerCase();
+      var hit = !v || hay.indexOf(v) !== -1;
+      c.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    secs.forEach(function(s){
+      var any = Array.prototype.some.call(s.querySelectorAll('a.card'), function(c){ return c.style.display !== 'none'; });
+      s.style.display = any ? '' : 'none';
+    });
+    none.style.display = (shown === 0 && v) ? 'block' : 'none';
+  }
+  q.addEventListener('input', run);
+  q.addEventListener('search', run);
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Life Tools",
+      "alternateName": "Life Tools English",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/",
+      "inLanguage": "en",
+      "description": "20 free English online calculators and converters that run entirely in the browser."
+    },
+    {
+      "@type": "ItemList",
+      "name": "Free English browser tools",
+      "numberOfItems": 20,
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "url": "https://funnydudeminseok8-a11y.github.io/en/compound-interest-en.html", "name": "Compound Interest & APY Calculator"},
+        {"@type": "ListItem", "position": 2, "url": "https://funnydudeminseok8-a11y.github.io/en/mortgage-amortization-en.html", "name": "Mortgage Payment & Amortization Calculator"},
+        {"@type": "ListItem", "position": 3, "url": "https://funnydudeminseok8-a11y.github.io/en/401k-retirement-en.html", "name": "401(k) & Roth IRA Growth Calculator"},
+        {"@type": "ListItem", "position": 4, "url": "https://funnydudeminseok8-a11y.github.io/en/freelance-hourly-rate-calc-en.html", "name": "Freelance Target Hourly Rate Calculator"},
+        {"@type": "ListItem", "position": 5, "url": "https://funnydudeminseok8-a11y.github.io/en/invoice-simple-en.html", "name": "Printable Invoice Generator"},
+        {"@type": "ListItem", "position": 6, "url": "https://funnydudeminseok8-a11y.github.io/en/amazon-fba-margin-en.html", "name": "E-commerce Margin & ROI Calculator"},
+        {"@type": "ListItem", "position": 7, "url": "https://funnydudeminseok8-a11y.github.io/en/tip-split-en.html", "name": "Tip & Bill Splitter"},
+        {"@type": "ListItem", "position": 8, "url": "https://funnydudeminseok8-a11y.github.io/en/percentage-change-en.html", "name": "Percentage Calculator"},
+        {"@type": "ListItem", "position": 9, "url": "https://funnydudeminseok8-a11y.github.io/en/bmi-bmr-tdee-en.html", "name": "BMI, BMR & TDEE Calculator"},
+        {"@type": "ListItem", "position": 10, "url": "https://funnydudeminseok8-a11y.github.io/en/calorie-macro-tdee-planner.html", "name": "TDEE & Macro Planner"},
+        {"@type": "ListItem", "position": 11, "url": "https://funnydudeminseok8-a11y.github.io/en/json-formatter-en.html", "name": "JSON Formatter & Validator"},
+        {"@type": "ListItem", "position": 12, "url": "https://funnydudeminseok8-a11y.github.io/en/csv-to-json-en.html", "name": "CSV to JSON Converter"},
+        {"@type": "ListItem", "position": 13, "url": "https://funnydudeminseok8-a11y.github.io/en/regex-tester-en.html", "name": "Regex Tester"},
+        {"@type": "ListItem", "position": 14, "url": "https://funnydudeminseok8-a11y.github.io/en/base64-url-en.html", "name": "Base64 & URL Encoder"},
+        {"@type": "ListItem", "position": 15, "url": "https://funnydudeminseok8-a11y.github.io/en/hash-sha256-en.html", "name": "SHA-256 Hash Generator"},
+        {"@type": "ListItem", "position": 16, "url": "https://funnydudeminseok8-a11y.github.io/en/uuid-passgen-en.html", "name": "UUID & Password Generator"},
+        {"@type": "ListItem", "position": 17, "url": "https://funnydudeminseok8-a11y.github.io/en/qr-code-gen-en.html", "name": "QR Code Generator"},
+        {"@type": "ListItem", "position": 18, "url": "https://funnydudeminseok8-a11y.github.io/en/markdown-preview-en.html", "name": "Markdown Editor & HTML Export"},
+        {"@type": "ListItem", "position": 19, "url": "https://funnydudeminseok8-a11y.github.io/en/date-diff-workdays-en.html", "name": "Business Days & Date Difference Calculator"},
+        {"@type": "ListItem", "position": 20, "url": "https://funnydudeminseok8-a11y.github.io/en/age-exact-en.html", "name": "Exact Age & Birthday Countdown"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Are these tools really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every calculator and converter is free with no usage limit. Hosting is covered by page ads, and blocking ads does not change any calculation."}},
+        {"@type": "Question", "name": "Is my data sent anywhere when I use a tool?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each tool is self-contained JavaScript running in your browser; numbers, text and files stay on your device."}},
+        {"@type": "Question", "name": "Can I use the results for a loan application or medical decision?", "acceptedAnswer": {"@type": "Answer", "text": "Use them as a first estimate, not professional advice. Confirm figures with your lender, tax office or clinician before acting."}},
+        {"@type": "Question", "name": "Do the tools work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every page uses a responsive layout tested at a 390 px wide viewport without sideways scrolling."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

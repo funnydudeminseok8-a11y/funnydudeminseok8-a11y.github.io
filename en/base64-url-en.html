@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 & URL Encoder/Decoder</title>
+<meta name="description" content="Encode and decode Base64, Base64URL, and URL-encoded text in your browser. Full Unicode support, with clear error messages for invalid input.">
+<meta name="keywords" content="base64 encoder, base64 decoder, url encoder, url decoder, base64url">
+<meta property="og:title" content="Base64 & URL Encoder/Decoder">
+<meta property="og:description" content="Encode and decode Base64, Base64URL, and URL-encoded text in your browser. Full Unicode support, with clear error messages for invalid input.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/base64-url-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/base64-url-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Base64 and Base64URL?", "acceptedAnswer": {"@type": "Answer", "text": "Base64URL replaces + with -, / with _, and usually omits the = padding, so the output is safe to use in URLs and filenames."}}, {"@type": "Question", "name": "Does this handle non-English text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Text is first converted to UTF-8 bytes, so characters such as accented letters, Korean, and emoji encode and decode correctly."}}, {"@type": "Question", "name": "What is the difference between encodeURI and encodeURIComponent?", "acceptedAnswer": {"@type": "Answer", "text": "encodeURIComponent escapes almost everything except letters, digits, and - _ . ! ~ * ' ( ), which is right for a single value such as a query parameter. encodeURI leaves URL structure characters such as : / ? & = intact, which is right for a whole URL."}}, {"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. All encoding and decoding happens locally in your browser."}}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
+[data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:.2em 0}
+.lede{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}
+button{cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 14px;font-size:1rem}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Base64 & URL Encoder/Decoder</h1><p class="lede">Encode and decode Base64, Base64URL, and URL-encoded text in your browser. Full Unicode support, with clear error messages for invalid input.</p></div><button id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<div class="card"><label for="b64In">Input text</label>
+ <textarea id="b64In">Hello, world! 안녕하세요 🎉</textarea>
+ <div class="row"><div><label for="b64Mode">Tool</label><select id="b64Mode"><option value="b64enc">Base64 encode</option><option value="b64dec">Base64 decode</option><option value="b64urlenc">Base64URL encode</option><option value="b64urldec">Base64URL decode</option><option value="urlenc">URL encode (component)</option><option value="urldec">URL decode</option><option value="urienc">URL encode (full URI)</option></select></div>
+ <div><label>&nbsp;</label><div class="row"><button class="primary" id="b64Run" type="button">Convert</button><button id="b64Swap" type="button">Swap in/out</button></div></div></div>
+ <p id="b64Err" aria-live="polite"></p></div>
+ <div class="card"><h2>Output</h2><div id="b64Out" class="output"></div>
+ <div class="row" style="margin-top:10px"><button id="b64Copy" type="button">Copy output</button><button id="b64Clear" type="button">Clear</button></div>
+ <p id="b64Info" style="color:var(--muted)"></p></div>
+</main>
+<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>What is the difference between Base64 and Base64URL?</summary><p>Base64URL replaces + with -, / with _, and usually omits the = padding, so the output is safe to use in URLs and filenames.</p></details><details><summary>Does this handle non-English text?</summary><p>Yes. Text is first converted to UTF-8 bytes, so characters such as accented letters, Korean, and emoji encode and decode correctly.</p></details><details><summary>What is the difference between encodeURI and encodeURIComponent?</summary><p>encodeURIComponent escapes almost everything except letters, digits, and - _ . ! ~ * ' ( ), which is right for a single value such as a query parameter. encodeURI leaves URL structure characters such as : / ? & = intact, which is right for a whole URL.</p></details><details><summary>Is my text uploaded anywhere?</summary><p>No. All encoding and decoding happens locally in your browser.</p></details></section>
+<footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</div>
+<script>
+
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wt-theme',t);}catch(e){}b.textContent=t==='dark'?'Light mode':'Dark mode';}
+var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+set(saved||'light');b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1200);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function downloadText(name,text,mime){var b=new Blob([text],{type:mime||'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},500);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function utf8ToB64(s){var bytes=new TextEncoder().encode(s);var bin='';bytes.forEach(function(b){bin+=String.fromCharCode(b);});return btoa(bin);}
+function b64ToUtf8(b){var bin=atob(b);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
+function convert(){var mode=document.getElementById('b64Mode').value;var input=document.getElementById('b64In').value;var err=document.getElementById('b64Err');var out=document.getElementById('b64Out');var info=document.getElementById('b64Info');err.textContent='';
+try{var r='';
+if(mode==='b64enc'){r=utf8ToB64(input);}
+else if(mode==='b64dec'){var clean=input.replace(/\s/g,'');r=b64ToUtf8(clean);}
+else if(mode==='b64urlenc'){r=utf8ToB64(input).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+else if(mode==='b64urldec'){var c=input.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/');while(c.length%4)c+='=';r=b64ToUtf8(c);}
+else if(mode==='urlenc'){r=encodeURIComponent(input);}
+else if(mode==='urldec'){r=decodeURIComponent(input.replace(/\+/g,' '));}
+else if(mode==='urienc'){r=encodeURI(input);}
+out.textContent=r;info.textContent='Input: '+input.length+' characters  |  Output: '+r.length+' characters';}
+catch(e){out.textContent='';info.textContent='';err.innerHTML='<span class="bad">Could not convert: '+esc(e.message)+' Check that the input is valid for the selected operation.</span>';}}
+document.getElementById('b64Run').addEventListener('click',convert);
+document.getElementById('b64Mode').addEventListener('change',convert);
+document.getElementById('b64Swap').addEventListener('click',function(){var inp=document.getElementById('b64In');var o=document.getElementById('b64Out').textContent;if(!o)return;inp.value=o;convert();});
+document.getElementById('b64Copy').addEventListener('click',function(e){copyText(document.getElementById('b64Out').textContent,e.currentTarget);});
+document.getElementById('b64Clear').addEventListener('click',function(){document.getElementById('b64In').value='';document.getElementById('b64Out').textContent='';document.getElementById('b64Info').textContent='';});
+convert();
+
+</script>
+</body>
+</html>

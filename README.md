@@ -46,6 +46,16 @@
 
 그 밖에 `robots.txt`, `sitemap.xml`, `404.html`, `.nojekyll`, `data/daily-benefits.json`이 있습니다.
 
+## 영문 허브 (`en/`)
+
+같은 사이트의 영어판 도구 20종입니다. 별도 저장소가 아니라 이 저장소의 `en/` 폴더에 있어 같은 도메인·같은 배포로 서비스됩니다.
+
+- 허브: https://funnydudeminseok8-a11y.github.io/en/
+- 구성: Money & business 8종(복리·모기지·401k·프리랜서 시급·인보이스·아마존 마진·팁 분할·퍼센트), Health 2종(BMI/BMR/TDEE·매크로), Developer & data 8종(JSON·CSV·정규식·Base64·해시·UUID/비밀번호·QR·마크다운), Everyday 2종(영업일·만나이)
+- 각 페이지는 `lang="en"`, canonical·og:url(`/en/...`), `<!-- AD-SLOT-A -->` 광고 자리, 푸터의 `privacy.html`·한국어 허브 링크를 갖습니다. 개인정보 안내는 `en/privacy.html`(영문).
+- 외부 요청 0건·단일 파일 원칙은 한국어 도구와 동일하며, 20종 모두 Playwright로 입력→결과와 390px 가로 넘침 없음을 확인했습니다.
+- 페이지 원본(영문 초안)은 Muse 저장소 `outbox/muse/files/webtools-en/`이고, 이 저장소에 넣을 때 `tools/build-en-hub.py`로 canonical·광고 자리·푸터·일부 버그를 일괄 보정합니다.
+
 ## 브라우저 확장 프로그램 (QuickCalc)
 
 `index.html`의 `#extension` 섹션에 Firefox 설치 배지가 있습니다. 배지는 인라인 SVG(외부 이미지 없음)로 그려 외부 요청 원칙을 지킵니다.
@@ -61,6 +71,8 @@
 1. `data/daily-benefits.json`의 `items` 배열에 항목을 추가하거나 수정합니다.
 2. `updatedAt`(ISO 8601, 예: `2026-12-06T09:00:00+09:00`)과 `basisDate`를 새 날짜로 바꿉니다.
 3. commit·push하면 페이지가 다음 방문 때 JSON을 읽어 목록을 다시 그립니다. 지난 마감 항목은 자동으로 숨겨집니다(D-표시도 방문일 기준으로 다시 계산).
+
+**자동 갱신(2026-12-13 추가):** `.github/workflows/update-daily-benefits.yml`이 매일 06:15 KST(`15 21 * * *`)에 `scripts/update_daily_benefits.py`를 돌려 `deadline`이 지난 항목을 빼고 `updatedAt`·`basisDate`를 오늘로 바꾼 뒤, 페이지 안의 JSON 사본과 푸터 갱신 시각까지 맞추고 바뀐 것이 있으면 자동 커밋합니다. 로컬 확인은 `python3 scripts/update_daily_benefits.py --selftest`, 특정 날짜로 미리보기는 `--date YYYY-MM-DD`.
 
 항목 필드: `id`, `category`(지원금·공모전·무료 이벤트), `title`, `host`, `deadline`(YYYY-MM-DD, 상시는 null), `time`(선택), `amount`, `summary`, `eligibility`, `link`, `linkLabel`, `caveat`, `tags`.
 

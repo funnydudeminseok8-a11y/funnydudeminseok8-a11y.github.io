@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Formatter, Validator & Minifier</title>
+<meta name="description" content="Format, validate, minify and sort JSON in your browser. Paste JSON to pretty-print it, find syntax errors with line and column, and copy or download the result.">
+<meta name="keywords" content="json formatter, json validator, json minifier, pretty print json, json beautifier">
+<meta property="og:title" content="JSON Formatter, Validator & Minifier">
+<meta property="og:description" content="Format, validate, minify and sort JSON in your browser. Paste JSON to pretty-print it, find syntax errors with line and column, and copy or download the result.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/json-formatter-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/json-formatter-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I know if my JSON is valid?", "acceptedAnswer": {"@type": "Answer", "text": "Paste it and the tool parses it immediately. If it is invalid, you get the parser's error message, and when the message includes a position, the tool shows the line and column."}}, {"@type": "Question", "name": "What does 'Sort keys' do?", "acceptedAnswer": {"@type": "Answer", "text": "It rewrites each object with its keys in alphabetical order, which makes comparing two JSON files easier."}}, {"@type": "Question", "name": "Is my JSON uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Formatting and validation run entirely in your browser."}}, {"@type": "Question", "name": "Can I format with tabs instead of spaces?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose 2 spaces, 4 spaces, or a tab for indentation before you press Format."}}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
+[data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:.2em 0}
+.lede{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}
+button{cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 14px;font-size:1rem}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>JSON Formatter, Validator & Minifier</h1><p class="lede">Format, validate, minify and sort JSON in your browser. Paste JSON to pretty-print it, find syntax errors with line and column, and copy or download the result.</p></div><button id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<div class="card"><label for="jsIn">JSON input</label>
+ <textarea id="jsIn" style="min-height:180px" placeholder='Paste JSON here, e.g. {"name":"Ada","tags":["a","b"]}'>{"name": "Ada Lovelace", "born": 1815, "knownFor": ["Analytical Engine", "first algorithm"], "active": true}</textarea>
+ <div class="row"><div><label for="jsIndent">Indent</label><select id="jsIndent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select></div>
+ <div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="jsSort" type="checkbox" style="width:auto"> Sort keys alphabetically</label></div></div>
+ <div class="row"><button class="primary" id="jsFmt" type="button">Format</button><button id="jsMin" type="button">Minify</button><button id="jsValidate" type="button">Validate only</button><button id="jsCopy" type="button">Copy output</button><button id="jsDl" type="button">Download .json</button><button id="jsClear" type="button">Clear</button></div>
+ <p id="jsMsg" aria-live="polite"></p></div>
+ <div class="card"><h2>Output</h2><pre id="jsOut">(formatted JSON will appear here)</pre>
+ <p id="jsStats" style="color:var(--muted)"></p></div>
+</main>
+<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>How do I know if my JSON is valid?</summary><p>Paste it and the tool parses it immediately. If it is invalid, you get the parser's error message, and when the message includes a position, the tool shows the line and column.</p></details><details><summary>What does 'Sort keys' do?</summary><p>It rewrites each object with its keys in alphabetical order, which makes comparing two JSON files easier.</p></details><details><summary>Is my JSON uploaded anywhere?</summary><p>No. Formatting and validation run entirely in your browser.</p></details><details><summary>Can I format with tabs instead of spaces?</summary><p>Yes. Choose 2 spaces, 4 spaces, or a tab for indentation before you press Format.</p></details></section>
+<footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</div>
+<script>
+
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wt-theme',t);}catch(e){}b.textContent=t==='dark'?'Light mode':'Dark mode';}
+var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+set(saved||'light');b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1200);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function downloadText(name,text,mime){var b=new Blob([text],{type:mime||'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},500);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function sortKeys(v){if(Array.isArray(v))return v.map(sortKeys);if(v&&typeof v==='object'){var o={};Object.keys(v).sort().forEach(function(k){o[k]=sortKeys(v[k]);});return o;}return v;}
+function countKeys(v){if(Array.isArray(v))return v.reduce(function(a,x){return a+countKeys(x);},0);if(v&&typeof v==='object')return Object.keys(v).reduce(function(a,k){return a+1+countKeys(v[k]);},0);return 0;}
+function depth(v){if(Array.isArray(v))return 1+Math.max.apply(null,[0].concat(v.map(depth)));if(v&&typeof v==='object'){var ks=Object.keys(v);return 1+Math.max.apply(null,[0].concat(ks.map(function(k){return depth(v[k]);})));}return 0;}
+function parseInput(){var raw=document.getElementById('jsIn').value;try{return {ok:true,value:JSON.parse(raw)};}catch(e){var msg=e.message;var pos=msg.match(/position (\d+)/);var extra='';if(pos){var idx=parseInt(pos[1],10);var before=raw.slice(0,idx);var line=before.split('\n').length;var col=idx-before.lastIndexOf('\n');extra=' (line '+line+', column '+col+')';}return {ok:false,error:msg+extra};}}
+function showResult(kind){var r=parseInput();var msgEl=document.getElementById('jsMsg');var out=document.getElementById('jsOut');
+if(!r.ok){msgEl.innerHTML='<span class="bad">Invalid JSON: '+esc(r.error)+'</span>';out.textContent='(fix the error above, then try again)';document.getElementById('jsStats').textContent='';return null;}
+var v=document.getElementById('jsSort').checked?sortKeys(r.value):r.value;
+if(kind==='validate'){msgEl.innerHTML='<span class="ok">Valid JSON.</span>';out.textContent=JSON.stringify(v,null,2);}
+else if(kind==='minify'){msgEl.innerHTML='<span class="ok">Minified.</span>';out.textContent=JSON.stringify(v);}
+else{var ind=document.getElementById('jsIndent').value;msgEl.innerHTML='<span class="ok">Formatted.</span>';out.textContent=JSON.stringify(v,null,ind==='tab'?'\t':parseInt(ind,10));}
+document.getElementById('jsStats').textContent='Keys: '+countKeys(r.value)+'  |  Max depth: '+depth(r.value)+'  |  Input: '+document.getElementById('jsIn').value.length+' characters  |  Output: '+out.textContent.length+' characters';
+return out.textContent;}
+document.getElementById('jsFmt').addEventListener('click',function(){showResult('format');});
+document.getElementById('jsMin').addEventListener('click',function(){showResult('minify');});
+document.getElementById('jsValidate').addEventListener('click',function(){showResult('validate');});
+document.getElementById('jsCopy').addEventListener('click',function(e){var t=document.getElementById('jsOut').textContent;if(t.indexOf('(formatted')===0)return;copyText(t,e.currentTarget);});
+document.getElementById('jsDl').addEventListener('click',function(){var t=document.getElementById('jsOut').textContent;if(t.indexOf('(formatted')===0)return;downloadText('formatted.json',t,'application/json');});
+document.getElementById('jsClear').addEventListener('click',function(){document.getElementById('jsIn').value='';document.getElementById('jsOut').textContent='(formatted JSON will appear here)';document.getElementById('jsMsg').textContent='';document.getElementById('jsStats').textContent='';});
+showResult('format');
+
+</script>
+</body>
+</html>

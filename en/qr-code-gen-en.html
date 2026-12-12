@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Client-Side QR Code Generator (SVG/PNG) | Free Online Tool</title>
+<meta name="description" content="Free QR code generator that runs 100% in your browser. Create QR codes for URLs, text, Wi-Fi and more, then download as SVG or PNG. No sign-up, no tracking.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Instant Client-Side QR Code Generator (SVG/PNG)">
+<meta property="og:description" content="Free QR code generator that runs 100% in your browser. Create QR codes for URLs, text, Wi-Fi and more, then download as SVG or PNG. No sign-up, no tracking.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/qr-code-gen-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/qr-code-gen-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The QR code is generated locally in your browser by code embedded in this page. Nothing you type is uploaded, stored, or tracked."}}, {"@type": "Question", "name": "Which error correction level should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "M (medium) is a good default. Choose H if the code may get scratched, printed small, or partially covered \u2014 for example on packaging or outdoor signage."}}, {"@type": "Question", "name": "Why won't my QR code scan?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes: too little contrast (avoid light-on-dark), a missing quiet zone (blank margin), a code printed too small, or text that is too long for the code size. Try level M or H and a larger print size."}}, {"@type": "Question", "name": "SVG or PNG \u2014 which should I download?", "acceptedAnswer": {"@type": "Answer", "text": "SVG for print, logos, and anything that needs to scale (it stays crisp at any size). PNG for quick sharing on screens, chats, and social media."}}, {"@type": "Question", "name": "How much text can a QR code hold?", "acceptedAnswer": {"@type": "Answer", "text": "This generator supports up to version 10, about 300 bytes at level L (fewer at higher error correction). For very long URLs, use a short link first \u2014 shorter text scans more reliably."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;font-weight:600;margin-top:12px;margin-right:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+pre.out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px;background:#fff;max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Instant Client-Side QR Code Generator (SVG/PNG)</h1><p class="lede">Create a QR code instantly — no upload, no sign-up. Your text never leaves your browser.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card"><h2 style="margin-top:0">Your QR code</h2><form id="calcForm" onsubmit="return false;">
+<div><label for="qrtext">Text or URL to encode</label><textarea id="qrtext" rows="3">https://funnydudeminseok8-a11y.github.io/en/</textarea></div>
+<div class="grid">
+<div><label for="ecl">Error correction level</label><select id="ecl"><option value="L">L — Low (7% recovery)</option><option value="M" selected>M — Medium (15% recovery)</option><option value="Q">Q — Quartile (25% recovery)</option><option value="H">H — High (30% recovery)</option></select></div>
+<div><label for="qrsize">Image size (px)</label><select id="qrsize"><option value="256">256</option><option value="512" selected>512</option><option value="1024">1024</option></select></div>
+<div><label for="fg">Dark color</label><input id="fg" type="color" value="#000000" style="height:44px;padding:4px"></div>
+<div><label for="bg">Light color</label><input id="bg" type="color" value="#ffffff" style="height:44px;padding:4px"></div>
+</div>
+<p class="note">Supports up to about 300 bytes of text (version 10, level L). Shorter text makes a simpler, easier-to-scan code. Higher error correction survives damage and printing better, but stores less data.</p><button class="btn" type="button" onclick="calculate()">Generate QR code</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>Type or paste any text or URL, pick an error-correction level, and the code is drawn instantly. The QR code is generated entirely in your browser by an encoder built into this page — nothing is uploaded to a server.</p>
+<p><strong>Error correction</strong> is the share of the code that can be damaged or covered while it still scans: L ≈ 7%, M ≈ 15%, Q ≈ 25%, H ≈ 30%. Use M for everyday links; use H if the code will be printed small, on a curved surface, or with a logo in the middle.</p>
+<p><strong>Scanning tips:</strong> keep a quiet zone (blank margin) around the code, use dark modules on a light background, and test the printed size at arm's length before mass-printing.</p>
+<p><strong>Downloads:</strong> SVG stays sharp at any size (best for print), PNG is best for screens and social posts. The code encodes exactly the text you typed, including uppercase/lowercase and punctuation.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>Is my data sent anywhere?</summary><p>No. The QR code is generated locally in your browser by code embedded in this page. Nothing you type is uploaded, stored, or tracked.</p></details>
+<details><summary>Which error correction level should I choose?</summary><p>M (medium) is a good default. Choose H if the code may get scratched, printed small, or partially covered — for example on packaging or outdoor signage.</p></details>
+<details><summary>Why won&#x27;t my QR code scan?</summary><p>Common causes: too little contrast (avoid light-on-dark), a missing quiet zone (blank margin), a code printed too small, or text that is too long for the code size. Try level M or H and a larger print size.</p></details>
+<details><summary>SVG or PNG — which should I download?</summary><p>SVG for print, logos, and anything that needs to scale (it stays crisp at any size). PNG for quick sharing on screens, chats, and social media.</p></details>
+<details><summary>How much text can a QR code hold?</summary><p>This generator supports up to version 10, about 300 bytes at level L (fewer at higher error correction). For very long URLs, use a short link first — shorter text scans more reliably.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function str(id){var el=document.getElementById(id);return el?el.value:'';}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* QR encoder: byte mode, UTF-8, EC levels L/M/Q/H, versions 1-10. */
+var QR = (function(){
+var ECC={L:[7,10,15,20,26,18,20,24,28],M:[10,16,26,18,24,16,18,22,22,26],Q:[13,22,18,26,18,24,18,22,20,24],H:[17,28,22,16,22,28,26,26,24,28]};
+var BLK={L:[1,1,1,1,1,2,2,2,2,2],M:[1,1,1,2,2,4,4,4,5,5],Q:[1,1,2,2,4,4,6,6,8,8],H:[1,1,2,4,4,4,5,6,8,8]};
+var TOT=[26,44,70,100,134,172,196,242,292,346];
+var REM=[0,7,7,7,7,7,0,0,0,3];
+var ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+var FMT={L:[0x77C4,0x72F3,0x7DAA,0x789D,0x662F,0x6318,0x6C41,0x6976],M:[0x5412,0x5125,0x5E7C,0x5B4B,0x45F9,0x40CE,0x4F97,0x4AA0],Q:[0x355F,0x3068,0x3F31,0x3A06,0x24B4,0x2183,0x2EDA,0x2BED],H:[0x1689,0x13BE,0x1CE7,0x19D0,0x0762,0x0255,0x0D0C,0x083B]};
+var VERINFO={7:0x07C94,8:0x085BC,9:0x09A99,10:0x0A4D3};
+var EXP=new Array(512),LOG=new Array(256);
+(function(){var x=1;for(var i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D;}for(var j=255;j<512;j++)EXP[j]=EXP[j-255];})();
+function mul(a,b){return (a===0||b===0)?0:EXP[LOG[a]+LOG[b]];}
+function rsDivisor(deg){var r=new Array(deg).fill(0);r[deg-1]=1;var root=1;
+  for(var i=0;i<deg;i++){for(var j=0;j<deg;j++){r[j]=mul(r[j],root);if(j+1<deg)r[j]^=r[j+1];}root=mul(root,2);}return r;}
+function rsRemainder(data,div){var res=div.map(function(){return 0;});
+  data.forEach(function(b){var f=b^res.shift();res.push(0);div.forEach(function(c,i){res[i]^=mul(c,f);});});return res;}
+function utf8(s){if(typeof TextEncoder!=='undefined')return Array.from(new TextEncoder().encode(s));
+  var out=[];for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);
+  if(c<0x80)out.push(c);else if(c<0x800)out.push(0xC0|(c>>6),0x80|(c&63));
+  else if(c>=0xD800&&c<0xDC00&&i+1<s.length){var d=s.charCodeAt(i+1);if(d>=0xDC00&&d<0xE000){var cp=0x10000+((c-0xD800)<<10)+(d-0xDC00);out.push(0xF0|(cp>>18),0x80|((cp>>12)&63),0x80|((cp>>6)&63),0x80|(cp&63));i++;}}
+  else out.push(0xE0|(c>>12),0x80|((c>>6)&63),0x80|(c&63));}return out;}
+function encode(text,ecl){
+  var data=utf8(text),ver=-1,dataCw=0;
+  for(var v=1;v<=10;v++){var dc=TOT[v-1]-ECC[ecl][v-1]*BLK[ecl][v-1];
+    var bits=4+(v<=9?8:16)+8*data.length;
+    if(bits<=dc*8){ver=v;dataCw=dc;break;}}
+  if(ver<0)throw new Error('Text too long for a QR code (this generator supports up to version 10, about 300 bytes).');
+  var bits=[];
+  function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>i)&1);}
+  put(4,4);put(data.length,ver<=9?8:16);
+  data.forEach(function(b){put(b,8);});
+  var cap=dataCw*8,term=Math.min(4,cap-bits.length);
+  for(var i=0;i<term;i++)bits.push(0);
+  while(bits.length%8!==0)bits.push(0);
+  var pad=[0xEC,0x11],pi=0;
+  while(bits.length<cap){put(pad[pi%2],8);pi++;}
+  var cw=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];cw.push(b);}
+  var ecLen=ECC[ecl][ver-1],nb=BLK[ecl][ver-1];
+  var shortLen=Math.floor(dataCw/nb),nLong=dataCw%nb;
+  var blocks=[],eccBlocks=[];
+  var off=0,div=rsDivisor(ecLen);
+  for(var b=0;b<nb;b++){var len=shortLen+(b>=nb-nLong?1:0);var blk=cw.slice(off,off+len);off+=len;
+    blocks.push(blk);eccBlocks.push(rsRemainder(blk,div));}
+  var fin=[];
+  var maxLen=shortLen+(nLong>0?1:0);
+  for(var i=0;i<maxLen;i++)for(var b=0;b<nb;b++){var len=shortLen+(b>=nb-nLong?1:0);if(i<len)fin.push(blocks[b][i]);}
+  for(var i=0;i<ecLen;i++)for(var b=0;b<nb;b++)fin.push(eccBlocks[b][i]);
+  var fbits=[];fin.forEach(function(c){for(var i=7;i>=0;i--)fbits.push((c>>i)&1);});
+  for(var i=0;i<REM[ver-1];i++)fbits.push(0);
+  return {version:ver,ecl:ecl,bits:fbits};
+}
+function maskBit(mask,x,y){
+  switch(mask){
+    case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;
+    case 3:return (x+y)%3===0;case 4:return (Math.floor(y/2)+Math.floor(x/3))%2===0;
+    case 5:return ((x*y)%2+(x*y)%3)===0;case 6:return (((x*y)%2+(x*y)%3)%2)===0;
+    default:return (((x+y)%2+(x*y)%3)%2)===0;}
+}
+function buildMatrix(enc){
+  var ver=enc.version,size=ver*4+17;
+  var m=[],f=[];
+  for(var y=0;y<size;y++){m.push(new Array(size).fill(null));f.push(new Array(size).fill(false));}
+  function set(x,y,v,isFn){m[y][x]=v;if(isFn)f[y][x]=true;}
+  function finderOK(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+    var xx=cx+dx,yy=cy+dy;if(xx<0||yy<0||xx>=size||yy>=size)continue;
+    var r=Math.max(Math.abs(dx),Math.abs(dy));
+    if(r===4)set(xx,yy,false,true);
+    else if(r===3)set(xx,yy,true,true);
+    else if(r===2)set(xx,yy,false,true);
+    else set(xx,yy,true,true);}}
+  finderOK(3,3);finderOK(size-4,3);finderOK(3,size-4);
+  for(var i=8;i<size-8;i++){set(6,i,i%2===0,true);set(i,6,i%2===0,true);}
+  var al=ALIGN[ver-1];
+  for(var i=0;i<al.length;i++)for(var j=0;j<al.length;j++){
+    var x=al[i],y=al[j];
+    if((x===6&&y===6)||(x===6&&y===size-7)||(x===size-7&&y===6))continue;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++){
+      var r=Math.max(Math.abs(dx),Math.abs(dy));
+      set(x+dx,y+dy,r!==1,true);}}
+  set(8,size-8,true,true);
+  // Reserve format-info and version-info cells as function modules BEFORE data placement.
+  for(var i=0;i<8;i++){set(size-1-i,8,false,true);}
+  for(var i=0;i<6;i++){set(8,i,false,true);}
+  set(8,7,false,true);set(8,8,false,true);set(7,8,false,true);
+  for(var i=9;i<15;i++){set(14-i,8,false,true);}
+  for(var i=8;i<15;i++){set(8,size-15+i,false,true);}
+  if(ver>=7){for(var i=0;i<18;i++){var xx=i%3,yy=Math.floor(i/3);
+    set(size-11+xx,yy,false,true);set(yy,size-11+xx,false,true);}}
+  var bits=enc.bits,bi=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var j=0;j<2;j++){
+        var x=right-j,y=((right+1)&2)===0?size-1-vert:vert;
+        if(m[y][x]!==null)continue;
+        var bit=bi<bits.length?bits[bi++]:0;
+        m[y][x]=bit===1;
+      }
+    }
+  }
+  var best=null,bestScore=Infinity,bestMask=0;
+  for(var mask=0;mask<8;mask++){
+    var mm=m.map(function(row){return row.slice();});
+    for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(!f[y][x]&&mm[y][x]!==null)mm[y][x]=mm[y][x]!==maskBit(mask,x,y);
+    var score=penalty(mm,size);
+    if(score<bestScore){bestScore=score;best=mm;bestMask=mask;}
+  }
+  m=best;
+  var fmt=FMT[enc.ecl][bestMask];
+  for(var i=0;i<15;i++){
+    var bit=((fmt>>i)&1)===1;
+    if(i<6)set(8,i,bit,true);
+    else if(i<8)set(8,i+1,bit,true);
+    else set(8,size-15+i,bit,true);
+    if(i<8)set(size-i-1,8,bit,true);
+    else if(i<9)set(15-i-1+1,8,bit,true);
+    else set(15-i-1,8,bit,true);
+  }
+  if(ver>=7){var vi=VERINFO[ver];
+    for(var i=0;i<18;i++){var bit=((vi>>i)&1)===1;
+      var xx=i%3,yy=Math.floor(i/3);
+      set(size-11+xx,yy,bit,true);
+      set(yy,size-11+xx,bit,true);}}
+  return {modules:m,size:size,version:ver,mask:bestMask};
+}
+function penalty(m,size){
+  var score=0;
+  for(var y=0;y<size;y++){var run=1,prev=m[y][0];
+    for(var x=1;x<size;x++){if(m[y][x]===prev)run++;else{if(run>=5)score+=3+(run-5);run=1;prev=m[y][x];}}
+    if(run>=5)score+=3+(run-5);}
+  for(var x=0;x<size;x++){var run=1,prev=m[0][x];
+    for(var y=1;y<size;y++){if(m[y][x]===prev)run++;else{if(run>=5)score+=3+(run-5);run=1;prev=m[y][x];}}
+    if(run>=5)score+=3+(run-5);}
+  for(var y=0;y<size-1;y++)for(var x=0;x<size-1;x++)
+    if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])score+=3;
+  function pat(arr){for(var i=0;i<=arr.length-11;i++){
+    var a=arr.slice(i,i+11).map(function(v){return v?1:0;}).join('');
+    if(a==='10111010000'||a==='00001011101')score+=40;}}
+  for(var y=0;y<size;y++)pat(m[y]);
+  for(var x=0;x<size;x++){var col=[];for(var y=0;y<size;y++)col.push(m[y][x]);pat(col);}
+  var dark=0;for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(m[y][x])dark++;
+  var total=size*size;
+  var k=Math.floor(Math.abs(dark*20-total*10)/total);
+  score+=k*10;
+  return score;
+}
+function drawToCanvas(canvas,mat,fg,bg,quiet){
+  var size=mat.size,scale=Math.max(1,Math.floor(canvas.width/(size+quiet*2)));
+  var ctx=canvas.getContext('2d');
+  canvas.width=(size+quiet*2)*scale;canvas.height=(size+quiet*2)*scale;
+  ctx.fillStyle=bg;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle=fg;
+  for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(mat.modules[y][x])
+    ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+}
+function toSVG(mat,fg,bg,quiet){
+  var size=mat.size,cell=10,w=(size+quiet*2)*cell,parts=[];
+  parts.push('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+w+'" viewBox="0 0 '+w+' '+w+'">');
+  parts.push('<rect width="'+w+'" height="'+w+'" fill="'+bg+'"/>');
+  for(var y=0;y<size;y++)for(var x=0;x<size;x++)if(mat.modules[y][x])
+    parts.push('<rect x="'+((x+quiet)*cell)+'" y="'+((y+quiet)*cell)+'" width="'+cell+'" height="'+cell+'" fill="'+fg+'"/>');
+  parts.push('</svg>');
+  return parts.join('');
+}
+function makeQR(text,ecl){var enc=encode(text,ecl);return buildMatrix(enc);}
+return {makeQR:makeQR,drawToCanvas:drawToCanvas,toSVG:toSVG,encode:encode,buildMatrix:buildMatrix};
+})();
+
+var lastMat=null,lastText='';
+function calculate(){
+ var t=str('qrtext');
+ var ecl=str('ecl')||'M';
+ var fg=str('fg')||'#000000', bg=str('bg')||'#ffffff';
+ if(!t){show('<p class="warn">Enter some text or a URL first.</p>');return;}
+ try{
+   var mat=QR.makeQR(t,ecl);
+   lastMat=mat;lastText=t;
+   var h='<p class="note">Version '+mat.version+' · Level '+ecl+' · '+mat.size+'×'+mat.size+' modules · mask '+mat.mask+' · '+t.length+' characters</p>'
+    +'<canvas id="qrCanvas" class="qr" width="512" height="512"></canvas>'
+    +'<div style="text-align:center"><button class="btn2" type="button" onclick="downloadPNG()">Download PNG</button>'
+    +'<button class="btn2" type="button" onclick="downloadSVG()">Download SVG</button></div>'
+    +'<p class="note" style="text-align:center">Encodes: <code>'+esc(t)+'</code></p>';
+   show(h);
+   QR.drawToCanvas(document.getElementById('qrCanvas'),mat,fg,bg,4);
+ }catch(e){show('<p class="warn">'+esc(e.message)+'</p>');}
+}
+function downloadPNG(){
+ if(!lastMat)return;
+ var size=parseInt(str('qrsize'),10)||512;
+ var c=document.createElement('canvas');
+ QR.drawToCanvas(c,lastMat,str('fg')||'#000000',str('bg')||'#ffffff',4);
+ var a=document.createElement('a');a.download='qr-code.png';a.href=c.toDataURL('image/png');a.click();
+}
+function downloadSVG(){
+ if(!lastMat)return;
+ var svg=QR.toSVG(lastMat,str('fg')||'#000000',str('bg')||'#ffffff',4);
+ var blob=new Blob([svg],{type:'image/svg+xml'});
+ var a=document.createElement('a');a.download='qr-code.svg';a.href=URL.createObjectURL(blob);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){try{calculate();}catch(e){}});
+try{calculate();}catch(e){}
+</script>
+</body>
+</html>

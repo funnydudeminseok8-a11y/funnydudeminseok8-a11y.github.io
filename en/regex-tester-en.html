@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Regex Tester & Match Highlighter</title>
+<meta name="description" content="Test JavaScript regular expressions live: see highlighted matches, capture groups, and replacements as you type. Includes common pattern presets — all client-side.">
+<meta name="keywords" content="regex tester, regular expression tester, javascript regex, regex match highlighter, regex online">
+<meta property="og:title" content="JavaScript Regex Tester & Match Highlighter">
+<meta property="og:description" content="Test JavaScript regular expressions live: see highlighted matches, capture groups, and replacements as you type. Includes common pattern presets — all client-side.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/regex-tester-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/regex-tester-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which regex flavor is this?", "acceptedAnswer": {"@type": "Answer", "text": "JavaScript. Patterns run with the browser's built-in RegExp engine, so what you see here is what JavaScript code will do."}}, {"@type": "Question", "name": "What do the flags mean?", "acceptedAnswer": {"@type": "Answer", "text": "g finds all matches, i ignores case, m makes ^ and $ match line starts and ends, s lets . match newlines, u enables Unicode mode, and y is sticky matching."}}, {"@type": "Question", "name": "How do I use capture groups in a replacement?", "acceptedAnswer": {"@type": "Answer", "text": "Use $1, $2, and so on for group numbers, $& for the whole match, and $$ for a literal dollar sign."}}, {"@type": "Question", "name": "Is my pattern or text uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser."}}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
+[data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:.2em 0}
+.lede{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}
+button{cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 14px;font-size:1rem}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>JavaScript Regex Tester & Match Highlighter</h1><p class="lede">Test JavaScript regular expressions live: see highlighted matches, capture groups, and replacements as you type. Includes common pattern presets — all client-side.</p></div><button id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<div class="card">
+ <label for="rxPat">Regular expression</label>
+ <div class="row"><input id="rxPat" value="\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b" style="flex:1"><span style="white-space:nowrap">/<span id="rxFlagsOut">g</span>/</span></div>
+ <div class="row" style="margin-top:8px">
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="rxFlag" value="g" checked style="width:auto"> g global</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="rxFlag" value="i" style="width:auto"> i ignore case</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="rxFlag" value="m" style="width:auto"> m multiline</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="rxFlag" value="s" style="width:auto"> s dotAll</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="rxFlag" value="u" style="width:auto"> u unicode</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" class="rxFlag" value="y" style="width:auto"> y sticky</label></div>
+ <label for="rxText">Test text</label>
+ <textarea id="rxText">Contact ada@company.com or grace@company.com for details. Reach us again at ada@company.com.</textarea>
+ <label for="rxRepl">Replacement (optional — $1, $2, $&amp;)</label>
+ <input id="rxRepl" value="[EMAIL]" placeholder="e.g. [$1]">
+ <p id="rxErr" aria-live="polite"></p>
+ <div class="row"><button id="rxCopyRepl" type="button">Copy replaced text</button>
+ <select id="rxPreset"><option value="">Common patterns...</option><option value="\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b">Email address</option><option value="https?:\/\/[^\s]+">URL</option><option value="\b\d{4}-\d{2}-\d{2}\b">Date YYYY-MM-DD</option><option value="#[0-9a-fA-F]{6}\b">Hex color</option><option value="\b(?:\d{1,3}\.){3}\d{1,3}\b">IPv4 address</option><option value="\b\d{3}[-. ]?\d{3}[-. ]?\d{4}\b">US phone number</option></select></div></div>
+ <div class="card"><h2>Matches <span id="rxCount" style="color:var(--muted)"></span></h2>
+ <div id="rxHi" class="output"></div><h3>Match details</h3><div id="rxList"></div>
+ <h3>Replaced text</h3><div id="rxReplaced" class="output"></div></div>
+</main>
+<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>Which regex flavor is this?</summary><p>JavaScript. Patterns run with the browser's built-in RegExp engine, so what you see here is what JavaScript code will do.</p></details><details><summary>What do the flags mean?</summary><p>g finds all matches, i ignores case, m makes ^ and $ match line starts and ends, s lets . match newlines, u enables Unicode mode, and y is sticky matching.</p></details><details><summary>How do I use capture groups in a replacement?</summary><p>Use $1, $2, and so on for group numbers, $& for the whole match, and $$ for a literal dollar sign.</p></details><details><summary>Is my pattern or text uploaded?</summary><p>No. Everything runs in your browser.</p></details></section>
+<footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</div>
+<script>
+
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wt-theme',t);}catch(e){}b.textContent=t==='dark'?'Light mode':'Dark mode';}
+var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+set(saved||'light');b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1200);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function downloadText(name,text,mime){var b=new Blob([text],{type:mime||'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},500);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function flags(){var f='';document.querySelectorAll('.rxFlag:checked').forEach(function(c){f+=c.value;});return f;}
+function testRx(){var pat=document.getElementById('rxPat').value,txt=document.getElementById('rxText').value,repl=document.getElementById('rxRepl').value;
+document.getElementById('rxFlagsOut').textContent=flags();
+var errEl=document.getElementById('rxErr');var re;try{re=new RegExp(pat,flags());errEl.textContent='';}
+catch(e){errEl.innerHTML='<span class="bad">Invalid pattern: '+esc(e.message)+'</span>';document.getElementById('rxHi').textContent='';document.getElementById('rxList').textContent='';document.getElementById('rxReplaced').textContent='';document.getElementById('rxCount').textContent='';return;}
+var matches=[],m;if(re.global||re.sticky){re.lastIndex=0;var guard=0;while((m=re.exec(txt))!==null){matches.push({match:m[0],index:m.index,groups:m.slice(1)});if(m[0]===''){re.lastIndex++;}if(++guard>5000)break;}}
+else{m=re.exec(txt);if(m)matches.push({match:m[0],index:m.index,groups:m.slice(1)});}
+document.getElementById('rxCount').textContent='('+matches.length+' match'+(matches.length===1?'':'es')+')';
+var hi='',last=0;matches.forEach(function(x){hi+=esc(txt.slice(last,x.index))+'<mark>'+esc(x.match)+'</mark>';last=x.index+x.match.length;});hi+=esc(txt.slice(last));
+document.getElementById('rxHi').innerHTML=hi||esc(txt)||'<span style="color:var(--muted)">No matches.</span>';
+document.getElementById('rxList').innerHTML=matches.length?matches.map(function(x,i){return '<p><b>#'+(i+1)+'</b> <code>'+esc(x.match)+'</code> at index '+x.index+(x.groups.length?'<br>Groups: '+x.groups.map(function(g,j){return '$'+(j+1)+' = '+(g===undefined?'(not matched)':'"'+g+'"');}).join(', '):'')+'</p>';}).join(''):'<p style="color:var(--muted)">No matches found.</p>';
+var replaced='';try{replaced=txt.replace(new RegExp(pat,flags()),repl);}catch(e){replaced='(replacement failed: '+e.message+')';}
+document.getElementById('rxReplaced').textContent=replaced;}
+document.getElementById('rxPat').addEventListener('input',testRx);
+document.getElementById('rxText').addEventListener('input',testRx);
+document.getElementById('rxRepl').addEventListener('input',testRx);
+document.querySelectorAll('.rxFlag').forEach(function(c){c.addEventListener('change',testRx);});
+document.getElementById('rxPreset').addEventListener('change',function(){if(this.value){document.getElementById('rxPat').value=this.value;testRx();}});
+document.getElementById('rxCopyRepl').addEventListener('click',function(e){copyText(document.getElementById('rxReplaced').textContent,e.currentTarget);});
+testRx();
+
+</script>
+</body>
+</html>

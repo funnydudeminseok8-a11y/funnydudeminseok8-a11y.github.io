@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Days & Date Difference Calculator | Free Online Calculator</title>
+<meta name="description" content="Free date difference calculator. Count calendar days, business days, and weekends between two dates, or add business days to a date.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/date-diff-workdays-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/date-diff-workdays-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Business Days & Date Difference Calculator">
+<meta property="og:description" content="Free date difference calculator. Count calendar days, business days, and weekends between two dates, or add business days to a date.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as a business day?", "acceptedAnswer": {"@type": "Answer", "text": "Monday through Friday, excluding public holidays. This calculator excludes only the holidays you type in \u2014 holiday schedules differ by country, so check your official calendar."}}, {"@type": "Question", "name": "Is the start date included in the count?", "acceptedAnswer": {"@type": "Answer", "text": "No. The count is the number of days after the start date up to and including the end date \u2014 the same convention as most date calculators."}}, {"@type": "Question", "name": "How do I add 10 business days to a date?", "acceptedAnswer": {"@type": "Answer", "text": "Enter the start date, type 10 in the 'add business days' field, and the calculator shows the resulting date, skipping weekends and listed holidays."}}, {"@type": "Question", "name": "Can I count backwards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 if the end date is before the start date, the calculator shows the negative difference, so you can measure time elapsed in either direction."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.85rem}
+.bar-row .lbl{width:110px;flex:none;text-align:right;color:var(--muted)}
+.bar{height:14px;background:var(--accent2);border-radius:4px;min-width:2px}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Business Days & Date Difference Calculator</h1><p class="lede">Days between two dates — calendar days, business days, weekends — or add working days to a start date.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙 Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card"><h2 style="margin-top:0">Your numbers</h2><form id="calcForm" onsubmit="return false;">
+<div class="grid">
+<div><label for="start">Start date</label><input id="start" type="date" value="2026-12-11"></div>
+<div><label for="end">End date</label><input id="end" type="date" value="2027-01-15"></div>
+<div><label for="holidays">Public holidays to exclude (one date per line, optional)</label><input id="holidays" type="text" placeholder="e.g. 2026-12-25"></div>
+<div><label for="addbd">— or — add this many business days to the start date</label><input id="addbd" type="number" min="0" step="1" value="0"></div>
+</div>
+<p class="note">Business days are Monday–Friday. Holidays you list are excluded only from the business-day count. Holiday calendars differ by country and year — enter your country's official holidays yourself; this tool does not ship a holiday database.</p><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p><strong>Calendar days</strong> = end date − start date. <strong>Business days</strong> counts only Monday–Friday dates in the range (excluding the start date, including the end date), minus any holidays you list.</p>
+<p><strong>Add business days:</strong> starting from the start date, the calculator steps forward one calendar day at a time and counts only weekdays (and non-holidays) until it reaches the number you entered.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What counts as a business day?</summary><p>Monday through Friday, excluding public holidays. This calculator excludes only the holidays you type in — holiday schedules differ by country, so check your official calendar.</p></details>
+<details><summary>Is the start date included in the count?</summary><p>No. The count is the number of days after the start date up to and including the end date — the same convention as most date calculators.</p></details>
+<details><summary>How do I add 10 business days to a date?</summary><p>Enter the start date, type 10 in the 'add business days' field, and the calculator shows the resulting date, skipping weekends and listed holidays.</p></details>
+<details><summary>Can I count backwards?</summary><p>Yes — if the end date is before the start date, the calculator shows the negative difference, so you can measure time elapsed in either direction.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'☀️ Light mode':'🌙 Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function parseD(v){return v?new Date(v+'T00:00:00'):null;}
+function isWeekend(d){var g=d.getDay();return g===0||g===6;}
+function isoD(d){var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return y+'-'+m+'-'+dd;}
+function calculate(){
+ var s=parseD(document.getElementById('start').value), e=parseD(document.getElementById('end').value);
+ if(!s||!e){show('<p>Please enter both dates.</p>');return;}
+ var holSet={};
+ document.getElementById('holidays').value.split(/[\n,;\s]+/).forEach(function(x){if(/^\d{4}-\d{2}-\d{2}$/.test(x)) holSet[x]=1;});
+ var calDays=Math.round((e-s)/86400000);
+ var bd=0, we=0, hol=0;
+ var step=calDays>=0?1:-1;
+ for(var t=new Date(s.getTime()+step*86400000); step>0?t<=e:t>=e; t=new Date(t.getTime()+step*86400000)){
+   var key=isoD(t);
+   if(isWeekend(t)) we++;
+   else if(holSet[key]) hol++;
+   else bd++;
+ }
+ if(step<0){bd=-bd;we=-we;hol=-hol;}
+ var addN=Math.round(num('addbd')), addResult='';
+ if(addN>0){
+   var d=new Date(s.getTime()), counted=0;
+   while(counted<addN){d=new Date(d.getTime()+86400000); var k=isoD(d); if(!isWeekend(d)&&!holSet[k]) counted++;}
+   addResult=stat('Start date + '+addN+' business days',isoD(d));
+ }
+ var h='<p class="big">'+fmt(calDays,0)+' days</p><p class="note">From '+isoD(s)+' to '+isoD(e)+'</p>'
+  +stat('Calendar days',fmt(calDays,0))
+  +stat('Business days (Mon–Fri)',fmt(bd,0))
+  +stat('Weekend days',fmt(we,0))
+  +stat('Holidays excluded',fmt(hol,0))
+  +stat('Weeks (approx.)',(calDays/7).toFixed(1))
+  +addResult;
+ show(h);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){});
+calculate();
+</script>
+</body>
+</html>

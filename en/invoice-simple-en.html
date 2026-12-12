@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Client-Side Invoice Generator | Free Online Tool</title>
+<meta name="description" content="Free invoice generator that runs in your browser. Create a professional printable invoice with line items, tax, and discount — no sign-up, no data stored.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Free Printable Client-Side Invoice Generator">
+<meta property="og:description" content="Free invoice generator that runs in your browser. Create a professional printable invoice with line items, tax, and discount — no sign-up, no data stored.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/invoice-simple-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/invoice-simple-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this invoice legally valid?", "acceptedAnswer": {"@type": "Answer", "text": "An invoice's validity depends on your country's rules (required fields, tax numbers, record-keeping), not on the tool that made it. This generator produces a standard, professional layout; check your local requirements before sending."}}, {"@type": "Question", "name": "How is tax calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Tax is applied to the subtotal after any discount. If your jurisdiction taxes the pre-discount amount, enter the discount as a line item instead, or adjust the tax rate."}}, {"@type": "Question", "name": "Can I save the invoice as a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 use the 'Print / Save as PDF' button and choose 'Save as PDF' in your browser's print dialog. The print layout hides the form and shows only the invoice."}}, {"@type": "Question", "name": "Is my client data stored anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything stays in your browser tab and disappears when you close it. Nothing is uploaded or saved."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;font-weight:600;margin-top:12px;margin-right:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+pre.out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px;background:#fff}
+
+@media print{body{background:#fff}header.top,section.card,footer{display:none!important}.results{display:block!important;border:0;padding:0}.card{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Free Printable Client-Side Invoice Generator</h1><p class="lede">A clean, printable invoice in under a minute — your data stays on your device.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card"><h2 style="margin-top:0">Invoice details</h2><form id="calcForm" onsubmit="return false;">
+<div class="grid">
+<div><label for="fromName">From (your business)</label><input id="fromName" type="text" value="Acme Studio"></div>
+<div><label for="fromInfo">Your address / email</label><input id="fromInfo" type="text" value="hello@yourstudio.com"></div>
+<div><label for="toName">Bill to (client)</label><input id="toName" type="text" value="Client Company"></div>
+<div><label for="toInfo">Client address / email</label><input id="toInfo" type="text" value="billing@yourclient.com"></div>
+<div><label for="invNo">Invoice number</label><input id="invNo" type="text" value="INV-2026-001"></div>
+<div><label for="invDate">Invoice date</label><input id="invDate" type="date" value="2026-12-11"></div>
+<div><label for="dueDate">Due date</label><input id="dueDate" type="date" value="2026-12-25"></div>
+<div><label for="currency">Currency</label><select id="currency"><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option><option value="₩">KRW (₩)</option></select></div>
+<div><label for="taxRate">Tax rate (%)</label><input id="taxRate" type="number" min="0" step="any" value="0"></div>
+<div><label for="discount">Discount (%)</label><input id="discount" type="number" min="0" max="100" step="any" value="0"></div>
+</div>
+<div id="itemRows"></div>
+<button class="btn2" type="button" onclick="addItem()">+ Add line item</button>
+<div><label for="notes">Notes / payment instructions</label><textarea id="notes" rows="2">Payment due within 14 days. Thank you for your business!</textarea></div><button class="btn" type="button" onclick="calculate()">Generate invoice</button> <button class="btn2" type="button" onclick="window.print()">Print / Save as PDF</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>Fill in your business and client details, add line items with quantity and rate, then set tax and discount. The invoice preview updates live; use <strong>Print / Save as PDF</strong> to print it or save a PDF from your browser's print dialog.</p>
+<p><strong>Totals:</strong> subtotal = sum of (quantity × rate); discount is applied to the subtotal first, then tax is applied to the discounted amount. If your local rules tax the pre-discount amount instead, adjust the numbers accordingly.</p>
+<p><strong>What to include on a real invoice:</strong> a unique invoice number, issue and due dates, both parties' names and contact details, a clear description of goods or services, payment terms, and — where required — your tax/VAT registration number. Check your local invoicing and tax rules before sending.</p>
+<p><strong>Privacy:</strong> everything is generated in your browser. No account, no upload, nothing stored.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>Is this invoice legally valid?</summary><p>An invoice's validity depends on your country's rules (required fields, tax numbers, record-keeping), not on the tool that made it. This generator produces a standard, professional layout; check your local requirements before sending.</p></details>
+<details><summary>How is tax calculated?</summary><p>Tax is applied to the subtotal after any discount. If your jurisdiction taxes the pre-discount amount, enter the discount as a line item instead, or adjust the tax rate.</p></details>
+<details><summary>Can I save the invoice as a PDF?</summary><p>Yes — use the 'Print / Save as PDF' button and choose 'Save as PDF' in your browser's print dialog. The print layout hides the form and shows only the invoice.</p></details>
+<details><summary>Is my client data stored anywhere?</summary><p>No. Everything stays in your browser tab and disappears when you close it. Nothing is uploaded or saved.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function str(id){var el=document.getElementById(id);return el?el.value:'';}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var itemCount=0;
+function addItem(desc,qty,rate){
+ itemCount++;
+ var div=document.createElement('div');div.className='grid3';div.id='item'+itemCount;
+ div.innerHTML='<div><label>Item description</label><input type="text" class="idesc" value="'+esc(desc||('Service '+itemCount))+'"></div>'
+  +'<div><label>Quantity</label><input type="number" min="0" step="any" class="iqty" value="'+(qty||1)+'"></div>'
+  +'<div><label>Rate</label><input type="number" min="0" step="any" class="irate" value="'+(rate||100)+'"></div>';
+ document.getElementById('itemRows').appendChild(div);
+}
+function calculate(){
+ if(itemCount===0){addItem('Design work',10,80);addItem('Revisions',2,50);}
+ var cur=str('currency')||'$';
+ var taxR=num('taxRate')/100, discR=num('discount')/100;
+ var sub=0,rows='';
+ for(var i=1;i<=itemCount;i++){
+   var div=document.getElementById('item'+i);if(!div)continue;
+   var d=div.querySelector('.idesc').value||('Item '+i);
+   var q=parseFloat(div.querySelector('.iqty').value)||0;
+   var r=parseFloat(div.querySelector('.irate').value)||0;
+   var amt=q*r;sub+=amt;
+   rows+='<tr><td>'+esc(d)+'</td><td>'+fmt(q,2)+'</td><td>'+cur+fmt(r,2)+'</td><td>'+cur+fmt(amt,2)+'</td></tr>';
+ }
+ var disc=sub*discR, afterDisc=sub-disc, tax=afterDisc*taxR, total=afterDisc+tax;
+ function m(n){return cur+fmt(n,2);}
+ var h='<div id="invoicePreview">'
+  +'<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><div><h2 style="margin:0;font-size:1.5rem">'+esc(str('fromName'))+'</h2><p class="note">'+esc(str('fromInfo'))+'</p></div>'
+  +'<div style="text-align:right"><h2 style="margin:0">INVOICE</h2><p class="note">'+esc(str('invNo'))+'<br>Issued: '+esc(str('invDate'))+'<br>Due: '+esc(str('dueDate'))+'</p></div></div>'
+  +'<p><strong>Bill to:</strong><br>'+esc(str('toName'))+'<br><span class="note">'+esc(str('toInfo'))+'</span></p>'
+  +'<table><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'
+  +stat('Subtotal',m(sub))
+  +(disc>0?stat('Discount ('+fmt(discR*100,1)+'%)','−'+m(disc)):'')
+  +(tax>0?stat('Tax ('+fmt(taxR*100,1)+'%)',m(tax)):'')
+  +'<p class="big">Total due: '+m(total)+'</p>'
+  +'<p class="note">'+esc(str('notes'))+'</p></div>';
+ show(h);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){try{calculate();}catch(e){}});
+try{calculate();}catch(e){}
+</script>
+</body>
+</html>

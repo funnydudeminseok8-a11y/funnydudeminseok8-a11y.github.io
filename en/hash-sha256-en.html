@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-Side SHA-256 / SHA-512 Hash Generator</title>
+<meta name="description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files in your browser using the Web Crypto API. Files never leave your device.">
+<meta name="keywords" content="sha256 generator, hash generator, sha512, sha1 hash, file hash checker">
+<meta property="og:title" content="Client-Side SHA-256 / SHA-512 Hash Generator">
+<meta property="og:description" content="Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files in your browser using the Web Crypto API. Files never leave your device.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/hash-sha256-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/hash-sha256-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which hash algorithms are available?", "acceptedAnswer": {"@type": "Answer", "text": "SHA-1, SHA-256, SHA-384, and SHA-512, provided by your browser's built-in Web Crypto API."}}, {"@type": "Question", "name": "Can I hash a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose a file and the tool reads it locally and hashes it. The file is never uploaded."}}, {"@type": "Question", "name": "Why do two identical inputs always give the same hash?", "acceptedAnswer": {"@type": "Answer", "text": "Hash functions are deterministic: the same input always produces the same fixed-length output, which is what makes hashes useful for checking that a file has not changed."}}, {"@type": "Question", "name": "Does this work on every browser?", "acceptedAnswer": {"@type": "Answer", "text": "The Web Crypto API needs a secure context (https or localhost). If it is unavailable, the tool shows a message instead of a hash."}}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
+[data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:.2em 0}
+.lede{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}
+button{cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 14px;font-size:1rem}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Client-Side SHA-256 / SHA-512 Hash Generator</h1><p class="lede">Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files in your browser using the Web Crypto API. Files never leave your device.</p></div><button id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<div class="card"><label for="hashIn">Text to hash</label>
+ <textarea id="hashIn">Hello, world!</textarea>
+ <label for="hashFile">Or hash a file (read locally, never uploaded)</label>
+ <input id="hashFile" type="file">
+ <p id="hashFileName" style="color:var(--muted)"></p>
+ <div class="row"><button class="primary" id="hashRun" type="button">Generate hashes</button><button id="hashClear" type="button">Clear</button></div>
+ <p id="hashErr" aria-live="polite"></p></div>
+ <div class="card"><h2>Hashes</h2><div id="hashOut"></div>
+ <h3>Compare with an expected hash</h3>
+ <label for="hashExpect">Expected hash (paste to compare)</label>
+ <input id="hashExpect" placeholder="Paste a hash to compare...">
+ <p id="hashCmp" aria-live="polite"></p></div>
+</main>
+<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>Which hash algorithms are available?</summary><p>SHA-1, SHA-256, SHA-384, and SHA-512, provided by your browser's built-in Web Crypto API.</p></details><details><summary>Can I hash a file?</summary><p>Yes. Choose a file and the tool reads it locally and hashes it. The file is never uploaded.</p></details><details><summary>Why do two identical inputs always give the same hash?</summary><p>Hash functions are deterministic: the same input always produces the same fixed-length output, which is what makes hashes useful for checking that a file has not changed.</p></details><details><summary>Does this work on every browser?</summary><p>The Web Crypto API needs a secure context (https or localhost). If it is unavailable, the tool shows a message instead of a hash.</p></details></section>
+<footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</div>
+<script>
+
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wt-theme',t);}catch(e){}b.textContent=t==='dark'?'Light mode':'Dark mode';}
+var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+set(saved||'light');b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1200);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function downloadText(name,text,mime){var b=new Blob([text],{type:mime||'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},500);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var ALGOS=['SHA-1','SHA-256','SHA-384','SHA-512'];
+function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');}
+async function hashBytes(bytes){var out={};if(!crypto.subtle){throw new Error('Web Crypto is unavailable in this context. Open this page over https or from localhost.');}
+for(var i=0;i<ALGOS.length;i++){out[ALGOS[i]]=hex(await crypto.subtle.digest(ALGOS[i],bytes));}return out;}
+function showHashes(h){var html='';ALGOS.forEach(function(a){html+='<label>'+a+' ('+h[a].length/2+' bytes)</label><div class="row"><div class="output" style="flex:1">'+h[a]+'</div><button type="button" data-h="'+a+'">Copy</button></div>';});
+document.getElementById('hashOut').innerHTML=html;
+document.querySelectorAll('#hashOut [data-h]').forEach(function(b){b.addEventListener('click',function(){copyText(h[b.getAttribute('data-h')],b);});});
+compare();}
+function compare(){var exp=document.getElementById('hashExpect').value.trim().toLowerCase();var el=document.getElementById('hashCmp');if(!exp){el.textContent='';return;}
+var found=false;document.querySelectorAll('#hashOut .output').forEach(function(o){if(o.textContent.trim().toLowerCase()===exp)found=true;});
+el.innerHTML=found?'<span class="ok">Match: the expected hash equals one of the hashes above.</span>':'<span class="bad">No match: the expected hash does not equal any hash above.</span>';}
+async function runHash(){var err=document.getElementById('hashErr');err.textContent='';var f=document.getElementById('hashFile').files[0];
+try{var bytes;if(f){bytes=new Uint8Array(await f.arrayBuffer());}else{bytes=new TextEncoder().encode(document.getElementById('hashIn').value);}
+var h=await hashBytes(bytes);showHashes(h);}catch(e){err.innerHTML='<span class="bad">'+esc(e.message)+'</span>';}}
+document.getElementById('hashRun').addEventListener('click',runHash);
+document.getElementById('hashFile').addEventListener('change',function(){var f=this.files[0];document.getElementById('hashFileName').textContent=f?('Selected: '+f.name+' ('+f.size.toLocaleString()+' bytes) — will be hashed locally.'):'';if(f)runHash();});
+document.getElementById('hashExpect').addEventListener('input',compare);
+document.getElementById('hashClear').addEventListener('click',function(){document.getElementById('hashIn').value='';document.getElementById('hashFile').value='';document.getElementById('hashExpect').value='';document.getElementById('hashOut').innerHTML='';document.getElementById('hashCmp').textContent='';document.getElementById('hashFileName').textContent='';});
+runHash();
+
+</script>
+</body>
+</html>

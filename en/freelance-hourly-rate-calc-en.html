@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Target Hourly Rate Calculator — Free Tool</title>
+<meta name="description" content="Work out the hourly rate you need to hit your income goal after billable hours, overhead, time off and tax. Free, offline.">
+<meta property="og:title" content="Freelance Target Hourly Rate Calculator — Free Tool">
+<meta property="og:description" content="Work out the hourly rate you need to hit your income goal after billable hours, overhead, time off and tax. Free, offline.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/freelance-hourly-rate-calc-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/freelance-hourly-rate-calc-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<style>
+:root{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}}
+html[data-theme="dark"]{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}
+html[data-theme="light"]{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{max-width:760px;margin:0 auto;padding:28px 16px 8px}header h1{font-size:1.6rem;margin:0 0 6px}header p{color:var(--muted);margin:0 0 8px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:1px solid var(--border);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font-size:1rem;font-weight:600;margin:10px 6px 0 0}
+button.ghost{background:var(--card);color:var(--text)}
+button.small{padding:6px 10px;font-size:.88rem;margin:4px 4px 0 0}
+.result{font-size:1.05rem}.result .big{font-size:1.5rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:.9rem}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--danger)}
+details{border-bottom:1px solid var(--border);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:.85rem;color:var(--muted);border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.85rem}
+.preset-row{margin-top:10px}.pill{display:inline-block;background:var(--accent2);border-radius:999px;padding:4px 10px;margin:3px;font-size:.88rem}
+.kbd{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace}
+#themeBtn{position:fixed;top:12px;right:12px;padding:6px 10px;font-size:.85rem;z-index:10}
+.check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.check input{width:auto;margin-top:4px}
+.progress{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent)}
+@media(max-width:390px){header h1{font-size:1.35rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<button id="themeBtn" class="ghost" type="button" onclick="toggleTheme()">Dark / Light</button>
+<header><h1>Freelance Target Hourly Rate Calculator</h1><p>Turn an annual income goal into the hourly rate you actually need to charge — after non-billable time, overhead and tax.</p></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card" aria-label="Tool">
+<div class="grid">
+<div><label for="target">Target take-home income / year ($)</label><input id="target" type="number" value="80000" min="0" step="1000"></div>
+<div><label for="hrs">Billable hours / week</label><input id="hrs" type="number" value="25" min="1" max="60" step="1"></div>
+<div><label for="weeks">Working weeks / year</label><input id="weeks" type="number" value="46" min="1" max="52" step="1"></div>
+<div><label for="over">Business overhead (% of revenue)</label><input id="over" type="number" value="15" min="0" max="90" step="1"></div>
+<div><label for="tax">Effective tax rate (% of revenue)</label><input id="tax" type="number" value="20" min="0" max="90" step="1"></div>
+<div><label for="util">Utilisation note</label><input id="util" type="text" value="25 of 40 hours billable" disabled></div>
+</div>
+<button type="button" onclick="calculate()">Calculate</button></section>
+<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
+<div class="preset-row" id="presets"></div>
+<div style="margin-top:10px"><button type="button" class="ghost small" onclick="copyResults()">Copy results</button>
+<button type="button" class="ghost small" onclick="resetTool()">Reset</button></div></section>
+<section class="card"><h2>How it works</h2><p>Billable hours per year = hours/week × weeks/year. The rate must cover your target income plus overhead and tax, so: <span class="kbd">rate = target ÷ (1 − overhead% − tax%) ÷ billable hours</span>. Example: $80,000 target, 25 hrs × 46 weeks = 1,150 billable hours, 15% overhead + 20% tax → $80,000 ÷ 0.65 ÷ 1,150 ≈ $107/hour.</p>
+<p>Most freelancers bill far fewer hours than they work — admin, marketing and learning are real time. Be honest about billable hours or the rate will be too low.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Why is the rate higher than salary ÷ 2,080?</summary><p>A salary divides by ~2,080 working hours. Freelancers bill only a fraction of their hours, pay their own overhead and tax, and get no paid leave — all of that pushes the rate up.</p></details><details><summary>What counts as overhead?</summary><p>Software, hardware, insurance, accounting, coworking, marketing, payment fees — anything the business pays before you do.</p></details><details><summary>What tax rate should I enter?</summary><p>Your effective rate after deductions, as a share of revenue. It varies by country and income — check with an accountant; the default 20% is only an example.</p></details><details><summary>Should I charge this rate to every client?</summary><p>Use it as your floor. Project work, retainers and value-based pricing can sit above it; going below it means missing your income goal.</p></details></section>
+<p class="disclaimer">Planning estimate, not tax or financial advice. Tax rates and overhead vary widely — enter your own figures and confirm tax treatment with a qualified adviser.</p>
+</main>
+<footer><p>Free tool. Runs 100% in your browser — no account, no uploads, no data leaves your device.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+<script>
+function toggleTheme(){var h=document.documentElement;var cur=h.getAttribute('data-theme');h.setAttribute('data-theme',cur==='dark'?'light':'dark');}
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){if(!isFinite(n))return '—';return '$'+fmt(n,2);}
+function copyResults(){var t=$('results').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){alert('Results copied.');},function(){alert('Copy failed — select the text manually.');});}
+function resetTool(){document.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked;}else{el.value=el.defaultValue;}});var r=$('results');if(r)r.innerHTML='<p class="muted">Enter values and press Calculate — or try a preset below.</p>';}
+function setPresets(list){var c=$('presets');if(!c)return;c.innerHTML=list.map(function(p,i){return '<button type="button" class="ghost small" onclick="applyPreset('+i+')">'+p.label+'</button>';}).join('');window.__presets=list;}
+function applyPreset(i){var p=window.__presets[i];if(!p)return;p.apply();}
+
+function calculate(){var t=num('target',0),h=num('hrs',0),w=num('weeks',0),o=num('over',0)/100,tx=num('tax',0)/100;
+if(h<=0||w<=0){$('results').innerHTML='<p class="bad">Enter positive billable hours and weeks.</p>';return;}
+var bh=h*w;var denom=1-o-tx;
+if(denom<=0){$('results').innerHTML='<p class="bad">Overhead + tax must be under 100% of revenue.</p>';return;}
+var rate=t/denom/bh;var gross=t/denom;
+$('results').innerHTML='<p>Billable hours / year: <b>'+fmt(bh,0)+'</b></p><p>Required hourly rate: <span class="big">'+money(rate)+'/hr</span></p><p>Day rate (8 hrs): '+money(rate*8)+' &nbsp;·&nbsp; Week rate ('+fmt(h,0)+' billable hrs): '+money(rate*h)+'</p><p>Gross revenue needed: '+money(gross)+'/yr (before '+fmt(o*100,0)+'% overhead and '+fmt(tx*100,0)+'% tax)</p><p class="muted">Sanity check: '+money(rate)+' × '+fmt(bh,0)+' hrs = '+money(rate*bh)+' gross → after overhead and tax ≈ '+money(rate*bh*(1-o-tx))+' take-home.</p>';}
+setPresets([{label:'$80k · 25 hrs/wk',apply:function(){$('target').value=80000;$('hrs').value=25;$('weeks').value=46;$('over').value=15;$('tax').value=20;calculate();}},
+{label:'$120k · 30 hrs/wk',apply:function(){$('target').value=120000;$('hrs').value=30;$('weeks').value=48;$('over').value=10;$('tax').value=25;calculate();}},
+{label:'Part-time · $40k',apply:function(){$('target').value=40000;$('hrs').value=15;$('weeks').value=46;$('over').value=10;$('tax').value=15;calculate();}}]);
+
+</script>
+</body>
+</html>

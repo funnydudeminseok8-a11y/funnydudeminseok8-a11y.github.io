@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-Side CSV to JSON & JSON to CSV Converter | Free Online Tool</title>
+<meta name="description" content="Free CSV to JSON converter that runs entirely in your browser. Convert CSV to JSON and JSON back to CSV, with headers, quoted fields, and file download.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Client-Side CSV to JSON & JSON to CSV Converter">
+<meta property="og:description" content="Free CSV to JSON converter that runs entirely in your browser. Convert CSV to JSON and JSON back to CSV, with headers, quoted fields, and file download.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/csv-to-json-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/csv-to-json-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my data leave my browser?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs entirely in JavaScript on this page. Nothing is uploaded to any server."}}, {"@type": "Question", "name": "How are commas inside a field handled?", "acceptedAnswer": {"@type": "Answer", "text": "Fields containing commas must be wrapped in double quotes, for example \"New York, NY\". A literal double quote inside a quoted field is written as two double quotes (\"\")."}}, {"@type": "Question", "name": "What if my CSV has no header row?", "acceptedAnswer": {"@type": "Answer", "text": "This converter uses the first row as headers. If your file has no headers, add a header row first (for example: col1,col2,col3)."}}, {"@type": "Question", "name": "Can I convert large files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 paste or use the download buttons. Very large files (tens of megabytes) may be slow in a browser tab; for those, a local script or spreadsheet app is a better fit."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;font-weight:600;margin-top:12px;margin-right:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+pre.out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px;background:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>Client-Side CSV to JSON & JSON to CSV Converter</h1><p class="lede">Convert CSV to JSON and JSON to CSV — no upload, no server. Your data never leaves your browser.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card"><h2 style="margin-top:0">Your data</h2><form id="calcForm" onsubmit="return false;">
+<div><label for="csvIn">CSV input (first row = headers)</label><textarea id="csvIn" rows="6">name,age,city
+Alice,30,Seoul
+Bob,25,Busan
+Carol,41,"New York, NY"</textarea></div>
+<div class="grid">
+<div><label for="delim">Delimiter</label><select id="delim"><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="	">Tab</option><option value="|">Pipe (|)</option></select></div>
+<div><label for="pretty">JSON formatting</label><select id="pretty"><option value="2">Pretty (2 spaces)</option><option value="0">Compact</option></select></div>
+</div>
+<div><label for="jsonIn">JSON input (array of objects) — for JSON → CSV</label><textarea id="jsonIn" rows="6">[{"name":"Alice","age":30,"city":"Seoul"},{"name":"Bob","age":25,"city":"Busan"}]</textarea></div><button class="btn" type="button" onclick="calculate()">CSV → JSON</button> <button class="btn2" type="button" onclick="convertBack()">JSON → CSV</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p><strong>CSV → JSON:</strong> paste CSV with a header row. The parser handles quoted fields (including commas and line breaks inside quotes) and doubled quotes (<code>""</code> = one <code>"</code>). The first row becomes the object keys; every following row becomes one JSON object.</p>
+<p><strong>JSON → CSV:</strong> paste a JSON array of objects. All keys become columns (in the order they first appear), and values containing the delimiter, quotes, or line breaks are quoted automatically.</p>
+<p><strong>Privacy:</strong> everything runs locally in your browser. Nothing is uploaded, so this is safe for sensitive spreadsheets — but always double-check the output before using it in production.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>Does my data leave my browser?</summary><p>No. The conversion runs entirely in JavaScript on this page. Nothing is uploaded to any server.</p></details>
+<details><summary>How are commas inside a field handled?</summary><p>Fields containing commas must be wrapped in double quotes, for example "New York, NY". A literal double quote inside a quoted field is written as two double quotes ("").</p></details>
+<details><summary>What if my CSV has no header row?</summary><p>This converter uses the first row as headers. If your file has no headers, add a header row first (for example: col1,col2,col3).</p></details>
+<details><summary>Can I convert large files?</summary><p>Yes — paste or use the download buttons. Very large files (tens of megabytes) may be slow in a browser tab; for those, a local script or spreadsheet app is a better fit.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function str(id){var el=document.getElementById(id);return el?el.value:'';}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function parseCSV(text,delim){
+ var rows=[],row=[],cur='',inQ=false;
+ for(var i=0;i<text.length;i++){
+   var ch=text[i];
+   if(inQ){
+     if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else{inQ=false;}}
+     else cur+=ch;
+   }else if(ch==='"'){inQ=true;}
+   else if(ch===delim){row.push(cur);cur='';}
+   else if(ch==='\r'){if(text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur='';}
+   else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+   else cur+=ch;
+ }
+ if(cur!==''||row.length>0){row.push(cur);rows.push(row);}
+ return rows.filter(function(r){return !(r.length===1&&r[0]==='');});
+}
+function csvEscape(v,delim){
+ v=String(v===undefined||v===null?'':v);
+ if(v.indexOf(delim)>=0||v.indexOf('"')>=0||v.indexOf('\n')>=0||v.indexOf('\r')>=0)
+   return '"'+v.replace(/"/g,'""')+'"';
+ return v;
+}
+function downloadFile(name,content,type){
+ var blob=new Blob([content],{type:type});
+ var a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},5000);
+}
+var lastOut='';
+function calculate(){
+ var delim=str('delim')||',';
+ if(delim==='\\t')delim='\t';
+ var rows;
+ try{rows=parseCSV(str('csvIn'),delim);}catch(e){show('<p class="warn">Could not parse the CSV: '+esc(e.message)+'</p>');return;}
+ if(rows.length<2){show('<p class="warn">Need at least a header row and one data row.</p>');return;}
+ var headers=rows[0];
+ var objs=rows.slice(1).map(function(r){
+   var o={};headers.forEach(function(h,i){o[h]=r[i]!==undefined?r[i]:'';});return o;});
+ var pretty=parseInt(str('pretty'),10);
+ var out=pretty===0?JSON.stringify(objs):JSON.stringify(objs,null,2);
+ lastOut=out;
+ show('<p class="note">'+objs.length+' rows × '+headers.length+' columns → JSON</p>'
+  +'<pre class="out" id="jsonOut">'+esc(out)+'</pre>'
+  +'<button class="btn2" type="button" onclick="copyText(document.getElementById(\'jsonOut\').textContent,this)">Copy JSON</button>'
+  +'<button class="btn2" type="button" onclick="downloadFile(\'converted.json\',lastOut,\'application/json\')">Download .json</button>');
+}
+function convertBack(){
+ var delim=str('delim')||',';
+ if(delim==='\\t')delim='\t';
+ var arr;
+ try{arr=JSON.parse(str('jsonIn'));}catch(e){show('<p class="warn">Invalid JSON: '+esc(e.message)+'</p>');return;}
+ if(!Array.isArray(arr)||arr.length===0){show('<p class="warn">Enter a JSON array of objects, for example [{"name":"Alice","age":30}].</p>');return;}
+ var keys=[];
+ arr.forEach(function(o){Object.keys(o).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k);});});
+ var lines=[keys.map(function(k){return csvEscape(k,delim);}).join(delim)];
+ arr.forEach(function(o){lines.push(keys.map(function(k){return csvEscape(o[k],delim);}).join(delim));});
+ var out=lines.join('\n');
+ lastOut=out;
+ show('<p class="note">'+arr.length+' objects × '+keys.length+' columns → CSV</p>'
+  +'<pre class="out" id="csvOut">'+esc(out)+'</pre>'
+  +'<button class="btn2" type="button" onclick="copyText(document.getElementById(\'csvOut\').textContent,this)">Copy CSV</button>'
+  +'<button class="btn2" type="button" onclick="downloadFile(\'converted.csv\',lastOut,\'text/csv\')">Download .csv</button>');
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){try{calculate();}catch(e){}});
+try{calculate();}catch(e){}
+</script>
+</body>
+</html>

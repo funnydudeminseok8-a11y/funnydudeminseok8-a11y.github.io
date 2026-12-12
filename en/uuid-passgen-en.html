@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure UUID v4 & Password Generator</title>
+<meta name="description" content="Generate secure UUID v4 identifiers and strong random passwords with your browser's cryptographic random number generator. Nothing is uploaded or stored.">
+<meta name="keywords" content="uuid generator, uuid v4, password generator, random password, secure password generator">
+<meta property="og:title" content="Secure UUID v4 & Password Generator">
+<meta property="og:description" content="Generate secure UUID v4 identifiers and strong random passwords with your browser's cryptographic random number generator. Nothing is uploaded or stored.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/uuid-passgen-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/uuid-passgen-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are the UUIDs and passwords really random?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They are generated with the browser's cryptographic random number generator (crypto.getRandomValues / crypto.randomUUID), which is designed for security-sensitive values."}}, {"@type": "Question", "name": "What is a UUID v4?", "acceptedAnswer": {"@type": "Answer", "text": "A UUID v4 is a 128-bit identifier with the version and variant bits fixed, usually written as 8-4-4-4-12 hexadecimal characters, for example xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx."}}, {"@type": "Question", "name": "How is password strength measured here?", "acceptedAnswer": {"@type": "Answer", "text": "Strength is shown as entropy in bits, computed from the size of the character set you selected and the password length. A longer password from a larger set has more entropy."}}, {"@type": "Question", "name": "Is anything I generate sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Generation happens entirely in your browser, and generated values are never uploaded or saved anywhere."}}]}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
+[data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.7rem;margin:.2em 0}
+.lede{color:var(--muted);max-width:60ch}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin:18px 0}
+button{cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--fg);border-radius:8px;padding:9px 14px;font-size:1rem}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 10px;width:100%}
+textarea{min-height:140px;resize:vertical}
+label{font-weight:600;display:block;margin:10px 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px}
+.stat b{font-size:1.4rem;display:block}
+.stat span{color:var(--muted);font-size:.9rem}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code-bg);padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.output{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;min-height:60px;white-space:pre-wrap;word-break:break-word}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.faq summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+@media (max-width:600px){h1{font-size:1.4rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Secure UUID v4 & Password Generator</h1><p class="lede">Generate secure UUID v4 identifiers and strong random passwords with your browser's cryptographic random number generator. Nothing is uploaded or stored.</p></div><button id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<div class="card"><h2>UUID v4</h2>
+ <div class="row"><div><label for="uuidCount">How many? (1-50)</label><input id="uuidCount" type="number" min="1" max="50" value="5"></div>
+ <div><label for="uuidCase">Format</label><select id="uuidCase"><option value="lower">Lowercase</option><option value="upper">Uppercase</option><option value="braces">{braces}</option><option value="none">No hyphens</option></select></div></div>
+ <div class="row"><button class="primary" id="uuidGen" type="button">Generate UUIDs</button><button id="uuidCopy" type="button">Copy all</button></div>
+ <pre id="uuidOut"></pre></div>
+ <div class="card"><h2>Password generator</h2>
+ <div class="row"><div><label for="pwLen">Length: <span id="pwLenVal">16</span></label><input id="pwLen" type="range" min="4" max="64" value="16"></div>
+ <div><label for="pwCount">How many? (1-20)</label><input id="pwCount" type="number" min="1" max="20" value="5"></div></div>
+ <div class="row">
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="pwLower" checked style="width:auto"> a-z</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="pwUpper" checked style="width:auto"> A-Z</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="pwDigits" checked style="width:auto"> 0-9</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="pwSymbols" checked style="width:auto"> Symbols</label>
+ <label style="display:flex;gap:6px;align-items:center;font-weight:400"><input type="checkbox" id="pwNoAmb" style="width:auto"> Exclude ambiguous (0 O 1 l I)</label></div>
+ <div class="row"><button class="primary" id="pwGen" type="button">Generate passwords</button><button id="pwCopy" type="button">Copy all</button></div>
+ <p id="pwEntropy" style="color:var(--muted)"></p><pre id="pwOut"></pre>
+ <h3>Memorable passphrase</h3>
+ <div class="row"><div><label for="ppWords">Words (3-8)</label><input id="ppWords" type="number" min="3" max="8" value="4"></div>
+ <div><label for="ppSep">Separator</label><select id="ppSep"><option value="-">Hyphen -</option><option value=" ">Space</option><option value="_">Underscore _</option><option value="">None</option></select></div></div>
+ <div class="row"><button id="ppGen" type="button">Generate passphrase</button></div><pre id="ppOut"></pre></div>
+</main>
+<section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>Are the UUIDs and passwords really random?</summary><p>Yes. They are generated with the browser's cryptographic random number generator (crypto.getRandomValues / crypto.randomUUID), which is designed for security-sensitive values.</p></details><details><summary>What is a UUID v4?</summary><p>A UUID v4 is a 128-bit identifier with the version and variant bits fixed, usually written as 8-4-4-4-12 hexadecimal characters, for example xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx.</p></details><details><summary>How is password strength measured here?</summary><p>Strength is shown as entropy in bits, computed from the size of the character set you selected and the password length. A longer password from a larger set has more entropy.</p></details><details><summary>Is anything I generate sent to a server?</summary><p>No. Generation happens entirely in your browser, and generated values are never uploaded or saved anywhere.</p></details></section>
+<footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</div>
+<script>
+
+(function(){var b=document.getElementById('themeBtn');function set(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wt-theme',t);}catch(e){}b.textContent=t==='dark'?'Light mode':'Dark mode';}
+var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
+if(!saved&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){saved='dark';}
+set(saved||'light');b.addEventListener('click',function(){set(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});})();
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1200);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function downloadText(name,text,mime){var b=new Blob([text],{type:mime||'text/plain'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},500);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var WORDS=["apple", "river", "cloud", "stone", "light", "meadow", "harbor", "falcon", "willow", "copper", "meadow", "summit", "prairie", "lantern", "marble", "cedar", "voyage", "harbor", "ember", "meadow"];
+function randInt(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n;}
+function uuid4(){if(crypto.randomUUID)return crypto.randomUUID();var b=new Uint8Array(16);crypto.getRandomValues(b);b[6]=(b[6]&0x0f)|0x40;b[8]=(b[8]&0x3f)|0x80;var h=function(i){return b[i].toString(16).padStart(2,'0');};return h(0)+h(1)+h(2)+h(3)+'-'+h(4)+h(5)+'-'+h(6)+h(7)+'-'+h(8)+h(9)+'-'+h(10)+h(11)+h(12)+h(13)+h(14)+h(15);}
+function genUuids(){var n=Math.min(50,Math.max(1,parseInt(document.getElementById('uuidCount').value,10)||1));var fmt=document.getElementById('uuidCase').value;var out=[];for(var i=0;i<n;i++){var u=uuid4();if(fmt==='upper')u=u.toUpperCase();else if(fmt==='braces')u='{'+u+'}';else if(fmt==='none')u=u.replace(/-/g,'');out.push(u);}document.getElementById('uuidOut').textContent=out.join('\n');}
+document.getElementById('uuidGen').addEventListener('click',genUuids);
+document.getElementById('uuidCopy').addEventListener('click',function(e){copyText(document.getElementById('uuidOut').textContent,e.currentTarget);});
+function genPw(){var len=parseInt(document.getElementById('pwLen').value,10);var n=Math.min(20,Math.max(1,parseInt(document.getElementById('pwCount').value,10)||1));
+var pool='';if(document.getElementById('pwLower').checked)pool+='abcdefghijklmnopqrstuvwxyz';if(document.getElementById('pwUpper').checked)pool+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';if(document.getElementById('pwDigits').checked)pool+='0123456789';if(document.getElementById('pwSymbols').checked)pool+='!@#$%^&*()-_=+[]{};:,.<>?';
+if(document.getElementById('pwNoAmb').checked)pool=pool.replace(/[0O1lI]/g,'');
+if(!pool){document.getElementById('pwOut').textContent='Select at least one character set.';return;}
+var out=[];for(var i=0;i<n;i++){var s='';for(var j=0;j<len;j++)s+=pool[randInt(pool.length)];out.push(s);}
+document.getElementById('pwOut').textContent=out.join('\n');
+var bits=Math.round(len*Math.log2(pool.length));var label=bits<40?'Weak':bits<60?'Fair':bits<80?'Strong':'Very strong';
+document.getElementById('pwEntropy').textContent='Estimated entropy: about '+bits+' bits ('+label+') from a set of '+pool.length+' characters x '+len+' characters.';}
+document.getElementById('pwLen').addEventListener('input',function(){document.getElementById('pwLenVal').textContent=this.value;});
+document.getElementById('pwGen').addEventListener('click',genPw);
+document.getElementById('pwCopy').addEventListener('click',function(e){copyText(document.getElementById('pwOut').textContent,e.currentTarget);});
+document.getElementById('ppGen').addEventListener('click',function(){var n=Math.min(8,Math.max(3,parseInt(document.getElementById('ppWords').value,10)||4));var sep=document.getElementById('ppSep').value;var ws=[];for(var i=0;i<n;i++)ws.push(WORDS[randInt(WORDS.length)]);document.getElementById('ppOut').textContent=ws.join(sep);});
+genUuids();genPw();document.getElementById('ppGen').click();
+
+</script>
+</body>
+</html>

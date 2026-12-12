@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>401(k) & Roth IRA Retirement Growth Calculator | Free Online Calculator</title>
+<meta name="description" content="Free 401(k) and Roth IRA retirement calculator. Project your nest egg with contributions, employer match, and 2026 IRS limits.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/401k-retirement-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/401k-retirement-en.html">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="401(k) & Roth IRA Retirement Growth Calculator">
+<meta property="og:description" content="Free 401(k) and Roth IRA retirement calculator. Project your nest egg with contributions, employer match, and 2026 IRS limits.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the 401(k) contribution limit for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS set the 2026 employee elective-deferral limit at $24,500 (up from $23,500 in 2025). Workers age 50+ can add an $8,000 catch-up ($32,500 total), and workers ages 60\u201363 can add $11,250 instead ($35,750 total). Source: IRS IR-2025-111, November 13, 2025."}}, {"@type": "Question", "name": "How much can I put in a Roth IRA in 2026?", "acceptedAnswer": {"@type": "Answer", "text": "$7,500 if you are under 50, or $8,600 with the $1,100 age-50+ catch-up. Eligibility phases out by income: $153,000\u2013$168,000 for single filers and $242,000\u2013$252,000 for married couples filing jointly in 2026."}}, {"@type": "Question", "name": "Does the employer match count toward my $24,500 limit?", "acceptedAnswer": {"@type": "Answer", "text": "No. The $24,500 limit covers only your own elective deferrals. Employer matching contributions are separate; the combined employee-plus-employer limit for 2026 is $72,000."}}, {"@type": "Question", "name": "401(k) vs Roth IRA \u2014 which should I fund first?", "acceptedAnswer": {"@type": "Answer", "text": "A common order is: contribute enough to your 401(k) to get the full employer match, then fund a Roth IRA, then return to the 401(k). This is general education, not personal financial advice \u2014 your tax situation may differ."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.85rem}
+.bar-row .lbl{width:110px;flex:none;text-align:right;color:var(--muted)}
+.bar{height:14px;background:var(--accent2);border-radius:4px;min-width:2px}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header class="top"><div><h1>401(k) & Roth IRA Retirement Growth Calculator</h1><p class="lede">Project your retirement savings — 401(k) contributions, employer match, and Roth IRA — with the official 2026 IRS limits built in.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙 Dark mode</button></header>
+
+
+<div style="max-width:960px;margin:0 auto;padding:0 18px;font-size:.85rem"><a href="index.html" style="color:#5b6470;text-decoration:none">&larr; All English tools</a></div>
+<!-- AD-SLOT-A: AdSense ad slot (below header) -->
+<main>
+<section class="card"><h2 style="margin-top:0">Your numbers</h2><form id="calcForm" onsubmit="return false;">
+<div class="grid">
+<div><label for="age">Current age</label><input id="age" type="number" min="18" max="70" step="1" value="30"></div>
+<div><label for="retage">Retirement age</label><input id="retage" type="number" min="40" max="75" step="1" value="65"></div>
+<div><label for="balance">Current retirement balance ($)</label><input id="balance" type="number" min="0" step="any" value="25000"></div>
+<div><label for="salary">Annual salary ($)</label><input id="salary" type="number" min="0" step="any" value="80000"></div>
+<div><label for="contrib">Your 401(k) contribution (% of salary)</label><input id="contrib" type="number" min="0" max="100" step="any" value="10"></div>
+<div><label for="match">Employer match (% of salary)</label><input id="match" type="number" min="0" max="100" step="any" value="4"></div>
+<div><label for="roth">Annual Roth IRA contribution ($)</label><input id="roth" type="number" min="0" step="any" value="5000"></div>
+<div><label for="ret">Expected average annual return (%)</label><input id="ret" type="number" min="0" step="any" value="7"></div>
+</div>
+<p class="note">2026 IRS limits (verified Dec 2026): 401(k) employee deferral $24,500/yr (age 50+ catch-up +$8,000; ages 60–63 +$11,250); IRA $7,500/yr (age 50+ +$1,100). Source: IRS News Release IR-2025-111, Nov 13, 2025 — <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">irs.gov</a>.</p><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>Each year, your balance grows by the assumed return and by that year's contributions (your 401(k) deferral + employer match + Roth IRA contribution). Contributions are capped at the 2026 IRS limits shown above, and the calculator warns you if your inputs exceed them.</p>
+<p>The projection assumes a constant average return and constant salary. Real markets vary year to year, and returns are not guaranteed. Roth IRA contributions are after-tax; 401(k) contributions are generally pre-tax, so the two balances are taxed differently in retirement.</p>
+<p><strong>2026 limits (IRS, Notice 2025-67):</strong> 401(k) elective deferral $24,500; age 50+ catch-up $8,000 (total $32,500); ages 60–63 catch-up $11,250 (total $35,750). IRA $7,500; age 50+ catch-up $1,100 (total $8,600). Roth IRA income phase-out for single filers: $153,000–$168,000; married filing jointly: $242,000–$252,000.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What is the 401(k) contribution limit for 2026?</summary><p>The IRS set the 2026 employee elective-deferral limit at $24,500 (up from $23,500 in 2025). Workers age 50+ can add an $8,000 catch-up ($32,500 total), and workers ages 60–63 can add $11,250 instead ($35,750 total). Source: IRS IR-2025-111, November 13, 2025.</p></details>
+<details><summary>How much can I put in a Roth IRA in 2026?</summary><p>$7,500 if you are under 50, or $8,600 with the $1,100 age-50+ catch-up. Eligibility phases out by income: $153,000–$168,000 for single filers and $242,000–$252,000 for married couples filing jointly in 2026.</p></details>
+<details><summary>Does the employer match count toward my $24,500 limit?</summary><p>No. The $24,500 limit covers only your own elective deferrals. Employer matching contributions are separate; the combined employee-plus-employer limit for 2026 is $72,000.</p></details>
+<details><summary>401(k) vs Roth IRA — which should I fund first?</summary><p>A common order is: contribute enough to your 401(k) to get the full employer match, then fund a Roth IRA, then return to the 401(k). This is general education, not personal financial advice — your tax situation may differ.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
+</footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'☀️ Light mode':'🌙 Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function calculate(){
+ var age=Math.round(num('age')), retAge=Math.round(num('retage')), yrs=Math.max(1,retAge-age);
+ var bal=num('balance'), sal=num('salary'), cPct=num('contrib')/100, mPct=num('match')/100;
+ var roth=num('roth'), r=num('ret')/100;
+ var k401yr=Math.min(sal*cPct,24500), matchYr=sal*mPct, rothYr=Math.min(roth,7500);
+ var warn=[];
+ if(sal*cPct>24500) warn.push('Your 401(k) contribution exceeds the 2026 IRS limit of $24,500 — capped at $24,500 in this projection.');
+ if(roth>7500) warn.push('Your Roth IRA contribution exceeds the 2026 IRS limit of $7,500 — capped at $7,500 in this projection.');
+ var b=bal, tot401=0, totMatch=0, totRoth=0, rows='';
+ for(var y=1;y<=yrs;y++){
+   b=b*(1+r)+k401yr+matchYr+rothYr;
+   tot401+=k401yr; totMatch+=matchYr; totRoth+=rothYr;
+   if(y%5===0||y===yrs) rows+='<tr><td>Age '+(age+y)+'</td><td>'+money(b)+'</td><td>'+money(tot401+totMatch+totRoth)+'</td></tr>';
+ }
+ var totalContrib=bal+tot401+totMatch+totRoth, growth=b-totalContrib;
+ var h='<p class="big">'+money(b)+'</p><p class="note">Projected balance at age '+retAge+' ('+yrs+' years of growth)</p>'
+  +stat('Your 401(k) contributions',money(tot401)+' ('+money(k401yr)+'/yr)')
+  +stat('Employer match',money(totMatch)+' ('+money(matchYr)+'/yr)')
+  +stat('Roth IRA contributions',money(totRoth)+' ('+money(rothYr)+'/yr)')
+  +stat('Investment growth',money(growth))
+  +stat('Total contributed (incl. starting balance)',money(totalContrib));
+ if(warn.length) h+='<p class="warn">'+warn.join('<br>')+'</p>';
+ h+='<h3>Milestones</h3><table><thead><tr><th>Age</th><th>Balance</th><th>Total contributed</th></tr></thead><tbody>'+rows+'</tbody></table>';
+ show(h);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){});
+calculate();
+</script>
+</body>
+</html>
