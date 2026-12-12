@@ -124,7 +124,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  var r=calcWage({hourly:h,weekHours:w,juhyu:$('jh').checked});
  $('r1').textContent=r.monthHours+'시간';$('r2').textContent=won(r.monthPay);$('r3').textContent=won(r.weeklyJuhyu);
  $('r4').textContent=won(r.np);$('r5').textContent=won(r.hi);$('r6').textContent=won(r.lt);$('r7').textContent=won(r.ei);$('r8').textContent=won(r.net);
- $('ltnote').textContent='장기요양 13.90%는 2027년 시행 예정인 시행령 개정안(보건복지부공고 제2026-846호, 입법예고 2026.11.10.~12.14.)으로 아직 공포 전입니다. 공포되면 이 조건에서 장기요양이 '+won(r.lt139)+'로 '+won(r.lt139-r.lt)+' 늘어납니다.';
+ $('ltnote').textContent='장기요양 13.90%는 2027년 시행 예정인 시행령 개정안(보건복지부공고 제2026-846호, 입법예고 2026.11.10.~12.14.)으로 아직 공포 전입니다. 공포되면 이 조건에서 장기요양이 '+won(r.lt139)+'으로 '+won(r.lt139-r.lt)+' 늘어납니다.';
  last='월 환산 '+r.monthHours+'시간, 월 급여 '+won(r.monthPay)+', 공제 후(소득세 제외) '+won(r.net)+' [참고용 추정치]';
  $('res').hidden=false});
 attachMoney('hourly');
