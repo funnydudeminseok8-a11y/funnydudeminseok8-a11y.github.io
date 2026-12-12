@@ -35,16 +35,16 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <body>
 <main class="wrap">
 <h1>부모급여·아동수당 계산기</h1>
-<p class="sub">0~1세 부모급여와 아동수당을 합쳐 월 지급액을 계산합니다. 2027년에는 7월 개편되는 아동기본수당 기준으로 계산합니다.</p>
+<p class="sub">0~1세 부모급여와 아동수당을 합쳐 월 지급액을 계산합니다. 2027년은 1~6월(개편 전)과 7월 이후(아동기본수당 개편)를 나눠 계산합니다.</p>
 <form id="f" class="card" novalidate aria-label="부모급여 아동수당 입력">
 <div class="row">
-<div><label for="yr">기준 연도</label><select id="yr"><option value="2027">2027년(개편 예정 기준)</option><option value="2026">2026년(현행 기준)</option></select></div>
+<div><label for="yr">기준 연도</label><select id="yr"><option value="2027">2027년 7월 이후(아동기본수당 개편 시행)</option><option value="2027h1">2027년 1~6월(개편 전·부모급여 기준)</option><option value="2026">2026년(현행 기준)</option></select></div>
 <div><label for="rg">거주 지역</label><select id="rg"><option value="cap">수도권</option><option value="non">비수도권</option><option value="pop">인구감소지역</option><option value="special">인구감소 특별지역</option></select></div>
 <div><label for="k1">자녀 1</label><select id="k1"><option value="n">해당 없음</option><option value="0">만 0세(0~11개월)</option><option value="1">만 1세(12~23개월)</option><option value="2">만 2세</option><option value="3">만 3세</option><option value="4">만 4세</option><option value="5">만 5세</option><option value="6">만 6세</option><option value="7">만 7세</option><option value="8">만 8세</option><option value="9">만 9세</option><option value="10">만 10세</option><option value="11">만 11세</option><option value="12">만 12세</option></select><label class="chk"><input id="n1" type="checkbox">어린이집 이용(차액 지급)</label></div>
 <div><label for="k2">자녀 2</label><select id="k2"><option value="n">해당 없음</option><option value="0">만 0세(0~11개월)</option><option value="1">만 1세(12~23개월)</option><option value="2">만 2세</option><option value="3">만 3세</option><option value="4">만 4세</option><option value="5">만 5세</option><option value="6">만 6세</option><option value="7">만 7세</option><option value="8">만 8세</option><option value="9">만 9세</option><option value="10">만 10세</option><option value="11">만 11세</option><option value="12">만 12세</option></select><label class="chk"><input id="n2" type="checkbox">어린이집 이용(차액 지급)</label></div>
 <div><label for="k3">자녀 3</label><select id="k3"><option value="n">해당 없음</option><option value="0">만 0세(0~11개월)</option><option value="1">만 1세(12~23개월)</option><option value="2">만 2세</option><option value="3">만 3세</option><option value="4">만 4세</option><option value="5">만 5세</option><option value="6">만 6세</option><option value="7">만 7세</option><option value="8">만 8세</option><option value="9">만 9세</option><option value="10">만 10세</option><option value="11">만 11세</option><option value="12">만 12세</option></select><label class="chk"><input id="n3" type="checkbox">어린이집 이용(차액 지급)</label></div>
 </div>
-<p class="small">2026년: 부모급여 0세 월 100만원·1세 월 50만원(어린이집 이용 시 0세 41.6만원, 1세 0원), 아동수당은 9세 미만입니다. 2027년: 7월 개편되는 아동기본수당(13세 미만, 기본지역 월 20만·우대지역 월 30만)과 가정보육 0~1세 월 30만원 추가 기준으로 계산하며, 부모급여는 개편 급여에 통합됩니다. 금액은 개편 예정안이라 확정이 아닙니다.</p>
+<p class="small">2026년: 부모급여 0세 월 100만원·1세 월 50만원(어린이집 이용 시 0세 41.6만원, 1세 0원), 아동수당은 9세 미만입니다. 2027년 1~6월: 개편 전이라 부모급여·아동수당이 그대로 적용되고 아동수당 대상만 10세 미만으로 늘어납니다. 2027년 7월 이후: 아동기본수당(13세 미만, 기본지역 월 20만·우대지역 월 30만)과 가정보육 0~1세 월 30만원 추가 기준으로 계산하며, 부모급여는 개편 급여에 통합됩니다. 금액은 개편 예정안이라 확정이 아닙니다.</p>
 <p id="err" class="error" role="alert"></p>
 <div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
 </form>
@@ -76,8 +76,10 @@ function copyText(text,done){function fb(){var t=document.createElement('textare
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
 var last='';
 function calcChild(o){
-  var reform=o.year>=2027;
-  var cutoff=reform?13:9;
+  var y=String(o.year);
+  var reform=(y==='2027');
+  var legacyY=(y==='2027h1')?2027:2026;
+  var cutoff=reform?13:(legacyY===2027?10:9);
   var allow2026={cap:100000,non:105000,pop:110000,special:120000}[o.region];
   var allow2027=(o.region==='pop'||o.region==='special')?300000:200000;
   var rows=[],tp=0,ta=0,tc=0;
@@ -87,35 +89,39 @@ function calcChild(o){
       allow=a<cutoff?allow2027:0;
       if((a===0||a===1)&&!k.nursery)care=300000;
       note='아동기본수당 '+won(allow)+(allow?'(현금 '+won(allow/2)+' + 지역사랑상품권 '+won(allow/2)+')':'')+(care?' + 가정보육 '+won(care):'');
-      if(a===0)note+=' · 2027년 1~6월 출생아는 부모급여를 먼저 받고 7월 이후 차액을 받습니다';
+      if(a===0)note+=' · 2027년 7월 이전 출생아는 부모급여를 먼저 받고 7월 이후 차액을 받습니다';
       if(a===1)note+=' · 2026년생은 2027년 1~6월 부모급여 50만원이 먼저 지급됩니다';
     }else{
       allow=a<cutoff?allow2026:0;
       if(a===0)parent=k.nursery?416000:1000000;
       else if(a===1)parent=k.nursery?0:500000;
-      note='부모급여 '+won(parent)+' + 아동수당 '+won(allow)+(o.region==='special'&&allow?'(현금 110,000 + 지역사랑상품권 10,000)':'');
+      note='부모급여 '+won(parent)+' + 아동수당 '+won(allow)+(o.region==='special'&&allow?'(현금 110,000 + 지역사랑상품권 10,000)':'')+(legacyY===2027?' · 7월부터 아동기본수당으로 바뀝니다':'');
     }
     rows.push({idx:i+1,age:a,parent:parent,allow:allow,care:care,note:note});
     tp+=parent;ta+=allow;tc+=care;
   }
-  return {rows:rows,parent:tp,allow:ta,care:tc,total:tp+ta+tc,cutoff:cutoff,reform:reform};
+  return {rows:rows,parent:tp,allow:ta,care:tc,total:tp+ta+tc,cutoff:cutoff,reform:reform,legacyY:legacyY};
 }
 $('f').addEventListener('submit',function(ev){ev.preventDefault();
  var kids=[];for(var i=1;i<=3;i++){var v=$('k'+i).value;if(v!=='n')kids.push({age:Number(v),nursery:$('n'+i).checked})}
  if(!kids.length){$('err').textContent='자녀를 한 명 이상 선택하세요.';$('res').hidden=true;return}
  $('err').textContent='';
- var r=calcChild({year:Number($('yr').value),region:$('rg').value,kids:kids});
- $('l1').textContent=r.reform?'부모급여 (2026년 기준·개편 후 통합)':'부모급여 (월)';
- $('l2').textContent=r.reform?'아동기본수당 (월)':'아동수당 (월)';
+ var r=calcChild({year:$('yr').value,region:$('rg').value,kids:kids});
+ $('l1').textContent=r.reform?'부모급여 (개편 후 아동기본수당에 통합)':'부모급여 (월)';
+ $('l2').textContent=r.reform?'아동기본수당 (월)':(r.legacyY===2027?'아동수당 (월, 10세 미만)':'아동수당 (월, 9세 미만)');
  $('l3').textContent=r.reform?'가정보육 추가지원 (월)':'가정보육 추가지원 (해당 없음)';
  $('r1').textContent=won(r.parent);$('r2').textContent=won(r.allow);$('r3').textContent=won(r.care);$('r4').textContent=won(r.total);$('r5').textContent=won(r.total*12);
  $('warn').innerHTML=r.reform
   ?'<b>2027년 7월 개편 예정 기준입니다(확정 아님).</b> 아동기본수당은 13세 미만, 기본지역 월 20만원·우대지역 월 30만원이며 절반은 지역사랑상품권으로 지급됩니다. 가정에서 보육하는 0~1세는 월 30만원을 더 받습니다. 2027년 1월 1일 출생아부터 소급 적용되고, 2027년 1~6월 출생아는 현행 부모급여·아동수당을 먼저 받은 뒤 7월 이후 차액을 일괄 지급받습니다. 근거 법률(아동수당법 개정)의 국회 의결이 확인되지 않아 금액과 시점이 바뀔 수 있습니다.'
-  :'<b>2026년 현행 기준입니다.</b> 부모급여 0세 월 100만원·1세 월 50만원(어린이집 이용 시 차액), 아동수당은 9세 미만 지역별 10만~12만원입니다.';
+  :(r.legacyY===2027
+    ?'<b>2027년 1~6월은 개편 시행 전이라 현행 부모급여·아동수당 기준입니다(확정 아님).</b> 부모급여 0세 월 100만원·1세 월 50만원(어린이집 이용 시 차액), 아동수당은 2027년부터 대상이 10세 미만으로 늘고 금액은 지역별 10만~12만원입니다. 7월부터 아동기본수당으로 바뀌면 금액이 달라지므로, 7월 이후 금액은 기준 연도를 「2027년 7월 이후」로 골라 확인하세요.'
+    :'<b>2026년 현행 기준입니다.</b> 부모급여 0세 월 100만원·1세 월 50만원(어린이집 이용 시 차액), 아동수당은 9세 미만 지역별 10만~12만원입니다.');
  $('r6').innerHTML=r.rows.map(function(x){return '<div>자녀 '+x.idx+' (만 '+x.age+'세): '+x.note+'</div>'}).join('')+'<div>'+(r.reform?'아동기본수당 지급 연령: 만 '+r.cutoff+'세 미만':'아동수당 지급 연령: 만 '+r.cutoff+'세 미만')+'</div>';
  $('r7').textContent=r.reform
   ?'2027년 출생아는 아이맞이지원금(기본지역 첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원, 우대지역은 각각 +500만원, 분기 4회 지급)이 별도로 나옵니다. 위 월 합계에는 넣지 않았습니다. 우대지역 목록은 2027년에 새로 고시될 예정이라 2026년 인구감소지역 기준으로 가정했습니다. 개편이 시행되지 않으면 2027년에는 현행 아동수당(10세 미만, 지역별 10만~12만원)과 부모급여가 그대로 적용됩니다.'
-  :'2026년 아동수당은 인구감소 특별지역 12만원 중 1만원이 지역사랑상품권 지급분입니다. 현금으로만 받으면 11만원입니다. 어린이집 이용 시 부모급여는 보육료를 뺀 차액만 현금으로 지급됩니다.';
+  :(r.legacyY===2027
+    ?'2027년 1~6월은 아동수당 대상이 10세 미만으로 늘어난 것 말고는 2026년과 같습니다. 인구감소 특별지역 12만원 중 1만원은 지역사랑상품권 지급분이라 현금으로만 받으면 11만원입니다. 어린이집 이용 시 부모급여는 보육료를 뺀 차액만 현금으로 지급되며, 7월부터 아동기본수당으로 개편되면 대상 연령(13세 미만)과 금액이 달라집니다.'
+    :'2026년 아동수당은 인구감소 특별지역 12만원 중 1만원이 지역사랑상품권 지급분입니다. 현금으로만 받으면 11만원입니다. 어린이집 이용 시 부모급여는 보육료를 뺀 차액만 현금으로 지급됩니다.');
  last='월 합계 '+won(r.total)+' (부모급여 '+won(r.parent)+', 아동수당 '+won(r.allow)+', 가정보육 '+won(r.care)+') [참고용 추정치]';
  $('res').hidden=false});
 function reset(){$('f').reset();$('res').hidden=true;$('cpm').textContent='';$('err').textContent=''}
