@@ -1,10 +1,101 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-12T22:20:18+00:00",
+ "generated_at": "2026-12-13T22:15:53+00:00",
  "site": "https://funnydudeminseok8-a11y.github.io",
  "source_note": "공개 RSS의 제목·링크만 수집합니다. 본문은 저장하지 않으며, 저작권은 각 원문에 있습니다.",
  "count": 60,
  "items": [
+  {
+   "id": "f7def675617c",
+   "title": "제47회 신비의바닷길축제 AI 창작 노래 영상 공모전… 내년 2월 28일까지 접수, 총상금 500만 원",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43bFRjS2NRelhwc0lNNUNfckQ3bUxzYWVtODJJb0tUUU5laXRENzNXZmVOM1BkNG9aX2dBaGxDbUZGQ3p5ZUhuSDdWa3h6UW8wMjQzU0hvU3NGX3RHRk01YjdFeVlmeURnYlBpMHlzOA?oc=5",
+   "source": "더 타임즈 진도",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-13T02:54:12+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모",
+    "접수"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "71c1f7fdead0",
+   "title": "[지원사업] 규제혁신 연계 공고, 신청 전 사내 업무는 뭐가 바뀌나",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWUpnWUlDTFA5bkNvbndTdzNmVHR3OXkwMGJKdGN2bnlvOU1aeFQ2c1lSNnhSVUdPZndZX2lrclFma2R5M3pIZGpyQmhkNHJuMUpjc0cxLU44UFo3NkQwUWdpZl9uTW45NWpDYzlBcHBGa3NKUVltVUlxSEZMbTE4b09fMXlHMnhuVlpfYndSUDZkVkhFazltS19PX0liTkZUYnFSQlpvMWdvLU5pWjFr?oc=5",
+   "source": "willawip.com",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-13T00:00:00+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "신청",
+    "공고"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "e79cf22e6317",
+   "title": "[지원사업] 혁신제품 지정기간 연장(1차연장), 신청 대상은 누구?",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZExUQ2JnbV9WSFVGcjdPTC1yeHZlOEEzc3IwS2hGc3ZZYVNpYXJ4aXd6U1hUbVB4N09FSTA4RkF5SjhCekZ5WHBVR2pPMzdxSzVyU2xRM2V4N1lFczVZSEpzbm55dVktZ29ncTVtOW1xMlJtYTJiOFN0ZjBkc1ZIOF9oT1A?oc=5",
+   "source": "willawip.com",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-13T00:00:00+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "신청"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "19f8e1bec170",
+   "title": "[지원사업] 지역기업 역량강화 R&D, 신청 접수부터 제출 절차 정리",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOT0pBN2s0cGk1NXBKSWIyMjNrZkVvSk0zRzhWVDVOMG9kUFBzdnhPZzltS0ZXRkQxanFRekttUkdSS2lkQ0YtTVl5Y0tLQ2w3dmNwNHNMN3kxSDZwVDVGeFd2eVFBVTAzZmpDbHdOR2VFWTQ4UTJzNjJwVkNhaEs3ckNXck1yekJFUVN6SmFTVTFkS3lUUUdfN0VydEktMFN1bWJsbUtn?oc=5",
+   "source": "willawip.com",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-13T00:00:00+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "접수",
+    "신청"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "6d6c7319bd23",
+   "title": "라이트재단, 에볼라 대비·대응 진단기술 연구지원사업 공고",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORFMwX1BzWjVIMkVvMWhSRGZVR0hPTTNqd3hkeEJBSi1TZHI4dXJ4RDdLaV9hM3BhQWQ3N3htanBlWHc3b1BGMlNIS3JmVHFpSkxxWjFJWm1DZUJrNksybDd0SDY1LU5yRWZZOGtYcGF1UGkzaExFM0dUczFUc2Rqc2lsbEFwSV9JYWJnZTYzTFdWTWZ0b214dW5jU1o1NnM?oc=5",
+   "source": "약업신문",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-12T21:22:30+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "공고"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "2dbdefc46679",
+   "title": "문학 및 예술 창작 공모전을 개최합니다.",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZS1mSTdKZktUTmFGeFAwWllEN2NncjFPREZxaVNhamQwVFYxYUR4elk5eGQybFNISDA1N0kzNzZSTnQ5dURBN1RTejZIamZqM2ZPR1cwVE92U1Vrd243SmVoTEtCWF9mMHI0SmJZemdyUFg5eFh2ZWk0cnhuWDBOd0lB?oc=5",
+   "source": "Vietnam.vn",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-12T05:18:13+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모"
+   ],
+   "is_new": true
+  },
   {
    "id": "be53ec60e402",
    "title": "중기부, 2027년 수출지원 8,053억 원… 화장품 해외 인증 수시 접수로",
@@ -17,6 +108,36 @@
    "keywords": [
     "지원",
     "접수"
+   ],
+   "is_new": false
+  },
+  {
+   "id": "816d4535991e",
+   "title": "[지원사업] 신안보 분야 혁신기업 모집, 왜 지금 시작됐나",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQX0d6a1VCVW90VFlKRXNOdEx5RU9iblRKWjN4NWVjbXRBMDJwdDQtQ3Z0WjJ5R3J1ZGNnU0Z1Uld6eTZPRnFLOFIyV2R4UFhrQ3hKUVFZM2NpZlJYY2twZlItWUxzWkczbld2UFF5TjZXano5ZWFqbzh0c2s5cnQ5LTR4UEVvSmNDVGVueFlZcm9kNXM?oc=5",
+   "source": "willawip.com",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-12T00:00:00+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "모집",
+    "지원"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "212326209a17",
+   "title": "[지원사업] 신안보 분야 혁신기업 모집, 왜 지금 시작됐나",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaE5UWGpFNHc1UHV0VnAwa2p0WHlyS1MwbngtSzFsamN6ekJCLUlLbTF3NWJUbHhMOGN2d1lSVkdtYzBRQnhNMVBlUTlXQVBUWllscEw1QlVGVk52aEprci1vckNZWmh4anRacUR6STRSZ29lc2JXQkVhZnhwTVctVXRoVnlOSDlIZHRpSGRLbw?oc=5",
+   "source": "willawip.com",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-12T00:00:00+00:00",
+   "first_seen": "2026-12-13T22:15:53+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "모집",
+    "지원"
    ],
    "is_new": true
   },
@@ -78,7 +199,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "e350ecce8f51",
@@ -226,22 +347,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
-  },
-  {
-   "id": "a07c88cabd27",
-   "title": "교육부, 2027년 첨단산업 특성화대학 재정지원 사업 공고 안내",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9lQ2Q4MGwyNnVVaGFCUzJzODRmZzNub2tlcVhYVElUTWxTUFNOaTlpZFlqelFjT2VQLWQxUWJlR0NmMEF4RW52QWFoSmZ5LTRyZjIxZ0N3NFJYczdiZ0psbm8zYjk0UXdC?oc=5",
-   "source": "OTN뉴스",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-09T05:03:04+00:00",
-   "first_seen": "2026-12-12T22:20:18+00:00",
-   "category": "교육·행사",
-   "keywords": [
-    "지원",
-    "공고"
-   ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "fdcbc283d294",
@@ -305,10 +411,25 @@
    "is_new": false
   },
   {
+   "id": "6c9d6117dd2a",
+   "title": "한국산림복지진흥원, 대국민 ESG 아이디어 공모…16일까지 접수",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBaV3JMQnRmeXl0WGFLT3hYdDZMenZCcFktRExiN21kWnRNN3p5Mjc3emY3SmppVDl4RnpuN2ZMblF3aDZ2bWd4NlZmZXJSdDZWRXJHeEk2b1NIYmJDdUtnU3NpOEN3ZGoyQVU3d2NPSEw?oc=5",
+   "source": "신아일보",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-09T03:11:35+00:00",
+   "first_seen": "2026-12-11T12:03:34+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모",
+    "접수"
+   ],
+   "is_new": false
+  },
+  {
    "id": "8e8c76acadf5",
    "title": "정선군, 2027년 석탄산업전환지역 창업기업 '모집'…최대 1억원 지원",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9OeldBcFgxbHgzY0UzbVM0MmUyZktEeWVtTm1NSGxSZnFXRnZOUkM2aVlRckJlcWhKa0t5N0I0RzdKWl9rbXJ6YmxEaUdhLVdwWVEtVU1COFZzdUFWSG9HV2RESXV6amVWTVFjVlJn?oc=5",
-   "source": "국제뉴스",
+   "source": "gukjenews.com",
    "feed": "구글뉴스 · 창업 지원 모집",
    "published": "2026-12-09T01:53:39+00:00",
    "first_seen": "2026-12-11T12:03:34+00:00",
@@ -381,21 +502,6 @@
    "is_new": false
   },
   {
-   "id": "c54ef26d9bee",
-   "title": "5대강 사진 공모전...섬진강 생태 담은 작품 289점 접수",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZHk1ODdhOExlUXhab0VtckM1VmROZ3ZiN2V6MW92MFIwQm5tbG9ZUGRHWms2NkRIcnB0MVROTzg3RFdTRC13WFdtcGxJelRpUGRleHMweDNobDlEYjl4UUFKMmZJLUwzOEN3Wg?oc=5",
-   "source": "교통뉴스",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-12-08T19:30:00+00:00",
-   "first_seen": "2026-12-11T12:03:34+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "접수"
-   ],
-   "is_new": false
-  },
-  {
    "id": "372dbe3157a4",
    "title": "대전문화재단 예술지원 공모 14일 접수",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1wVS1mOGtzMHhFZHlfWnEwWDI5MDh1c2xmYUJ0a0x4enZOMGRRendGdVRpdndkZHc3UWd2WXc5Y21VOEhLbWZxVEd1NE9URHNHTmhSUExYQkdpLWtYcURmckM4anNMT3BuZVE?oc=5",
@@ -438,21 +544,6 @@
    "keywords": [
     "공모",
     "접수"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "9056cb62f5fd",
-   "title": "2023년 방송·미디어 콘텐츠 제작지원사업 공고",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWWFQNEVVQ0N4MWl1R240bmplMDRwR2xzd1Btd2hWZG9mRWZJaXloZ2pmNW96cGVnS1F4RDBKMWpxeHItb1hxN29SbEtpMjFLUVdmRkNXS0hPZWN2dFZMZFpELU84QkNlMVJTYmoyQU0ySWdncXJrbGsxajhMZm5SeTR1NFk?oc=5",
-   "source": "서울Pn",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-08T03:12:22+00:00",
-   "first_seen": "2026-12-11T12:03:34+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원",
-    "공고"
    ],
    "is_new": false
   },
@@ -549,16 +640,17 @@
    "is_new": false
   },
   {
-   "id": "6c33f0131394",
-   "title": "롯데, 한일 대학생 대상 첫 공동 디자인 공모전 개최",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAyb3BVVnpGX2xOa2pVdVp6S0ZvaUJNSGdRRDZ2ck4yQ05Oc2RhRkhUZ3I3QUVOZTZPSnVCTXRzUURWVDNaWTlUcU4xazJOSjVFblVIV2JhbGo0QXhzRTVqS2hLbEZQdw?oc=5",
-   "source": "PRESS9",
-   "feed": "구글뉴스 · 공모전 모집",
-   "published": "2026-12-06T00:53:48+00:00",
+   "id": "0fc670446de1",
+   "title": "롯데, 한일 대학생 대상 첫 공동 디자인 공모전…내달 18일부터 접수",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE43dk1TU1A3M0FqREY5aUpRcjVrcHBfQ2VjdjllWmQyZmdWZ2Z1RlFwNkMzclh6QzhSU044X0pmRHBNeGdEbV8zSzQ0aWl0LWxGYXB1VDlZaXNZbF9Ock1qREVieTJ5YlQxV1N2c0JhQdIBc0FVX3lxTFBscnVPclRhV2JOSElKYXBWU2pDRFp1ejlqbzNGamgtc1BQVU51UGRDMHVTN3lQREdjUFhhSzhRRGR6SFJRRFp3emJ2TzA2NWhNZmlJalA3azZzZ2F0QklFTlREVUxTcjhyNG5kcUE2QnhndFU?oc=5",
+   "source": "뉴스웍스",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-06T02:31:28+00:00",
    "first_seen": "2026-12-11T12:03:34+00:00",
    "category": "공모전",
    "keywords": [
-    "공모"
+    "공모",
+    "접수"
    ],
    "is_new": false
   },
@@ -589,7 +681,7 @@
    "keywords": [
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "debf9369c274",
@@ -630,21 +722,6 @@
    "feed": "구글뉴스 · 창업 지원 모집",
    "published": "2026-12-04T04:39:03+00:00",
    "first_seen": "2026-12-11T22:14:15+00:00",
-   "category": "창업",
-   "keywords": [
-    "모집",
-    "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "3ff249a54f1e",
-   "title": "중랑구, 창업지원센터 입주기업 10곳 모집",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAtaHIwM2x6V0VCYUpPcHVOekk3a1o2QmQ1aGdJZmxvSEdyMElMc2Zid09lTHZvWEt5a2YtMmZSQ1RGZXBYcldxSjFtTUg1eTlvWEVsRWdtaFhlUVl3MnBYRjhubDJmNXVrbTVESw?oc=5",
-   "source": "서울동북신문",
-   "feed": "구글뉴스 · 창업 지원 모집",
-   "published": "2026-12-04T04:15:00+00:00",
-   "first_seen": "2026-12-11T12:03:34+00:00",
    "category": "창업",
    "keywords": [
     "모집",
@@ -828,86 +905,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
-  },
-  {
-   "id": "e5a254e7c49a",
-   "title": "CJ제일제당, 햇반 30주년 AI 공모전 성료…3329건 접수",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUUzhRLXBlYmhFZC1TcW45eHVaVVJkVVRqOUMySURBX3l0d0JNTXd4SmxtSUdIak1NWnlHM3VIX3lZaWlBQWFPWnRLTkUxV1h6TDlzZzBjdUowVU9zYkI1azdjZlU?oc=5",
-   "source": "매일일보",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-11-30T08:00:00+00:00",
-   "first_seen": "2026-12-12T22:20:18+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "접수"
-   ],
-   "is_new": true
-  },
-  {
-   "id": "0c8167316144",
-   "title": "서울시, 1인가구 수기 공모전 159편 접수… 후보작 29편 공개 검증",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15dWdvQXNMemZya01tbkozSV9Vb0thV2xkekJ2UW4xcGJWc0Z4UlFXVThleHpOU3h4MHQxSTgwOXZIaUZqeGV4QnRELUxtekxLemI4Z3B5NDVCbzhyQUQ2aXJ6ZHBET3pRWG83OWcybjc?oc=5",
-   "source": "미디어써치",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-11-30T08:00:00+00:00",
-   "first_seen": "2026-12-12T22:20:18+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "접수"
-   ],
-   "is_new": true
-  },
-  {
-   "id": "f2b59196ae7a",
-   "title": "구리, 소규모 공동주택 보조금 지원사업 신청 접수",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5Hb1NidkU5QmlnNi01TjJiVXhCT1NMd1ZzbVAxUnIzY0IzTXlaY0d6WXE2QTlKcFJ5QlJSUG8tRVBFX0dVaFUyX0NnWldOeElWS3RUYjJBTW9IbldoLVRXSXFDR0lvdmhNeWNV0gFvQVVfeXFMTzk1SC1BSjJ0UEVzMUJKTmloSUZNY0hnb0w0RnVEaTN4SHFnQnhFSUNwU2hkbXQ4czJZdWpLRWZLU2wzLU9RQ01HUUtBcTRKMGdDWFR2SVRpMUVLRi1BMXdMc0FDWlFKQ3Y4WEtWVEJr?oc=5",
-   "source": "서울일보",
-   "feed": "구글뉴스 · 보조금 신청",
-   "published": "2026-11-30T00:49:41+00:00",
-   "first_seen": "2026-12-12T22:20:18+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원",
-    "접수",
-    "신청"
-   ],
-   "is_new": true
-  },
-  {
-   "id": "ab4e09a09060",
-   "title": "서울시, '1인가구 지원사업 수기 공모전' 159편 접수…29편 선정",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBkVmpFYUZuLWtUa2RrUVhFZTdUYkcxcnlWckRlZlUwNndzTm1YdjVPOEJNSTJyalZmVHB5QmxzY25wZkdhb3VSZzkzSWs3Z1RBbW5rb255LWtpRnRI?oc=5",
-   "source": "뉴스핌",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-11-29T21:21:00+00:00",
-   "first_seen": "2026-12-12T22:20:18+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "지원",
-    "접수",
-    "선정"
-   ],
-   "is_new": true
-  },
-  {
-   "id": "207aff0f2dfe",
-   "title": "서울시, 1인가구 지원사업 수기 공모전…159편 접수",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9MTFVMR3htUmlyMXFvZ21mWXM3QVlQYkRyUnVnR2RJS3JGVVh0Y0xxYzcxX3I0ZFNFdWNMcHpFNVFlTkx0ZkRvMmpoeXJjWXpGMjM3czdldmRyaXPSAWBBVV95cUxNZlgwYUdZbDJPU1dzSjhVVm1ERnkyZTliTjNvUDNhRzJURFlJejgycnZ6QXNhbkJSMWZtLW53Z0lING5tWkVRckx3Wm5Tck9UZ1NXcTZBNjlkemRsQ2trR3Y?oc=5",
-   "source": "연합뉴스",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-11-29T08:00:00+00:00",
-   "first_seen": "2026-12-12T22:20:18+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "지원",
-    "접수"
-   ],
-   "is_new": true
+   "is_new": false
   }
  ]
 }
