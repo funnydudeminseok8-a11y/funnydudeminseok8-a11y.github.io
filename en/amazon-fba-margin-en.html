@@ -74,7 +74,7 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
 <p class="note">Fee defaults above are <strong>examples only</strong> — Amazon referral fees vary by category (commonly 8–15%) and FBA fulfillment fees by size/weight and season. Enter your actual fees from your marketplace's current fee schedule (e.g. Amazon Seller Central) before making pricing decisions.</p><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
 <section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
 <section class="card"><h2 style="margin-top:0">How it works</h2><p><code>Profit per unit = price − product cost − referral fee − fulfillment fee − ad spend</code></p>
-<p><code>Margin % = profit ÷ price × 100</code> &nbsp;·&nbsp; <code>ROI = profit ÷ total cost × 100</code> &nbsp;·&nbsp; <code>Break-even price = total cost ÷ (1 − referral fee %)</code></p>
+<p><code>Margin % = profit ÷ price × 100</code> &nbsp;·&nbsp; <code>ROI = profit ÷ total cost × 100</code> &nbsp;·&nbsp; <code>Break-even price = (product cost + fulfillment fee + ad spend) ÷ (1 − referral fee %)</code></p>
 <p>Referral fees are charged on the total price the customer pays, so a percentage fee raises your break-even price more than a flat fee does. Returns, storage fees, and refunds are not included — add them to your per-unit costs if they apply to you.</p></section>
 <section><h2>Frequently asked questions</h2><details><summary>What is a good profit margin for e-commerce?</summary><p>Many sellers target 20–30% net margin after all fees and ad spend, but healthy margins vary by category. Low-ticket items often need higher volume; high-ticket items can work on thinner percentages.</p></details>
 <details><summary>What is the difference between margin and ROI?</summary><p>Margin is profit as a share of the selling price; ROI is profit as a share of the money you invested (product cost + fees). A product can have a 30% margin and a 60%+ ROI if costs are low.</p></details>
@@ -100,7 +100,7 @@ function calculate(){
  var refFee=price*ref, totalCost=cost+refFee+fba+ads;
  var profit=price-totalCost;
  var margin=price>0?profit/price*100:0, roi=totalCost>0?profit/totalCost*100:0;
- var be=ref<1? totalCost/(1-ref) : 0;
+ var be=ref<1? (cost+fba+ads)/(1-ref) : 0;
  var h='<p class="big">'+money(profit)+'</p><p class="note">Profit per unit'+(profit<0?' — this price loses money':'' )+'</p>'
   +stat('Referral / marketplace fee',money(refFee))
   +stat('Total cost per unit',money(totalCost))

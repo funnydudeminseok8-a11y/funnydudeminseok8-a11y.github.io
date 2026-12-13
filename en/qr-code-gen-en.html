@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/qr-code-gen-en.html">
 <meta property="og:site_name" content="Life Tools — free browser tools">
 <meta property="og:locale" content="en_US">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The QR code is generated locally in your browser by code embedded in this page. Nothing you type is uploaded, stored, or tracked."}}, {"@type": "Question", "name": "Which error correction level should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "M (medium) is a good default. Choose H if the code may get scratched, printed small, or partially covered \u2014 for example on packaging or outdoor signage."}}, {"@type": "Question", "name": "Why won't my QR code scan?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes: too little contrast (avoid light-on-dark), a missing quiet zone (blank margin), a code printed too small, or text that is too long for the code size. Try level M or H and a larger print size."}}, {"@type": "Question", "name": "SVG or PNG \u2014 which should I download?", "acceptedAnswer": {"@type": "Answer", "text": "SVG for print, logos, and anything that needs to scale (it stays crisp at any size). PNG for quick sharing on screens, chats, and social media."}}, {"@type": "Question", "name": "How much text can a QR code hold?", "acceptedAnswer": {"@type": "Answer", "text": "This generator supports up to version 10, about 300 bytes at level L (fewer at higher error correction). For very long URLs, use a short link first \u2014 shorter text scans more reliably."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The QR code is generated locally in your browser by code embedded in this page. Nothing you type is uploaded, stored, or tracked."}}, {"@type": "Question", "name": "Which error correction level should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "M (medium) is a good default. Choose H if the code may get scratched, printed small, or partially covered \u2014 for example on packaging or outdoor signage."}}, {"@type": "Question", "name": "Why won't my QR code scan?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes: too little contrast (avoid light-on-dark), a missing quiet zone (blank margin), a code printed too small, or text that is too long for the code size. Try level M or H and a larger print size."}}, {"@type": "Question", "name": "SVG or PNG \u2014 which should I download?", "acceptedAnswer": {"@type": "Answer", "text": "SVG for print, logos, and anything that needs to scale (it stays crisp at any size). PNG for quick sharing on screens, chats, and social media."}}, {"@type": "Question", "name": "How much text can a QR code hold?", "acceptedAnswer": {"@type": "Answer", "text": "This generator supports up to version 10, 271 bytes at level L (fewer at higher error correction: about 119 bytes at level H). For very long URLs, use a short link first \u2014 shorter text scans more reliably."}}]}</script>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
 [data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
@@ -72,7 +72,7 @@ canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px
 <div><label for="fg">Dark color</label><input id="fg" type="color" value="#000000" style="height:44px;padding:4px"></div>
 <div><label for="bg">Light color</label><input id="bg" type="color" value="#ffffff" style="height:44px;padding:4px"></div>
 </div>
-<p class="note">Supports up to about 300 bytes of text (version 10, level L). Shorter text makes a simpler, easier-to-scan code. Higher error correction survives damage and printing better, but stores less data.</p><button class="btn" type="button" onclick="calculate()">Generate QR code</button></form></section>
+<p class="note">Supports up to 271 bytes of text (version 10, level L). Shorter text makes a simpler, easier-to-scan code. Higher error correction survives damage and printing better, but stores less data.</p><button class="btn" type="button" onclick="calculate()">Generate QR code</button></form></section>
 <section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
 <section class="card"><h2 style="margin-top:0">How it works</h2><p>Type or paste any text or URL, pick an error-correction level, and the code is drawn instantly. The QR code is generated entirely in your browser by an encoder built into this page — nothing is uploaded to a server.</p>
 <p><strong>Error correction</strong> is the share of the code that can be damaged or covered while it still scans: L ≈ 7%, M ≈ 15%, Q ≈ 25%, H ≈ 30%. Use M for everyday links; use H if the code will be printed small, on a curved surface, or with a logo in the middle.</p>
@@ -82,7 +82,7 @@ canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px
 <details><summary>Which error correction level should I choose?</summary><p>M (medium) is a good default. Choose H if the code may get scratched, printed small, or partially covered — for example on packaging or outdoor signage.</p></details>
 <details><summary>Why won&#x27;t my QR code scan?</summary><p>Common causes: too little contrast (avoid light-on-dark), a missing quiet zone (blank margin), a code printed too small, or text that is too long for the code size. Try level M or H and a larger print size.</p></details>
 <details><summary>SVG or PNG — which should I download?</summary><p>SVG for print, logos, and anything that needs to scale (it stays crisp at any size). PNG for quick sharing on screens, chats, and social media.</p></details>
-<details><summary>How much text can a QR code hold?</summary><p>This generator supports up to version 10, about 300 bytes at level L (fewer at higher error correction). For very long URLs, use a short link first — shorter text scans more reliably.</p></details></section>
+<details><summary>How much text can a QR code hold?</summary><p>This generator supports up to version 10, 271 bytes at level L (fewer at higher error correction: about 119 bytes at level H). For very long URLs, use a short link first — shorter text scans more reliably.</p></details></section>
 <footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
 </footer>
 </main>
@@ -105,8 +105,8 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 
 /* QR encoder: byte mode, UTF-8, EC levels L/M/Q/H, versions 1-10. */
 var QR = (function(){
-var ECC={L:[7,10,15,20,26,18,20,24,28],M:[10,16,26,18,24,16,18,22,22,26],Q:[13,22,18,26,18,24,18,22,20,24],H:[17,28,22,16,22,28,26,26,24,28]};
-var BLK={L:[1,1,1,1,1,2,2,2,2,2],M:[1,1,1,2,2,4,4,4,5,5],Q:[1,1,2,2,4,4,6,6,8,8],H:[1,1,2,4,4,4,5,6,8,8]};
+var ECC={L:[7,10,15,20,26,18,20,24,30,18],M:[10,16,26,18,24,16,18,22,22,26],Q:[13,22,18,26,18,24,18,22,20,24],H:[17,28,22,16,22,28,26,26,24,28]};
+var BLK={L:[1,1,1,1,1,2,2,2,2,4],M:[1,1,1,2,2,4,4,4,5,5],Q:[1,1,2,2,4,4,6,6,8,8],H:[1,1,2,4,4,4,5,6,8,8]};
 var TOT=[26,44,70,100,134,172,196,242,292,346];
 var REM=[0,7,7,7,7,7,0,0,0,3];
 var ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
@@ -129,7 +129,7 @@ function encode(text,ecl){
   for(var v=1;v<=10;v++){var dc=TOT[v-1]-ECC[ecl][v-1]*BLK[ecl][v-1];
     var bits=4+(v<=9?8:16)+8*data.length;
     if(bits<=dc*8){ver=v;dataCw=dc;break;}}
-  if(ver<0)throw new Error('Text too long for a QR code (this generator supports up to version 10, about 300 bytes).');
+  if(ver<0)throw new Error('Text too long for a QR code (this generator supports up to version 10: 271 bytes at level L, fewer at higher error correction).');
   var bits=[];
   function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>i)&1);}
   put(4,4);put(data.length,ver<=9?8:16);
