@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5-Year Rent vs Buy Opportunity Cost Calculator</title>
+<meta name="description" content="Compare renting vs buying over 5 years, including home appreciation, rent increases, and the opportunity cost of your down payment.">
+<meta name="keywords" content="rent vs buy calculator, rent or buy, home buying cost, opportunity cost">
+<meta property="og:title" content="5-Year Rent vs Buy Opportunity Cost Calculator">
+<meta property="og:description" content="Compare renting vs buying over 5 years, including home appreciation, rent increases, and the opportunity cost of your down payment.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}}
+[data-theme="dark"]{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}
+[data-theme="light"]{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.5rem;margin:.2em 0}.lead{color:var(--muted);margin:.2em 0 1em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:1rem}
+input[type=range]{padding:0}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 18px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--border)}
+.stat:last-child{border-bottom:0}.stat b{font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.good{color:var(--good)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}
+canvas{width:100%;height:220px;display:block}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.small{font-size:.85rem;color:var(--muted)}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.9rem}
+.toggle{font-size:.85rem;padding:6px 10px}
+footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"5-Year Rent vs Buy Opportunity Cost Calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare renting vs buying over 5 years, including home appreciation, rent increases, and the opportunity cost of your down payment."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is opportunity cost in rent vs buy?","acceptedAnswer":{"@type":"Answer","text":"Money tied up in a down payment and closing costs cannot be invested elsewhere. This tool adds the return that money could have earned, so the comparison is fair."}},
+{"@type":"Question","name":"Why is the 5-year horizon used?","acceptedAnswer":{"@type":"Answer","text":"Buying has large upfront costs (closing costs, moving) that take years to recover through equity. Short stays usually favor renting; longer stays usually favor buying."}},
+{"@type":"Question","name":"Does buying build equity even if prices are flat?","acceptedAnswer":{"@type":"Answer","text":"Yes \u2014 every monthly payment reduces the mortgage balance, which builds equity. Price appreciation adds to it, but amortization alone also builds equity."}},
+{"@type":"Question","name":"What is not included?","acceptedAnswer":{"@type":"Answer","text":"Maintenance and repairs, HOA fees, moving costs, and the value of flexibility are not included. Add a maintenance estimate (often ~1% of home value per year) for a fuller picture."}}]}</script>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/rent-vs-buy-5yr-calc.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/rent-vs-buy-5yr-calc.html">
+<meta name="twitter:card" content="summary">
+</head><body><div class="wrap">
+<header><div><h1>5-Year Rent vs Buy Opportunity Cost Calculator</h1><p class="lead">Compare renting vs buying over 5 years, including home appreciation, rent increases, and the opportunity cost of your down payment.</p></div>
+<button class="ghost toggle" id="themeBtn" type="button">Dark / Light</button></header>
+<section class="card"><h2>Compare over 5 years</h2><div class="grid2">
+<label>Monthly rent ($)<input id="rent" type="number" value="1800" min="0"></label>
+<label>Annual rent increase (%)<input id="rentInc" type="number" value="3" min="0" max="20" step="0.5"></label>
+<label>Home price ($)<input id="price" type="number" value="450000" min="0"></label>
+<label>Down payment (%)<input id="downPct" type="number" value="20" min="0" max="100"></label>
+<label>Mortgage rate (%)<input id="rate" type="number" value="6.5" min="0" max="25" step="0.05"></label>
+<label>Home appreciation per year (%)<input id="appr" type="number" value="3" min="-10" max="20" step="0.5"></label>
+<label>Annual property tax + insurance ($)<input id="taxIns" type="number" value="5400" min="0"></label>
+<label>Buying closing costs (%)<input id="closePct" type="number" value="2" min="0" max="10" step="0.5"></label>
+<label>Alternative investment return (%)<input id="altRet" type="number" value="5" min="0" max="20" step="0.5"></label>
+</div><p class="small">Opportunity cost: the down payment and closing costs could otherwise earn the alternative return. Selling costs at year 5 are assumed at 6% of home value.</p>
+<p style="margin-top:14px"><button type="button" onclick="calc34()">Compare</button></p></section>
+<section class="card"><h2>5-year result</h2>
+<div class="stat"><span>Total cost of renting</span><b id="rRent">—</b></div>
+<div class="stat"><span>Total cost of buying</span><b id="rBuy">—</b></div>
+<div class="stat"><span>Home value after 5 years</span><b id="rValue">—</b></div>
+<div class="stat"><span>Remaining mortgage balance</span><b id="rBal">—</b></div>
+<div class="stat"><span>Net cost of buying (cost − equity gained)</span><b id="rNetBuy">—</b></div>
+<div class="stat"><span>Verdict</span><b id="rVerdict" class="big">—</b></div>
+<canvas id="chart34"></canvas></section>
+<section class="card"><h2>Year-by-year cumulative cost</h2><div id="tbl34"></div></section>
+<script>
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const cur=r.getAttribute('data-theme');r.setAttribute('data-theme',cur==='dark'?'light':'dark');});
+const $=id=>document.getElementById(id);
+const fmt$=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt2=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=n=>Number(n).toLocaleString('en-US');
+function drawBars(canvasId,labels,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.scale(1,1);x.clearRect(0,0,W,H);const max=Math.max(...values,1);const bw=W/labels.length*0.55;labels.forEach((lb,i)=>{const h=(values[i]/max)*(H-70);const bx=W/labels.length*i+(W/labels.length-bw)/2;x.fillStyle=color||'#2563eb';x.fillRect(bx,H-40-h,bw,h);x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.textAlign='center';x.fillText(lb,W/labels.length*i+W/labels.length/2,H-12);x.fillText(fmt$(values[i]),W/labels.length*i+W/labels.length/2,H-48-h);});}
+function drawLine(canvasId,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.clearRect(0,0,W,H);const max=Math.max(...values,1),min=Math.min(...values,0);x.strokeStyle=color||'#2563eb';x.lineWidth=4;x.beginPath();values.forEach((v,i)=>{const px=20+i*(W-40)/(values.length-1);const py=H-30-((v-min)/(max-min||1))*(H-60);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.fillText(fmt$(values[0]),24,30);x.fillText(fmt$(values[values.length-1]),W-180,30);}
+</script>
+<script>
+function calc34(){const rent=+$('rent').value,ri=+$('rentInc').value/100,price=+$('price').value,dp=price*+$('downPct').value/100,rate=+$('rate').value/100,ap=+$('appr').value/100,ti=+$('taxIns').value,close=price*+$('closePct').value/100,alt=+$('altRet').value/100;
+const P=price-dp,mr=rate/12,n=360,pay=mr===0?P/n:P*mr/(1-Math.pow(1+mr,-n));
+let rentTot=0,buyTot=close,bal=P,rentCum=[],buyCum=[];let r=rent;
+for(let y=1;y<=5;y++){for(let m=0;m<12;m++){rentTot+=r;const intr=bal*mr;buyTot+=pay+ti/12;bal-=pay-intr;}rentCum.push(rentTot);r*=1+ri;
+const value=price*Math.pow(1+ap,y);const netBuy=buyTot-(value-bal-value*0.06)-(dp+close)*Math.pow(1+alt,y)+(dp+close);
+buyCum.push(netBuy);}
+const value5=price*Math.pow(1+ap,5);const sellNet=value5-bal-value5*0.06;
+const opp=(dp+close)*(Math.pow(1+alt,5)-1);
+const netBuy5=buyTot-sellNet+opp;
+$('rRent').textContent=fmt2(rentTot);$('rBuy').textContent=fmt2(buyTot+opp);
+$('rValue').textContent=fmt2(value5);$('rBal').textContent=fmt2(bal);
+$('rNetBuy').textContent=fmt2(netBuy5);
+const diff=rentTot-netBuy5;
+$('rVerdict').textContent=diff>0?('Buying wins by '+fmt2(diff)):diff<0?('Renting wins by '+fmt2(-diff)):'About equal';
+$('rVerdict').className='big '+(diff>0?'good':'warn');
+drawBars('chart34',['Renting','Buying (net)'],[rentTot,Math.max(netBuy5,0)]);
+let rows='<table><tr><th>Year</th><th>Renting (cum.)</th><th>Buying net (cum.)</th></tr>';
+for(let y=0;y<5;y++)rows+='<tr><td>'+(y+1)+'</td><td>'+fmt$(rentCum[y])+'</td><td>'+fmt$(buyCum[y])+'</td></tr>';
+$('tbl34').innerHTML=rows+'</table>';}
+calc34();
+</script>
+</body></html>

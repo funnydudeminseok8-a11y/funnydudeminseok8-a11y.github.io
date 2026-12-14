@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caffeine Half-Life & Bedtime Estimator — Free Tool</title>
+<meta name="description" content="See how much caffeine is still in your system at bedtime, using exponential decay with a half-life you can adjust. Free, offline.">
+<meta property="og:title" content="Caffeine Half-Life &amp; Bedtime Estimator — Free Tool">
+<meta property="og:description" content="See how much caffeine is still in your system at bedtime, using exponential decay with a half-life you can adjust. Free, offline.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}}
+html[data-theme="dark"]{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}
+html[data-theme="light"]{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{max-width:760px;margin:0 auto;padding:28px 16px 8px}header h1{font-size:1.6rem;margin:0 0 6px}header p{color:var(--muted);margin:0 0 8px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:1px solid var(--border);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font-size:1rem;font-weight:600;margin:10px 6px 0 0}
+button.ghost{background:var(--card);color:var(--text)}
+button.small{padding:6px 10px;font-size:.88rem;margin:4px 4px 0 0}
+.result{font-size:1.05rem}.result .big{font-size:1.5rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:.9rem}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--danger)}
+details{border-bottom:1px solid var(--border);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:.85rem;color:var(--muted);border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.85rem}
+.preset-row{margin-top:10px}.pill{display:inline-block;background:var(--accent2);border-radius:999px;padding:4px 10px;margin:3px;font-size:.88rem}
+.kbd{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace}
+#themeBtn{position:fixed;top:12px;right:12px;padding:6px 10px;font-size:.85rem;z-index:10}
+.check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.check input{width:auto;margin-top:4px}
+.progress{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent)}
+@media(max-width:390px){header h1{font-size:1.35rem}.card{padding:14px}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/caffeine-half-life-calc-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/caffeine-half-life-calc-en.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Caffeine Half-Life & Bedtime Estimator — Free Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/caffeine-half-life-calc-en.html",
+  "description": "See how much caffeine is still in your system at bedtime, using exponential decay with a half-life you can adjust. Free, offline.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<button id="themeBtn" class="ghost" type="button" onclick="toggleTheme()">Dark / Light</button>
+<header><h1>Caffeine Half-Life & Bedtime Estimator</h1><p>Work out how much caffeine is still in your body at bedtime. Uses exponential decay — half-life defaults to ~5 hours, the typical adult average.</p></header>
+<main>
+<section class="card" aria-label="Tool">
+<div class="grid">
+<div><label for="dose">Caffeine dose (mg)</label><input id="dose" type="number" value="200" min="0" max="1000" step="10"><p class="muted">Brewed coffee ≈ 95 mg per 8 oz cup; espresso ≈ 63 mg per shot.</p></div>
+<div><label for="hl">Your half-life (hours)</label><input id="hl" type="number" value="5" min="1.5" max="12" step="0.5"><p class="muted">Typical adult average ≈ 5 h (range ~1.5–9.5 h).</p></div>
+<div><label for="took">Time of last caffeine</label><input id="took" type="time" value="15:00"></div>
+<div><label for="bed">Bedtime</label><input id="bed" type="time" value="23:00"></div>
+</div>
+<button type="button" onclick="calculate()">Calculate</button></section>
+<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
+<div class="preset-row" id="presets"></div>
+<div style="margin-top:10px"><button type="button" class="ghost small" onclick="copyResults()">Copy results</button>
+<button type="button" class="ghost small" onclick="resetTool()">Reset</button></div></section>
+<section class="card"><h2>How it works</h2><p>Caffeine leaves the body by exponential decay: <span class="kbd">remaining = dose × 0.5^(hours ÷ half-life)</span>. With a 5-hour half-life, 200 mg at 15:00 is ~100 mg at 20:00 and ~50 mg at 01:00. EFSA's 2015 scientific opinion considers up to 400 mg/day (200 mg in a single dose) of no safety concern for healthy adults, and 200 mg/day during pregnancy (EFSA Journal 2015;13(5):4102, checked Dec 2026).</p>
+<p>Half-life varies widely: roughly 1.5–9.5 hours between people. Smoking shortens it; pregnancy and oral contraceptives lengthen it.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>How much caffeine is in coffee?</summary><p>Brewed coffee is roughly 95 mg per 8 oz (240 ml) cup; a single espresso shot is about 63 mg. Brands and brew methods vary a lot — these are typical figures, not measurements.</p></details><details><summary>What half-life should I use?</summary><p>5 hours is the typical adult average. Use 3 if you clear caffeine fast, 8+ if you are a slow metaboliser, pregnant, or on oral contraceptives. When unsure, try the slower value — it is the cautious one.</p></details><details><summary>How much caffeine at bedtime affects sleep?</summary><p>EFSA notes that around 100 mg close to bedtime can disturb sleep in some adults. This tool flags levels above 50 mg as 'still noticeable'.</p></details><details><summary>Is this medical advice?</summary><p>No. This is an educational estimate for healthy adults. If you are pregnant, take medication, or have a heart condition, ask your clinician.</p></details></section>
+<p class="disclaimer">Educational estimate, not medical advice. Half-life varies 1.5–9.5 h between people; dose figures are typical, not measured. Safety figures: EFSA 2015 opinion (400 mg/day; 200 mg single dose; 200 mg/day in pregnancy) and FDA guidance (400 mg/day for healthy adults). Verify with your clinician if unsure.</p>
+</main>
+<footer><p>Free tool. Runs 100% in your browser — no account, no uploads, no data leaves your device.</p></footer>
+<script>
+function toggleTheme(){var h=document.documentElement;var cur=h.getAttribute('data-theme');h.setAttribute('data-theme',cur==='dark'?'light':'dark');}
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){if(!isFinite(n))return '—';return '$'+fmt(n,2);}
+function copyResults(){var t=$('results').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){alert('Results copied.');},function(){alert('Copy failed — select the text manually.');});}
+function resetTool(){document.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked;}else{el.value=el.defaultValue;}});var r=$('results');if(r)r.innerHTML='<p class="muted">Enter values and press Calculate — or try a preset below.</p>';}
+function setPresets(list){var c=$('presets');if(!c)return;c.innerHTML=list.map(function(p,i){return '<button type="button" class="ghost small" onclick="applyPreset('+i+')">'+p.label+'</button>';}).join('');window.__presets=list;}
+function applyPreset(i){var p=window.__presets[i];if(!p)return;p.apply();}
+
+function parseTime(s){var p=s.split(':');return (+p[0])*60+(+p[1]);}
+function calculate(){var dose=num('dose',0),hl=num('hl',5);var t=parseTime($('took').value||'15:00'),b=parseTime($('bed').value||'23:00');
+if(dose<=0||hl<=0){$('results').innerHTML='<p class="bad">Enter a positive dose and half-life.</p>';return;}
+var hours=((b-t)+1440)%1440/60;if(hours===0)hours=24;
+var rem=dose*Math.pow(0.5,hours/hl);
+var rows='';for(var h=0;h<=Math.ceil(hours);h+=2){var r=dose*Math.pow(0.5,h/hl);rows+='<tr><td>+'+h+' h</td><td class="num">'+fmt(r,0)+' mg</td></tr>';}
+var flag=rem>=100?'<span class="bad">Above ~100 mg — likely to disturb sleep for many people (EFSA).</span>':(rem>=50?'<span class="warn">50–100 mg — still noticeable at bedtime.</span>':'<span class="good">Below 50 mg — mostly cleared.</span>');
+var t50=hl*Math.log2(dose/50);
+$('results').innerHTML='<p>Hours from last caffeine to bedtime: <b>'+fmt(hours,1)+' h</b></p><p>Caffeine left at bedtime: <span class="big">'+fmt(rem,0)+' mg</span> of '+fmt(dose,0)+' mg</p><p>'+flag+'</p><p class="muted">Drops below 50 mg after ~'+fmt(Math.max(t50,0),1)+' h; effectively cleared (&lt;10 mg) after ~'+fmt(hl*Math.log2(dose/10),1)+' h.</p><table><tr><th>Time after dose</th><th class="num">Remaining</th></tr>'+rows+'</table>';}
+setPresets([{label:'200 mg at 15:00 → 23:00',apply:function(){$('dose').value=200;$('hl').value=5;$('took').value='15:00';$('bed').value='23:00';calculate();}},
+{label:'Morning coffee only',apply:function(){$('dose').value=95;$('hl').value=5;$('took').value='08:00';$('bed').value='23:00';calculate();}},
+{label:'Slow metaboliser (8 h)',apply:function(){$('dose').value=200;$('hl').value=8;$('took').value='15:00';$('bed').value='23:00';calculate();}}]);
+
+</script>
+</body>
+</html>

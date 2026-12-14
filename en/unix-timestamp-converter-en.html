@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unix Epoch & ISO-8601 Converter — Free Online Tool</title>
+<meta name="description" content="Convert Unix timestamps (seconds and milliseconds) to ISO-8601 dates and back, in UTC or your local time zone. Free, offline, no sign-up.">
+<meta property="og:title" content="Unix Epoch &amp; ISO-8601 Converter — Free Online Tool">
+<meta property="og:description" content="Convert Unix timestamps (seconds and milliseconds) to ISO-8601 dates and back, in UTC or your local time zone. Free, offline, no sign-up.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}}
+html[data-theme="dark"]{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}
+html[data-theme="light"]{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{max-width:760px;margin:0 auto;padding:28px 16px 8px}header h1{font-size:1.6rem;margin:0 0 6px}header p{color:var(--muted);margin:0 0 8px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:1px solid var(--border);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font-size:1rem;font-weight:600;margin:10px 6px 0 0}
+button.ghost{background:var(--card);color:var(--text)}
+button.small{padding:6px 10px;font-size:.88rem;margin:4px 4px 0 0}
+.result{font-size:1.05rem}.result .big{font-size:1.5rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:.9rem}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--danger)}
+details{border-bottom:1px solid var(--border);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:.85rem;color:var(--muted);border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.85rem}
+.preset-row{margin-top:10px}.pill{display:inline-block;background:var(--accent2);border-radius:999px;padding:4px 10px;margin:3px;font-size:.88rem}
+.kbd{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace}
+#themeBtn{position:fixed;top:12px;right:12px;padding:6px 10px;font-size:.85rem;z-index:10}
+.check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.check input{width:auto;margin-top:4px}
+.progress{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent)}
+@media(max-width:390px){header h1{font-size:1.35rem}.card{padding:14px}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/unix-timestamp-converter-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/unix-timestamp-converter-en.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unix Epoch & ISO-8601 Converter — Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/unix-timestamp-converter-en.html",
+  "description": "Convert Unix timestamps (seconds and milliseconds) to ISO-8601 dates and back, in UTC or your local time zone. Free, offline, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<button id="themeBtn" class="ghost" type="button" onclick="toggleTheme()">Dark / Light</button>
+<header><h1>Unix Epoch & ISO-8601 Converter</h1><p>Convert between Unix epoch time and human-readable ISO-8601 dates. Works with seconds and milliseconds, in UTC or local time.</p></header>
+<main>
+<section class="card" aria-label="Tool">
+<div class="grid">
+<div><label for="epoch">Unix timestamp</label><input id="epoch" type="number" value="1797076800" step="1">
+<p class="muted">Seconds since 1970-01-01T00:00:00Z. 10 digits = seconds, 13 digits = milliseconds.</p></div>
+<div><label for="iso">ISO-8601 date/time</label><input id="iso" type="text" value="2026-12-12T12:00:00Z">
+<p class="muted">Example: 2026-12-12T12:00:00Z or 2026-12-12 12:00:00.</p></div>
+</div>
+<div><label for="tz">Display time zone</label><select id="tz"><option value="utc">UTC</option><option value="local">Local time</option></select></div>
+<button type="button" onclick="epochToDate()">Epoch → Date</button>
+<button type="button" onclick="dateToEpoch()">Date → Epoch</button>
+<button type="button" class="ghost" onclick="nowEpoch()">Use now</button></section>
+<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
+<div class="preset-row" id="presets"></div>
+<div style="margin-top:10px"><button type="button" class="ghost small" onclick="copyResults()">Copy results</button>
+<button type="button" class="ghost small" onclick="resetTool()">Reset</button></div></section>
+<section class="card"><h2>How it works</h2><p>Unix time counts the seconds since 1970-01-01 00:00:00 UTC (the "epoch"). A 10-digit number is seconds; a 13-digit number is milliseconds — this tool detects the length automatically. ISO-8601 is the international date format (<span class="kbd">YYYY-MM-DDTHH:MM:SSZ</span>); the trailing <span class="kbd">Z</span> means UTC.</p>
+<p>Conversions here use your browser's built-in date engine, so leap seconds are not represented — Unix time itself ignores leap seconds by design.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>What is Unix epoch time?</summary><p>The number of seconds (or milliseconds) since 1970-01-01 00:00:00 UTC. It is the standard way computers store instants in time.</p></details><details><summary>Why do some timestamps have 13 digits?</summary><p>13-digit timestamps are milliseconds (used by JavaScript's Date.now()); 10-digit ones are seconds (used by most servers and APIs).</p></details><details><summary>What does the Z mean in an ISO date?</summary><p>Z stands for Zulu time, i.e. UTC. An offset like +09:00 means the local time is 9 hours ahead of UTC.</p></details><details><summary>Does this tool handle leap seconds?</summary><p>No — Unix time skips leap seconds, and so does this converter. For most everyday conversions the difference is under a second and irrelevant.</p></details></section>
+<p class="disclaimer">Accuracy note: conversions use your browser's date engine and ignore leap seconds. Results are for general use; verify critical timestamps against your system clock or server logs.</p>
+</main>
+<footer><p>Free tool. Runs 100% in your browser — no account, no uploads, no data leaves your device.</p></footer>
+<script>
+function toggleTheme(){var h=document.documentElement;var cur=h.getAttribute('data-theme');h.setAttribute('data-theme',cur==='dark'?'light':'dark');}
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){if(!isFinite(n))return '—';return '$'+fmt(n,2);}
+function copyResults(){var t=$('results').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){alert('Results copied.');},function(){alert('Copy failed — select the text manually.');});}
+function resetTool(){document.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked;}else{el.value=el.defaultValue;}});var r=$('results');if(r)r.innerHTML='<p class="muted">Enter values and press Calculate — or try a preset below.</p>';}
+function setPresets(list){var c=$('presets');if(!c)return;c.innerHTML=list.map(function(p,i){return '<button type="button" class="ghost small" onclick="applyPreset('+i+')">'+p.label+'</button>';}).join('');window.__presets=list;}
+function applyPreset(i){var p=window.__presets[i];if(!p)return;p.apply();}
+
+function epochToDate(){var raw=$('epoch').value.trim();if(!raw){$('results').innerHTML='<p class="bad">Enter a Unix timestamp first.</p>';return;}
+var v=parseFloat(raw);if(!isFinite(v)){$('results').innerHTML='<p class="bad">That is not a number.</p>';return;}
+var ms=Math.abs(v)<1e11?v*1000:v;var d=new Date(ms);if(isNaN(d.getTime())){$('results').innerHTML='<p class="bad">Timestamp out of range.</p>';return;}
+var tz=$('tz').value;var iso=d.toISOString();var loc=d.toLocaleString('en-US',{timeZoneName:'short'});
+$('results').innerHTML='<p>UTC (ISO-8601): <span class="big">'+iso+'</span></p><p>Local: '+loc+'</p><p>Milliseconds: '+fmt(ms,0)+'</p><p>Day of week: '+d.toLocaleDateString('en-US',{weekday:'long',timeZone:'UTC'})+' (UTC)</p>';}
+function dateToEpoch(){var s=$('iso').value.trim();var d=new Date(s);if(isNaN(d.getTime())){$('results').innerHTML='<p class="bad">Could not parse that date. Try 2026-12-12T12:00:00Z.</p>';return;}
+var ms=d.getTime();$('results').innerHTML='<p>Unix seconds: <span class="big">'+fmt(Math.floor(ms/1000),0)+'</span></p><p>Unix milliseconds: '+fmt(ms,0)+'</p><p>UTC: '+d.toISOString()+'</p><p>Local: '+d.toLocaleString('en-US',{timeZoneName:'short'})+'</p>';}
+function nowEpoch(){var n=Date.now();$('epoch').value=Math.floor(n/1000);$('iso').value=new Date(n).toISOString();epochToDate();}
+setPresets([{label:'Epoch 0 (1970-01-01)',apply:function(){$('epoch').value='0';epochToDate();}},
+{label:'1,700,000,000',apply:function(){$('epoch').value='1700000000';epochToDate();}},
+{label:'Now',apply:function(){nowEpoch();}}]);
+
+</script>
+</body>
+</html>

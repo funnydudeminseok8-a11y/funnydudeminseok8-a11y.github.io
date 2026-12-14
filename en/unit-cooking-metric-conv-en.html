@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kitchen Weight, Volume & Temperature Converter — Free Tool</title>
+<meta name="description" content="Convert cups, grams, ounces, millilitres and Fahrenheit/Celsius for cooking, with ingredient densities. Free, offline.">
+<meta property="og:title" content="Kitchen Weight, Volume &amp; Temperature Converter — Free Tool">
+<meta property="og:description" content="Convert cups, grams, ounces, millilitres and Fahrenheit/Celsius for cooking, with ingredient densities. Free, offline.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}}
+html[data-theme="dark"]{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}
+html[data-theme="light"]{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{max-width:760px;margin:0 auto;padding:28px 16px 8px}header h1{font-size:1.6rem;margin:0 0 6px}header p{color:var(--muted);margin:0 0 8px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:1px solid var(--border);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font-size:1rem;font-weight:600;margin:10px 6px 0 0}
+button.ghost{background:var(--card);color:var(--text)}
+button.small{padding:6px 10px;font-size:.88rem;margin:4px 4px 0 0}
+.result{font-size:1.05rem}.result .big{font-size:1.5rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:.9rem}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--danger)}
+details{border-bottom:1px solid var(--border);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:.85rem;color:var(--muted);border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.85rem}
+.preset-row{margin-top:10px}.pill{display:inline-block;background:var(--accent2);border-radius:999px;padding:4px 10px;margin:3px;font-size:.88rem}
+.kbd{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace}
+#themeBtn{position:fixed;top:12px;right:12px;padding:6px 10px;font-size:.85rem;z-index:10}
+.check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.check input{width:auto;margin-top:4px}
+.progress{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent)}
+@media(max-width:390px){header h1{font-size:1.35rem}.card{padding:14px}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/unit-cooking-metric-conv-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/unit-cooking-metric-conv-en.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kitchen Weight, Volume & Temperature Converter — Free Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/unit-cooking-metric-conv-en.html",
+  "description": "Convert cups, grams, ounces, millilitres and Fahrenheit/Celsius for cooking, with ingredient densities. Free, offline.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<button id="themeBtn" class="ghost" type="button" onclick="toggleTheme()">Dark / Light</button>
+<header><h1>Kitchen Weight, Volume & Temperature Converter</h1><p>Convert between grams, cups, ounces, millilitres and °C/°F — with ingredient densities so a cup of flour and a cup of honey convert correctly.</p></header>
+<main>
+<section class="card" aria-label="Tool">
+<div class="grid">
+<div><label for="kamt">Amount</label><input id="kamt" type="number" value="1" min="0" step="0.25"></div>
+<div><label for="kunit">From unit</label><select id="kunit"><option value="cup">US cups</option><option value="g">grams</option><option value="oz">ounces (weight)</option><option value="ml">millilitres</option><option value="tbsp">tablespoons</option><option value="tsp">teaspoons</option><option value="lb">pounds</option><option value="kg">kilograms</option></select></div>
+<div><label for="ing">Ingredient (for cup ↔ gram)</label><select id="ing"><option value="flour">All-purpose flour (120 g/cup)</option><option value="sugar">Granulated sugar (200 g/cup)</option><option value="butter">Butter (227 g/cup)</option><option value="honey">Honey (340 g/cup)</option><option value="water">Water / milk (240 g/cup)</option><option value="rice">Uncooked rice (185 g/cup)</option><option value="oats">Rolled oats (90 g/cup)</option></select></div>
+<div><label for="temp">Oven temperature</label><select id="temp"><option value="">— no temp conversion —</option><option value="350">350 °F</option><option value="375">375 °F</option><option value="400">400 °F</option><option value="425">425 °F</option><option value="180">180 °C</option><option value="200">200 °C</option></select></div>
+</div>
+<button type="button" onclick="calculate()">Calculate</button></section>
+<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
+<div class="preset-row" id="presets"></div>
+<div style="margin-top:10px"><button type="button" class="ghost small" onclick="copyResults()">Copy results</button>
+<button type="button" class="ghost small" onclick="resetTool()">Reset</button></div></section>
+<section class="card"><h2>How it works</h2><p>Weight converts exactly (1 oz = 28.3495 g; 1 lb = 453.592 g). Volume converts exactly (1 US cup = 236.588 ml; 1 tbsp = 14.787 ml; 1 tsp = 4.929 ml). Cup-to-gram conversions need the ingredient's density — the values here are common cookbook figures (e.g. King Arthur Baking lists 120 g per cup of all-purpose flour). Temperature: °C = (°F − 32) × 5⁄9.</p>
+<p>Self-check: 1 cup flour = 120 g; 1 cup sugar = 200 g; 350 °F = 176.7 °C; 8 oz = 226.8 g.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>Why does 1 cup of flour weigh less than 1 cup of sugar?</summary><p>Cups measure volume, not weight. Flour is airy (~120 g/cup) while sugar packs densely (~200 g/cup). Weighing is more accurate than scooping.</p></details><details><summary>US cup vs metric cup?</summary><p>A US cup is 236.6 ml; a metric cup is 250 ml. This tool uses US cups — check your recipe's origin.</p></details><details><summary>Are the gram-per-cup figures exact?</summary><p>No — they are standard cookbook averages and vary with how you scoop and pack. For baking, weigh ingredients and treat cup figures as approximate.</p></details><details><summary>What oven temperature should I use?</summary><p>Recipes list one; the converter just translates it. If your oven runs hot or cold, an oven thermometer is more useful than conversion.</p></details></section>
+<p class="disclaimer">Weight and volume factors are exact; cup-to-gram figures are standard cookbook averages and vary with packing and scooping. Verify critical baking quantities by weight.</p>
+</main>
+<footer><p>Free tool. Runs 100% in your browser — no account, no uploads, no data leaves your device.</p></footer>
+<script>
+function toggleTheme(){var h=document.documentElement;var cur=h.getAttribute('data-theme');h.setAttribute('data-theme',cur==='dark'?'light':'dark');}
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){if(!isFinite(n))return '—';return '$'+fmt(n,2);}
+function copyResults(){var t=$('results').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){alert('Results copied.');},function(){alert('Copy failed — select the text manually.');});}
+function resetTool(){document.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked;}else{el.value=el.defaultValue;}});var r=$('results');if(r)r.innerHTML='<p class="muted">Enter values and press Calculate — or try a preset below.</p>';}
+function setPresets(list){var c=$('presets');if(!c)return;c.innerHTML=list.map(function(p,i){return '<button type="button" class="ghost small" onclick="applyPreset('+i+')">'+p.label+'</button>';}).join('');window.__presets=list;}
+function applyPreset(i){var p=window.__presets[i];if(!p)return;p.apply();}
+
+var DENS={flour:120,sugar:200,butter:227,honey:340,water:240,rice:185,oats:90};
+function calculate(){var amt=num('kamt',0),u=$('kunit').value,ing=$('ing').value;
+var mlPer={cup:236.588,tbsp:14.787,tsp:4.929,ml:1};
+var gPer={g:1,oz:28.3495,lb:453.59237,kg:1000};
+var out=[];
+if(u in gPer){var g=amt*gPer[u];out.push(['Grams',fmt(g,1)+' g']);out.push(['Ounces',fmt(g/28.3495,2)+' oz']);out.push(['Pounds',fmt(g/453.59237,3)+' lb']);out.push(['Cups of '+ing,fmt(g/DENS[ing],2)+' cups']);out.push(['Millilitres (≈ water)',fmt(g,1)+' ml']);}
+else{var ml=amt*mlPer[u];out.push(['Millilitres',fmt(ml,1)+' ml']);out.push(['US cups',fmt(ml/236.588,2)+' cups']);out.push(['Tablespoons',fmt(ml/14.787,1)+' tbsp']);out.push(['Teaspoons',fmt(ml/4.929,1)+' tsp']);out.push(['Grams of '+ing,fmt(ml/236.588*DENS[ing],1)+' g']);}
+var tv=$('temp').value;var tempTxt='';
+if(tv!==''){var f=parseFloat(tv);var c=(f-32)*5/9;var gas=Math.round((f-250)/25)+1;tempTxt='<p>Oven: '+fmt(f,0)+' °F = '+fmt(c,1)+' °C'+(f>=250&&f<=550?' ≈ Gas Mark '+gas:'')+'</p>';}
+$('results').innerHTML='<p>'+fmt(amt,2)+' '+u+' of '+ing+':</p><table>'+out.map(function(r){return '<tr><td>'+r[0]+'</td><td class="num"><b>'+r[1]+'</b></td></tr>';}).join('')+'</table>'+tempTxt+'<p class="muted">Cup-to-gram figures are cookbook averages for '+ing+' ('+DENS[ing]+' g/cup).</p>';}
+setPresets([{label:'1 cup flour',apply:function(){$('kamt').value=1;$('kunit').value='cup';$('ing').value='flour';calculate();}},
+{label:'250 g sugar → cups',apply:function(){$('kamt').value=250;$('kunit').value='g';$('ing').value='sugar';calculate();}},
+{label:'350 °F oven',apply:function(){$('kamt').value=1;$('kunit').value='cup';$('ing').value='flour';$('temp').value='350';calculate();}}]);
+
+</script>
+</body>
+</html>

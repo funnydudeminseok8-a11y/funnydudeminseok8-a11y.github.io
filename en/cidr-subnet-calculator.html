@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPv4 CIDR & Subnet Mask Calculator | Free Online Tool</title>
+<meta name="description" content="Free IPv4 CIDR calculator: network address, broadcast address, usable host range, subnet mask, and wildcard mask for any IP and prefix length.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cidr-subnet-calculator.html">
+<meta property="og:title" content="IPv4 CIDR &amp; Subnet Mask Calculator | Free Online Tool">
+<meta property="og:description" content="Free IPv4 CIDR calculator: network address, broadcast address, usable host range, subnet mask, and wildcard mask for any IP and prefix length.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many hosts does a /24 have?", "acceptedAnswer": {"@type": "Answer", "text": "256 addresses total, 254 usable hosts (192.168.1.1\u2013192.168.1.254). The network (.0) and broadcast (.255) addresses are reserved."}}, {"@type": "Question", "name": "What is the difference between a subnet mask and a wildcard mask?", "acceptedAnswer": {"@type": "Answer", "text": "The subnet mask has 1s in the network part; the wildcard mask is its inverse (0s in the network part, 1s in the host part). Wildcard masks are used in ACLs and some routing protocols."}}, {"@type": "Question", "name": "What is a /31 used for?", "acceptedAnswer": {"@type": "Answer", "text": "Point-to-point links (RFC 3021). A /31 has no network or broadcast address \u2014 both addresses are usable, which saves addresses on router-to-router links."}}, {"@type": "Question", "name": "Is 192.168.x.x public or private?", "acceptedAnswer": {"@type": "Answer", "text": "Private, per RFC 1918. Private ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16 \u2014 they are not routable on the public internet."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cidr-subnet-calculator.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "IPv4 CIDR & Subnet Mask Calculator | Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cidr-subnet-calculator.html",
+  "description": "Free IPv4 CIDR calculator: network address, broadcast address, usable host range, subnet mask, and wildcard mask for any IP and prefix length.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>IPv4 CIDR & Subnet Mask Calculator</h1><p class="lede">Enter an IP and CIDR prefix — get the network, broadcast, usable range, and host count instantly.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<div class="grid">
+<div><label for="ip">IPv4 address</label><input id="ip" type="text" value="192.168.1.130" oninput="calcCidr()"></div>
+<div><label for="prefix">CIDR prefix / netmask</label><select id="prefix" onchange="calcCidr()"></select></div>
+</div>
+<p class="note">Presets:
+<span class="chip" onclick="setCidr('10.0.0.5','8')">10.0.0.0/8</span>
+<span class="chip" onclick="setCidr('172.16.5.10','12')">172.16.0.0/12</span>
+<span class="chip" onclick="setCidr('192.168.1.130','24')">192.168.1.0/24</span>
+<span class="chip" onclick="setCidr('192.168.1.130','26')">192.168.1.128/26</span>
+<span class="chip" onclick="setCidr('203.0.113.7','32')">/32 host</span></p>
+<label for="split">Split into subnets of prefix (optional)</label>
+<select id="split" onchange="calcCidr()"><option value="">No split</option></select></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>A CIDR prefix <code>/n</code> means the first <code>n</code> bits are the network part and the remaining <code>32 − n</code> bits are host bits. The <strong>network address</strong> has all host bits 0; the <strong>broadcast address</strong> has all host bits 1. The <strong>subnet mask</strong> is the 32-bit value with the first <code>n</code> bits set; the <strong>wildcard mask</strong> is its bitwise inverse.</p>
+<p>Usable hosts = 2<sup>host bits</sup> − 2 (network and broadcast are reserved), except for /31 (point-to-point links, 2 usable per RFC 3021) and /32 (a single host). Private ranges per RFC 1918 are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.</p>
+<p>This tool works on IPv4 only. All calculations happen locally in your browser.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>How many hosts does a /24 have?</summary><p>256 addresses total, 254 usable hosts (192.168.1.1–192.168.1.254). The network (.0) and broadcast (.255) addresses are reserved.</p></details>
+<details><summary>What is the difference between a subnet mask and a wildcard mask?</summary><p>The subnet mask has 1s in the network part; the wildcard mask is its inverse (0s in the network part, 1s in the host part). Wildcard masks are used in ACLs and some routing protocols.</p></details>
+<details><summary>What is a /31 used for?</summary><p>Point-to-point links (RFC 3021). A /31 has no network or broadcast address — both addresses are usable, which saves addresses on router-to-router links.</p></details>
+<details><summary>Is 192.168.x.x public or private?</summary><p>Private, per RFC 1918. Private ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16 — they are not routable on the public internet.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function ipToInt(s){var p=s.trim().split('.');if(p.length!==4)return null;var n=0;for(var i=0;i<4;i++){if(!/^\d+$/.test(p[i]))return null;var v=+p[i];if(v<0||v>255)return null;n=(n<<8)|v;}return n>>>0;}
+function intToIp(n){return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function setCidr(ip,p){document.getElementById('ip').value=ip;document.getElementById('prefix').value=String(p);calcCidr();}
+(function(){var sel=document.getElementById('prefix');for(var i=0;i<=32;i++){var o=document.createElement('option');o.value=i;o.textContent='/'+i;if(i===24)o.selected=true;sel.appendChild(o);}
+var sp=document.getElementById('split');for(var j=25;j<=30;j++){var o2=document.createElement('option');o2.value=j;o2.textContent='/'+j;sp.appendChild(o2);}})();
+function calcCidr(){
+ var ip=ipToInt(document.getElementById('ip').value);
+ if(ip===null){show('<p class="warn">Enter a valid IPv4 address (four numbers 0–255, e.g. 192.168.1.130).</p>');return;}
+ var p=+document.getElementById('prefix').value;
+ var mask=p===0?0:((0xFFFFFFFF<<(32-p))>>>0);
+ var net=(ip&mask)>>>0, bc=(net|(~mask>>>0))>>>0;
+ var total=Math.pow(2,32-p);
+ var usable, first, last;
+ if(p===32){usable=1;first=net;last=net;}
+ else if(p===31){usable=2;first=net;last=bc;}
+ else{usable=total-2;first=net+1;last=bc-1;}
+ var priv=(net>=ipToInt('10.0.0.0')&&net<ipToInt('11.0.0.0'))||(net>=ipToInt('172.16.0.0')&&net<ipToInt('172.32.0.0'))||(net>=ipToInt('192.168.0.0')&&net<ipToInt('192.169.0.0'));
+ var cls=ip<ipToInt('128.0.0.0')?'A (legacy classful)':ip<ipToInt('192.0.0.0')?'B (legacy classful)':'C (legacy classful)';
+ var h='<p class="big">'+intToIp(net)+'/'+p+'</p><p class="note">Network address</p>'
+  +stat('Subnet mask',intToIp(mask)+' ('+(mask.toString(2).split('1').length-1)+' ones)')
+  +stat('Wildcard mask',intToIp(~mask>>>0))
+  +stat('Broadcast address',intToIp(bc))
+  +stat('First usable host',intToIp(first))
+  +stat('Last usable host',intToIp(last))
+  +stat('Total addresses',total.toLocaleString('en-US'))
+  +stat('Usable hosts',usable.toLocaleString('en-US')+(p===31?' (RFC 3021 point-to-point)':''))
+  +stat('Address type',priv?'Private (RFC 1918)':'Public')
+  +stat('Legacy class',cls);
+ var sp=document.getElementById('split').value;
+ if(sp&&+sp>p){
+   var nSub=Math.pow(2,+sp-p), subSize=Math.pow(2,32-+sp);
+   h+='<h3>Split into '+nSub+' × /'+sp+' subnets (first 8 shown)</h3><table><thead><tr><th>#</th><th>Network</th><th>Usable range</th><th>Broadcast</th></tr></thead><tbody>';
+   for(var i=0;i<Math.min(8,nSub);i++){var s0=(net+i*subSize)>>>0,s1=(s0+subSize-1)>>>0;h+='<tr><td>'+(i+1)+'</td><td>'+intToIp(s0)+'/'+sp+'</td><td>'+intToIp(s0+1)+' – '+intToIp(s1-1)+'</td><td>'+intToIp(s1)+'</td></tr>';}
+   h+='</tbody></table>'+(nSub>8?'<p class="note">…and '+(nSub-8)+' more subnets.</p>':'');
+ }
+ show(h);
+}
+calcCidr();
+
+</script>
+</body>
+</html>

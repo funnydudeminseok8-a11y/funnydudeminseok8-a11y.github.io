@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS px / rem / em / vw Responsive Converter — Free Online Tool</title>
+<meta name="description" content="Convert between px, rem, em, vw, vh, and percent with a configurable root font size and viewport.">
+<meta name="keywords" content="px to rem, rem to px, px to vw, css unit converter, em converter">
+<meta property="og:title" content="CSS px / rem / em / vw Responsive Converter — Free Online Tool">
+<meta property="og:description" content="Convert between px, rem, em, vw, vh, and percent with a configurable root font size and viewport.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/px-rem-em-vw-converter.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSS px / rem / em / vw Responsive Converter","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<style>
+:root{--bg:#ffffff;--fg:#1a1a2e;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent2:#0e7490;--ok:#15803d;--bad:#b91c1c;--code:#0f172a}
+[data-theme="dark"]{--bg:#0f172a;--fg:#e2e8f0;--muted:#94a3b8;--card:#1e293b;--border:#334155;--accent:#60a5fa;--accent2:#22d3ee;--ok:#4ade80;--bad:#f87171;--code:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55}
+main{max-width:920px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{font-size:1.5rem;line-height:1.25;margin:.4em 0}
+h2{font-size:1.15rem;margin-top:28px;border-bottom:1px solid var(--border);padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+input[type=color]{height:48px;padding:2px}
+input[type=range]{padding:0}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:var(--card);color:var(--fg);border:1px solid var(--border)}
+button:hover{opacity:.9}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.result{font-size:1.05rem}
+.big{font-size:1.4rem;font-weight:700}
+pre{background:var(--code);color:#f8fafc;border-radius:8px;padding:12px;overflow:auto;font-size:.85rem;white-space:pre-wrap;word-break:break-word}
+[data-theme="dark"] pre{background:#020617}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.muted{color:var(--muted);font-size:.9rem}
+.pill{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700}
+.preview{border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--bg);min-height:80px}
+.faq details{border:1px solid var(--border);border-radius:8px;padding:10px 12px;margin:8px 0}
+.faq summary{font-weight:700;cursor:pointer}
+footer{margin-top:32px;border-top:1px solid var(--border);padding-top:12px;font-size:.88rem;color:var(--muted)}
+@media(max-width:390px){main{padding:12px}h1{font-size:1.3rem}}
+</style><meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/px-rem-em-vw-converter.html">
+</head>
+<body><main>
+<header><div><span class="pill">FREE · NO SIGN-UP · RUNS IN YOUR BROWSER</span><h1>CSS px / rem / em / vw Responsive Converter</h1><p>Convert between px, rem, em, vw, vh, and percent with a configurable root font size and viewport.</p></div>
+<button class="secondary" id="themeBtn" type="button">Toggle dark / light</button></header>
+<div class="card"><div class="grid2">
+<div><label>Root font size (px)</label><input id="uRoot" type="number" value="16"></div>
+<div><label>Viewport width (px)</label><input id="uVw" type="number" value="1440"></div></div>
+<div class="grid2"><div><label>Viewport height (px)</label><input id="uVh" type="number" value="900"></div>
+<div><label>Parent font size for em (px)</label><input id="uParent" type="number" value="16"></div></div>
+<label>Value in px</label><input id="uPx" type="number" value="24" oninput="convUnits()">
+<button onclick="convUnits()">Convert</button>
+<table><tr><th>Unit</th><th>Value</th></tr>
+<tr><td>rem</td><td id="uRem">—</td></tr><tr><td>em</td><td id="uEm">—</td></tr>
+<tr><td>vw</td><td id="uVwOut">—</td></tr><tr><td>vh</td><td id="uVhOut">—</td></tr>
+<tr><td>% of viewport width</td><td id="uPct">—</td></tr></table>
+<p class="muted">Common scale (at 16px root): 12px = 0.75rem, 14px = 0.875rem, 16px = 1rem, 20px = 1.25rem, 24px = 1.5rem, 32px = 2rem.</p></div>
+<script>
+document.getElementById('themeBtn').addEventListener('click',function(){var h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';});
+if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
+function $(id){return document.getElementById(id);}
+function copyText(id){var el=$(id);var t=(el.value!==undefined?el.value:el.textContent);if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('Copied to clipboard.');});}else{el.select&&el.select();document.execCommand('copy');}}
+function num(id,d){var v=parseFloat($(id).value);return isNaN(v)?(d===undefined?0:d):v;}
+function fmt(n,d){return Number(n).toLocaleString('en-US',{maximumFractionDigits:(d===undefined?2:d)});}
+</script>
+<script>
+function convUnits(){const px=num('uPx'),root=num('uRoot',16)||16,vw=num('uVw',1440)||1440,vh=num('uVh',900)||900,par=num('uParent',16)||16;
+$('uRem').textContent=(px/root).toFixed(4)+'rem';$('uEm').textContent=(px/par).toFixed(4)+'em';
+$('uVwOut').textContent=(px/vw*100).toFixed(3)+'vw';$('uVhOut').textContent=(px/vh*100).toFixed(3)+'vh';$('uPct').textContent=(px/vw*100).toFixed(2)+'%';}
+convUnits();
+</script>
+</body></html>

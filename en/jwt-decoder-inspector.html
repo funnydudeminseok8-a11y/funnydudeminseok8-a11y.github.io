@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-Side JWT Header &amp; Payload Inspector — Free Online Tool</title>
+<meta name="description" content="Decode a JWT header and payload locally. Signature is NOT verified — never trust decoded claims alone.">
+<meta property="og:title" content="Client-Side JWT Header &amp;amp; Payload Inspector — Free Online Tool"><meta property="og:description" content="Decode a JWT header and payload locally. Signature is NOT verified — never trust decoded claims alone."><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#17202a}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.55rem;line-height:1.25}
+.card{background:#fff;border:1px solid #e2e6ea;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}input,textarea{width:100%;padding:11px;border:1px solid #c9d1d9;border-radius:9px;font:inherit}
+textarea{min-height:96px}button{padding:11px 16px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#e6edf3;padding:16px;border-radius:11px;min-height:72px}
+#preview{min-height:70px;border:1px dashed #c9d1d9;border-radius:11px;padding:16px;margin-top:14px;background:#fff;overflow:hidden}
+.small{color:#52606d;font-size:.92rem}@media(max-width:480px){main{padding:14px 12px 36px}h1{font-size:1.3rem}button{width:100%;margin-right:0}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/jwt-decoder-inspector.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/jwt-decoder-inspector.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Client-Side JWT Header &amp; Payload Inspector — Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/jwt-decoder-inspector.html",
+  "description": "Decode a JWT header and payload locally. Signature is NOT verified — never trust decoded claims alone.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Client-Side JWT Header &amp; Payload Inspector</h1><p>Decode a JWT header and payload locally. Signature is NOT verified — never trust decoded claims alone.</p>
+<div class="card"><label for="token">JWT (header.payload.signature)</label><textarea id="token">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiRGVtbyIsImV4cCI6MTkwMDAwMDAwMH0.signature</textarea>
+<div id="preview" aria-label="Preview area">Preview appears here when this tool renders one.</div>
+<button id="run" type="button">Run</button><button id="copy" type="button" class="secondary">Copy result</button><button id="reset" type="button" class="secondary">Reset</button>
+<h2>Result</h2><pre id="out">Press Run.</pre></div>
+<div class="card"><h2>Boundary self-checks</h2><ul><li>2-part token rejected</li><li>Invalid base64url shows error, not crash</li><li>Missing exp handled</li><li>Expired exp flagged by local clock</li><li>Signature explicitly marked unverified</li></ul>
+<p class="small">Privacy: everything runs locally in your browser. No data is uploaded. Accuracy note: results are a reference aid; verify important decisions against primary sources.</p></div>
+</main><script>
+const $=id=>document.getElementById(id);
+const s=id=>$(id).value; const v=id=>parseFloat($(id).value);
+const fmt=(n,d=2)=>isFinite(n)?Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function compute(){
+ const parts=s('token').trim().split('.'); if(parts.length!==3) return 'A JWT has 3 dot-separated parts.';
+ const dec=x=>{x=x.replace(/-/g,'+').replace(/_/g,'/'); while(x.length%4)x+='='; return JSON.parse(decodeURIComponent(escape(atob(x))));};
+ try{ const h=dec(parts[0]),pl=dec(parts[1]); let extra='';
+   if(pl.exp) extra='\nexp: '+new Date(pl.exp*1000).toISOString()+' ('+(pl.exp*1000>Date.now()?'not yet expired by clock':'EXPIRED by clock')+')';
+   return 'Header:\n'+JSON.stringify(h,null,2)+'\n\nPayload:\n'+JSON.stringify(pl,null,2)+extra+'\n\nWARNING: signature not verified. Do not paste production tokens into any website you do not control.';
+ }catch(e){ return 'Could not decode: '+e.message; }
+ }
+function run(){try{const r=compute();$('out').textContent=(r===undefined||r===null||String(r).includes('NaN'))?'Please check your inputs.':String(r);}catch(e){$('out').textContent='Error: '+e.message;}}
+$('run').addEventListener('click',run);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy result',1200);}catch(e){$('out').textContent+='\n(Copy blocked by browser; select the text manually.)';}});
+$('reset').addEventListener('click',()=>location.reload());
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',run));
+run();
+</script></body></html>

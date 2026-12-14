@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Amortization &amp; Extra-Payment Saver</title>
+<meta name="description" content="See your monthly mortgage payment, total interest, and exactly how much extra payments save — in dollars and years.">
+<meta name="keywords" content="mortgage calculator, extra payment calculator, amortization, mortgage payoff">
+<meta property="og:title" content="Mortgage Amortization &amp;amp; Extra-Payment Saver">
+<meta property="og:description" content="See your monthly mortgage payment, total interest, and exactly how much extra payments save — in dollars and years.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}}
+[data-theme="dark"]{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}
+[data-theme="light"]{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.5rem;margin:.2em 0}.lead{color:var(--muted);margin:.2em 0 1em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:1rem}
+input[type=range]{padding:0}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 18px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--border)}
+.stat:last-child{border-bottom:0}.stat b{font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.good{color:var(--good)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}
+canvas{width:100%;height:220px;display:block}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.small{font-size:.85rem;color:var(--muted)}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.9rem}
+.toggle{font-size:.85rem;padding:6px 10px}
+footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Amortization & Extra-Payment Saver","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See your monthly mortgage payment, total interest, and exactly how much extra payments save \u2014 in dollars and years."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the monthly payment calculated?","acceptedAnswer":{"@type":"Answer","text":"With the standard amortization formula: payment = P \u00d7 r \u00f7 (1 \u2212 (1 + r)^\u2212n), where r is the monthly rate and n is the number of payments."}},
+{"@type":"Question","name":"Do extra payments really save that much?","acceptedAnswer":{"@type":"Answer","text":"Yes \u2014 extra payments go straight to principal, which cuts the interest charged on every later payment. Even $100\u2013$200 a month can save years on a 30-year loan."}},
+{"@type":"Question","name":"Does this include taxes and insurance?","acceptedAnswer":{"@type":"Answer","text":"No. This tool covers principal and interest only. Add your property tax, homeowner's insurance, PMI, and HOA costs separately for the full monthly cost."}},
+{"@type":"Question","name":"Should I pay extra or invest the money?","acceptedAnswer":{"@type":"Answer","text":"It depends on your mortgage rate versus expected investment returns, your emergency fund, and your risk tolerance. Compare both options before deciding."}}]}</script>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/mortgage-extra-payment-calc.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/mortgage-extra-payment-calc.html">
+<meta name="twitter:card" content="summary">
+</head><body><div class="wrap">
+<header><div><h1>Mortgage Amortization &amp; Extra-Payment Saver</h1><p class="lead">See your monthly mortgage payment, total interest, and exactly how much extra payments save — in dollars and years.</p></div>
+<button class="ghost toggle" id="themeBtn" type="button">Dark / Light</button></header>
+<section class="card"><h2>Your mortgage</h2><div class="grid2">
+<label>Home price ($)<input id="price" type="number" value="450000" min="0"></label>
+<label>Down payment ($)<input id="down" type="number" value="90000" min="0"></label>
+<label>Annual interest rate (%)<input id="rate" type="number" value="6.5" min="0" max="25" step="0.05"></label>
+<label>Loan term (years)<input id="term" type="number" value="30" min="1" max="40"></label>
+<label>Extra payment per month ($)<input id="extra" type="number" value="200" min="0"></label>
+<label>Start extra payments in month<input id="startM" type="number" value="1" min="1"></label>
+</div><p style="margin-top:14px"><button type="button" onclick="calc33()">Calculate</button></p></section>
+<section class="card"><h2>Result</h2>
+<div class="stat"><span>Loan amount</span><b id="rLoan">—</b></div>
+<div class="stat"><span>Monthly payment (principal + interest)</span><b class="big" id="rPay">—</b></div>
+<div class="stat"><span>Total interest — no extra payments</span><b id="rInt0">—</b></div>
+<div class="stat"><span>Total interest — with extra payments</span><b id="rInt1">—</b></div>
+<div class="stat"><span>Interest saved</span><b id="rSaved" class="good">—</b></div>
+<div class="stat"><span>Time saved</span><b id="rTime" class="good">—</b></div>
+<p class="small">Payment uses the standard amortization formula. Taxes, insurance, PMI, and HOA fees are not included.</p>
+<canvas id="chart33"></canvas></section>
+<section class="card"><h2>Balance over time</h2><div id="tbl33"></div></section>
+<script>
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const cur=r.getAttribute('data-theme');r.setAttribute('data-theme',cur==='dark'?'light':'dark');});
+const $=id=>document.getElementById(id);
+const fmt$=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt2=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=n=>Number(n).toLocaleString('en-US');
+function drawBars(canvasId,labels,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.scale(1,1);x.clearRect(0,0,W,H);const max=Math.max(...values,1);const bw=W/labels.length*0.55;labels.forEach((lb,i)=>{const h=(values[i]/max)*(H-70);const bx=W/labels.length*i+(W/labels.length-bw)/2;x.fillStyle=color||'#2563eb';x.fillRect(bx,H-40-h,bw,h);x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.textAlign='center';x.fillText(lb,W/labels.length*i+W/labels.length/2,H-12);x.fillText(fmt$(values[i]),W/labels.length*i+W/labels.length/2,H-48-h);});}
+function drawLine(canvasId,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.clearRect(0,0,W,H);const max=Math.max(...values,1),min=Math.min(...values,0);x.strokeStyle=color||'#2563eb';x.lineWidth=4;x.beginPath();values.forEach((v,i)=>{const px=20+i*(W-40)/(values.length-1);const py=H-30-((v-min)/(max-min||1))*(H-60);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.fillText(fmt$(values[0]),24,30);x.fillText(fmt$(values[values.length-1]),W-180,30);}
+</script>
+<script>
+function amort33(P,r,n,extra,startM){let bal=P,totalInt=0,m=0;const pts=[P];const mr=r/12;const pay=mr===0?P/n:P*mr/(1-Math.pow(1+mr,-n));
+while(bal>0.005&&m<n*2){m++;const intr=bal*mr;let pr=pay-intr;if(m>=startM)pr+=extra;if(pr>bal)pr=bal;bal-=pr;totalInt+=intr;if(m%12===0||bal<=0)pts.push(Math.max(bal,0));if(m>1200)break;}
+return {months:m,pay:pay,totalInt:totalInt,pts:pts};}
+function calc33(){const price=+$('price').value,down=+$('down').value,rate=+$('rate').value/100,term=+$('term').value,extra=+$('extra').value,startM=+$('startM').value;
+const P=price-down;if(!(P>0&&rate>=0&&term>0)){$('rPay').textContent='Check your inputs';return;}
+const base=amort33(P,rate,term*12,0,1),withEx=amort33(P,rate,term*12,extra,startM);
+$('rLoan').textContent=fmt2(P);$('rPay').textContent=fmt2(base.pay);
+$('rInt0').textContent=fmt2(base.totalInt);$('rInt1').textContent=fmt2(withEx.totalInt);
+$('rSaved').textContent=fmt2(base.totalInt-withEx.totalInt);
+const dm=base.months-withEx.months;$('rTime').textContent=Math.floor(dm/12)+' yr '+Math.round(dm%12)+' mo ('+dm+' months)';
+drawLine('chart33',withEx.pts);
+let rows='<table><tr><th>Year</th><th>Balance (no extra)</th><th>Balance (extra)</th></tr>';
+const yrs=Math.max(base.pts.length,withEx.pts.length);
+for(let y=0;y<yrs;y++){rows+='<tr><td>'+y+'</td><td>'+fmt$((base.pts[y]??0))+'</td><td>'+fmt$((withEx.pts[y]??0))+'</td></tr>';}
+$('tbl33').innerHTML=rows+'</table>';}
+calc33();
+</script>
+</body></html>

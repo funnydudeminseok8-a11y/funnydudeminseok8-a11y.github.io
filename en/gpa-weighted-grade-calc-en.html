@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weighted GPA & Final Grade Needed Calculator — Free Tool</title>
+<meta name="description" content="Calculate your weighted GPA from course grades and credits, and find the final-exam score you need for your target grade. Free, offline.">
+<meta property="og:title" content="Weighted GPA &amp; Final Grade Needed Calculator — Free Tool">
+<meta property="og:description" content="Calculate your weighted GPA from course grades and credits, and find the final-exam score you need for your target grade. Free, offline.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e;--radius:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}}
+html[data-theme="dark"]{--bg:#121214;--card:#1d1d20;--text:#f2f2f2;--muted:#b0b0b0;--border:#333338;--accent:#7aa7ff;--accent2:#1e2c4a;--good:#5fd68a;--warn:#ffcf5c;--danger:#ff8a80}
+html[data-theme="light"]{--bg:#f7f7f5;--card:#ffffff;--text:#1a1a1a;--muted:#5b5b5b;--border:#e2e2de;--accent:#0b5fff;--accent2:#e8f0ff;--good:#0a7d3b;--warn:#9a6700;--danger:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{max-width:760px;margin:0 auto;padding:28px 16px 8px}header h1{font-size:1.6rem;margin:0 0 6px}header p{color:var(--muted);margin:0 0 8px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:14px 0}
+.card h2{font-size:1.15rem;margin:0 0 10px}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer;border:1px solid var(--border);background:var(--accent);color:#fff;border-radius:8px;padding:10px 16px;font-size:1rem;font-weight:600;margin:10px 6px 0 0}
+button.ghost{background:var(--card);color:var(--text)}
+button.small{padding:6px 10px;font-size:.88rem;margin:4px 4px 0 0}
+.result{font-size:1.05rem}.result .big{font-size:1.5rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted);font-size:.9rem}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--danger)}
+details{border-bottom:1px solid var(--border);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.disclaimer{font-size:.85rem;color:var(--muted);border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);border-radius:0 8px 8px 0}
+footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:.85rem}
+.preset-row{margin-top:10px}.pill{display:inline-block;background:var(--accent2);border-radius:999px;padding:4px 10px;margin:3px;font-size:.88rem}
+.kbd{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-family:monospace}
+#themeBtn{position:fixed;top:12px;right:12px;padding:6px 10px;font-size:.85rem;z-index:10}
+.check{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border)}
+.check input{width:auto;margin-top:4px}
+.progress{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:8px 0}
+.progress>div{height:100%;background:var(--accent)}
+@media(max-width:390px){header h1{font-size:1.35rem}.card{padding:14px}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gpa-weighted-grade-calc-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gpa-weighted-grade-calc-en.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Weighted GPA & Final Grade Needed Calculator — Free Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gpa-weighted-grade-calc-en.html",
+  "description": "Calculate your weighted GPA from course grades and credits, and find the final-exam score you need for your target grade. Free, offline.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<button id="themeBtn" class="ghost" type="button" onclick="toggleTheme()">Dark / Light</button>
+<header><h1>Weighted GPA & Final Grade Needed Calculator</h1><p>Work out your GPA from real course grades and credits — then find out exactly what you need on the final to hit your target.</p></header>
+<main>
+<section class="card" aria-label="Tool">
+<h3>Your courses</h3>
+<div id="courses"></div>
+<button type="button" class="ghost small" onclick="addCourse()">+ Add course</button>
+<div class="grid">
+<div><label for="scale">GPA scale</label><select id="scale"><option value="4">4.0 scale</option><option value="4.3">4.3 scale (A+ = 4.3)</option><option value="5">5.0 scale</option></select></div>
+<div><label for="targetGpa">Target GPA (optional)</label><input id="targetGpa" type="number" value="" placeholder="e.g. 3.5" min="0" step="0.1"></div>
+</div>
+<h3 style="margin-top:16px">Final exam needed</h3>
+<div class="grid">
+<div><label for="cur">Current grade in course (%)</label><input id="cur" type="number" value="82" min="0" max="100" step="0.5"></div>
+<div><label for="fw">Final exam weight (%)</label><input id="fw" type="number" value="30" min="1" max="100" step="1"></div>
+<div><label for="want">Desired final grade (%)</label><input id="want" type="number" value="90" min="0" max="100" step="0.5"></div>
+</div>
+<button type="button" onclick="calculate()">Calculate</button></section>
+<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
+<div class="preset-row" id="presets"></div>
+<div style="margin-top:10px"><button type="button" class="ghost small" onclick="copyResults()">Copy results</button>
+<button type="button" class="ghost small" onclick="resetTool()">Reset</button></div></section>
+<section class="card"><h2>How it works</h2><p>GPA = Σ(grade points × credits) ÷ Σcredits. Letter grades map to points on the scale you pick (A = 4.0 on a 4.0 scale; A+ = 4.3 on a 4.3 scale). Final-exam score needed = (desired − current × (1 − weight)) ÷ weight.</p>
+<p>Self-check: A (4.0, 3 credits) + B (3.0, 4 credits) → (12 + 12) ÷ 7 = 3.43. Final: current 82%, final worth 30%, want 90% → (90 − 82×0.7) ÷ 0.3 = 108.7% — impossible, so the tool says so plainly.</p></section>
+<section class="card"><h2>Frequently asked questions</h2><details><summary>How do letter grades convert to points?</summary><p>On a 4.0 scale: A=4.0, A−=3.7, B+=3.3, B=3.0, B−=2.7, C+=2.3, C=2.0, C−=1.7, D+=1.3, D=1.0, F=0. Schools differ — check your institution's scale.</p></details><details><summary>What if my school uses a different scale?</summary><p>Pick the closest scale above, or use the 4.0 scale and note the difference. Grade-point mappings vary by school and country.</p></details><details><summary>What does 'needed final score over 100%' mean?</summary><p>It means the target is mathematically impossible at that exam weight — you would need more than full marks. Lower the target or raise your current grade.</p></details><details><summary>Are plus/minus grades universal?</summary><p>No. Some schools do not use them. The mapping here is the common US convention.</p></details></section>
+<p class="disclaimer">Grade-point mappings are the common US convention and vary by school and country — confirm your institution's scale. Results are arithmetic estimates, not official transcripts.</p>
+</main>
+<footer><p>Free tool. Runs 100% in your browser — no account, no uploads, no data leaves your device.</p></footer>
+<script>
+function toggleTheme(){var h=document.documentElement;var cur=h.getAttribute('data-theme');h.setAttribute('data-theme',cur==='dark'?'light':'dark');}
+function $(id){return document.getElementById(id);}
+function num(id,def){var v=parseFloat($(id).value);return isNaN(v)?def:v;}
+function fmt(n,d){if(!isFinite(n))return '—';return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){if(!isFinite(n))return '—';return '$'+fmt(n,2);}
+function copyResults(){var t=$('results').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){alert('Results copied.');},function(){alert('Copy failed — select the text manually.');});}
+function resetTool(){document.querySelectorAll('input,select,textarea').forEach(function(el){if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked;}else{el.value=el.defaultValue;}});var r=$('results');if(r)r.innerHTML='<p class="muted">Enter values and press Calculate — or try a preset below.</p>';}
+function setPresets(list){var c=$('presets');if(!c)return;c.innerHTML=list.map(function(p,i){return '<button type="button" class="ghost small" onclick="applyPreset('+i+')">'+p.label+'</button>';}).join('');window.__presets=list;}
+function applyPreset(i){var p=window.__presets[i];if(!p)return;p.apply();}
+
+var PTS={'A+':4.3,'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0};
+function gradeOptions(sel){return ['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','F'].map(function(g){return '<option'+(g===sel?' selected':'')+'>'+g+'</option>';}).join('');}
+function addCourse(g,c){var d=document.createElement('div');d.className='grid';d.innerHTML='<div><label>Grade</label><select class="cg">'+gradeOptions(g||'A')+'</select></div><div><label>Credits</label><input class="cc" type="number" value="'+(c||3)+'" min="0" step="0.5"></div>';$('courses').appendChild(d);}
+addCourse('A',3);addCourse('B',4);addCourse('A-',3);
+function calculate(){var scale=parseFloat($('scale').value);var tot=0,cr=0;var rows='';
+document.querySelectorAll('#courses .grid').forEach(function(row,i){var g=row.querySelector('.cg').value;var c=parseFloat(row.querySelector('.cc').value)||0;var p=PTS[g];if(scale===4&&g==='A+')p=4.0;if(scale===5)p=p*5/4.3;tot+=p*c;cr+=c;rows+='<tr><td>Course '+(i+1)+'</td><td>'+g+'</td><td class="num">'+fmt(p,2)+'</td><td class="num">'+fmt(c,1)+'</td></tr>';});
+if(cr<=0){$('results').innerHTML='<p class="bad">Add at least one course with credits above 0.</p>';return;}
+var gpa=tot/cr;var tg=parseFloat($('targetGpa').value);
+var cur=num('cur',0),fw=num('fw',0)/100,want=num('want',0);
+var need=(want-cur*(1-fw))/fw;var needTxt=isFinite(need)?(need>100?'<span class="bad">'+fmt(need,1)+'% — impossible, above 100%</span>':(need<0?'<span class="good">'+fmt(Math.max(need,0),1)+'% — already achieved</span>':'<b>'+fmt(need,1)+'%</b>')):'—';
+$('results').innerHTML='<p>Weighted GPA: <span class="big">'+fmt(gpa,2)+'</span> <span class="muted">on a '+$('scale').value+' scale · '+fmt(cr,1)+' credits</span></p>'+(isFinite(tg)?'<p>Target GPA '+fmt(tg,2)+': '+(gpa>=tg?'<span class="good">already met</span>':'<span class="warn">need '+fmt(tg-gpa,2)+' more</span>')+'</p>':'')+'<table><tr><th>Course</th><th>Grade</th><th class="num">Points</th><th class="num">Credits</th></tr>'+rows+'</table><p>Final exam score needed for '+fmt(want,0)+'% overall: '+needTxt+' (final worth '+fmt(fw*100,0)+'%, current '+fmt(cur,1)+'%)</p>';}
+setPresets([{label:'A(3cr) + B(4cr)',apply:function(){$('courses').innerHTML='';addCourse('A',3);addCourse('B',4);calculate();}},
+{label:'Straight A semester',apply:function(){$('courses').innerHTML='';addCourse('A',3);addCourse('A',3);addCourse('A-',4);calculate();}},
+{label:'Final: 82% → 90%',apply:function(){$('cur').value=82;$('fw').value=30;$('want').value=90;calculate();}}]);
+
+</script>
+</body>
+</html>

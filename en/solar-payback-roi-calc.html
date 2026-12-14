@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Solar Panel Payback &amp; ROI Estimator</title>
+<meta name="description" content="Estimate solar payback time, 25-year savings, and ROI from system cost, incentives, and your electricity bill.">
+<meta name="keywords" content="solar payback calculator, solar ROI, solar panel savings, home solar estimator">
+<meta property="og:title" content="Home Solar Panel Payback &amp;amp; ROI Estimator">
+<meta property="og:description" content="Estimate solar payback time, 25-year savings, and ROI from system cost, incentives, and your electricity bill.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}}
+[data-theme="dark"]{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}
+[data-theme="light"]{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.5rem;margin:.2em 0}.lead{color:var(--muted);margin:.2em 0 1em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:1rem}
+input[type=range]{padding:0}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 18px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--border)}
+.stat:last-child{border-bottom:0}.stat b{font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.good{color:var(--good)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}
+canvas{width:100%;height:220px;display:block}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.small{font-size:.85rem;color:var(--muted)}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.9rem}
+.toggle{font-size:.85rem;padding:6px 10px}
+footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home Solar Panel Payback & ROI Estimator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Estimate solar payback time, 25-year savings, and ROI from system cost, incentives, and your electricity bill."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a typical solar payback period?","acceptedAnswer":{"@type":"Answer","text":"It depends on local electricity prices, sunshine, system cost, and incentives. Many homeowners see payback in roughly 6\u201312 years, but your inputs above decide the estimate \u2014 enter local numbers."}},
+{"@type":"Question","name":"Do solar panels really last 25 years?","acceptedAnswer":{"@type":"Answer","text":"Most panels carry 25-year performance warranties and degrade slowly (often around 0.5% per year). Inverters may need replacement sooner, around year 10\u201315."}},
+{"@type":"Question","name":"Does net metering matter?","acceptedAnswer":{"@type":"Answer","text":"Yes. If your utility pays less for exported electricity than it charges for imports, the effective offset is lower. Check your utility's export rate and policy before deciding."}},
+{"@type":"Question","name":"Are incentives included?","acceptedAnswer":{"@type":"Answer","text":"Enter your own incentive amount in the field above. Tax credits and rebates vary by country, state, and year and change frequently \u2014 verify current official rules."}}]}</script>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/solar-payback-roi-calc.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/solar-payback-roi-calc.html">
+<meta name="twitter:card" content="summary">
+</head><body><div class="wrap">
+<header><div><h1>Home Solar Panel Payback &amp; ROI Estimator</h1><p class="lead">Estimate solar payback time, 25-year savings, and ROI from system cost, incentives, and your electricity bill.</p></div>
+<button class="ghost toggle" id="themeBtn" type="button">Dark / Light</button></header>
+<section class="card"><h2>Your solar setup</h2><div class="grid2">
+<label>System size (kW)<input id="kw" type="number" value="6" min="0" step="0.5"></label>
+<label>Total system cost before incentives ($)<input id="cost" type="number" value="18000" min="0"></label>
+<label>Incentives / tax credit ($)<input id="inc" type="number" value="5400" min="0"></label>
+<label>Monthly electricity bill ($)<input id="bill" type="number" value="150" min="0"></label>
+<label>Share of bill offset by solar (%)<input id="offset" type="number" value="85" min="0" max="100"></label>
+<label>Annual electricity price increase (%)<input id="esc" type="number" value="3" min="0" max="15" step="0.5"></label>
+<label>Annual panel degradation (%)<input id="deg" type="number" value="0.5" min="0" max="2" step="0.1"></label>
+<label>Annual maintenance / insurance ($)<input id="maint" type="number" value="100" min="0"></label>
+</div><p style="margin-top:14px"><button type="button" onclick="calc37()">Estimate</button></p></section>
+<section class="card"><h2>Result</h2>
+<div class="stat"><span>Net cost after incentives</span><b id="rNet">—</b></div>
+<div class="stat"><span>Year-1 savings</span><b id="rY1">—</b></div>
+<div class="stat"><span>Simple payback period</span><b class="big" id="rPay">—</b></div>
+<div class="stat"><span>25-year total savings</span><b class="big good" id="r25">—</b></div>
+<div class="stat"><span>25-year ROI</span><b id="rRoi">—</b></div>
+<div class="stat"><span>Break-even year</span><b id="rBE">—</b></div>
+<p class="small">Savings grow with electricity prices and shrink slightly with panel degradation. Export tariffs and net-metering rules are not modelled — check your utility's policy.</p>
+<canvas id="chart37"></canvas></section>
+<script>
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const cur=r.getAttribute('data-theme');r.setAttribute('data-theme',cur==='dark'?'light':'dark');});
+const $=id=>document.getElementById(id);
+const fmt$=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt2=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=n=>Number(n).toLocaleString('en-US');
+function drawBars(canvasId,labels,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.scale(1,1);x.clearRect(0,0,W,H);const max=Math.max(...values,1);const bw=W/labels.length*0.55;labels.forEach((lb,i)=>{const h=(values[i]/max)*(H-70);const bx=W/labels.length*i+(W/labels.length-bw)/2;x.fillStyle=color||'#2563eb';x.fillRect(bx,H-40-h,bw,h);x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.textAlign='center';x.fillText(lb,W/labels.length*i+W/labels.length/2,H-12);x.fillText(fmt$(values[i]),W/labels.length*i+W/labels.length/2,H-48-h);});}
+function drawLine(canvasId,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.clearRect(0,0,W,H);const max=Math.max(...values,1),min=Math.min(...values,0);x.strokeStyle=color||'#2563eb';x.lineWidth=4;x.beginPath();values.forEach((v,i)=>{const px=20+i*(W-40)/(values.length-1);const py=H-30-((v-min)/(max-min||1))*(H-60);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.fillText(fmt$(values[0]),24,30);x.fillText(fmt$(values[values.length-1]),W-180,30);}
+</script>
+<script>
+function calc37(){const kw=+$('kw').value,cost=+$('cost').value,inc=+$('inc').value,bill=+$('bill').value,off=+$('offset').value/100,esc=+$('esc').value/100,deg=+$('deg').value/100,maint=+$('maint').value;
+const net=cost-inc;const y1=bill*12*off-maint;let cum=0,be=null;const pts=[];
+for(let y=1;y<=25;y++){const s=bill*12*off*Math.pow(1+esc,y-1)*Math.pow(1-deg,y-1)-maint;cum+=s;pts.push(cum-net);if(be===null&&cum>=net)be=y;}
+$('rNet').textContent=fmt2(net);$('rY1').textContent=fmt2(y1);
+$('rPay').textContent=y1>0?(net/y1).toFixed(1)+' years':'No year-1 saving — payback not reached';
+$('r25').textContent=fmt2(cum);$('rRoi').textContent=net?((cum/net)*100).toFixed(0)+'% over 25 years':'—';
+$('rBE').textContent=be?('Year '+be):'Not within 25 years at these assumptions';
+drawLine('chart37',pts);}
+calc37();
+</script>
+</body></html>
