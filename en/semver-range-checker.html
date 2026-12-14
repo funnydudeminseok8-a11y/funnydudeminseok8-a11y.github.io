@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SemVer Version Comparator &amp; Range Tester — Free Online Tool</title><meta name="description" content="Compare semantic versions and test them against ^, ~, comparison, x-range and || ranges, offline.">
+<meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="SemVer Version Comparator &amp;amp; Range Tester — Free Online Tool"><meta property="og:description" content="Compare semantic versions and test them against ^, ~, comparison, x-range and || ranges, offline."><meta name="twitter:card" content="summary">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fb;color:#172033;line-height:1.5}header{background:#1d2a52;color:#fff;padding:28px 18px}main{max-width:980px;margin:0 auto;padding:18px}h1{margin:0 0 8px;font-size:clamp(24px,5vw,38px)}h2{font-size:20px}.card{background:#fff;border:1px solid #dbe1ee;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px #0001}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:block;font-weight:650;font-size:14px}input,select,textarea{width:100%;margin-top:5px;padding:10px;border:1px solid #aeb9cf;border-radius:9px;font:inherit;background:#fff;color:#172033}textarea{min-height:110px}button{border:0;border-radius:9px;padding:10px 15px;background:#3157d5;color:#fff;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.secondary{background:#e7ebf5;color:#1d2a52}button:hover{filter:brightness(1.08)}pre{white-space:pre-wrap;word-break:break-word;background:#10182e;color:#eaf0ff;border-radius:10px;padding:14px;min-height:70px;overflow:auto}.err{color:#b00020;font-weight:700}.ok{color:#087f3f}.note{font-size:14px;color:#4a5872}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e2e7f2;padding:7px;text-align:left;word-break:break-word}.scroll{overflow:auto}footer{font-size:13px;color:#4a5872;padding:10px 2px 30px}@media(max-width:480px){main{padding:10px}.card{padding:13px}button{width:100%;margin-right:0}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/semver-range-checker.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/semver-range-checker.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SemVer Version Comparator &amp; Range Tester — Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/semver-range-checker.html",
+  "description": "Compare semantic versions and test them against ^, ~, comparison, x-range and || ranges, offline.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body>
+<header><h1>SemVer Version Comparator &amp; Range Tester</h1><p>Compare semantic versions and test them against ^, ~, comparison, x-range and || ranges, offline.</p><p><strong>Private by design:</strong> everything runs locally in your browser. No uploads, no external API calls.</p></header>
+<main><section class="card"><div class="grid"><label>Version A<input id="a" value="1.4.2"></label><label>Version B<input id="b" value="1.10.0"></label><label>Range to test version A against<input id="r" value="^1.2.0"></label></div>
+<p><button type="button" class="secondary" onclick="preset(0)">Preset: Caret range</button><button type="button" class="secondary" onclick="preset(1)">Preset: Prerelease</button><button type="button" class="secondary" onclick="preset(2)">Preset: OR range</button></p>
+<p><button type="button" onclick="run()">Calculate / Generate</button><button type="button" class="secondary" onclick="copyOut()">Copy result</button><button type="button" class="secondary" onclick="resetAll()">Reset</button></p>
+<p id="msg" role="status" aria-live="polite"></p><h2>Result</h2><pre id="out" aria-live="polite"></pre><div id="extra"></div></section>
+<section class="card"><h2>How to use</h2><p>Enter two versions to compare precedence, and a range (caret, tilde, comparisons, x-ranges, hyphen ranges, or || alternatives) to test version A. Prerelease versions sort before the matching release.</p><h2>Boundary self-checks</h2><ul id="checks"></ul></section>
+<footer><strong>Disclaimer:</strong> Implements the common npm-style range grammar; exotic ranges and prerelease inclusion rules of specific package managers may differ. Always verify critical output in your target environment before production use.</footer></main>
+<script>const $=id=>document.getElementById(id);
+function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?v:NaN}
+function fmt(n,d=4){if(!Number.isFinite(n))return '—';return Number(n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function copyOut(){const t=$('out').innerText||$('out').value||'';try{await navigator.clipboard.writeText(t);$('msg').textContent='Copied to clipboard.'}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');$('msg').textContent='Copied (fallback selection).'}}
+function renderChecks(list){$('checks').innerHTML=list.map(c=>'<li>'+(c[1]?'<span class="ok">PASS</span>':'<span class="err">FAIL</span>')+' — '+esc(c[0])+(c[2]?' <span class="note">('+esc(c[2])+')</span>':'')+'</li>').join('')}
+
+function parse(v){const m=String(v).trim().replace(/^v/,'').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);if(!m)return null;return{maj:+m[1],min:+m[2],pat:+m[3],pre:m[4]?m[4].split('.'):null}}
+function cmp(x,y){for(const k of['maj','min','pat'])if(x[k]!==y[k])return x[k]<y[k]?-1:1;
+ if(!x.pre&&!y.pre)return 0;if(!x.pre)return 1;if(!y.pre)return-1;
+ for(let i=0;i<Math.max(x.pre.length,y.pre.length);i++){if(x.pre[i]===undefined)return-1;if(y.pre[i]===undefined)return 1;const a=x.pre[i],b=y.pre[i],an=/^\d+$/.test(a),bn=/^\d+$/.test(b);if(an&&bn){if(+a!==+b)return+a<+b?-1:1}else if(an!==bn)return an?-1:1;else if(a!==b)return a<b?-1:1}return 0}
+function satOne(v,part){part=part.trim();if(!part||part==='*'||part.toLowerCase()==='x')return true;
+ const hy=part.match(/^(\S+)\s+-\s+(\S+)$/);if(hy){const lo=parse(hy[1]),hi=parse(hy[2]);return lo&&hi&&cmp(v,lo)>=0&&cmp(v,hi)<=0}
+ const m=part.match(/^(\^|~|>=|<=|>|<|=)?\s*v?(\d+|[xX*])(?:\.(\d+|[xX*]))?(?:\.(\d+|[xX*]))?(?:-([0-9A-Za-z.-]+))?$/);if(!m)return false;
+ const op=m[1]||'=',wild=s=>s===undefined||/^[xX*]$/.test(s);
+ if(wild(m[2]))return true;
+ const base={maj:+m[2],min:wild(m[3])?0:+m[3],pat:wild(m[4])?0:+m[4],pre:m[5]?m[5].split('.'):null};
+ if(op==='^'){const hi=base.maj>0?{maj:base.maj+1,min:0,pat:0,pre:null}:base.min>0?{maj:0,min:base.min+1,pat:0,pre:null}:{maj:0,min:0,pat:base.pat+1,pre:null};return cmp(v,base)>=0&&cmp(v,hi)<0}
+ if(op==='~'){const hi=wild(m[3])?{maj:base.maj+1,min:0,pat:0,pre:null}:{maj:base.maj,min:base.min+1,pat:0,pre:null};return cmp(v,base)>=0&&cmp(v,hi)<0}
+ if(op==='='){if(wild(m[3]))return v.maj===base.maj;if(wild(m[4]))return v.maj===base.maj&&v.min===base.min;return cmp(v,base)===0}
+ const c=cmp(v,base);return op==='>'?c>0:op==='>='?c>=0:op==='<'?c<0:c<=0}
+function satisfies(v,range){return range.split('||').some(alt=>alt.trim().split(/\s+/).filter(Boolean).length?alt.trim().split(/(?<=\S)\s+(?=[><=~^v\d])|\s{2,}/).every(p=>satOne(v,p)):false)}
+function preset(n){const a=[['1.4.2','1.10.0','^1.2.0'],['1.0.0-alpha','1.0.0','<1.0.0'],['2.3.1','2.3.1','^1.0.0 || ^2.0.0']][n];$('a').value=a[0];$('b').value=a[1];$('r').value=a[2];run()}
+function resetAll(){preset(0)}
+function run(){const a=parse($('a').value),b=parse($('b').value);
+ if(!a||!b){$('out').textContent='Both versions must be valid SemVer, e.g. 1.2.3 or 1.0.0-beta.1 (build metadata +build is allowed and ignored).';return}
+ const c=cmp(a,b),ok=satisfies(a,$('r').value);
+ $('out').textContent='Comparison: '+$('a').value.trim()+(c<0?' < ':c>0?' > ':' = ')+$('b').value.trim()+'\nRange test: '+$('a').value.trim()+(ok?' satisfies ':' does NOT satisfy ')+'"'+$('r').value.trim()+'"';
+ const P=parse,S=(v,r)=>satisfies(parse(v),r);
+ renderChecks([['1.10.0 > 1.9.9 (numeric, not lexicographic)',cmp(P('1.10.0'),P('1.9.9'))===1],['1.0.0-alpha < 1.0.0',cmp(P('1.0.0-alpha'),P('1.0.0'))===-1],['Build metadata ignored: 1.0.0+build = 1.0.0',cmp(P('1.0.0+build'),P('1.0.0'))===0],['^0.2.3 allows 0.2.9 but not 0.3.0',S('0.2.9','^0.2.3')&&!S('0.3.0','^0.2.3')],['~1.2.3 allows 1.2.9 but not 1.3.0',S('1.2.9','~1.2.3')&&!S('1.3.0','~1.2.3')],['x-range 1.2.x matches 1.2.7 only in 1.2',S('1.2.7','1.2.x')&&!S('1.3.0','1.2.x')],['Invalid version rejected',P('1.2')===null&&P('hello')===null]])}
+run();
+</script></body></html>

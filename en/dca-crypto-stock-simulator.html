@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollar-Cost Averaging (DCA) Backtest Simulator</title>
+<meta name="description" content="Simulate dollar-cost averaging into stocks or crypto: monthly contributions, lump sum, and return scenarios with a growth chart.">
+<meta name="keywords" content="DCA calculator, dollar cost averaging simulator, crypto DCA, investment simulator">
+<meta property="og:title" content="Dollar-Cost Averaging (DCA) Backtest Simulator">
+<meta property="og:description" content="Simulate dollar-cost averaging into stocks or crypto: monthly contributions, lump sum, and return scenarios with a growth chart.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2563eb">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}}
+[data-theme="dark"]{--bg:#121214;--card:#1d1d1f;--text:#f2f2f3;--muted:#a1a1aa;--border:#333336;--accent:#60a5fa;--accent2:#38bdf8;--good:#4ade80;--warn:#fbbf24}
+[data-theme="light"]{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--border:#e2e2df;--accent:#2563eb;--accent2:#0ea5e9;--good:#15803d;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.5rem;margin:.2em 0}.lead{color:var(--muted);margin:.2em 0 1em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--card);color:var(--text);font-size:1rem}
+input[type=range]{padding:0}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 18px;font-size:1rem;font-weight:600;background:var(--accent);color:#fff}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--border)}
+.stat:last-child{border-bottom:0}.stat b{font-size:1.05rem}
+.big{font-size:1.6rem;font-weight:800;color:var(--accent)}
+.good{color:var(--good)}.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--border)}th:first-child,td:first-child{text-align:left}
+canvas{width:100%;height:220px;display:block}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.small{font-size:.85rem;color:var(--muted)}
+.note{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.9rem}
+.toggle{font-size:.85rem;padding:6px 10px}
+footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dollar-Cost Averaging (DCA) Backtest Simulator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Simulate dollar-cost averaging into stocks or crypto: monthly contributions, lump sum, and return scenarios with a growth chart."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is dollar-cost averaging?","acceptedAnswer":{"@type":"Answer","text":"DCA means investing a fixed amount on a regular schedule instead of all at once. It smooths entry prices over time and removes the need to time the market."}},
+{"@type":"Question","name":"Is DCA better than a lump sum?","acceptedAnswer":{"@type":"Answer","text":"Historically, lump-sum investing has often produced higher returns because markets trend upward, but DCA reduces timing risk and is easier psychologically. Compare both rows in the result card."}},
+{"@type":"Question","name":"Are these returns guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Past returns do not predict future returns, and crypto and stocks can fall sharply. The scenarios are illustrations, not forecasts."}},
+{"@type":"Question","name":"Why does volatility change the result?","acceptedAnswer":{"@type":"Answer","text":"When returns alternate up and down, the order of gains and losses matters for a growing balance \u2014 that is sequence risk. The pattern here is illustrative, not a forecast."}}]}</script>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/dca-crypto-stock-simulator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/dca-crypto-stock-simulator.html">
+<meta name="twitter:card" content="summary">
+</head><body><div class="wrap">
+<header><div><h1>Dollar-Cost Averaging (DCA) Backtest Simulator</h1><p class="lead">Simulate dollar-cost averaging into stocks or crypto: monthly contributions, lump sum, and return scenarios with a growth chart.</p></div>
+<button class="ghost toggle" id="themeBtn" type="button">Dark / Light</button></header>
+<section class="card"><h2>Your DCA plan</h2><div class="grid2">
+<label>Monthly contribution ($)<input id="contrib" type="number" value="500" min="0"></label>
+<label>Initial lump sum ($)<input id="lump" type="number" value="0" min="0"></label>
+<label>Investment period (years)<input id="years" type="number" value="10" min="1" max="40"></label>
+<label>Expected annual return (%)<input id="ret" type="number" value="7" min="-20" max="40" step="0.5"></label>
+<label>Annual return volatility, ± (%)<input id="vol" type="number" value="0" min="0" max="30" step="1"></label>
+</div><p class="small">Volatility adds a simple alternating up/down pattern to illustrate sequence risk; it is not a random simulation.</p>
+<p style="margin-top:14px"><button type="button" onclick="calc32()">Simulate</button></p></section>
+<section class="card"><h2>Result</h2>
+<div class="stat"><span>Total invested</span><b id="rInv">—</b></div>
+<div class="stat"><span>Final value</span><b class="big" id="rFinal">—</b></div>
+<div class="stat"><span>Growth (gain)</span><b id="rGain" class="good">—</b></div>
+<div class="stat"><span>Multiple on money invested</span><b id="rMult">—</b></div>
+<div class="stat"><span>Same money in a lump sum on day one</span><b id="rLump">—</b></div>
+<p class="small">Monthly compounding at return ÷ 12. Contributions are added at the start of each month.</p>
+<canvas id="chart32"></canvas></section>
+<section class="card"><h2>Return scenarios (same contributions)</h2><div id="scen32"></div></section>
+<script>
+document.getElementById('themeBtn').addEventListener('click',()=>{const r=document.documentElement;const cur=r.getAttribute('data-theme');r.setAttribute('data-theme',cur==='dark'?'light':'dark');});
+const $=id=>document.getElementById(id);
+const fmt$=n=>'$'+Math.round(n).toLocaleString('en-US');
+const fmt2=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=n=>Number(n).toLocaleString('en-US');
+function drawBars(canvasId,labels,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.scale(1,1);x.clearRect(0,0,W,H);const max=Math.max(...values,1);const bw=W/labels.length*0.55;labels.forEach((lb,i)=>{const h=(values[i]/max)*(H-70);const bx=W/labels.length*i+(W/labels.length-bw)/2;x.fillStyle=color||'#2563eb';x.fillRect(bx,H-40-h,bw,h);x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.textAlign='center';x.fillText(lb,W/labels.length*i+W/labels.length/2,H-12);x.fillText(fmt$(values[i]),W/labels.length*i+W/labels.length/2,H-48-h);});}
+function drawLine(canvasId,values,color){const c=$(canvasId);if(!c)return;const x=c.getContext('2d');const W=c.width=c.offsetWidth*2,H=c.height=440;x.clearRect(0,0,W,H);const max=Math.max(...values,1),min=Math.min(...values,0);x.strokeStyle=color||'#2563eb';x.lineWidth=4;x.beginPath();values.forEach((v,i)=>{const px=20+i*(W-40)/(values.length-1);const py=H-30-((v-min)/(max-min||1))*(H-60);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.fillStyle=getComputedStyle(document.body).color;x.font='22px system-ui';x.fillText(fmt$(values[0]),24,30);x.fillText(fmt$(values[values.length-1]),W-180,30);}
+</script>
+<script>
+function sim32(months,lump,contrib,annual,vol){let bal=lump;const pts=[bal];for(let m=0;m<months;m++){const r=annual/12/100;const v=vol?((m%2===0?1:-1)*vol/12/100):0;bal=(bal+contrib)*(1+r+v);pts.push(bal);}return pts;}
+function calc32(){const c=+$('contrib').value,l=+$('lump').value,y=+$('years').value,r=+$('ret').value,v=+$('vol').value;
+if(!(c>=0&&l>=0&&y>0&&y<=40)){$('rFinal').textContent='Check your inputs';return;}
+const months=y*12,inv=l+c*months,pts=sim32(months,l,c,r,v),fin=pts[pts.length-1];
+$('rInv').textContent=fmt2(inv);$('rFinal').textContent=fmt2(fin);
+$('rGain').textContent=(fin>=inv?'+':'')+fmt2(fin-inv);$('rMult').textContent=(inv?fin/inv:0).toFixed(2)+'x';
+let lsAll=inv;for(let m=0;m<months;m++){lsAll*=1+r/12/100;}
+$('rLump').textContent=fmt2(lsAll)+' (if the full '+fmt2(inv)+' had been invested on day one)';
+const yearly=[];for(let k=0;k<=y;k++)yearly.push(pts[Math.min(k*12,pts.length-1)]);
+drawLine('chart32',yearly);
+let rows='';[3,5,7,10,12].forEach(rt=>{const p=sim32(months,l,c,rt,0);rows+='<div class="stat"><span>'+rt+'% annual return</span><b>'+fmt2(p[p.length-1])+'</b></div>';});
+$('scen32').innerHTML=rows;}
+calc32();
+</script>
+</body></html>

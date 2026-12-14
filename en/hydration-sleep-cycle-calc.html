@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Cycle &amp; Wake-Up Time Calculator — Free Online Tool</title>
+<meta name="description" content="Plan wake-up times around roughly 90-minute sleep cycles.">
+<meta property="og:title" content="Sleep Cycle &amp;amp; Wake-Up Time Calculator — Free Online Tool"><meta property="og:description" content="Plan wake-up times around roughly 90-minute sleep cycles."><meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#17202a}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.55rem;line-height:1.25}
+.card{background:#fff;border:1px solid #e2e6ea;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}input,textarea{width:100%;padding:11px;border:1px solid #c9d1d9;border-radius:9px;font:inherit}
+textarea{min-height:96px}button{padding:11px 16px;border:0;border-radius:9px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-break:break-word;background:#0f172a;color:#e6edf3;padding:16px;border-radius:11px;min-height:72px}
+#preview{min-height:70px;border:1px dashed #c9d1d9;border-radius:11px;padding:16px;margin-top:14px;background:#fff;overflow:hidden}
+.small{color:#52606d;font-size:.92rem}@media(max-width:480px){main{padding:14px 12px 36px}h1{font-size:1.3rem}button{width:100%;margin-right:0}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/hydration-sleep-cycle-calc.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/hydration-sleep-cycle-calc.html">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sleep Cycle &amp; Wake-Up Time Calculator — Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/hydration-sleep-cycle-calc.html",
+  "description": "Plan wake-up times around roughly 90-minute sleep cycles.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Sleep Cycle &amp; Wake-Up Time Calculator</h1><p>Plan wake-up times around roughly 90-minute sleep cycles.</p>
+<div class="card"><label for="bed">Bedtime HH:MM (24h)</label><input id="bed" type="text" value="23:00"><label for="fall">Minutes to fall asleep</label><input id="fall" type="number" value="15">
+<div id="preview" aria-label="Preview area">Preview appears here when this tool renders one.</div>
+<button id="run" type="button">Run</button><button id="copy" type="button" class="secondary">Copy result</button><button id="reset" type="button" class="secondary">Reset</button>
+<h2>Result</h2><pre id="out">Press Run.</pre></div>
+<div class="card"><h2>Boundary self-checks</h2><ul><li>23:00 + 15m + 5 cycles = 06:45</li><li>Times wrap past midnight</li><li>Bad time format rejected</li><li>Fall-asleep minutes added first</li><li>Average-cycle disclaimer</li></ul>
+<p class="small">Privacy: everything runs locally in your browser. No data is uploaded. Accuracy note: results are a reference aid; verify important decisions against primary sources.</p></div>
+</main><script>
+const $=id=>document.getElementById(id);
+const s=id=>$(id).value; const v=id=>parseFloat($(id).value);
+const fmt=(n,d=2)=>isFinite(n)?Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+function compute(){
+ const m=s('bed').trim().match(/^(\d{1,2}):(\d{2})$/); if(!m) return 'Enter bedtime as HH:MM, e.g. 23:00.';
+ const fall=Math.max(0,isFinite(v('fall'))?v('fall'):0);
+ let base=(+m[1])*60+(+m[2])+fall; const lines=[];
+ for(let cycles=4;cycles<=6;cycles++){ const t=(base+cycles*90)%1440; lines.push(cycles+' cycles ('+fmt(cycles*1.5,1)+'h): wake '+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')); }
+ return lines.join('\n')+'\n\n90-minute cycles are an average; individual sleep varies. Reference only, not medical advice.';
+ }
+function run(){try{const r=compute();$('out').textContent=(r===undefined||r===null||String(r).includes('NaN'))?'Please check your inputs.':String(r);}catch(e){$('out').textContent='Error: '+e.message;}}
+$('run').addEventListener('click',run);
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy result',1200);}catch(e){$('out').textContent+='\n(Copy blocked by browser; select the text manually.)';}});
+$('reset').addEventListener('click',()=>location.reload());
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',run));
+run();
+</script></body></html>
