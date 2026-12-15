@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Hold'em Pot Odds Trainer – Free Online Tool</title><meta name="description" content="Compare required equity from pot odds with your chance of hitting outs.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/texas-holdem-pot-odds-trainer.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/texas-holdem-pot-odds-trainer.html">
+<meta property="og:title" content="Texas Hold&#x27;em Pot Odds Trainer – Free Online Tool">
+<meta property="og:description" content="Compare required equity from pot odds with your chance of hitting outs.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Texas Hold'em Pot Odds Trainer – Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/texas-holdem-pot-odds-trainer.html",
+  "description": "Compare required equity from pot odds with your chance of hitting outs.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Texas Hold'em Pot Odds Trainer</h1><p>Compare required equity from pot odds with your chance of hitting outs.</p>
+<div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div>
+<label for="pot">Pot before your call (chips)</label><input id="pot" type="number" value="100" inputmode="decimal"><label for="call">Amount to call (chips)</label><input id="call" type="number" value="25" inputmode="decimal"><label for="outs">Outs (cards)</label><input id="outs" type="number" value="9" inputmode="decimal"><label for="cards">Cards to come (1 or 2) (cards)</label><input id="cards" type="number" value="2" inputmode="decimal"><label for="unseen">Unseen cards (cards)</label><input id="unseen" type="number" value="47" inputmode="decimal">
+<div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div> <h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre>
+<h2>How it works</h2><p>Required equity = call ÷ (pot + call). Chance to hit at least one out = 1 − C(unseen−outs, cards to come) ÷ C(unseen, cards to come). EV(call) ≈ equity × (pot+call) − call, in chips. Training only — no real-money advice.</p>
+<p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p>
+<p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"pot": "100", "call": "25", "outs": "9", "cards": "2", "unseen": "47"}, {"pot": "60", "call": "60", "outs": "8", "cards": "1", "unseen": "46"}, {"pot": "200", "call": "20", "outs": "4", "cards": "1", "unseen": "46"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} function compute(){let pot=num('pot','Pot',0.01,1e7),call=num('call','Call',0.01,1e7),outs=intv('outs','Outs',1,30),cards=intv('cards','Cards to come',1,2),unseen=intv('unseen','Unseen',10,52);if(outs>=unseen)throw Error('Outs must be fewer than unseen cards.');let C=(n,k)=>{let r=1;for(let i=0;i<k;i++)r=r*(n-i)/(i+1);return r;};let eq=1-C(unseen-outs,cards)/C(unseen,cards);let req=call/(pot+call);let ev=eq*(pot+call)-call;return `Required equity: ${(req*100).toFixed(1)}% (pot odds ${(pot/call).toFixed(2)}: 1)\nHit probability: ${(eq*100).toFixed(1)}% with ${outs} outs, ${cards} card(s) to come\nEV of call: ${ev>=0?'+':''}${ev.toFixed(1)} chips → ${ev>=0?'call is +EV in this simplified model':'fold is better in this simplified model'}\nIgnores implied odds, rake and opponent ranges.`;}
+run();
+</script></body></html>

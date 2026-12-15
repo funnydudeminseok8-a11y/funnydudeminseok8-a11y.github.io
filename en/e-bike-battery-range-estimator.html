@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Bike Battery Range Estimator | Free Online Calculator</title>
+<meta name="description" content="Work out e-bike battery range estimator from battery capacity, consumption on your routes, usable share of battery. Formula shown, presets included,.">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f7efe4;color:#33271a;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fffaf1;border-radius:16px;border-bottom:6px solid #1e6e6a;padding:22px 20px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 10px} h2{font-size:1.1rem;margin:24px 0 8px}
+.field{margin:12px 0} label{display:block;font-weight:600;margin-bottom:4px}
+.unit{color:#1e6e6a;font-weight:600;white-space:nowrap}
+input{width:100%;max-width:340px;padding:10px;font-size:1rem;border:1.5px solid #a35a1e;border-radius:6px;background:#fffaf1;color:#33271a}
+button{padding:9px 14px;margin:4px 6px 4px 0;font-size:.95rem;border:1.5px solid #a35a1e;border-radius:6px;background:#fffaf1;color:#33271a;cursor:pointer}
+button:hover{background:#f7efe4} :focus-visible{outline:3px solid #1e6e6a;outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #f7efe4;flex-wrap:wrap}
+.row strong{font-size:1.2rem;color:#a35a1e} .warn{color:#9c1c1c;font-weight:600;min-height:1.4em}
+.small{font-size:.9rem} code{background:#f7efe4;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media (max-width:430px){main{padding:12px 8px 32px}.card{padding:16px 12px}h1{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/e-bike-battery-range-estimator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/e-bike-battery-range-estimator.html">
+<meta property="og:title" content="E-Bike Battery Range Estimator | Free Online Calculator">
+<meta property="og:description" content="Work out e-bike battery range estimator from battery capacity, consumption on your routes, usable share of battery. Formula shown, presets included,.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "E-Bike Battery Range Estimator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/e-bike-battery-range-estimator.html",
+  "description": "Work out e-bike battery range estimator from battery capacity, consumption on your routes, usable share of battery. Formula shown, presets included,.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main><div class="card">
+<h1>E-Bike Battery Range Estimator</h1>
+<p>E-bike range from battery size and the consumption you actually see on your routes.</p>
+<div><button type="button" class="preset" data-preset="0">Preset 1: 625, 12, 90, 15</button><button type="button" class="preset" data-preset="1">Preset 2: 500, 9, 90, 10</button><button type="button" class="preset" data-preset="2">Preset 3: 750, 16, 85, 20</button></div>
+<form id="tool" novalidate>
+<div class="field"><label for="in0">Battery capacity <span class="unit">(Wh)</span></label><input id="in0" type="number" inputmode="decimal" step="any" min="10" max="10000" value="625"></div>
+<div class="field"><label for="in1">Consumption on your routes <span class="unit">(Wh/km)</span></label><input id="in1" type="number" inputmode="decimal" step="any" min="1" max="200" value="12"></div>
+<div class="field"><label for="in2">Usable share of battery <span class="unit">(%)</span></label><input id="in2" type="number" inputmode="decimal" step="any" min="1" max="100" value="90"></div>
+<div class="field"><label for="in3">Reserve you keep <span class="unit">(%)</span></label><input id="in3" type="number" inputmode="decimal" step="any" min="0" max="90" value="15"></div>
+
+</form>
+<p class="warn" id="warn" role="alert"></p>
+<h2>Result</h2>
+<div id="result" aria-live="polite">
+<div class="row"><span>Usable energy</span><strong id="out0">-</strong><span class="unit">Wh</span></div><div class="row"><span>Range before reserve</span><strong id="out1">-</strong><span class="unit">km</span></div><div class="row"><span>Reserve energy</span><strong id="out2">-</strong><span class="unit">Wh</span></div>
+</div>
+<div>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button>
+<span id="copied" class="small" aria-live="polite"></span>
+</div>
+<h2>How it works</h2>
+<p>Range = usable Wh x (1 - reserve %) / consumption.</p>
+<h2>Limits worth knowing</h2>
+<p>Cold, hills and headwinds raise consumption; log Wh/km per route instead of trusting brochure range.</p>
+<p class="small">Planning aid only, not a substitute for the maker's manual, official tables, or qualified advice. Check any safety-critical number against its primary source before you rely on it. Nothing you type leaves this page.</p>
+</div><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const sqrt=Math.sqrt,log10=Math.log10,log=Math.log,sin=Math.sin,cos=Math.cos,tan=Math.tan,
+asin=Math.asin,ceil=Math.ceil,floor=Math.floor,pi=Math.PI;
+const FIELDS=[{"label": "Battery capacity", "unit": "Wh", "min": 10, "max": 10000}, {"label": "Consumption on your routes", "unit": "Wh/km", "min": 1, "max": 200}, {"label": "Usable share of battery", "unit": "%", "min": 1, "max": 100}, {"label": "Reserve you keep", "unit": "%", "min": 0, "max": 90}], DECS=[0, 1, 0], PRESETS=[[625, 12, 90, 15], [500, 9, 90, 10], [750, 16, 85, 20]];
+const DEFAULTS=FIELDS.map((f,i)=>document.getElementById("in"+i).value);
+function compute(){
+  const warn=document.getElementById("warn"); const vals=[];
+  for(let i=0;i<FIELDS.length;i++){
+    const raw=document.getElementById("in"+i).value.trim();
+    const v=raw===""?Number("x"):Number(raw);
+    if(!Number.isFinite(v)){warn.textContent=FIELDS[i].label+": enter a number ("+FIELDS[i].unit+").";clearOut();return;}
+    if(v<FIELDS[i].min||v>FIELDS[i].max){warn.textContent=FIELDS[i].label+": keep it between "+FIELDS[i].min+" and "+FIELDS[i].max+" "+FIELDS[i].unit+".";clearOut();return;}
+    vals.push(v);
+  }
+  warn.textContent="";
+  const [a,b,c,d,e]=vals;
+  const outs=[(a*c/100),
+(a*c/100*(1-d/100)/b),
+(a*c/100*d/100)];
+  outs.forEach((v,i)=>{
+    document.getElementById("out"+i).textContent=Number.isFinite(v)?v.toFixed(DECS[i]):"check inputs";
+  });
+}
+function clearOut(){DECS.forEach((_,i)=>document.getElementById("out"+i).textContent="-");}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",compute));
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{
+  PRESETS[Number(btn.dataset.preset)].forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{
+  DEFAULTS.forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const lines=[...document.querySelectorAll("#result .row")].map(r=>r.innerText.replace(/\s+/g," ").trim());
+  const text="E-Bike Battery Range Estimator\n"+lines.join("\n");
+  try{await navigator.clipboard.writeText(text);}
+  catch(err){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+  document.getElementById("copied").textContent="Copied.";
+});
+compute();
+</script>
+</body>
+</html>

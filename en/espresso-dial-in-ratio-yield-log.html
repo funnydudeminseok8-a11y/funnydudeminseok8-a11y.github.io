@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espresso Dial-In Ratio &amp; Yield Log — Free Online Calculator</title>
+<meta name="description" content="Log espresso dose, yield, and time; compute brew ratio, flow rate, and extraction yield.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/espresso-dial-in-ratio-yield-log.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/espresso-dial-in-ratio-yield-log.html">
+<meta property="og:title" content="Espresso Dial-In Ratio &amp; Yield Log — Free Online Calculator">
+<meta property="og:description" content="Log espresso dose, yield, and time; compute brew ratio, flow rate, and extraction yield.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Espresso Dial-In Ratio & Yield Log",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/espresso-dial-in-ratio-yield-log.html",
+  "description": "Log espresso dose, yield, and time; compute brew ratio, flow rate, and extraction yield.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Espresso Dial-In Ratio &amp; Yield Log</h1><p>Dialling in is mostly ratio and time: yield ÷ dose gives the brew ratio, and with a refractometer reading you can estimate extraction yield. Change one variable at a time and log each shot.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="dose">Dry dose <span class="unit">(g)</span></label><input id="dose" name="dose" type="number" inputmode="decimal" step="0.1" min="5" max="40" value="18">
+<label for="yieldG">Beverage yield <span class="unit">(g)</span></label><input id="yieldG" name="yieldG" type="number" inputmode="decimal" step="0.1" min="10" max="120" value="36">
+<label for="timeS">Shot time <span class="unit">(seconds)</span></label><input id="timeS" name="timeS" type="number" inputmode="decimal" step="0.5" min="5" max="90" value="28">
+<label for="tds">TDS (0 if unknown) <span class="unit">(%)</span></label><input id="tds" name="tds" type="number" inputmode="decimal" step="0.01" min="0" max="20" value="0">
+<label for="targetRatio">Target ratio <span class="unit">(1: x)</span></label><input id="targetRatio" name="targetRatio" type="number" inputmode="decimal" step="0.05" min="1" max="4" value="2">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Brew ratio = yield ÷ dose. Flow = yield ÷ time (g/s). Extraction yield % = TDS% × yield ÷ dose (only when TDS is entered). Target yield = dose × target ratio. Time guidance (roughly 25–35 s for a 1:2 shot) is a starting convention, not a standard — taste decides.</p>
+<h2>Worked example</h2><p>18 g in, 36 g out in 28 s → 1:2.00 ratio, 1.29 g/s flow.</p>
+<h2>Notes &amp; limits</h2><p class="note">Extraction-yield &#x27;ideal&#x27; ranges quoted in coffee literature are conventions, not safety or quality guarantees.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "dose", "label": "Dry dose", "unit": "g", "defv": 18, "min": 5, "max": 40, "step": 0.1}, {"id": "yieldG", "label": "Beverage yield", "unit": "g", "defv": 36, "min": 10, "max": 120, "step": 0.1}, {"id": "timeS", "label": "Shot time", "unit": "seconds", "defv": 28, "min": 5, "max": 90, "step": 0.5}, {"id": "tds", "label": "TDS (0 if unknown)", "unit": "%", "defv": 0, "min": 0, "max": 20, "step": 0.01}, {"id": "targetRatio", "label": "Target ratio", "unit": "1: x", "defv": 2, "min": 1, "max": 4, "step": 0.05}];
+const PRESETS=[{"name": "Classic 1:2", "values": {"dose": 18, "yieldG": 36, "timeS": 28, "tds": 0, "targetRatio": 2}}, {"name": "Ristretto 1:1.5", "values": {"dose": 20, "yieldG": 30, "timeS": 32, "tds": 12.5, "targetRatio": 1.5}}, {"name": "Lungo 1:3", "values": {"dose": 18, "yieldG": 54, "timeS": 35, "tds": 7.8, "targetRatio": 3}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const ratio=v.yieldG/v.dose; const lines=[['Brew ratio','1: '+ratio.toFixed(2)],['Flow rate',(v.yieldG/v.timeS).toFixed(2)+' g/s'],['Target yield at 1:'+v.targetRatio,(v.dose*v.targetRatio).toFixed(1)+' g'],['Yield difference',(v.yieldG-v.dose*v.targetRatio).toFixed(1)+' g vs target']]; if(v.tds>0)lines.push(['Extraction yield',(v.tds*v.yieldG/v.dose).toFixed(1)+' %']); else lines.push(['Extraction yield','enter TDS % to compute']); lines.push(['Next adjustment', v.timeS<22?'Shot ran fast: grind finer or raise dose slightly':v.timeS>38?'Shot ran slow: grind coarser or lower dose slightly':'Time in a common starting window — adjust by taste']); return lines; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

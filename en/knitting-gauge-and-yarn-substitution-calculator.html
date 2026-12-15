@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Gauge &amp; Yarn Substitution Calculator | Free Calculator</title>
+<meta name="description" content="Convert a pattern to your own gauge before you cast on. Free single-page calculator, works offline in the browser.">
+<style>
+*{box-sizing:border-box}html{margin:0}body{margin:0;background:#f6eef2;color:#3d2432;font-family:Verdana,Geneva,sans-serif;line-height:1.55}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 48px}
+header{border-bottom:3px solid #9d3a6b;padding-bottom:14px;margin-bottom:22px}
+h1{font-family:'Palatino Linotype',Palatino,serif;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}.lede{max-width:68ch;margin:0;font-size:1.05rem}.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}.panel{background:#fffafc;border:1px solid #e3c8d4;border-radius:14px;padding:20px}
+h2{font-family:'Palatino Linotype',Palatino,serif;margin:0 0 14px;font-size:1.25rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75;font-size:.9em}
+input{width:100%;padding:10px 12px;font-size:1rem;border:1.5px solid #e3c8d4;border-radius:14px;background:#fff;color:#3d2432}
+button{font:inherit;cursor:pointer;border-radius:14px;padding:10px 16px;border:1.5px solid #9d3a6b;background:#9d3a6b;color:#fff;font-weight:600}
+button.secondary,.preset{background:transparent;color:#9d3a6b}
+button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid #256d6a;outline-offset:2px}.actions,.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.presets{margin:0 0 18px}.result-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed #e3c8d4}.result-row:last-child{border-bottom:0}.result-value{font-weight:700;text-align:right;white-space:nowrap}.error{color:#9c1c1c;font-weight:600}.note{max-width:72ch;margin-top:22px}.small{font-size:.92rem;opacity:.85}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px 36px}.result-row{flex-direction:column;gap:2px}.result-value{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/knitting-gauge-and-yarn-substitution-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/knitting-gauge-and-yarn-substitution-calculator.html">
+<meta property="og:title" content="Knitting Gauge &amp; Yarn Substitution Calculator | Free Calculator">
+<meta property="og:description" content="Convert a pattern to your own gauge before you cast on. Free single-page calculator, works offline in the browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Knitting Gauge & Yarn Substitution Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/knitting-gauge-and-yarn-substitution-calculator.html",
+  "description": "Convert a pattern to your own gauge before you cast on. Free single-page calculator, works offline in the browser.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+<h1>Knitting Gauge &amp; Yarn Substitution Calculator</h1>
+<p class="lede">Convert a pattern to your own gauge before you cast on.</p>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="inputs-heading">
+<h2 id="inputs-heading">Your numbers</h2>
+<div class="presets" role="group" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Compact example</button><button type="button" class="preset" data-preset="1">Typical example</button><button type="button" class="preset" data-preset="2">Larger example</button></div>
+<div class="fields">
+<div class="field"><label for="f_wid">Target width <span class="unit">cm</span></label><input id="f_wid" name="wid" type="number" inputmode="decimal" step="any" value="50"></div>
+<div class="field"><label for="f_len">Target length <span class="unit">cm</span></label><input id="f_len" name="len" type="number" inputmode="decimal" step="any" value="60"></div>
+<div class="field"><label for="f_myg">Your gauge <span class="unit">stitches per 10 cm</span></label><input id="f_myg" name="myg" type="number" inputmode="decimal" step="any" value="20"></div>
+<div class="field"><label for="f_patg">Pattern gauge <span class="unit">stitches per 10 cm</span></label><input id="f_patg" name="patg" type="number" inputmode="decimal" step="any" value="22"></div>
+<div class="field"><label for="f_rows">Your row gauge <span class="unit">rows per 10 cm</span></label><input id="f_rows" name="rows" type="number" inputmode="decimal" step="any" value="28"></div>
+</div>
+<div class="actions">
+<button type="button" id="calc">Calculate</button>
+<button type="button" id="copy" class="secondary">Copy result</button>
+<button type="button" id="reset" class="secondary">Reset all</button>
+</div>
+<p class="small" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="result-heading">
+<h2 id="result-heading">Result</h2>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="note" aria-labelledby="how-heading">
+<h2 id="how-heading">How this is worked out</h2>
+<p>Stitch and row counts scale with your swatch gauge. The last line shows the width if you follow the pattern count unchanged.</p>
+<p>A small gauge difference grows across a garment. Swatch in the stitch pattern you will use. Figures here are estimates from the values you enter. Check product labels, local rules and current prices before you spend money or start work.</p>
+</section>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const ceil=Math.ceil, floor=Math.floor, sqrt=Math.sqrt, log=Math.log, log10=Math.log10, exp=Math.exp, pow=Math.pow, min=Math.min, max=Math.max, abs=Math.abs;
+const FIELDS=[{"id": "wid", "label": "Target width", "default": 50, "unit": "cm", "lo": 0, "hi": 500, "allow0": false, "step": "any"}, {"id": "len", "label": "Target length", "default": 60, "unit": "cm", "lo": 0, "hi": 500, "allow0": false, "step": "any"}, {"id": "myg", "label": "Your gauge", "default": 20, "unit": "stitches per 10 cm", "lo": 0, "hi": 80, "allow0": false, "step": "any"}, {"id": "patg", "label": "Pattern gauge", "default": 22, "unit": "stitches per 10 cm", "lo": 0, "hi": 80, "allow0": false, "step": "any"}, {"id": "rows", "label": "Your row gauge", "default": 28, "unit": "rows per 10 cm", "lo": 0, "hi": 100, "allow0": false, "step": "any"}];
+const PRESETS=[{"wid": 30, "len": 36, "myg": 12, "patg": 13, "rows": 17}, {"wid": 50, "len": 60, "myg": 20, "patg": 22, "rows": 28}, {"wid": 80, "len": 96, "myg": 32, "patg": 35, "rows": 45}];
+const OUTPUTS=[
+{label:"Stitches to cast on at your gauge",unit:"stitches",dec:0,fn:function(v){const {wid,len,myg,patg,rows}=v;return (ceil(wid/10*myg));}},
+{label:"Pattern cast-on count",unit:"stitches",dec:0,fn:function(v){const {wid,len,myg,patg,rows}=v;return (ceil(wid/10*patg));}},
+{label:"Rows for the target length",unit:"rows",dec:0,fn:function(v){const {wid,len,myg,patg,rows}=v;return (ceil(len/10*rows));}},
+{label:"Width if you use the pattern count",unit:"cm",dec:1,fn:function(v){const {wid,len,myg,patg,rows}=v;return (ceil(wid/10*patg)/myg*10);}}
+];
+const resultEl=document.getElementById("result");
+const copyStatus=document.getElementById("copy-status");
+let lastText="";
+function fmt(value,dec){return value.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function calculate(){ const v={}; const problems=[]; for(const f of FIELDS){ const raw=document.getElementById("f_"+f.id).value.trim(); const num=Number(raw); if(raw===""||!Number.isFinite(num)){problems.push(f.label+" needs a number.");continue;} if(f.allow0?num<f.lo:num<=f.lo){problems.push(f.label+" must be above "+f.lo+".");continue;} if(num>f.hi){problems.push(f.label+" looks too large. Check the value and units.");continue;} v[f.id]=num; } if(problems.length){ lastText=""; resultEl.innerHTML='<p class="error">'+problems.map(function(p){return p.replace(/&/g,"&amp;").replace(/</g,"&lt;");}).join("<br>")+"</p><p>Fix the highlighted values and calculate again.</p>"; return; } const rows=[]; const lines=[]; for(const o of OUTPUTS){ const value=o.fn(v); if(!Number.isFinite(value)){resultEl.innerHTML='<p class="error">Those values produce a result outside the range this calculator can show. Check the inputs and units.</p>';lastText="";return;} const shown=fmt(value,o.dec)+(o.unit?" "+o.unit:""); rows.push('<div class="result-row"><span>'+o.label+'</span><span class="result-value">'+shown+'</span></div>'); lines.push(o.label+": "+shown); } resultEl.innerHTML=rows.join(""); lastText="Knitting Gauge & Yarn Substitution Calculator"+"\n"+lines.join("\n");
+}
+document.getElementById("calc").addEventListener("click",calculate);
+document.querySelectorAll(".preset").forEach(function(btn){ btn.addEventListener("click",function(){ const p=PRESETS[Number(btn.dataset.preset)]; for(const f of FIELDS){document.getElementById("f_"+f.id).value=p[f.id];} copyStatus.textContent=""; calculate(); });
+});
+document.getElementById("reset").addEventListener("click",function(){ for(const f of FIELDS){document.getElementById("f_"+f.id).value=f.default;} copyStatus.textContent=""; calculate();
+});
+document.getElementById("copy").addEventListener("click",function(){ if(!lastText){copyStatus.textContent="Calculate a result first, then copy it.";return;} function done(){copyStatus.textContent="Result copied.";} function fallback(){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta);ta.select(); try{document.execCommand("copy");done();}catch(e){copyStatus.textContent="Copy did not work in this browser. Select the result text manually.";} ta.remove(); } if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback);}else{fallback();}
+});
+for(const f of FIELDS){document.getElementById("f_"+f.id).addEventListener("input",calculate);}
+calculate();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Slab &amp; Mix Volume Calculator - Free Online Calculator</title>
+<meta name="description" content="Work out slab volume and the cement, sand, and gravel for a 1:2:3 mix before you order. Free single-page calculator with example presets and a copyable res.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8ecf1;color:#1c2733;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+main{max-width:1080px;margin:0 auto;padding:1.25rem}
+header{ background:#33546d;color:#fff;padding:1rem;border-radius:4px; }
+h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;margin:.2rem 0.5rem}.intro{max-width:68ch;margin:0}.layout{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+@media(min-width:768px){.layout{grid-template-columns:1.15fr.85fr}}.panel{background:#ffffff;border:1px solid #33546d55;border-radius:4px;padding:1rem;min-width:0}.fields{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:560px){.fields{grid-template-columns:1fr 1fr}.field.wide{grid-column:1/-1}}.field label{display:block;font-weight:600;margin-bottom:.25rem;overflow-wrap:anywhere}
+input,textarea{width:100%;padding:.6rem;border:1px solid #33546d;border-radius:4px;font:inherit;background:#fff;color:#1c2733}
+button{font:inherit;cursor:pointer;border-radius:4px;padding:.6rem 1rem;border:1px solid #b45309;background:#ffffff;color:#1c2733}
+button.primary{background:#b45309;color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #33546d;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.result.big{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;color:#b45309;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:.6rem}
+td{padding:.4rem.2rem;border-top:1px solid #33546d44;vertical-align:top;overflow-wrap:anywhere}
+td:last-child{text-align:right;font-weight:600;white-space:normal}.note{max-width:72ch}.error{color:#b91c1c;font-weight:700}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/concrete-slab-and-mix-volume-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/concrete-slab-and-mix-volume-calculator.html">
+<meta property="og:title" content="Concrete Slab &amp; Mix Volume Calculator - Free Online Calculator">
+<meta property="og:description" content="Work out slab volume and the cement, sand, and gravel for a 1:2:3 mix before you order. Free single-page calculator with example presets and a copyable res.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Concrete Slab & Mix Volume Calculator - Free Online Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/concrete-slab-and-mix-volume-calculator.html",
+  "description": "Work out slab volume and the cement, sand, and gravel for a 1:2:3 mix before you order. Free single-page calculator with example presets and a copyable res.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+<h1>Concrete Slab &amp; Mix Volume Calculator</h1>
+<p class="intro">Work out slab volume and the cement, sand, and gravel for a 1:2:3 mix before you order.</p>
+</header>
+<div class="layout">
+<section class="panel" aria-label="Inputs">
+<h2>Your numbers</h2>
+<div class="fields">
+<div class="field"><label for="in-len">Slab length (m)</label><input id="in-len" type="number" inputmode="decimal" step="any" value="6"></div><div class="field"><label for="in-wid">Slab width (m)</label><input id="in-wid" type="number" inputmode="decimal" step="any" value="4"></div><div class="field"><label for="in-thick">Slab thickness (cm)</label><input id="in-thick" type="number" inputmode="decimal" step="any" value="10"></div><div class="field"><label for="in-waste">Extra for waste (%)</label><input id="in-waste" type="number" inputmode="decimal" step="any" value="10"></div><div class="field"><label for="in-bag">Cement bag size (kg)</label><input id="in-bag" type="number" inputmode="decimal" step="any" value="25"></div>
+</div>
+<div class="row" role="group" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Small example</button><button type="button" class="preset" data-preset="1">Typical example</button><button type="button" class="preset" data-preset="2">Larger example</button></div>
+<div class="row">
+<button type="button" class="primary" id="calc">Calculate</button>
+<button type="button" id="reset">Reset</button>
+<button type="button" id="copy">Copy result</button>
+</div>
+</section>
+<section class="panel result" aria-label="Result">
+<h2>Result</h2>
+<div id="result" aria-live="polite"><p>Enter your numbers, then choose Calculate. The examples above fill the form for you.</p></div>
+</section>
+</div>
+<section class="note">
+<h2>Assumptions and limits</h2>
+<p>The 1:2:3 ratio and the 1.54 dry-volume factor are common estimating practice. Structural mixes need a design checked against local rules.</p>
+<p>Everything runs in your browser on this page. Nothing you type is sent anywhere, and no account is needed.</p>
+</section>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+var FIELDS=[{"id": "len", "type": "number", "allowZero": false}, {"id": "wid", "type": "number", "allowZero": false}, {"id": "thick", "type": "number", "allowZero": false}, {"id": "waste", "type": "number", "allowZero": true}, {"id": "bag", "type": "number", "allowZero": false}];
+var PRESETS=[{"len": 3, "wid": 2, "thick": 5, "waste": 5, "bag": 12.5}, {"len": 6, "wid": 4, "thick": 10, "waste": 10, "bag": 25}, {"len": 10.8, "wid": 7.2, "thick": 18, "waste": 18, "bag": 45}];
+var PLABEL="Concrete volume", PUNIT="m3", PDEC=2;
+function PRIMARY(v){return (v.len*v.wid*v.thick/100*(1+v.waste/100));}
+function compute(v){var p=PRIMARY(v);return {value:p,lines:[["Dry material volume (approx.)",(p*1.54),"m3",2],["Cement needed (approx.)",(p*1.54/6*1440),"kg",0],["Cement bags, rounded up",(Math.ceil(p*1.54/6*1440/v.bag)),"bags",0],["Sand",(p*1.54*2/6),"m3",2],["Gravel",(p*1.54*3/6),"m3",2],["Mixing water at 0.5 water-cement ratio (approx.)",(p*1.54/6*1440*0.5),"L",0]]};}
+function fmt(x,d){if(typeof x!=="number")return String(x); if(!Number.isFinite(x))return "out of range"; return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+var lastText="";
+function readValues(){ var v={}; for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i]; var raw=document.getElementById("in-"+f.id).value; if(f.type==="number"){ if(raw.trim()==="")throw "Fill in every number field, then calculate again."; var num=Number(raw); if(!Number.isFinite(num))throw "One field is not a number. Check it and try again."; if(Math.abs(num)>1e9)throw "That number is too large for this calculator. Use a smaller value."; if(num<0)throw "Negative values do not work here. Enter zero or a positive number."; if(num===0&&!f.allowZero)throw "One field is zero, and the calculation needs a positive value there."; v[f.id]=num; }else{ if(raw.trim()==="")throw "Fill in every field, then calculate again."; v[f.id]=raw; }} return v;
+}
+function calculate(){ var box=document.getElementById("result"); try{ var v=readValues(); var r=compute(v); if(typeof r.value==="number"&&!Number.isFinite(r.value))throw "Those numbers fall outside the range this calculator can handle."; var rows=r.lines.map(function(l){ var val=(l[3]>=0)?fmt(l[1],l[3])+(l[2]?" "+l[2]:""):String(l[1]); return "<tr><td>"+l[0]+"</td><td>"+val+"</td></tr>";}).join(""); var head=fmt(r.value,PDEC)+(PUNIT?" "+PUNIT:""); box.innerHTML="<p>"+PLABEL+"</p><p class=\"big\">"+head+"</p><table>"+rows+"</table>"; lastText=PLABEL+": "+head+"\n"+r.lines.map(function(l){ return l[0]+": "+((l[3]>=0)?fmt(l[1],l[3])+(l[2]?" "+l[2]:""):String(l[1]));}).join("\n"); }catch(e){ box.innerHTML="<p class=\"error\">"+String(e&&e.message?e.message:e)+"</p>"; lastText=""; }
+}
+document.getElementById("calc").addEventListener("click",calculate);
+document.getElementById("reset").addEventListener("click",function(){ FIELDS.forEach(function(f){document.getElementById("in-"+f.id).value="";}); document.getElementById("result").innerHTML="<p>Form cleared. Enter your numbers, then choose Calculate.</p>"; lastText="";
+});
+document.getElementById("copy").addEventListener("click",function(){ var box=document.getElementById("result"); if(!lastText){box.innerHTML="<p class=\"error\">Calculate first, then copy the result.</p>";return;} if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(function(){ box.insertAdjacentHTML("beforeend","<p>Copied.</p>");}); }else{ var ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta); ta.select();document.execCommand("copy");document.body.removeChild(ta); box.insertAdjacentHTML("beforeend","<p>Copied.</p>"); }
+});
+Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(btn){ btn.addEventListener("click",function(){ var p=PRESETS[Number(btn.getAttribute("data-preset"))]; FIELDS.forEach(function(f){if(f.id in p)document.getElementById("in-"+f.id).value=p[f.id];}); calculate(); });
+});
+calculate();
+</script>
+</body>
+</html>

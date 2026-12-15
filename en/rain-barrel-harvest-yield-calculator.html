@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rain Barrel Harvest Yield Calculator — Free Online Calculator</title>
+<meta name="description" content="Estimate rainwater harvest from roof area, rainfall, runoff coefficient, and barrel size.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/rain-barrel-harvest-yield-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/rain-barrel-harvest-yield-calculator.html">
+<meta property="og:title" content="Rain Barrel Harvest Yield Calculator — Free Online Calculator">
+<meta property="og:description" content="Estimate rainwater harvest from roof area, rainfall, runoff coefficient, and barrel size.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rain Barrel Harvest Yield Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/rain-barrel-harvest-yield-calculator.html",
+  "description": "Estimate rainwater harvest from roof area, rainfall, runoff coefficient, and barrel size.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Rain Barrel Harvest Yield Calculator</h1><p>One millimetre of rain on one square metre of roof is one litre of water before losses. Multiply by a runoff coefficient and you have harvestable volume — then check whether your barrels can actually hold it.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="roofM2">Roof area <span class="unit">(m²)</span></label><input id="roofM2" name="roofM2" type="number" inputmode="decimal" step="1" min="5" max="5000" value="80">
+<label for="rainMm">Rainfall per event/period <span class="unit">(mm)</span></label><input id="rainMm" name="rainMm" type="number" inputmode="decimal" step="0.5" min="0.1" max="1000" value="20">
+<label for="runoff">Runoff coefficient <span class="unit">(0–1)</span></label><input id="runoff" name="runoff" type="number" inputmode="decimal" step="0.05" min="0.1" max="1" value="0.85">
+<label for="barrelL">Barrel capacity each <span class="unit">(L)</span></label><input id="barrelL" name="barrelL" type="number" inputmode="decimal" step="1" min="20" max="10000" value="200">
+<label for="barrels">Number of barrels <span class="unit">(count)</span></label><input id="barrels" name="barrels" type="number" inputmode="decimal" step="1" min="1" max="100" value="2">
+<label for="events">Events per year like this <span class="unit">(count/year)</span></label><input id="events" name="events" type="number" inputmode="decimal" step="1" min="1" max="365" value="30">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Yield litres = roof m² × rainfall mm × runoff coefficient (since 1 mm × 1 m² = 1 L). Storage = barrel L × count. Captured = min(yield, storage) assuming barrels start empty; overflow = yield − captured. Roofing material affects the coefficient.</p>
+<h2>Worked example</h2><p>80 m² × 20 mm × 0.85 → 1,360 L; two 200 L barrels capture 400 L and overflow 960 L.</p>
+<h2>Notes &amp; limits</h2><p class="note">Rainwater use rules and mosquito/screen requirements vary locally. Not for drinking without proper treatment.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "roofM2", "label": "Roof area", "unit": "m\u00b2", "defv": 80, "min": 5, "max": 5000, "step": 1}, {"id": "rainMm", "label": "Rainfall per event/period", "unit": "mm", "defv": 20, "min": 0.1, "max": 1000, "step": 0.5}, {"id": "runoff", "label": "Runoff coefficient", "unit": "0\u20131", "defv": 0.85, "min": 0.1, "max": 1, "step": 0.05}, {"id": "barrelL", "label": "Barrel capacity each", "unit": "L", "defv": 200, "min": 20, "max": 10000, "step": 1}, {"id": "barrels", "label": "Number of barrels", "unit": "count", "defv": 2, "min": 1, "max": 100, "step": 1}, {"id": "events", "label": "Events per year like this", "unit": "count/year", "defv": 30, "min": 1, "max": 365, "step": 1}];
+const PRESETS=[{"name": "House roof, 20 mm storm", "values": {"roofM2": 80, "rainMm": 20, "runoff": 0.85, "barrelL": 200, "barrels": 2, "events": 30}}, {"name": "Shed roof", "values": {"roofM2": 12, "rainMm": 15, "runoff": 0.9, "barrelL": 200, "barrels": 1, "events": 40}}, {"name": "Annual rainfall view", "values": {"roofM2": 100, "rainMm": 800, "runoff": 0.8, "barrelL": 1000, "barrels": 2, "events": 1}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const y=v.roofM2*v.rainMm*v.runoff; const storage=v.barrelL*v.barrels; const captured=Math.min(y,storage); return [['Rainfall yield',y.toFixed(0)+' L ('+(y*0.264).toFixed(0)+' US gal)'],['Total storage',storage.toFixed(0)+' L'],['Captured if barrels start empty',captured.toFixed(0)+' L'],['Overflow',Math.max(0,y-storage).toFixed(0)+' L'],['Barrels filled',(captured/v.barrelL).toFixed(2)+' of '+v.barrels],['Annual captured at this pattern',(captured*v.events).toFixed(0)+' L/year'],['Annual yield before storage limit',(y*v.events).toFixed(0)+' L/year']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

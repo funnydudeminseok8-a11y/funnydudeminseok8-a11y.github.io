@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Size Converter (US/EU/JP/KR) - Free Online Calculator</title>
+<meta name="description" content="Convert a ring size between US, EU, Japanese, and Korean scales through the inside diameter in millimeters, which is the one measurement every scale.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf3e2;color:#3a2c12;font-family:Palatino,'Palatino Linotype',Georgia,serif;line-height:1.55}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}.intro{max-width:68ch;margin:0 0 22px;font-size:1.05rem}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}.presets span{font-weight:600;margin-right:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:9px 16px;border:1px solid #b45309;background:#fffdf6;color:#b45309;font-weight:600}
+button:hover{background:#f6e3bd}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b45309;outline-offset:2px}.primary{background:#b45309;color:#fff}.primary:hover{background:#b45309;opacity:.9}.panel{background:#fffdf6;border:1px solid #ecd3a3;border-radius:14px;padding:22px}.layout-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.layout-wide{display:grid;grid-template-columns:1fr;gap:20px}.layout-stack{display:grid;grid-template-columns:minmax(0,640px);gap:20px;justify-content:center}.layout-ledger{display:grid;grid-template-columns:1fr;gap:20px}.layout-ledger.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.fields{display:grid;gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75}.hint{display:block;font-size:.88rem;opacity:.8;margin-top:4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #ecd3a3;border-radius:8px;background:#fffdf6;color:#3a2c12}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+h2{font-size:1.25rem;margin:0 0 12px}.results{min-height:120px}.results table{width:100%;border-collapse:collapse}.results th,.results td{text-align:left;padding:9px 6px;border-bottom:1px solid #ecd3a3;vertical-align:top}.results td{text-align:right;font-weight:700;white-space:pre-wrap;word-break:break-word}.results.msg{margin:0}.results.err{color:#b91c1c;font-weight:600}
+section.note{margin-top:26px;max-width:78ch}
+section.note p{margin:0 0 10px}.disclaimer{border-left:4px solid #b45309;padding:4px 0 4px 14px}
+footer{margin-top:34px;font-size:.9rem;opacity:.8}
+@media(max-width:760px){.layout-split{grid-template-columns:1fr}.layout-ledger.fields{grid-template-columns:1fr}.panel{padding:16px}.wrap{padding:20px 12px 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/ring-size-converter-us-eu-jp-kr.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/ring-size-converter-us-eu-jp-kr.html">
+<meta property="og:title" content="Ring Size Converter (US/EU/JP/KR) - Free Online Calculator">
+<meta property="og:description" content="Convert a ring size between US, EU, Japanese, and Korean scales through the inside diameter in millimeters, which is the one measurement every scale.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ring Size Converter (US/EU/JP/KR) - Free Online Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/ring-size-converter-us-eu-jp-kr.html",
+  "description": "Convert a ring size between US, EU, Japanese, and Korean scales through the inside diameter in millimeters, which is the one measurement every scale.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Ring Size Converter (US/EU/JP/KR)</h1>
+<p class="intro">Convert a ring size between US, EU, Japanese, and Korean scales through the inside diameter in millimeters, which is the one measurement every scale shares.</p>
+</header>
+<div class="presets"><span>Try an example:</span><button type='button' class='preset' data-preset='0'>US 7 ring</button><button type='button' class='preset' data-preset='1'>US 5, smaller hand</button><button type='button' class='preset' data-preset='2'>US 10.5 band</button></div>
+<div class="layout-stack">
+<form class="panel" id="tool-form" novalidate>
+<h2>Your numbers</h2>
+<div class="fields">
+<div class='field'><label for='f_diameter'>Inside diameter you measured <span class='unit'>(mm)</span></label><input id='f_diameter' name='diameter' type='text' inputmode='decimal' value='17.3' autocomplete='off'><span class='hint'>Measure across the inside of a ring that fits, or use a ring mandrel reading.</span></div><div class='field'><label for='f_us_size'>Or a US size to convert back <span class='unit'>(US size)</span></label><input id='f_us_size' name='us_size' type='text' inputmode='decimal' value='7' autocomplete='off'></div>
+</div>
+<div class="actions">
+<button type="submit" class="primary">Calculate</button>
+<button type="button" id="reset-btn">Reset all</button>
+</div>
+</form>
+<div class="panel">
+<h2>Results</h2>
+<div class="results" id="results" aria-live="polite"><p class="msg">Enter your numbers and the results will appear here.</p></div>
+<div class="actions"><button type="button" id="copy-btn">Copy results</button></div>
+</div>
+</div>
+<section class="note">
+<h2>How the math works</h2>
+<p>EU size is simply the inside circumference in millimeters. US size steps add about 2.55 mm of circumference per whole size, and Japanese and Korean sizes run roughly twelve numbers above the US size for the same ring. All of it hangs off the diameter, so a careful millimeter reading beats a guessed size.</p>
+</section>
+<section class="note disclaimer">
+<h2>Assumptions and limits</h2>
+<p>Fingers swell with heat, salt, and time of day, and a wide band fits tighter than a thin one at the same size. Measure late in the day, and for a gift, borrow a ring worn on the correct finger rather than scaling from another finger. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from your inputs above, because no primary source was checked for this page. Confirm them against the current label, chart, contract, or official guidance before you rely on the result.</p>
+</section>
+<footer>Free standalone tool. It runs entirely in your browser and sends nothing anywhere.</footer>
+</div>
+<script>
+const sqrt=Math.sqrt,log10=Math.log10,ln=Math.log,exp=Math.exp,fl=Math.floor,ce=Math.ceil,ab=Math.abs,mn=Math.min,mx=Math.max,pw=Math.pow,PI=Math.PI;
+function rnd(x){return Math.round(x)}
+function pick(c,a,b){return c?a:b}
+function fmt(x,d){if(!isFinite(x))throw new Error('That combination is outside the range this tool can handle. Check the values and try again.');return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function guard(c,m){if(!c)throw new Error(m);return 0}
+function parseNum(raw,label,allowZero,allowNeg,mn,mx){ let s=String(raw==null?'':raw).replace(/[０-９．，－]/g,function(c){return '0123456789.,-'['０１２３４５６７８９．，－'.indexOf(c)]}); s=s.replace(/,/g,'').replace(/\s+/g,''); if(s==='')throw new Error(label+' is empty. Enter a number to continue.'); if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s))throw new Error(label+' does not look like a number. Use digits and one decimal point.'); const x=Number(s); if(!isFinite(x)||ab(x)>1e12)throw new Error(label+' is too large for this tool. Check for an extra zero.'); if(x<0&&!allowNeg)throw new Error(label+' cannot be negative here.'); if(x===0&&!allowZero)throw new Error(label+' cannot be zero here. Enter a value above zero.'); if(mn!==null&&x<mn)throw new Error(label+' must be at least '+mn+'.'); if(mx!==null&&x>mx)throw new Error(label+' must be at most '+mx+'.'); return x;
+} const FIELDS=[["diameter", "Inside diameter you measured", "num", false, false, 10, 30], ["us_size", "Or a US size to convert back", "num", true, false, null, 20]];
+function compute(v){const {diameter,us_size}=v;
+return [
+["Inside circumference",fmt(PI*diameter,1)+" mm"],
+["EU size (circumference in mm)",fmt(PI*diameter,0)+""],
+["US size from diameter",fmt((PI*diameter-36.5)/2.55,1)+""],
+["JP size, approximate",fmt((PI*diameter-36.5)/2.55+12,0)+""],
+["KR size, approximate",fmt((PI*diameter-36.5)/2.55+12,0)+""],
+["Inside diameter for the US size entered",fmt((36.5+2.55*us_size)/PI,2)+" mm"],
+];} function runTool(raw){ const v={}; for(const m of FIELDS){ const key=m[0],label=m[1],kind=m[2]; const r=raw[key]; if(kind==='text'||kind==='area'){ const s=String(r==null?'':r).trim(); if(s==='')throw new Error(label+' is empty. Enter a value to continue.'); if(s.length>5000)throw new Error(label+' is too long for this tool (5,000 characters max).'); v[key]=s; }else if(kind==='sel'){ v[key]=parseNum(r,label,true,true,null,null); }else{ v[key]=parseNum(r,label,m[3],m[4],m[5],m[6]); } } return compute(v);
+} if(typeof document!=='undefined'){ const PRESETS=[{"diameter": 17.3, "us_size": 7}, {"diameter": 15.7, "us_size": 5}, {"diameter": 20.2, "us_size": 10.5}]; const form=document.getElementById('tool-form'); const results=document.getElementById('results'); function rawValues(){const o={};for(const m of FIELDS){o[m[0]]=document.getElementById('f_'+m[0]).value}return o} function show(){ try{ const out=runTool(rawValues()); let h='<table><tbody>'; for(const row of out){h+='<tr><th scope="row">'+row[0].replace(/</g,'&lt;')+'</th><td>'+String(row[1]).replace(/</g,'&lt;')+'</td></tr>'} results.innerHTML=h+'</tbody></table>'; }catch(e){results.innerHTML='<p class="msg err">'+String(e.message).replace(/</g,'&lt;')+'</p>'} } form.addEventListener('submit',function(ev){ev.preventDefault();show()}); form.addEventListener('input',show); document.querySelectorAll('.preset').forEach(function(b){ b.addEventListener('click',function(){ const p=PRESETS[Number(b.dataset.preset)]; for(const k in p){const el=document.getElementById('f_'+k);if(el)el.value=p[k]} show(); }); }); document.getElementById('reset-btn').addEventListener('click',function(){ for(const m of FIELDS){document.getElementById('f_'+m[0]).value=''} results.innerHTML='<p class="msg">Fields cleared. Enter values, or pick an example above.</p>'; document.getElementById('f_'+FIELDS[0][0]).focus(); }); document.getElementById('copy-btn').addEventListener('click',function(){ const text=results.innerText.trim(); const done=function(){document.getElementById('copy-btn').textContent='Copied';setTimeout(function(){document.getElementById('copy-btn').textContent='Copy results'},1600)}; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()} function fallback(){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()} }); show();
+}
+</script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</body>
+</html>
