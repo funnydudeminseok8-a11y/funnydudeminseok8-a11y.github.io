@@ -25,7 +25,7 @@
 
     // 1) 후원 버튼 1개
     sponsor: {
-      url: "", // 예: "https://buymeacoffee.com/funnydude"
+      url: "https://buymeacoffee.com/livinglab", // 예: "https://buymeacoffee.com/funnydude"
       text: {
         ko: "☕ 이 도구가 도움이 됐다면 커피 한 잔",
         en: "Buy me a coffee"
