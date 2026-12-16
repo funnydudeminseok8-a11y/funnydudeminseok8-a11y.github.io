@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Softener Grain Capacity Calculator — Free Online Calculator</title>
+<meta name="description" content="Size water softener capacity, regeneration interval, and salt use from hardness and household demand.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/water-softener-grain-capacity-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/water-softener-grain-capacity-calculator.html">
+<meta property="og:title" content="Water Softener Grain Capacity Calculator — Free Online Calculator">
+<meta property="og:description" content="Size water softener capacity, regeneration interval, and salt use from hardness and household demand.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Water Softener Grain Capacity Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/water-softener-grain-capacity-calculator.html",
+  "description": "Size water softener capacity, regeneration interval, and salt use from hardness and household demand.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Water Softener Grain Capacity Calculator</h1><p>Softeners are rated in grains of hardness removed between regenerations. Daily load is hardness × water use; dividing usable capacity by daily load gives days between regenerations and annual salt use.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="hardness">Water hardness <span class="unit">(grains/gallon (gpg))</span></label><input id="hardness" name="hardness" type="number" inputmode="decimal" step="0.5" min="1" max="100" value="15">
+<label for="people">People in household <span class="unit">(count)</span></label><input id="people" name="people" type="number" inputmode="decimal" step="1" min="1" max="30" value="4">
+<label for="galPer">Water use per person <span class="unit">(gallons/day)</span></label><input id="galPer" name="galPer" type="number" inputmode="decimal" step="1" min="10" max="200" value="60">
+<label for="iron">Iron <span class="unit">(ppm (mg/L))</span></label><input id="iron" name="iron" type="number" inputmode="decimal" step="0.1" min="0" max="20" value="0.5">
+<label for="capacity">Usable capacity per regeneration <span class="unit">(grains)</span></label><input id="capacity" name="capacity" type="number" inputmode="decimal" step="1000" min="5000" max="200000" value="32000">
+<label for="saltLb">Salt per regeneration <span class="unit">(lb)</span></label><input id="saltLb" name="saltLb" type="number" inputmode="decimal" step="0.5" min="1" max="50" value="8">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Compensated hardness = hardness + 5 × iron ppm. Daily grains = compensated hardness × people × gallons/person/day. Days between regenerations = usable capacity ÷ daily grains. 1 gpg ≈17.1 ppm as CaCO₃. Salt efficiency = capacity ÷ salt lb per regeneration.</p>
+<h2>Worked example</h2><p>15 gpg + 0.5 ppm iron → 17.5 gpg compensated; 4 people × 60 gal → 4,200 grains/day; 32,000 grains lasts ≈7.6 days.</p>
+<h2>Notes &amp; limits</h2><p class="note">Usable capacity depends on salt dose and resin condition; use the manufacturer&#x27;s capacity table for your model.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "hardness", "label": "Water hardness", "unit": "grains/gallon (gpg)", "defv": 15, "min": 1, "max": 100, "step": 0.5}, {"id": "people", "label": "People in household", "unit": "count", "defv": 4, "min": 1, "max": 30, "step": 1}, {"id": "galPer", "label": "Water use per person", "unit": "gallons/day", "defv": 60, "min": 10, "max": 200, "step": 1}, {"id": "iron", "label": "Iron", "unit": "ppm (mg/L)", "defv": 0.5, "min": 0, "max": 20, "step": 0.1}, {"id": "capacity", "label": "Usable capacity per regeneration", "unit": "grains", "defv": 32000, "min": 5000, "max": 200000, "step": 1000}, {"id": "saltLb", "label": "Salt per regeneration", "unit": "lb", "defv": 8, "min": 1, "max": 50, "step": 0.5}];
+const PRESETS=[{"name": "Family of 4, 15 gpg", "values": {"hardness": 15, "people": 4, "galPer": 60, "iron": 0.5, "capacity": 32000, "saltLb": 8}}, {"name": "Couple, soft-ish water", "values": {"hardness": 8, "people": 2, "galPer": 55, "iron": 0, "capacity": 24000, "saltLb": 6}}, {"name": "Hard well water", "values": {"hardness": 28, "people": 5, "galPer": 70, "iron": 2, "capacity": 48000, "saltLb": 12}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const comp=v.hardness+5*v.iron; const daily=comp*v.people*v.galPer; const days=v.capacity/daily; const regens=365/days; return [['Compensated hardness',comp.toFixed(1)+' gpg ('+(comp*17.1).toFixed(0)+' ppm as CaCO3)'],['Daily hardness load',daily.toFixed(0)+' grains/day'],['Days between regenerations',days.toFixed(1)+' days'],['Regenerations per year',regens.toFixed(1)],['Salt per year',(regens*v.saltLb).toFixed(0)+' lb ('+(regens*v.saltLb*0.4536).toFixed(0)+' kg)'],['Salt efficiency',(v.capacity/v.saltLb).toFixed(0)+' grains per lb salt'],['Sizing note',days<3?'Regenerating very often — consider larger capacity':days>14?'Long interval — check manufacturer guidance on maximum days ':'Interval in a commonly targeted range ']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

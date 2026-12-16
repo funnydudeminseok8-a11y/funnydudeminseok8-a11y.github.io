@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuffle Randomness Auditor | Free Calculator</title>
+<meta name="description" content="Check shuffle results for a category that appears too often. Free single-page calculator, works offline in the browser.">
+<style>
+*{box-sizing:border-box}html{margin:0}body{margin:0;background:#f2ecdf;color:#3a2f1d;font-family:Georgia,serif;line-height:1.55}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 48px}
+header{border-bottom:3px solid #8a5a12;padding-bottom:14px;margin-bottom:22px}
+h1{font-family:'Book Antiqua',Palatino,serif;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}.lede{max-width:68ch;margin:0;font-size:1.05rem}.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.panel{background:#fffaf0;border:1px solid #ddcfa8;border-radius:12px;padding:20px}
+h2{font-family:'Book Antiqua',Palatino,serif;margin:0 0 14px;font-size:1.25rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75;font-size:.9em}
+input{width:100%;padding:10px 12px;font-size:1rem;border:1.5px solid #ddcfa8;border-radius:12px;background:#fff;color:#3a2f1d}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:10px 16px;border:1.5px solid #8a5a12;background:#8a5a12;color:#fff;font-weight:600}
+button.secondary,.preset{background:transparent;color:#8a5a12}
+button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid #5b4bc4;outline-offset:2px}.actions,.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.presets{margin:0 0 18px}.result-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #ddcfa8}.result-row:last-child{border-bottom:0}.result-value{font-weight:700;text-align:right;white-space:nowrap}.error{color:#9c1c1c;font-weight:600}.note{max-width:72ch;margin-top:22px}.small{font-size:.92rem;opacity:.85}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px 36px}.result-row{flex-direction:column;gap:2px}.result-value{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/shuffle-randomness-auditor.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/shuffle-randomness-auditor.html">
+<meta property="og:title" content="Shuffle Randomness Auditor | Free Calculator">
+<meta property="og:description" content="Check shuffle results for a category that appears too often. Free single-page calculator, works offline in the browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shuffle Randomness Auditor",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/shuffle-randomness-auditor.html",
+  "description": "Check shuffle results for a category that appears too often. Free single-page calculator, works offline in the browser.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+<h1>Shuffle Randomness Auditor</h1>
+<p class="lede">Check shuffle results for a category that appears too often.</p>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="inputs-heading">
+<h2 id="inputs-heading">Your numbers</h2>
+<div class="presets" role="group" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Compact example</button><button type="button" class="preset" data-preset="1">Typical example</button><button type="button" class="preset" data-preset="2">Larger example</button></div>
+<div class="fields">
+<div class="field"><label for="f_cats">Categories or positions <span class="unit">categories</span></label><input id="f_cats" name="cats" type="number" inputmode="decimal" step="any" value="10"></div>
+<div class="field"><label for="f_shuffles">Shuffles recorded <span class="unit">shuffles</span></label><input id="f_shuffles" name="shuffles" type="number" inputmode="decimal" step="any" value="500"></div>
+<div class="field"><label for="f_obs">Highest count in one category <span class="unit">count</span></label><input id="f_obs" name="obs" type="number" inputmode="decimal" step="any" value="68"></div>
+</div>
+<div class="actions">
+<button type="button" id="calc">Calculate</button>
+<button type="button" id="copy" class="secondary">Copy result</button>
+<button type="button" id="reset" class="secondary">Reset all</button>
+</div>
+<p class="small" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="result-heading">
+<h2 id="result-heading">Result</h2>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="note" aria-labelledby="how-heading">
+<h2 id="how-heading">How this is worked out</h2>
+<p>Expected count spreads shuffles evenly across categories. The chi line covers the largest cell only.</p>
+<p>Small samples prove little. Collect more shuffles before calling a shuffle biased. Figures here are estimates from the values you enter. Check product labels, local rules and current prices before you spend money or start work.</p>
+</section>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const ceil=Math.ceil, floor=Math.floor, sqrt=Math.sqrt, log=Math.log, log10=Math.log10, exp=Math.exp, pow=Math.pow, min=Math.min, max=Math.max, abs=Math.abs;
+const FIELDS=[{"id": "cats", "label": "Categories or positions", "default": 10, "unit": "categories", "lo": 0, "hi": 1000, "allow0": false, "step": "any"}, {"id": "shuffles", "label": "Shuffles recorded", "default": 500, "unit": "shuffles", "lo": 0, "hi": 10000000, "allow0": false, "step": "any"}, {"id": "obs", "label": "Highest count in one category", "default": 68, "unit": "count", "lo": 0, "hi": 10000000, "allow0": true, "step": "any"}];
+const PRESETS=[{"cats": 6, "shuffles": 300, "obs": 41}, {"cats": 10, "shuffles": 500, "obs": 68}, {"cats": 16, "shuffles": 800, "obs": 109}];
+const OUTPUTS=[
+{label:"Expected count per category",unit:"count",dec:1,fn:function(v){const {cats,shuffles,obs}=v;return (shuffles/cats);}},
+{label:"Highest count versus expected",unit:"times",dec:2,fn:function(v){const {cats,shuffles,obs}=v;return (obs/(shuffles/cats));}},
+{label:"Chi-square contribution of that cell",unit:"",dec:2,fn:function(v){const {cats,shuffles,obs}=v;return (pow(obs-shuffles/cats,2)/(shuffles/cats));}},
+{label:"Degrees of freedom",unit:"",dec:0,fn:function(v){const {cats,shuffles,obs}=v;return (cats-1);}}
+];
+const resultEl=document.getElementById("result");
+const copyStatus=document.getElementById("copy-status");
+let lastText="";
+function fmt(value,dec){return value.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function calculate(){ const v={}; const problems=[]; for(const f of FIELDS){ const raw=document.getElementById("f_"+f.id).value.trim(); const num=Number(raw); if(raw===""||!Number.isFinite(num)){problems.push(f.label+" needs a number.");continue;} if(f.allow0?num<f.lo:num<=f.lo){problems.push(f.label+" must be above "+f.lo+".");continue;} if(num>f.hi){problems.push(f.label+" looks too large. Check the value and units.");continue;} v[f.id]=num; } if(problems.length){ lastText=""; resultEl.innerHTML='<p class="error">'+problems.map(function(p){return p.replace(/&/g,"&amp;").replace(/</g,"&lt;");}).join("<br>")+"</p><p>Fix the highlighted values and calculate again.</p>"; return; } const rows=[]; const lines=[]; for(const o of OUTPUTS){ const value=o.fn(v); if(!Number.isFinite(value)){resultEl.innerHTML='<p class="error">Those values produce a result outside the range this calculator can show. Check the inputs and units.</p>';lastText="";return;} const shown=fmt(value,o.dec)+(o.unit?" "+o.unit:""); rows.push('<div class="result-row"><span>'+o.label+'</span><span class="result-value">'+shown+'</span></div>'); lines.push(o.label+": "+shown); } resultEl.innerHTML=rows.join(""); lastText="Shuffle Randomness Auditor"+"\n"+lines.join("\n");
+}
+document.getElementById("calc").addEventListener("click",calculate);
+document.querySelectorAll(".preset").forEach(function(btn){ btn.addEventListener("click",function(){ const p=PRESETS[Number(btn.dataset.preset)]; for(const f of FIELDS){document.getElementById("f_"+f.id).value=p[f.id];} copyStatus.textContent=""; calculate(); });
+});
+document.getElementById("reset").addEventListener("click",function(){ for(const f of FIELDS){document.getElementById("f_"+f.id).value=f.default;} copyStatus.textContent=""; calculate();
+});
+document.getElementById("copy").addEventListener("click",function(){ if(!lastText){copyStatus.textContent="Calculate a result first, then copy it.";return;} function done(){copyStatus.textContent="Result copied.";} function fallback(){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta);ta.select(); try{document.execCommand("copy");done();}catch(e){copyStatus.textContent="Copy did not work in this browser. Select the result text manually.";} ta.remove(); } if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback);}else{fallback();}
+});
+for(const f of FIELDS){document.getElementById("f_"+f.id).addEventListener("input",calculate);}
+calculate();
+</script>
+</body>
+</html>

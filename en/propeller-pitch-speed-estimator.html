@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propeller Pitch Speed Estimator | Free Online Calculator</title>
+<meta name="description" content="Theoretical pitch speed from propeller pitch and rpm, with a slip allowance you set, so the estimate lands near what the boat or plane actually does.">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#eef4f6;color:#16303a;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#ffffff;border-radius:12px;border-left:8px solid #0e6e8c;padding:22px 20px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 10px} h2{font-size:1.1rem;margin:24px 0 8px}
+.field{margin:12px 0} label{display:block;font-weight:600;margin-bottom:4px}
+.unit{color:#b3541e;font-weight:600;white-space:nowrap}
+input{width:100%;max-width:340px;padding:10px;font-size:1rem;border:1.5px solid #0e6e8c;border-radius:6px;background:#ffffff;color:#16303a}
+button{padding:9px 14px;margin:4px 6px 4px 0;font-size:.95rem;border:1.5px solid #0e6e8c;border-radius:6px;background:#ffffff;color:#16303a;cursor:pointer}
+button:hover{background:#eef4f6} :focus-visible{outline:3px solid #b3541e;outline-offset:2px}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #eef4f6;flex-wrap:wrap}
+.row strong{font-size:1.2rem;color:#0e6e8c} .warn{color:#9c1c1c;font-weight:600;min-height:1.4em}
+.small{font-size:.9rem} code{background:#eef4f6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media (max-width:430px){main{padding:12px 8px 32px}.card{padding:16px 12px}h1{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/propeller-pitch-speed-estimator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/propeller-pitch-speed-estimator.html">
+<meta property="og:title" content="Propeller Pitch Speed Estimator | Free Online Calculator">
+<meta property="og:description" content="Theoretical pitch speed from propeller pitch and rpm, with a slip allowance you set, so the estimate lands near what the boat or plane actually does.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Propeller Pitch Speed Estimator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/propeller-pitch-speed-estimator.html",
+  "description": "Theoretical pitch speed from propeller pitch and rpm, with a slip allowance you set, so the estimate lands near what the boat or plane actually does.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main><div class="card">
+<h1>Propeller Pitch Speed Estimator</h1>
+<p>Pitch speed from propeller pitch and rpm, then knock off a slip allowance you choose.</p>
+<div><button type="button" class="preset" data-preset="0">Preset 1: 6, 9000, 15</button><button type="button" class="preset" data-preset="1">Preset 2: 10, 7000, 20</button><button type="button" class="preset" data-preset="2">Preset 3: 4.5, 14000, 10</button></div>
+<form id="tool" novalidate>
+<div class="field"><label for="in0">Propeller pitch <span class="unit">(inches)</span></label><input id="in0" type="number" inputmode="decimal" step="any" min="0.1" max="60" value="6"></div>
+<div class="field"><label for="in1">Propeller speed <span class="unit">(rpm)</span></label><input id="in1" type="number" inputmode="decimal" step="any" min="10" max="200000" value="9000"></div>
+<div class="field"><label for="in2">Slip allowance <span class="unit">(%)</span></label><input id="in2" type="number" inputmode="decimal" step="any" min="0" max="90" value="15"></div>
+
+</form>
+<p class="warn" id="warn" role="alert"></p>
+<h2>Result</h2>
+<div id="result" aria-live="polite">
+<div class="row"><span>Pitch speed, no slip</span><strong id="out0">-</strong><span class="unit">mph</span></div><div class="row"><span>Estimated flight speed</span><strong id="out1">-</strong><span class="unit">mph</span></div><div class="row"><span>Estimated flight speed</span><strong id="out2">-</strong><span class="unit">km/h</span></div>
+</div>
+<div>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button>
+<span id="copied" class="small" aria-live="polite"></span>
+</div>
+<h2>How it works</h2>
+<p>Pitch speed (mph) = pitch (in) x rpm x 60 / 63360. Flight speed applies your slip allowance.</p>
+<h2>Limits worth knowing</h2>
+<p>Slip varies with airframe drag; treat the allowance as a guess to check against GPS speed.</p>
+<p class="small">Planning aid only, not a substitute for the maker's manual, official tables, or qualified advice. Check any safety-critical number against its primary source before you rely on it. Nothing you type leaves this page.</p>
+</div><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const sqrt=Math.sqrt,log10=Math.log10,log=Math.log,sin=Math.sin,cos=Math.cos,tan=Math.tan,
+asin=Math.asin,ceil=Math.ceil,floor=Math.floor,pi=Math.PI;
+const FIELDS=[{"label": "Propeller pitch", "unit": "inches", "min": 0.1, "max": 60}, {"label": "Propeller speed", "unit": "rpm", "min": 10, "max": 200000}, {"label": "Slip allowance", "unit": "%", "min": 0, "max": 90}], DECS=[1, 1, 1], PRESETS=[[6, 9000, 15], [10, 7000, 20], [4.5, 14000, 10]];
+const DEFAULTS=FIELDS.map((f,i)=>document.getElementById("in"+i).value);
+function compute(){
+  const warn=document.getElementById("warn"); const vals=[];
+  for(let i=0;i<FIELDS.length;i++){
+    const raw=document.getElementById("in"+i).value.trim();
+    const v=raw===""?Number("x"):Number(raw);
+    if(!Number.isFinite(v)){warn.textContent=FIELDS[i].label+": enter a number ("+FIELDS[i].unit+").";clearOut();return;}
+    if(v<FIELDS[i].min||v>FIELDS[i].max){warn.textContent=FIELDS[i].label+": keep it between "+FIELDS[i].min+" and "+FIELDS[i].max+" "+FIELDS[i].unit+".";clearOut();return;}
+    vals.push(v);
+  }
+  warn.textContent="";
+  const [a,b,c,d,e]=vals;
+  const outs=[(a*b*60/63360),
+(a*b*60/63360*(1-c/100)),
+(a*b*60/63360*(1-c/100)*1.609344)];
+  outs.forEach((v,i)=>{
+    document.getElementById("out"+i).textContent=Number.isFinite(v)?v.toFixed(DECS[i]):"check inputs";
+  });
+}
+function clearOut(){DECS.forEach((_,i)=>document.getElementById("out"+i).textContent="-");}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",compute));
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{
+  PRESETS[Number(btn.dataset.preset)].forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{
+  DEFAULTS.forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+  const lines=[...document.querySelectorAll("#result .row")].map(r=>r.innerText.replace(/\s+/g," ").trim());
+  const text="Propeller Pitch Speed Estimator\n"+lines.join("\n");
+  try{await navigator.clipboard.writeText(text);}
+  catch(err){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+  document.getElementById("copied").textContent="Copied.";
+});
+compute();
+</script>
+</body>
+</html>

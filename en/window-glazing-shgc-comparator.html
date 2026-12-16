@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window Glazing SHGC Comparator | Free Online Calculator</title>
+<meta name="description" content="Compare solar heat gain through two glazing options from their SHGC values, with the extra cooling load the sunnier option adds per square metre of glass.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3efe4;color:#2e2a1c;font-family:'Palatino Linotype',Georgia,serif;line-height:1.55}
+main{max-width:1060px;margin:0 auto;padding:1.4rem 1rem 3rem}
+header{padding:.4rem 0 1rem;border-bottom:3px solid #8a6d1f;margin-bottom:1.2rem}
+h1{margin:0 0.4rem;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;overflow-wrap:break-word}
+header p{margin:0;max-width:68ch}.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:start}.panel{background:#fffdf4;border:1px solid #6f6a5555;border-radius:0px;padding:1.1rem 1.2rem;min-width:0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.9rem}.field label{display:block;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word}.unit{font-weight:400;color:#6f6a55}
+input,select{width:100%;max-width:100%;padding:.55rem.65rem;font:inherit;color:#2e2a1c;background:#fffdf4; border:1.5px solid #6f6a55;border-radius:0px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #8a6d1f;outline-offset:2px}.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{font:inherit;cursor:pointer;padding:.5rem.9rem;border-radius:0px;border:1.5px solid #8a6d1f; background:transparent;color:#2e2a1c}
+button.primary{background:#8a6d1f;color:#fff}
+button:hover{filter:brightness(1.07)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem.4rem;border-bottom:1px solid #6f6a5544;overflow-wrap:break-word}
+td.val{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;max-width:100%}.warn{border-left:5px solid #b91c1c;background:#fef2f2;color:#7f1d1d;padding:.7rem.9rem;margin:.6rem 0;border-radius:4px}.err{border-left:5px solid #b45309;background:#fffbeb;color:#78350f;padding:.7rem.9rem;border-radius:4px}.small{color:#6f6a55;font-size:.93rem}
+@media (max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}main{padding:1rem.7rem 2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/window-glazing-shgc-comparator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/window-glazing-shgc-comparator.html">
+<meta property="og:title" content="Window Glazing SHGC Comparator | Free Online Calculator">
+<meta property="og:description" content="Compare solar heat gain through two glazing options from their SHGC values, with the extra cooling load the sunnier option adds per square metre of glass.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Window Glazing SHGC Comparator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/window-glazing-shgc-comparator.html",
+  "description": "Compare solar heat gain through two glazing options from their SHGC values, with the extra cooling load the sunnier option adds per square metre of glass.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Window Glazing SHGC Comparator</h1><p>Compare solar heat gain through two glazing options. Irradiance depends on orientation, season and shading; enter a figure for your facade or compare at the same assumed value.</p></header>
+<div class="wrap">
+<section class="panel" aria-label="Inputs">
+<div class="fields">
+<div class="field"><label for="area">Glazed area <span class="unit">(m²)</span></label><input id="area" inputmode="decimal" autocomplete="off" value="6"></div><div class="field"><label for="irr">Solar irradiance on the glass <span class="unit">(W/m²)</span></label><input id="irr" inputmode="decimal" autocomplete="off" value="600"></div><div class="field"><label for="a">SHGC of option A (from the glazing datasheet)</label><input id="a" inputmode="decimal" autocomplete="off" value="0.55"></div><div class="field"><label for="b">SHGC of option B (from the glazing datasheet)</label><input id="b" inputmode="decimal" autocomplete="off" value="0.32"></div><div class="field"><label for="shade">External shading that blocks the sun <span class="unit">(%)</span></label><input id="shade" inputmode="decimal" autocomplete="off" value="20"></div><div class="field"><label for="cop">Cooling system COP</label><input id="cop" inputmode="decimal" autocomplete="off" value="3.2"></div>
+</div>
+<div class="btns"><button type="button" class="preset" data-p="0">Example 1</button><button type="button" class="preset" data-p="1">Example 2</button><button type="button" class="preset" data-p="2">Example 3</button>
+<button type="button" id="reset">Reset</button>
+<button type="button" id="copy" class="primary">Copy results</button></div>
+<p class="small">Examples fill the form with sample figures so you can see how the tool behaves. Replace them with your own measurements and the values from your documents, labels or charts.</p>
+</section>
+<section class="panel" aria-label="Results">
+<h2>Results</h2>
+<div id="out" aria-live="polite"></div>
+</section>
+</div> <section>
+<h2>Assumptions and limits</h2>
+<p>Peak snapshot only. Annual energy needs hourly weather and orientation modelling. Figures that depend on a manufacturer, a code, a chart or a care plan are entered by you in the form; this page does not supply them. Where a primary source was not checked while building this tool, treat the method as against that source before relying on it for safety, medical, legal or financial decisions.</p>
+<p class="small">Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+</section>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const FIELDS=[{"id": "area", "label": "Glazed area", "type": "num", "min": 0.01, "max": 10000, "def": 6}, {"id": "irr", "label": "Solar irradiance on the glass", "type": "num", "min": 1, "max": 1500, "def": 600}, {"id": "a", "label": "SHGC of option A (from the glazing datasheet)", "type": "num", "min": 0.01, "max": 1, "def": 0.55}, {"id": "b", "label": "SHGC of option B (from the glazing datasheet)", "type": "num", "min": 0.01, "max": 1, "def": 0.32}, {"id": "shade", "label": "External shading that blocks the sun", "type": "num", "min": 0, "max": 95, "def": 20}, {"id": "cop", "label": "Cooling system COP", "type": "num", "min": 0.5, "max": 10, "def": 3.2}];
+const PRESETS=[[6, 600, 0.55, 0.32, 20, 3.2], [2.4, 450, 0.7, 0.4, 0, 2.8], [18, 800, 0.45, 0.25, 45, 4]];
+const out=document.getElementById("out");
+function pick(x,thresholds,values){for(let i=0;i<thresholds.length;i++){if(x<=thresholds[i])return values[i];}return values[values.length-1];}
+function parseNum(raw){ if(typeof raw!=="string")return NaN; let s=raw.replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10)).replace(/[．。]/g,".").replace(/－/g,"-").replace(/[,_\s]/g,"").trim(); if(s===""||!/^-?(\d+\.?\d*|\.\d+)$/.test(s))return NaN; const n=Number(s); return Number.isFinite(n)?n:NaN;
+}
+function fmt(n,dec){ if(!Number.isFinite(n))return "not available"; return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+let lastText="";
+function compute(){ const v={};const problems=[]; for(const f of FIELDS){ const el=document.getElementById(f.id); if(f.type==="sel"){v[f.id]=parseNum(el.value);continue;} const n=parseNum(el.value); if(Number.isNaN(n)){problems.push(f.label+": enter a number.");continue;} if(n<f.min||n>f.max){problems.push(f.label+": enter a value between "+f.min+" and "+f.max+".");continue;} v[f.id]=n; } if(problems.length){ lastText=""; out.innerHTML='<div class="err">'+problems.map(p=>p.replace(/</g,"&lt;")).join("<br>")+"</div>"; return; } const rows=[
+["Solar gain, option A", v.area*v.irr*v.a*(1-v.shade/100), "W", 0],
+["Solar gain, option B", v.area*v.irr*v.b*(1-v.shade/100), "W", 0],
+["Difference in cooling load", v.area*v.irr*(v.a-v.b)*(1-v.shade/100)/1000, "kW", 2],
+["Reduction from A to B", (v.a-v.b)/v.a*100, "%", 0],
+["Electricity saved at peak, at your COP", v.area*v.irr*(v.a-v.b)*(1-v.shade/100)/v.cop, "W", 0] ]; const notes=[
+[] ]; let h='<div class="tblwrap"><table><tbody>';const lines=[]; for(const r of rows){ const val=fmt(r[1],r[3]); h+="<tr><td>"+r[0]+"</td><td class=\"val\">"+val+(r[2]?" "+r[2]:"")+"</td></tr>"; lines.push(r[0]+": "+val+(r[2]?" "+r[2]:"")); } h+="</tbody></table></div>"; for(const nt of notes){if(nt[0]){h+='<div class="warn">'+nt[1]+"</div>";lines.push("Note: "+nt[1]);}} out.innerHTML=h; lastText="Window Glazing SHGC Comparator"+"\n"+lines.join("\n");
+}
+for(const f of FIELDS){document.getElementById(f.id).addEventListener("input",compute); document.getElementById(f.id).addEventListener("change",compute);}
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{ const p=PRESETS[Number(btn.dataset.p)]; FIELDS.forEach((f,i)=>{document.getElementById(f.id).value=p[i];}); compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{ FIELDS.forEach(f=>{document.getElementById(f.id).value=f.def;}); compute();
+});
+document.getElementById("copy").addEventListener("click",async ev=>{ if(!lastText){compute();} try{await navigator.clipboard.writeText(lastText);ev.target.textContent="Copied";} catch(e){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta); ta.select();document.execCommand("copy");ta.remove();ev.target.textContent="Copied"; } setTimeout(()=>{ev.target.textContent="Copy results";},1600);
+});
+compute();
+</script>
+</body>
+</html>

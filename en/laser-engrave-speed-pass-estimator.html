@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laser Engrave Speed &amp; Pass Estimator — Free Online Calculator</title>
+<meta name="description" content="Estimate laser engraving time, line energy and energy density from power, speed, line interval, passes and job size.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f6f8;color:#17202a;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.6rem;line-height:1.25;margin:.4em 0}.card{background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#52606d;font-weight:400}
+input,select{width:100%;padding:11px;border:1px solid #aeb9c6;border-radius:8px;font-size:1rem;background:#fff;color:#17202a}
+button{padding:11px 16px;border:0;border-radius:8px;background:#1455d9;color:#fff;font-size:1rem;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:#e8edf3;color:#17202a}button.preset{background:#eef3ff;color:#1455d9;border:1px solid #b9cdf5}
+#out{white-space:pre-wrap;background:#0f1b2d;color:#e8f1ff;border-radius:8px;padding:14px;min-height:90px;overflow-x:auto}.err{color:#b00020;font-weight:600}.small{font-size:.9rem;color:#43505d}@media(max-width:480px){h1{font-size:1.35rem}button{width:100%;margin:6px 0}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/laser-engrave-speed-pass-estimator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/laser-engrave-speed-pass-estimator.html">
+<meta property="og:title" content="Laser Engrave Speed &amp; Pass Estimator — Free Online Calculator">
+<meta property="og:description" content="Estimate laser engraving time, line energy and energy density from power, speed, line interval, passes and job size.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Laser Engrave Speed & Pass Estimator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/laser-engrave-speed-pass-estimator.html",
+  "description": "Estimate laser engraving time, line energy and energy density from power, speed, line interval, passes and job size.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Laser Engrave Speed &amp; Pass Estimator</h1>
+<p>Estimate raster engraving time and delivered energy. Actual depth depends on material, focus, air assist and lens condition, so run a material test grid first.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<h2>Inputs</h2><div id="fields"></div>
+<p><button id="calc" type="button">Calculate</button>
+<button id="copy" type="button" class="secondary">Copy result</button>
+<button id="reset" type="button" class="secondary">Reset</button></p>
+<p id="msg" class="err" role="alert"></p>
+<h2>Result</h2><div id="out" aria-live="polite">Enter values and press Calculate.</div></div>
+<div class="card"><h2>Formulas used</h2><ul><li>Raster lines = job height / line interval.</li><li>Scan time per pass (s) = job area / (speed x line interval); total adds passes and turnaround overhead %.</li><li>Line energy (J/mm) = power (W) / speed (mm/s).</li><li>Areal energy density (J/mm2) = power / (speed x line interval), multiplied by passes for total dose.</li></ul>
+<p class="small"><strong>Accuracy &amp; disclaimer:</strong> No universal power/speed table exists across machines and materials. Never leave a laser unattended; check material safety (no PVC/vinyl) and ventilation. Results are estimates for planning only and do not replace manufacturer data, applicable codes/standards, or qualified professional design. Verify inputs and units before acting.</p></div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const FIELDS=[{"id": "power", "label": "Laser power", "unit": "W", "min": 0.1, "max": 1000, "def": 10, "step": 0.5, "type": "number"}, {"id": "speed", "label": "Scan speed", "unit": "mm/s", "min": 1, "max": 5000, "def": 200, "step": 10, "type": "number"}, {"id": "interval", "label": "Line interval", "unit": "mm", "min": 0.01, "max": 5, "def": 0.1, "step": 0.01, "type": "number"}, {"id": "passes", "label": "Passes", "unit": "count", "min": 1, "max": 100, "def": 1, "step": 1, "type": "number"}, {"id": "w", "label": "Job width", "unit": "mm", "min": 1, "max": 5000, "def": 100, "step": 5, "type": "number"}, {"id": "h", "label": "Job height", "unit": "mm", "min": 1, "max": 5000, "def": 80, "step": 5, "type": "number"}, {"id": "over", "label": "Turnaround overhead", "unit": "%", "min": 0, "max": 200, "def": 15, "step": 5, "type": "number"}];
+const PRESETS=[{"name": "Diode 10 W wood engrave", "vals": {"power": 10, "speed": 200, "interval": 0.1, "passes": 1, "w": 100, "h": 80, "over": 15}}, {"name": "CO2 40 W acrylic engrave", "vals": {"power": 25, "speed": 300, "interval": 0.08, "passes": 1, "w": 150, "h": 100, "over": 10}}, {"name": "Deep mark, 3 passes", "vals": {"power": 20, "speed": 100, "interval": 0.1, "passes": 3, "w": 60, "h": 40, "over": 20}}];
+function fmt(x,d){if(d===undefined)d=2;if(!isFinite(x))throw 'Result is not finite — check inputs.';return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function validate(raw){ const v={}; for(const f of FIELDS){ const s=raw[f.id]; if(s===undefined||s===null||String(s).trim()==='')throw 'Please enter a value for "'+f.label+'" ('+f.unit+').'; if(f.type==='select'){if(!f.options.some(o=>o[0]===String(s)))throw 'Please choose a valid option for "'+f.label+'".';v[f.id]=String(s);continue;} const x=Number(String(s).replace(/,/g,'')); if(!isFinite(x))throw '"'+f.label+'" must be a number in '+f.unit+' (got "'+s+'").'; if(x<f.min)throw '"'+f.label+'" must be at least '+f.min+' '+f.unit+' (got '+x+'). Negative or zero values are not accepted here.'; if(x>f.max)throw '"'+f.label+'" must be at most '+f.max+' '+f.unit+' (got '+x+'). This guards against unrealistic or mistyped huge values.'; v[f.id]=x; } return v;
+}
+function compute(v){
+const area=v.w*v.h, lines=v.h/v.interval, t1=area/(v.speed*v.interval), total=t1*Math.round(v.passes)*(1+v.over/100);
+return [['Raster lines per pass',fmt(lines,0)+' lines'],['Scan time per pass',fmt(t1/60)+' min'],['Total time incl. overhead',fmt(total/60)+' min ('+fmt(total,0)+' s)'],['Line energy',fmt(v.power/v.speed,3)+' J/mm'],['Energy density per pass',fmt(v.power/(v.speed*v.interval),2)+' J/mm2'],['Total dose, all passes',fmt(v.power/(v.speed*v.interval)*Math.round(v.passes),2)+' J/mm2']];
+}
+function render(){ const raw={};for(const f of FIELDS)raw[f.id]=document.getElementById('f_'+f.id).value; const msg=document.getElementById('msg'),out=document.getElementById('out'); try{const rows=compute(validate(raw));msg.textContent=''; out.textContent=rows.map(r=>r[0]+': '+r[1]).join('\n'); }catch(e){msg.textContent=String(e&&e.message?e.message:e);out.textContent='No result — fix the input above and calculate again.';}
+}
+function setVals(vals){for(const f of FIELDS)if(vals[f.id]!==undefined)document.getElementById('f_'+f.id).value=vals[f.id];render();}
+if(typeof document!=='undefined'){ const wrap=document.getElementById('fields'); for(const f of FIELDS){ const lab=document.createElement('label');lab.htmlFor='f_'+f.id; lab.innerHTML=f.label+' <span class="unit">('+f.unit+')</span>';wrap.appendChild(lab); let el; if(f.type==='select'){el=document.createElement('select');for(const o of f.options){const op=document.createElement('option');op.value=o[0];op.textContent=o[1];el.appendChild(op);}} else{el=document.createElement('input');el.type='number';el.inputMode='decimal';el.step=f.step;el.min=f.min;el.max=f.max;} el.id='f_'+f.id;el.value=f.def;el.addEventListener('input',render);wrap.appendChild(el); } const pw=document.getElementById('presets'); for(const p of PRESETS){const b=document.createElement('button');b.type='button';b.className='preset';b.textContent=p.name;b.addEventListener('click',()=>setVals(p.vals));pw.appendChild(b);} document.getElementById('calc').addEventListener('click',render); document.getElementById('reset').addEventListener('click',()=>{const d={};for(const f of FIELDS)d[f.id]=f.def;setVals(d);}); document.getElementById('copy').addEventListener('click',async()=>{ const txt=document.getElementById('out').textContent,msg=document.getElementById('msg'); try{await navigator.clipboard.writeText(txt);msg.textContent='Result copied.';} catch(e){msg.textContent='Copy failed — select the result text manually.';} }); render();
+}
+if(typeof module!=='undefined')module.exports={FIELDS,PRESETS,validate,compute,fmt};
+</script></body></html>

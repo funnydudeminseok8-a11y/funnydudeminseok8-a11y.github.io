@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Load Roof Checker - Free Online Calculator</title>
+<meta name="description" content="Estimate roof snow load from the ground snow load and factors in your local code tables, and the total weight on the roof area.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1eaf4;color:#33203d;font-family:Optima,'Segoe UI',sans-serif;line-height:1.55}.wrap{max-width:1120px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}.intro{max-width:68ch;margin:0 0 22px;font-size:1.05rem}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;align-items:center}.presets span{font-weight:600;margin-right:2px}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:9px 16px;border:1px solid #7e22ce;background:#ffffff;color:#7e22ce;font-weight:600}
+button:hover{background:#e4d4ef}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7e22ce;outline-offset:2px}.primary{background:#7e22ce;color:#fff}.primary:hover{background:#7e22ce;opacity:.9}.panel{background:#ffffff;border:1px solid #d0b8e0;border-radius:14px;padding:22px}.layout-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.layout-wide{display:grid;grid-template-columns:1fr;gap:20px}.layout-stack{display:grid;grid-template-columns:minmax(0,640px);gap:20px;justify-content:center}.layout-ledger{display:grid;grid-template-columns:1fr;gap:20px}.layout-ledger.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.fields{display:grid;gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75}.hint{display:block;font-size:.88rem;opacity:.8;margin-top:4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #d0b8e0;border-radius:8px;background:#ffffff;color:#33203d}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+h2{font-size:1.25rem;margin:0 0 12px}.results{min-height:120px}.results table{width:100%;border-collapse:collapse}.results th,.results td{text-align:left;padding:9px 6px;border-bottom:1px solid #d0b8e0;vertical-align:top}.results td{text-align:right;font-weight:700;white-space:pre-wrap;word-break:break-word}.results.msg{margin:0}.results.err{color:#b91c1c;font-weight:600}
+section.note{margin-top:26px;max-width:78ch}
+section.note p{margin:0 0 10px}.disclaimer{border-left:4px solid #7e22ce;padding:4px 0 4px 14px}
+footer{margin-top:34px;font-size:.9rem;opacity:.8}
+@media(max-width:760px){.layout-split{grid-template-columns:1fr}.layout-ledger.fields{grid-template-columns:1fr}.panel{padding:16px}.wrap{padding:20px 12px 44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/snow-load-roof-checker.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/snow-load-roof-checker.html">
+<meta property="og:title" content="Snow Load Roof Checker - Free Online Calculator">
+<meta property="og:description" content="Estimate roof snow load from the ground snow load and factors in your local code tables, and the total weight on the roof area.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Snow Load Roof Checker - Free Online Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/snow-load-roof-checker.html",
+  "description": "Estimate roof snow load from the ground snow load and factors in your local code tables, and the total weight on the roof area.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Snow Load Roof Checker</h1>
+<p class="intro">Estimate roof snow load from the ground snow load and factors in your local code tables, and the total weight on the roof area.</p>
+</header>
+<div class="presets"><span>Try an example:</span><button type='button' class='preset' data-preset='0'>House in a moderate snow region</button><button type='button' class='preset' data-preset='1'>Flat commercial roof, heavy snow</button><button type='button' class='preset' data-preset='2'>Steep metal roof, light snow</button></div>
+<div class="layout-split">
+<form class="panel" id="tool-form" novalidate>
+<h2>Your numbers</h2>
+<div class="fields">
+<div class='field'><label for='f_ground'>Ground snow load for your site <span class='unit'>(kPa)</span></label><input id='f_ground' name='ground' type='text' inputmode='decimal' value='1.6' autocomplete='off'><span class='hint'>From the code map or table for your location.</span></div><div class='field'><label for='f_exposure'>Exposure factor Ce <span class='unit'>(factor)</span></label><input id='f_exposure' name='exposure' type='text' inputmode='decimal' value='0.9' autocomplete='off'><span class='hint'>From your code table for terrain and roof exposure.</span></div><div class='field'><label for='f_thermal'>Thermal factor Ct <span class='unit'>(factor)</span></label><input id='f_thermal' name='thermal' type='text' inputmode='decimal' value='1.0' autocomplete='off'><span class='hint'>From your code table for heated or unheated roof.</span></div><div class='field'><label for='f_importance'>Importance factor Is <span class='unit'>(factor)</span></label><input id='f_importance' name='importance' type='text' inputmode='decimal' value='1.0' autocomplete='off'><span class='hint'>From your code table for building category.</span></div><div class='field'><label for='f_slope'>Roof slope factor Cs <span class='unit'>(factor)</span></label><input id='f_slope' name='slope' type='text' inputmode='decimal' value='0.85' autocomplete='off'><span class='hint'>From your code table for slope and roof surface.</span></div><div class='field'><label for='f_area'>Roof area <span class='unit'>(m2)</span></label><input id='f_area' name='area' type='text' inputmode='decimal' value='140' autocomplete='off'></div>
+</div>
+<div class="actions">
+<button type="submit" class="primary">Calculate</button>
+<button type="button" id="reset-btn">Reset all</button>
+</div>
+</form>
+<div class="panel">
+<h2>Results</h2>
+<div class="results" id="results" aria-live="polite"><p class="msg">Enter your numbers and the results will appear here.</p></div>
+<div class="actions"><button type="button" id="copy-btn">Copy results</button></div>
+</div>
+</div>
+<section class="note">
+<h2>How the math works</h2>
+<p>Flat-roof load is 0.7 times the exposure, thermal, and importance factors times ground snow load, a form used in several snow load codes. The slope factor then reduces it for pitched roofs that shed snow.</p>
+</section>
+<section class="note disclaimer">
+<h2>Assumptions and limits</h2>
+<p>This is a planning estimate, not structural design: drifting, unbalanced loads, rain-on-snow, and ponding govern many real roofs, and factor tables differ between codes and editions. A structural engineer and your local code decide what a roof must carry. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from your inputs above, because no primary source was checked for this page. Confirm them against the current label, chart, contract, or official guidance before you rely on the result.</p>
+</section>
+<footer>Free standalone tool. It runs entirely in your browser and sends nothing anywhere.</footer>
+</div>
+<script>
+const sqrt=Math.sqrt,log10=Math.log10,ln=Math.log,exp=Math.exp,fl=Math.floor,ce=Math.ceil,ab=Math.abs,mn=Math.min,mx=Math.max,pw=Math.pow,PI=Math.PI;
+function rnd(x){return Math.round(x)}
+function pick(c,a,b){return c?a:b}
+function fmt(x,d){if(!isFinite(x))throw new Error('That combination is outside the range this tool can handle. Check the values and try again.');return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function guard(c,m){if(!c)throw new Error(m);return 0}
+function parseNum(raw,label,allowZero,allowNeg,mn,mx){ let s=String(raw==null?'':raw).replace(/[０-９．，－]/g,function(c){return '0123456789.,-'['０１２３４５６７８９．，－'.indexOf(c)]}); s=s.replace(/,/g,'').replace(/\s+/g,''); if(s==='')throw new Error(label+' is empty. Enter a number to continue.'); if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s))throw new Error(label+' does not look like a number. Use digits and one decimal point.'); const x=Number(s); if(!isFinite(x)||ab(x)>1e12)throw new Error(label+' is too large for this tool. Check for an extra zero.'); if(x<0&&!allowNeg)throw new Error(label+' cannot be negative here.'); if(x===0&&!allowZero)throw new Error(label+' cannot be zero here. Enter a value above zero.'); if(mn!==null&&x<mn)throw new Error(label+' must be at least '+mn+'.'); if(mx!==null&&x>mx)throw new Error(label+' must be at most '+mx+'.'); return x;
+} const FIELDS=[["ground", "Ground snow load for your site", "num", false, false, null, 50], ["exposure", "Exposure factor Ce", "num", false, false, null, 3], ["thermal", "Thermal factor Ct", "num", false, false, null, 3], ["importance", "Importance factor Is", "num", false, false, null, 3], ["slope", "Roof slope factor Cs", "num", false, false, null, 2], ["area", "Roof area", "num", false, false, null, 1000000]];
+function compute(v){const {ground,exposure,thermal,importance,slope,area}=v;
+return [
+["Flat-roof snow load",fmt(0.7*exposure*thermal*importance*ground,2)+" kPa"],
+["Sloped-roof snow load",fmt(slope*0.7*exposure*thermal*importance*ground,2)+" kPa"],
+["Total snow weight on the roof",fmt(slope*0.7*exposure*thermal*importance*ground*area/9.80665,1)+" tonnes"],
+["Load per square meter as weight",fmt(slope*0.7*exposure*thermal*importance*ground*1000/9.80665,0)+" kg/m2"],
+];} function runTool(raw){ const v={}; for(const m of FIELDS){ const key=m[0],label=m[1],kind=m[2]; const r=raw[key]; if(kind==='text'||kind==='area'){ const s=String(r==null?'':r).trim(); if(s==='')throw new Error(label+' is empty. Enter a value to continue.'); if(s.length>5000)throw new Error(label+' is too long for this tool (5,000 characters max).'); v[key]=s; }else if(kind==='sel'){ v[key]=parseNum(r,label,true,true,null,null); }else{ v[key]=parseNum(r,label,m[3],m[4],m[5],m[6]); } } return compute(v);
+} if(typeof document!=='undefined'){ const PRESETS=[{"ground": 1.6, "exposure": 0.9, "thermal": 1.0, "importance": 1.0, "slope": 0.85, "area": 140}, {"ground": 2.8, "exposure": 1.0, "thermal": 1.1, "importance": 1.1, "slope": 1.0, "area": 900}, {"ground": 0.9, "exposure": 0.8, "thermal": 1.0, "importance": 1.0, "slope": 0.5, "area": 110}]; const form=document.getElementById('tool-form'); const results=document.getElementById('results'); function rawValues(){const o={};for(const m of FIELDS){o[m[0]]=document.getElementById('f_'+m[0]).value}return o} function show(){ try{ const out=runTool(rawValues()); let h='<table><tbody>'; for(const row of out){h+='<tr><th scope="row">'+row[0].replace(/</g,'&lt;')+'</th><td>'+String(row[1]).replace(/</g,'&lt;')+'</td></tr>'} results.innerHTML=h+'</tbody></table>'; }catch(e){results.innerHTML='<p class="msg err">'+String(e.message).replace(/</g,'&lt;')+'</p>'} } form.addEventListener('submit',function(ev){ev.preventDefault();show()}); form.addEventListener('input',show); document.querySelectorAll('.preset').forEach(function(b){ b.addEventListener('click',function(){ const p=PRESETS[Number(b.dataset.preset)]; for(const k in p){const el=document.getElementById('f_'+k);if(el)el.value=p[k]} show(); }); }); document.getElementById('reset-btn').addEventListener('click',function(){ for(const m of FIELDS){document.getElementById('f_'+m[0]).value=''} results.innerHTML='<p class="msg">Fields cleared. Enter values, or pick an example above.</p>'; document.getElementById('f_'+FIELDS[0][0]).focus(); }); document.getElementById('copy-btn').addEventListener('click',function(){ const text=results.innerText.trim(); const done=function(){document.getElementById('copy-btn').textContent='Copied';setTimeout(function(){document.getElementById('copy-btn').textContent='Copy results'},1600)}; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback()})}else{fallback()} function fallback(){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()} }); show();
+}
+</script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</body>
+</html>

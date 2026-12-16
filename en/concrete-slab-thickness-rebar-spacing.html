@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Slab Thickness &amp; Rebar Spacing — Free Online Calculator</title>
+<meta name="description" content="Estimate concrete volume, bag count, and rebar quantity for a slab from dimensions and grid spacing.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/concrete-slab-thickness-rebar-spacing.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/concrete-slab-thickness-rebar-spacing.html">
+<meta property="og:title" content="Concrete Slab Thickness &amp; Rebar Spacing — Free Online Calculator">
+<meta property="og:description" content="Estimate concrete volume, bag count, and rebar quantity for a slab from dimensions and grid spacing.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Concrete Slab Thickness & Rebar Spacing",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/concrete-slab-thickness-rebar-spacing.html",
+  "description": "Estimate concrete volume, bag count, and rebar quantity for a slab from dimensions and grid spacing.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Concrete Slab Thickness &amp; Rebar Spacing</h1><p>Slab math is volume plus a rebar grid: concrete from length × width × thickness, bars counted in both directions at your spacing. Thickness and reinforcement for structural loads need engineering judgement — this is a quantity estimator.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="lenFt">Slab length <span class="unit">(feet)</span></label><input id="lenFt" name="lenFt" type="number" inputmode="decimal" step="0.5" min="1" max="200" value="12">
+<label for="widFt">Slab width <span class="unit">(feet)</span></label><input id="widFt" name="widFt" type="number" inputmode="decimal" step="0.5" min="1" max="200" value="10">
+<label for="thickIn">Thickness <span class="unit">(inches)</span></label><input id="thickIn" name="thickIn" type="number" inputmode="decimal" step="0.5" min="2" max="24" value="4">
+<label for="spacingIn">Rebar spacing (grid) <span class="unit">(inches)</span></label><input id="spacingIn" name="spacingIn" type="number" inputmode="decimal" step="1" min="4" max="48" value="18">
+<label for="barDia">Rebar diameter (#4 = 0.5) <span class="unit">(inches)</span></label><input id="barDia" name="barDia" type="number" inputmode="decimal" step="0.125" min="0.25" max="1.5" value="0.5">
+<label for="waste">Waste/overbreak allowance <span class="unit">(%)</span></label><input id="waste" name="waste" type="number" inputmode="decimal" step="1" min="0" max="50" value="10">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Volume cu ft = L × W × thickness/12; cubic yards = cu ft ÷ 27. An 80 lb bag yields ≈0.6 cu ft. Bars along length = floor(width×12/spacing)+1, each L feet; bars along width likewise. Rebar weight lb/ft ≈ 2.67 × diameter² (steel density). Order quantity includes your waste %.</p>
+<h2>Worked example</h2><p>12×10 ft × 4 in → 40 cu ft = 1.48 cu yd; 18-in grid of #4 bar → 7+9 bars, 174 ft, ≈116 lb.</p>
+<h2>Notes &amp; limits</h2><p class="note">Thickness, reinforcement, base, and joints for vehicles/structures must follow local code and engineering advice; quantities only here.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "lenFt", "label": "Slab length", "unit": "feet", "defv": 12, "min": 1, "max": 200, "step": 0.5}, {"id": "widFt", "label": "Slab width", "unit": "feet", "defv": 10, "min": 1, "max": 200, "step": 0.5}, {"id": "thickIn", "label": "Thickness", "unit": "inches", "defv": 4, "min": 2, "max": 24, "step": 0.5}, {"id": "spacingIn", "label": "Rebar spacing (grid)", "unit": "inches", "defv": 18, "min": 4, "max": 48, "step": 1}, {"id": "barDia", "label": "Rebar diameter (#4 = 0.5)", "unit": "inches", "defv": 0.5, "min": 0.25, "max": 1.5, "step": 0.125}, {"id": "waste", "label": "Waste/overbreak allowance", "unit": "%", "defv": 10, "min": 0, "max": 50, "step": 1}];
+const PRESETS=[{"name": "Patio 12\u00d710 ft, 4 in", "values": {"lenFt": 12, "widFt": 10, "thickIn": 4, "spacingIn": 18, "barDia": 0.5, "waste": 10}}, {"name": "Driveway pad 20\u00d712, 6 in", "values": {"lenFt": 20, "widFt": 12, "thickIn": 6, "spacingIn": 12, "barDia": 0.5, "waste": 10}}, {"name": "Shed base 8\u00d78, 4 in", "values": {"lenFt": 8, "widFt": 8, "thickIn": 4, "spacingIn": 24, "barDia": 0.375, "waste": 5}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const cuft=v.lenFt*v.widFt*v.thickIn/12; const order=cuft*(1+v.waste/100); const barsL=Math.floor(v.widFt*12/v.spacingIn)+1; const barsW=Math.floor(v.lenFt*12/v.spacingIn)+1; const rebarFt=barsL*v.lenFt+barsW*v.widFt; const lbPerFt=2.67*v.barDia*v.barDia; return [['Concrete volume',cuft.toFixed(1)+' cu ft = '+(cuft/27).toFixed(2)+' cu yd'],['With '+v.waste+'% waste',(order/27).toFixed(2)+' cu yd to order'],['80 lb bags equivalent',Math.ceil(order/0.6)+' bags '],['Rebar grid',barsL+' bars × '+v.lenFt+' ft + '+barsW+' bars × '+v.widFt+' ft'],['Total rebar length',rebarFt.toFixed(0)+' feet'],['Rebar weight',(rebarFt*lbPerFt).toFixed(0)+' lb ('+lbPerFt.toFixed(3)+' lb/ft)'],['Slab area',(v.lenFt*v.widFt).toFixed(0)+' sq ft']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

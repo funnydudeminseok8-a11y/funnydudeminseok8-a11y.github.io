@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coax Loss and SWR Estimator | Free Online Calculator</title>
+<meta name="description" content="Work out coax loss and swr estimator from cable length, cable loss from its datasheet, transmitter power. Formula shown, presets included, result ready.">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#eef0f7;color:#20263c;font-family:Palatino,'Palatino Linotype',serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}.card{background:#fcfcff;border-radius:3px;box-shadow:inset 0 0 0 2px #3a4fa3;padding:22px 20px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 10px} h2{font-size:1.1rem;margin:24px 0 8px}.field{margin:12px 0} label{display:block;font-weight:600;margin-bottom:4px}.unit{color:#a33a5e;font-weight:600;white-space:nowrap}
+input{width:100%;max-width:340px;padding:10px;font-size:1rem;border:1.5px solid #3a4fa3;border-radius:6px;background:#fcfcff;color:#20263c}
+button{padding:9px 14px;margin:4px 6px 4px 0;font-size:.95rem;border:1.5px solid #3a4fa3;border-radius:6px;background:#fcfcff;color:#20263c;cursor:pointer}
+button:hover{background:#eef0f7}:focus-visible{outline:3px solid #a33a5e;outline-offset:2px}.row{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #eef0f7;flex-wrap:wrap}.row strong{font-size:1.2rem;color:#3a4fa3}.warn{color:#9c1c1c;font-weight:600;min-height:1.4em}.small{font-size:.9rem} code{background:#eef0f7;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media (max-width:430px){main{padding:12px 8px 32px}.card{padding:16px 12px}h1{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/coax-loss-and-swr-estimator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/coax-loss-and-swr-estimator.html">
+<meta property="og:title" content="Coax Loss and SWR Estimator | Free Online Calculator">
+<meta property="og:description" content="Work out coax loss and swr estimator from cable length, cable loss from its datasheet, transmitter power. Formula shown, presets included, result ready.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Coax Loss and SWR Estimator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/coax-loss-and-swr-estimator.html",
+  "description": "Work out coax loss and swr estimator from cable length, cable loss from its datasheet, transmitter power. Formula shown, presets included, result ready.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main><div class="card">
+<h1>Coax Loss and SWR Estimator</h1>
+<p>See how much power your coax run eats, using the loss figure from your own cable datasheet.</p>
+<div><button type="button" class="preset" data-preset="0">Preset 1: 25, 8, 100, 1.5</button><button type="button" class="preset" data-preset="1">Preset 2: 50, 12, 100, 2</button><button type="button" class="preset" data-preset="2">Preset 3: 10, 4, 5, 1.2</button></div>
+<form id="tool" novalidate>
+<div class="field"><label for="in0">Cable length <span class="unit">(m)</span></label><input id="in0" type="number" inputmode="decimal" step="any" min="0.1" max="5000" value="25"></div>
+<div class="field"><label for="in1">Cable loss from its datasheet <span class="unit">(dB/100 m)</span></label><input id="in1" type="number" inputmode="decimal" step="any" min="0" max="200" value="8"></div>
+<div class="field"><label for="in2">Transmitter power <span class="unit">(W)</span></label><input id="in2" type="number" inputmode="decimal" step="any" min="0.01" max="100000" value="100"></div>
+<div class="field"><label for="in3">Load SWR at the antenna <span class="unit">(ratio)</span></label><input id="in3" type="number" inputmode="decimal" step="any" min="1" max="50" value="1.5"></div> </form>
+<p class="warn" id="warn" role="alert"></p>
+<h2>Result</h2>
+<div id="result" aria-live="polite">
+<div class="row"><span>Total cable loss</span><strong id="out0">-</strong><span class="unit">dB</span></div><div class="row"><span>Power reaching the antenna</span><strong id="out1">-</strong><span class="unit">W</span></div><div class="row"><span>Power lost in the cable</span><strong id="out2">-</strong><span class="unit">W</span></div><div class="row"><span>Reflected power at the load</span><strong id="out3">-</strong><span class="unit">%</span></div>
+</div>
+<div>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button>
+<span id="copied" class="small" aria-live="polite"></span>
+</div>
+<h2>How it works</h2>
+<p>Loss (dB) = length x loss per 100 m / 100. Power out = power in x 10^(-loss/10).</p>
+<h2>Limits worth knowing</h2>
+<p>Cable loss figures are maker- and frequency-specific - type in the datasheet value for your band.</p>
+<p class="small">Planning aid only, not a substitute for the maker's manual, official tables, or qualified advice. Check any safety-critical number against its primary source before you rely on it. Nothing you type leaves this page.</p>
+</div><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const sqrt=Math.sqrt,log10=Math.log10,log=Math.log,sin=Math.sin,cos=Math.cos,tan=Math.tan,
+asin=Math.asin,ceil=Math.ceil,floor=Math.floor,pi=Math.PI;
+const FIELDS=[{"label": "Cable length", "unit": "m", "min": 0.1, "max": 5000}, {"label": "Cable loss from its datasheet", "unit": "dB/100 m", "min": 0, "max": 200}, {"label": "Transmitter power", "unit": "W", "min": 0.01, "max": 100000}, {"label": "Load SWR at the antenna", "unit": "ratio", "min": 1, "max": 50}], DECS=[3, 2, 2, 2], PRESETS=[[25, 8, 100, 1.5], [50, 12, 100, 2], [10, 4, 5, 1.2]];
+const DEFAULTS=FIELDS.map((f,i)=>document.getElementById("in"+i).value);
+function compute(){ const warn=document.getElementById("warn"); const vals=[]; for(let i=0;i<FIELDS.length;i++){ const raw=document.getElementById("in"+i).value.trim(); const v=raw===""?Number("x"):Number(raw); if(!Number.isFinite(v)){warn.textContent=FIELDS[i].label+": enter a number ("+FIELDS[i].unit+").";clearOut();return;} if(v<FIELDS[i].min||v>FIELDS[i].max){warn.textContent=FIELDS[i].label+": keep it between "+FIELDS[i].min+" and "+FIELDS[i].max+" "+FIELDS[i].unit+".";clearOut();return;} vals.push(v); } warn.textContent=""; const [a,b,c,d,e]=vals; const outs=[(a*b/100),
+(c*10**(-(a*b/100)/10)),
+(c-c*10**(-(a*b/100)/10)),
+(((d-1)/(d+1))**2*100)]; outs.forEach((v,i)=>{ document.getElementById("out"+i).textContent=Number.isFinite(v)?v.toFixed(DECS[i]):"check inputs"; });
+}
+function clearOut(){DECS.forEach((_,i)=>document.getElementById("out"+i).textContent="-");}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",compute));
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{ PRESETS[Number(btn.dataset.preset)].forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{ DEFAULTS.forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+});
+document.getElementById("copy").addEventListener("click",async()=>{ const lines=[...document.querySelectorAll("#result.row")].map(r=>r.innerText.replace(/\s+/g," ").trim()); const text="Coax Loss and SWR Estimator\n"+lines.join("\n"); try{await navigator.clipboard.writeText(text);} catch(err){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();} document.getElementById("copied").textContent="Copied.";
+});
+compute();
+</script>
+</body>
+</html>

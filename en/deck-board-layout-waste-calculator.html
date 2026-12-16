@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck Board Layout &amp; Cut Waste Calculator — Free Online Calculator</title>
+<meta name="description" content="Plan deck board rows, board count, linear feet, and cut waste from deck and board dimensions.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/deck-board-layout-waste-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/deck-board-layout-waste-calculator.html">
+<meta property="og:title" content="Deck Board Layout &amp; Cut Waste Calculator — Free Online Calculator">
+<meta property="og:description" content="Plan deck board rows, board count, linear feet, and cut waste from deck and board dimensions.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Deck Board Layout & Cut Waste Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/deck-board-layout-waste-calculator.html",
+  "description": "Plan deck board rows, board count, linear feet, and cut waste from deck and board dimensions.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Deck Board Layout &amp; Cut Waste Calculator</h1><p>Deck boards run in rows across the deck width; each row may need one or more board lengths with butt joints. This layout counts rows from board width plus gap, boards per row, and the offcut waste that results.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="deckLenFt">Deck length (board direction) <span class="unit">(feet)</span></label><input id="deckLenFt" name="deckLenFt" type="number" inputmode="decimal" step="0.5" min="2" max="100" value="16">
+<label for="deckWidFt">Deck width (across rows) <span class="unit">(feet)</span></label><input id="deckWidFt" name="deckWidFt" type="number" inputmode="decimal" step="0.5" min="2" max="100" value="12">
+<label for="boardWidIn">Board face width <span class="unit">(inches)</span></label><input id="boardWidIn" name="boardWidIn" type="number" inputmode="decimal" step="0.25" min="2" max="12" value="5.5">
+<label for="gapIn">Gap between boards <span class="unit">(inches)</span></label><input id="gapIn" name="gapIn" type="number" inputmode="decimal" step="0.0625" min="0" max="1" value="0.1875">
+<label for="boardLenFt">Stock board length <span class="unit">(feet)</span></label><input id="boardLenFt" name="boardLenFt" type="number" inputmode="decimal" step="1" min="4" max="24" value="16">
+<label for="waste">Extra waste allowance <span class="unit">(%)</span></label><input id="waste" name="waste" type="number" inputmode="decimal" step="1" min="0" max="50" value="10">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Rows = ceil((width inches + gap) ÷ (board width + gap)). Boards per row = ceil(deck length ÷ stock length). Total boards × (1+waste%). Linear feet = boards × stock length. Offcut per row = boards-per-row × stock − deck length. Screw estimate assumes 2 screws per joist at 16-in joist spacing.</p>
+<h2>Worked example</h2><p>12 ft width, 5.5-in boards + 3/16-in gap → 26 rows; 16-ft deck with 16-ft boards → 26 boards, 29 with 10% waste.</p>
+<h2>Notes &amp; limits</h2><p class="note">Joist spacing, span tables, and fastener requirements are code/manufacturer matters; this counts boards only.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "deckLenFt", "label": "Deck length (board direction)", "unit": "feet", "defv": 16, "min": 2, "max": 100, "step": 0.5}, {"id": "deckWidFt", "label": "Deck width (across rows)", "unit": "feet", "defv": 12, "min": 2, "max": 100, "step": 0.5}, {"id": "boardWidIn", "label": "Board face width", "unit": "inches", "defv": 5.5, "min": 2, "max": 12, "step": 0.25}, {"id": "gapIn", "label": "Gap between boards", "unit": "inches", "defv": 0.1875, "min": 0, "max": 1, "step": 0.0625}, {"id": "boardLenFt", "label": "Stock board length", "unit": "feet", "defv": 16, "min": 4, "max": 24, "step": 1}, {"id": "waste", "label": "Extra waste allowance", "unit": "%", "defv": 10, "min": 0, "max": 50, "step": 1}];
+const PRESETS=[{"name": "16\u00d712 ft, 5.5 in boards", "values": {"deckLenFt": 16, "deckWidFt": 12, "boardWidIn": 5.5, "gapIn": 0.1875, "boardLenFt": 16, "waste": 10}}, {"name": "Picture-frame starter", "values": {"deckLenFt": 20, "deckWidFt": 14, "boardWidIn": 5.5, "gapIn": 0.25, "boardLenFt": 12, "waste": 15}}, {"name": "Narrow boards", "values": {"deckLenFt": 10, "deckWidFt": 8, "boardWidIn": 3.5, "gapIn": 0.1875, "boardLenFt": 10, "waste": 10}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const rows=Math.ceil((v.deckWidFt*12+v.gapIn)/(v.boardWidIn+v.gapIn)); const perRow=Math.ceil(v.deckLenFt/v.boardLenFt); const boards=rows*perRow; const order=Math.ceil(boards*(1+v.waste/100)); const joists=Math.floor(v.deckLenFt*12/16)+1; return [['Board rows',rows],['Boards per row',perRow+' × '+v.boardLenFt+' ft'],['Boards before waste',boards],['Boards to order (incl. '+v.waste+'%)',order],['Linear feet ordered',(order*v.boardLenFt).toFixed(0)+' ft'],['Offcut per row',(perRow*v.boardLenFt-v.deckLenFt).toFixed(2)+' ft'],['Deck area',(v.deckLenFt*v.deckWidFt).toFixed(0)+' sq ft'],['Screws estimate','≈'+(rows*joists*2)+' at 2 per joist, 16-in spacing ']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

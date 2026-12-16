@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gear Ratio, RPM &amp; Torque Chain Calculator — Free Online Calculator</title>
+<meta name="description" content="Calculate two-stage gear ratio, output RPM, output torque and power from tooth counts, input speed, torque and efficiency.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f4f6f8;color:#17202a;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.6rem;line-height:1.25;margin:.4em 0}.card{background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#52606d;font-weight:400}
+input,select{width:100%;padding:11px;border:1px solid #aeb9c6;border-radius:8px;font-size:1rem;background:#fff;color:#17202a}
+button{padding:11px 16px;border:0;border-radius:8px;background:#1455d9;color:#fff;font-size:1rem;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:#e8edf3;color:#17202a}button.preset{background:#eef3ff;color:#1455d9;border:1px solid #b9cdf5}
+#out{white-space:pre-wrap;background:#0f1b2d;color:#e8f1ff;border-radius:8px;padding:14px;min-height:90px;overflow-x:auto}.err{color:#b00020;font-weight:600}.small{font-size:.9rem;color:#43505d}@media(max-width:480px){h1{font-size:1.35rem}button{width:100%;margin:6px 0}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gear-ratio-rpm-torque-chain-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gear-ratio-rpm-torque-chain-calculator.html">
+<meta property="og:title" content="Gear Ratio, RPM &amp; Torque Chain Calculator — Free Online Calculator">
+<meta property="og:description" content="Calculate two-stage gear ratio, output RPM, output torque and power from tooth counts, input speed, torque and efficiency.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gear Ratio, RPM & Torque Chain Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gear-ratio-rpm-torque-chain-calculator.html",
+  "description": "Calculate two-stage gear ratio, output RPM, output torque and power from tooth counts, input speed, torque and efficiency.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Gear Ratio, RPM &amp; Torque Chain Calculator</h1>
+<p>Work through a two-stage gear (or sprocket/pulley tooth) chain: overall ratio, output speed and torque, with a per-stage efficiency allowance.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<h2>Inputs</h2><div id="fields"></div>
+<p><button id="calc" type="button">Calculate</button>
+<button id="copy" type="button" class="secondary">Copy result</button>
+<button id="reset" type="button" class="secondary">Reset</button></p>
+<p id="msg" class="err" role="alert"></p>
+<h2>Result</h2><div id="out" aria-live="polite">Enter values and press Calculate.</div></div>
+<div class="card"><h2>Formulas used</h2><ul><li>Stage ratio = driven teeth / driver teeth; overall ratio = stage 1 x stage 2.</li><li>Output rpm = input rpm / overall ratio.</li><li>Output torque = input torque x overall ratio x (efficiency per stage)^2.</li><li>Power (kW) = torque (N m) x rpm x 2 pi / 60000.</li></ul>
+<p class="small"><strong>Accuracy &amp; disclaimer:</strong> Tooth-count ratio is exact for gears; chain/belt stages can slip or stretch. Tooth strength, backlash and lubrication are not checked here. Results are estimates for planning only and do not replace manufacturer data, applicable codes/standards, or qualified professional design. Verify inputs and units before acting.</p></div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const FIELDS=[{"id": "rpm", "label": "Input speed", "unit": "rpm", "min": 0.1, "max": 100000, "def": 1450, "step": 10, "type": "number"}, {"id": "torque", "label": "Input torque", "unit": "N m", "min": 0.001, "max": 100000, "def": 10, "step": 0.5, "type": "number"}, {"id": "a", "label": "Stage 1 driver teeth", "unit": "teeth", "min": 4, "max": 1000, "def": 18, "step": 1, "type": "number"}, {"id": "b", "label": "Stage 1 driven teeth", "unit": "teeth", "min": 4, "max": 1000, "def": 54, "step": 1, "type": "number"}, {"id": "c", "label": "Stage 2 driver teeth", "unit": "teeth", "min": 4, "max": 1000, "def": 16, "step": 1, "type": "number"}, {"id": "d", "label": "Stage 2 driven teeth", "unit": "teeth", "min": 4, "max": 1000, "def": 48, "step": 1, "type": "number"}, {"id": "eff", "label": "Efficiency per stage", "unit": "%", "min": 10, "max": 100, "def": 97, "step": 1, "type": "number"}];
+const PRESETS=[{"name": "9:1 reducer", "vals": {"rpm": 1450, "torque": 10, "a": 18, "b": 54, "c": 16, "d": 48, "eff": 97}}, {"name": "Single stage feel (stage 2 = 1:1)", "vals": {"rpm": 1000, "torque": 5, "a": 20, "b": 40, "c": 20, "d": 20, "eff": 98}}, {"name": "Speed increaser", "vals": {"rpm": 500, "torque": 20, "a": 48, "b": 16, "c": 40, "d": 20, "eff": 97}}];
+function fmt(x,d){if(d===undefined)d=2;if(!isFinite(x))throw 'Result is not finite — check inputs.';return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function validate(raw){ const v={}; for(const f of FIELDS){ const s=raw[f.id]; if(s===undefined||s===null||String(s).trim()==='')throw 'Please enter a value for "'+f.label+'" ('+f.unit+').'; if(f.type==='select'){if(!f.options.some(o=>o[0]===String(s)))throw 'Please choose a valid option for "'+f.label+'".';v[f.id]=String(s);continue;} const x=Number(String(s).replace(/,/g,'')); if(!isFinite(x))throw '"'+f.label+'" must be a number in '+f.unit+' (got "'+s+'").'; if(x<f.min)throw '"'+f.label+'" must be at least '+f.min+' '+f.unit+' (got '+x+'). Negative or zero values are not accepted here.'; if(x>f.max)throw '"'+f.label+'" must be at most '+f.max+' '+f.unit+' (got '+x+'). This guards against unrealistic or mistyped huge values.'; v[f.id]=x; } return v;
+}
+function compute(v){
+const r1=v.b/v.a, r2=v.d/v.c, R=r1*r2, e=Math.pow(v.eff/100,2);
+const orpm=v.rpm/R, ot=v.torque*R*e, pin=v.torque*v.rpm*2*Math.PI/60000, pout=ot*orpm*2*Math.PI/60000;
+return [['Stage 1 ratio',fmt(r1,3)+': 1'],['Stage 2 ratio',fmt(r2,3)+': 1'],['Overall ratio',fmt(R,3)+': 1'],['Output speed',fmt(orpm,1)+' rpm'],['Output torque',fmt(ot,1)+' N m'],['Input power',fmt(pin,3)+' kW'],['Output power (after efficiency)',fmt(pout,3)+' kW']];
+}
+function render(){ const raw={};for(const f of FIELDS)raw[f.id]=document.getElementById('f_'+f.id).value; const msg=document.getElementById('msg'),out=document.getElementById('out'); try{const rows=compute(validate(raw));msg.textContent=''; out.textContent=rows.map(r=>r[0]+': '+r[1]).join('\n'); }catch(e){msg.textContent=String(e&&e.message?e.message:e);out.textContent='No result — fix the input above and calculate again.';}
+}
+function setVals(vals){for(const f of FIELDS)if(vals[f.id]!==undefined)document.getElementById('f_'+f.id).value=vals[f.id];render();}
+if(typeof document!=='undefined'){ const wrap=document.getElementById('fields'); for(const f of FIELDS){ const lab=document.createElement('label');lab.htmlFor='f_'+f.id; lab.innerHTML=f.label+' <span class="unit">('+f.unit+')</span>';wrap.appendChild(lab); let el; if(f.type==='select'){el=document.createElement('select');for(const o of f.options){const op=document.createElement('option');op.value=o[0];op.textContent=o[1];el.appendChild(op);}} else{el=document.createElement('input');el.type='number';el.inputMode='decimal';el.step=f.step;el.min=f.min;el.max=f.max;} el.id='f_'+f.id;el.value=f.def;el.addEventListener('input',render);wrap.appendChild(el); } const pw=document.getElementById('presets'); for(const p of PRESETS){const b=document.createElement('button');b.type='button';b.className='preset';b.textContent=p.name;b.addEventListener('click',()=>setVals(p.vals));pw.appendChild(b);} document.getElementById('calc').addEventListener('click',render); document.getElementById('reset').addEventListener('click',()=>{const d={};for(const f of FIELDS)d[f.id]=f.def;setVals(d);}); document.getElementById('copy').addEventListener('click',async()=>{ const txt=document.getElementById('out').textContent,msg=document.getElementById('msg'); try{await navigator.clipboard.writeText(txt);msg.textContent='Result copied.';} catch(e){msg.textContent='Copy failed — select the result text manually.';} }); render();
+}
+if(typeof module!=='undefined')module.exports={FIELDS,PRESETS,validate,compute,fmt};
+</script></body></html>

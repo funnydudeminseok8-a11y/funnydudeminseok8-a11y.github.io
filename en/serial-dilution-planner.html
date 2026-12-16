@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial Dilution Planner | Free Calculator</title>
+<meta name="description" content="Plan serial dilution steps, transfer volumes and diluent per tube. Free single-page calculator, works offline in the browser.">
+<style>
+*{box-sizing:border-box}html{margin:0}body{margin:0;background:#e9f4f4;color:#173a3a;font-family:'Lucida Grande','Segoe UI',sans-serif;line-height:1.55}
+main{max-width:1120px;margin:0 auto;padding:28px 18px 48px}
+header{border-bottom:3px solid #0e7490;padding-bottom:14px;margin-bottom:22px}
+h1{font-family:'Lucida Grande','Segoe UI',sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;margin:0 0 8px}.lede{max-width:68ch;margin:0;font-size:1.05rem}.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}.panel{background:#fbffff;border:1px solid #b5dada;border-radius:5px;padding:20px}
+h2{font-family:'Lucida Grande','Segoe UI',sans-serif;margin:0 0 14px;font-size:1.25rem}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75;font-size:.9em}
+input{width:100%;padding:10px 12px;font-size:1rem;border:1.5px solid #b5dada;border-radius:5px;background:#fff;color:#173a3a}
+button{font:inherit;cursor:pointer;border-radius:5px;padding:10px 16px;border:1.5px solid #0e7490;background:#0e7490;color:#fff;font-weight:600}
+button.secondary,.preset{background:transparent;color:#0e7490}
+button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid #65a30d;outline-offset:2px}.actions,.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.presets{margin:0 0 18px}.result-row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #b5dada}.result-row:last-child{border-bottom:0}.result-value{font-weight:700;text-align:right;white-space:nowrap}.error{color:#9c1c1c;font-weight:600}.note{max-width:72ch;margin-top:22px}.small{font-size:.92rem;opacity:.85}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:20px 14px 36px}.result-row{flex-direction:column;gap:2px}.result-value{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/serial-dilution-planner.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/serial-dilution-planner.html">
+<meta property="og:title" content="Serial Dilution Planner | Free Calculator">
+<meta property="og:description" content="Plan serial dilution steps, transfer volumes and diluent per tube. Free single-page calculator, works offline in the browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Serial Dilution Planner",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/serial-dilution-planner.html",
+  "description": "Plan serial dilution steps, transfer volumes and diluent per tube. Free single-page calculator, works offline in the browser.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header>
+<h1>Serial Dilution Planner</h1>
+<p class="lede">Plan serial dilution steps, transfer volumes and diluent per tube.</p>
+</header>
+<div class="grid">
+<section class="panel" aria-labelledby="inputs-heading">
+<h2 id="inputs-heading">Your numbers</h2>
+<div class="presets" role="group" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Compact example</button><button type="button" class="preset" data-preset="1">Typical example</button><button type="button" class="preset" data-preset="2">Larger example</button></div>
+<div class="fields">
+<div class="field"><label for="f_stock">Stock concentration <span class="unit">units/mL</span></label><input id="f_stock" name="stock" type="number" inputmode="decimal" step="any" value="1000"></div>
+<div class="field"><label for="f_target">Target concentration <span class="unit">units/mL</span></label><input id="f_target" name="target" type="number" inputmode="decimal" step="any" value="0.1"></div>
+<div class="field"><label for="f_factor">Dilution factor per step <span class="unit">times</span></label><input id="f_factor" name="factor" type="number" inputmode="decimal" step="any" value="10"></div>
+<div class="field"><label for="f_vol">Final volume per tube <span class="unit">mL</span></label><input id="f_vol" name="vol" type="number" inputmode="decimal" step="any" value="1"></div>
+</div>
+<div class="actions">
+<button type="button" id="calc">Calculate</button>
+<button type="button" id="copy" class="secondary">Copy result</button>
+<button type="button" id="reset" class="secondary">Reset all</button>
+</div>
+<p class="small" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="panel" aria-labelledby="result-heading">
+<h2 id="result-heading">Result</h2>
+<div id="result" aria-live="polite"></div>
+</section>
+</div>
+<section class="note" aria-labelledby="how-heading">
+<h2 id="how-heading">How this is worked out</h2>
+<p>Steps come from the concentration ratio and step factor. Transfer volume is final volume divided by the factor.</p>
+<p>Check pipette minimum volumes before running the series. Figures here are estimates from the values you enter. Check product labels, local rules and current prices before you spend money or start work.</p>
+</section>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const ceil=Math.ceil, floor=Math.floor, sqrt=Math.sqrt, log=Math.log, log10=Math.log10, exp=Math.exp, pow=Math.pow, min=Math.min, max=Math.max, abs=Math.abs;
+const FIELDS=[{"id": "stock", "label": "Stock concentration", "default": 1000, "unit": "units/mL", "lo": 0, "hi": 1000000000.0, "allow0": false, "step": "any"}, {"id": "target", "label": "Target concentration", "default": 0.1, "unit": "units/mL", "lo": 0, "hi": 1000000000.0, "allow0": false, "step": "any"}, {"id": "factor", "label": "Dilution factor per step", "default": 10, "unit": "times", "lo": 0, "hi": 1000, "allow0": false, "step": "any"}, {"id": "vol", "label": "Final volume per tube", "default": 1, "unit": "mL", "lo": 0, "hi": 1000, "allow0": false, "step": "any"}];
+const PRESETS=[{"stock": 600, "target": 0.06, "factor": 6, "vol": 1}, {"stock": 1000, "target": 0.1, "factor": 10, "vol": 1}, {"stock": 1600, "target": 0.16, "factor": 16, "vol": 2}];
+const OUTPUTS=[
+{label:"Steps needed",unit:"steps",dec:0,fn:function(v){const {stock,target,factor,vol}=v;return (ceil(log(stock/target)/log(factor)));}},
+{label:"Transfer volume per step",unit:"mL",dec:3,fn:function(v){const {stock,target,factor,vol}=v;return (vol/factor);}},
+{label:"Diluent per tube",unit:"mL",dec:3,fn:function(v){const {stock,target,factor,vol}=v;return (vol-vol/factor);}},
+{label:"Total diluent for the series",unit:"mL",dec:2,fn:function(v){const {stock,target,factor,vol}=v;return (ceil(log(stock/target)/log(factor))*(vol-vol/factor));}}
+];
+const resultEl=document.getElementById("result");
+const copyStatus=document.getElementById("copy-status");
+let lastText="";
+function fmt(value,dec){return value.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});}
+function calculate(){ const v={}; const problems=[]; for(const f of FIELDS){ const raw=document.getElementById("f_"+f.id).value.trim(); const num=Number(raw); if(raw===""||!Number.isFinite(num)){problems.push(f.label+" needs a number.");continue;} if(f.allow0?num<f.lo:num<=f.lo){problems.push(f.label+" must be above "+f.lo+".");continue;} if(num>f.hi){problems.push(f.label+" looks too large. Check the value and units.");continue;} v[f.id]=num; } if(problems.length){ lastText=""; resultEl.innerHTML='<p class="error">'+problems.map(function(p){return p.replace(/&/g,"&amp;").replace(/</g,"&lt;");}).join("<br>")+"</p><p>Fix the highlighted values and calculate again.</p>"; return; } const rows=[]; const lines=[]; for(const o of OUTPUTS){ const value=o.fn(v); if(!Number.isFinite(value)){resultEl.innerHTML='<p class="error">Those values produce a result outside the range this calculator can show. Check the inputs and units.</p>';lastText="";return;} const shown=fmt(value,o.dec)+(o.unit?" "+o.unit:""); rows.push('<div class="result-row"><span>'+o.label+'</span><span class="result-value">'+shown+'</span></div>'); lines.push(o.label+": "+shown); } resultEl.innerHTML=rows.join(""); lastText="Serial Dilution Planner"+"\n"+lines.join("\n");
+}
+document.getElementById("calc").addEventListener("click",calculate);
+document.querySelectorAll(".preset").forEach(function(btn){ btn.addEventListener("click",function(){ const p=PRESETS[Number(btn.dataset.preset)]; for(const f of FIELDS){document.getElementById("f_"+f.id).value=p[f.id];} copyStatus.textContent=""; calculate(); });
+});
+document.getElementById("reset").addEventListener("click",function(){ for(const f of FIELDS){document.getElementById("f_"+f.id).value=f.default;} copyStatus.textContent=""; calculate();
+});
+document.getElementById("copy").addEventListener("click",function(){ if(!lastText){copyStatus.textContent="Calculate a result first, then copy it.";return;} function done(){copyStatus.textContent="Result copied.";} function fallback(){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta);ta.select(); try{document.execCommand("copy");done();}catch(e){copyStatus.textContent="Copy did not work in this browser. Select the result text manually.";} ta.remove(); } if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,fallback);}else{fallback();}
+});
+for(const f of FIELDS){document.getElementById("f_"+f.id).addEventListener("input",calculate);}
+calculate();
+</script>
+</body>
+</html>

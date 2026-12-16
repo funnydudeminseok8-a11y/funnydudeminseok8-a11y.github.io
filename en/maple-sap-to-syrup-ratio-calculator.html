@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maple Sap to Syrup Ratio Calculator — Free Online Calculator</title>
+<meta name="description" content="Estimate syrup yield and evaporation from sap volume and sugar content (Rule of 86).">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/maple-sap-to-syrup-ratio-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/maple-sap-to-syrup-ratio-calculator.html">
+<meta property="og:title" content="Maple Sap to Syrup Ratio Calculator — Free Online Calculator">
+<meta property="og:description" content="Estimate syrup yield and evaporation from sap volume and sugar content (Rule of 86).">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Maple Sap to Syrup Ratio Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/maple-sap-to-syrup-ratio-calculator.html",
+  "description": "Estimate syrup yield and evaporation from sap volume and sugar content (Rule of 86).",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Maple Sap to Syrup Ratio Calculator</h1><p>Maple sap is mostly water: at 2% sugar you boil away roughly 42 litres of water for every litre of syrup. The traditional Rule of 86 estimates the sap-to-syrup ratio from sap sugar content.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="sapL">Sap collected <span class="unit">(L)</span></label><input id="sapL" name="sapL" type="number" inputmode="decimal" step="1" min="1" max="100000" value="100">
+<label for="sapBrix">Sap sugar <span class="unit">(% (°Brix))</span></label><input id="sapBrix" name="sapBrix" type="number" inputmode="decimal" step="0.1" min="0.3" max="8" value="2">
+<label for="syrupBrix">Finished syrup sugar <span class="unit">(% (°Brix))</span></label><input id="syrupBrix" name="syrupBrix" type="number" inputmode="decimal" step="0.5" min="60" max="70" value="66">
+<label for="taps">Taps <span class="unit">(count)</span></label><input id="taps" name="taps" type="number" inputmode="decimal" step="1" min="1" max="10000" value="10">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Rule of 86: gallons of sap per gallon of syrup ≈ 86 ÷ sap sugar %. Mass balance: syrup ≈ sap × sap% ÷ syrup% (ignoring density differences). Water to evaporate ≈ sap − syrup. Finished density and legal grade definitions vary.</p>
+<h2>Worked example</h2><p>100 L sap at 2% → ratio 43:1, about 2.3 L syrup by Rule of 86 (mass balance: 3.03 kg syrup ≈2.30 L at 1.32 kg/L).</p>
+<h2>Notes &amp; limits</h2><p class="note">Syrup finishing point is judged by density/temperature with local rules; this estimates yield only.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "sapL", "label": "Sap collected", "unit": "L", "defv": 100, "min": 1, "max": 100000, "step": 1}, {"id": "sapBrix", "label": "Sap sugar", "unit": "% (\u00b0Brix)", "defv": 2, "min": 0.3, "max": 8, "step": 0.1}, {"id": "syrupBrix", "label": "Finished syrup sugar", "unit": "% (\u00b0Brix)", "defv": 66, "min": 60, "max": 70, "step": 0.5}, {"id": "taps", "label": "Taps", "unit": "count", "defv": 10, "min": 1, "max": 10000, "step": 1}];
+const PRESETS=[{"name": "Backyard, 10 taps", "values": {"sapL": 100, "sapBrix": 2, "syrupBrix": 66, "taps": 10}}, {"name": "Sweet sap 2.8%", "values": {"sapL": 400, "sapBrix": 2.8, "syrupBrix": 66.5, "taps": 40}}, {"name": "Weak sap 1.2%", "values": {"sapL": 100, "sapBrix": 1.2, "syrupBrix": 66, "taps": 10}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const ratio=86/v.sapBrix; const syrupRule=v.sapL/ratio; const syrupKg=v.sapL*v.sapBrix/v.syrupBrix; const syrupMass=syrupKg/1.32; return [['Sap-to-syrup ratio (Rule of 86)','≈'+ratio.toFixed(1)+': 1'],['Syrup by Rule of 86',syrupRule.toFixed(2)+' L'],['Syrup by mass balance',syrupMass.toFixed(2)+' L ('+syrupKg.toFixed(2)+' kg at ≈1.32 kg/L)'],['Water to evaporate','≈'+(v.sapL-syrupKg).toFixed(1)+' kg (≈L)'],['Sap per tap',(v.sapL/v.taps).toFixed(1)+' L'],['Syrup per tap',(syrupMass/v.taps*1000).toFixed(0)+' mL']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>
