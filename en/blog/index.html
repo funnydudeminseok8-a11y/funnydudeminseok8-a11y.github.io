@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Tools Blog — Practical Notes on Browser Tools &amp; the Web</title>
+<meta name="description" content="Practical articles on local-first privacy, accessible design, time-zone bugs, Markdown publishing and building free browser tools. 8 short reads, no sign-up.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Life Tools Blog — Practical Notes on Browser Tools &amp; the Web">
+<meta property="og:description" content="Practical articles on local-first privacy, accessible design, time-zone bugs, Markdown publishing and building free browser tools. 8 short reads, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/">
+
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1e3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#0f172a;--muted:#5b6470;--line:#e2e8f0;--bg:#eef3f9;--card:#fff;--radius:20px;
+    --brand:#2563eb;--brand2:#0e7490;--soft:#eef4ff}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#d7e7ff 0%,rgba(215,231,255,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#0f172a;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0e7490);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#475569;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#64748b;font-weight:600}
+  .topnav a[aria-current="page"]{color:var(--brand)}
+  .crumbs{font-size:13px;color:#64748b;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#475569;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1e3a 0%,#123a6b 52%,#0e7490 100%);
+    color:#fff;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(11,30,58,.85)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(147,197,253,.42),rgba(147,197,253,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);color:#e0f2fe}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#7dd3fc,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#dbeafe;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#e0f2fe;background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(15,23,42,.65)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#1f2937}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#0f172a}
+  .article-body a{color:#1d4ed8;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#1e40af}
+  .article-body strong{color:#0f172a}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#f1f6ff;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#1e293b}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  .article-body p>em{color:#334155}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#64748b}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#f8fbff;border:1px solid #e3edfa;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#bfdbfe;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#64748b;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#0f172a}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#64748b;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#1d4ed8;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#eef4ff,#e6f7f5);border:1px solid #d5e6fb;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#475569}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#1d4ed8}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#475569;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:20px}
+  a.post{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;text-decoration:none;color:inherit;box-shadow:0 14px 30px -30px rgba(15,23,42,.6);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s}
+  a.post:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:0 22px 38px -30px rgba(37,99,235,.55)}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#1d4ed8;margin-bottom:7px}
+  a.post h2{margin:0 0 6px;font-size:18px;line-height:1.32;letter-spacing:-.02em;color:#0f172a}
+  a.post p{margin:0;font-size:14px;color:#475569;line-height:1.58}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .tag{font-size:11.5px;font-weight:700;color:#1d4ed8;background:var(--soft);border:1px solid #dbe6ff;border-radius:999px;padding:2px 9px}
+  .more{margin-top:14px;font-size:13px;font-weight:800;color:#1d4ed8}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:30px;
+    box-shadow:0 14px 30px -30px rgba(15,23,42,.5);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .note h2{margin:0 0 5px;font-size:17px;letter-spacing:-.02em}
+  .note p{margin:0;color:#475569;font-size:14px;max-width:52em}
+  .note a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .note a.btn:hover{background:#1d4ed8}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Life Tools Blog",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/blog/",
+  "description": "Practical articles on local-first privacy, accessible design, time-zone bugs, Markdown publishing and building free browser tools. 8 short reads, no sign-up.",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Local-First Privacy: Why Client-Side Processing Wins User Trust",
+      "description": "Your files never leave your device, and that changes everything about trust.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/local-first-privacy-client-side-processing.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "Privacy, Web Development, JavaScript, Indie Hacking, Productivity",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Time-Zone Math Bugs Every Developer Hits Eventually",
+      "description": "Store UTC, display local, and never do arithmetic on wall-clock time.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/time-zone-math-bugs.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "Programming, Web Development, Software Engineering, JavaScript, Debugging",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Separating Creative Generation from Verification in AI Workflows",
+      "description": "Generation and verification are different jobs; doing them at the same time corrupts both.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/separating-generation-from-verification-ai-workflows.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "AI, Content Strategy, Productivity, Writing, Workflows",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Designing Keyboard-Friendly Forms for Power Users",
+      "description": "Power users live on the keyboard; a form that fights it is a form they abandon.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/keyboard-friendly-forms-for-power-users.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "UX, Web Development, Productivity, Accessibility, Design",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Why Plain Markdown + Git Beats Complex CMS for Solo Publishers",
+      "description": "Files you can read, history you can trust, and nothing to update on a Sunday night.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/plain-markdown-git-beats-complex-cms.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "Writing, Web Development, Indie Hacking, Productivity, Blogging",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Practical WCAG Contrast Rules Every Solo Maker Should Automate",
+      "description": "A 4.5:1 ratio is the line; automate it, and you will never ship unreadable text again.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/wcag-contrast-rules-for-solo-makers.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "Accessibility, Web Development, Design, UX, Indie Hacking",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "From Idea to Live URL in 15 Minutes: My Static Tool Checklist",
+      "description": "Fifteen minutes, one page, one job — and a checklist that keeps it that small.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/idea-to-live-url-in-15-minutes.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "Web Development, Indie Hacking, Productivity, JavaScript, Startups",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Why Free .ics Calendar Feeds Are an Underrated Growth Channel",
+      "description": "A free .ics feed is a subscription that lives in the calendar, not the inbox.",
+      "url": "https://funnydudeminseok8-a11y.github.io/en/blog/free-ics-calendar-feeds-growth-channel.html",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "inLanguage": "en",
+      "keywords": "Content Strategy, Marketing, Productivity, Indie Hacking, Growth",
+      "author": {
+        "@type": "Organization",
+        "name": "Life Tools",
+        "url": "https://funnydudeminseok8-a11y.github.io/en/"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html" aria-current="page">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">8 articles</span>
+      <span class="pill">Updated Dec 16, 2026</span>
+    </div>
+    <h1>Practical notes on <em>browser tools &amp; the web.</em></h1>
+    <p class="dek">Short, useful articles on local-first privacy, accessible design, time-zone bugs, Markdown publishing and shipping small static tools. No sign-up, no paywall, nothing uploaded.</p>
+  </header>
+
+  <main class="grid">
+      <a class="post" href="local-first-privacy-client-side-processing.html">
+        <div class="kicker">Privacy · Dec 16, 2026 · 6 min read</div>
+        <h2>Local-First Privacy: Why Client-Side Processing Wins User Trust</h2>
+        <p>Your files never leave your device, and that changes everything about trust.</p>
+        <div class="tags"><span class="tag">Privacy</span><span class="tag">Web Development</span><span class="tag">JavaScript</span><span class="tag">Indie Hacking</span><span class="tag">Productivity</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="time-zone-math-bugs.html">
+        <div class="kicker">Programming · Dec 16, 2026 · 6 min read</div>
+        <h2>Time-Zone Math Bugs Every Developer Hits Eventually</h2>
+        <p>Store UTC, display local, and never do arithmetic on wall-clock time.</p>
+        <div class="tags"><span class="tag">Programming</span><span class="tag">Web Development</span><span class="tag">Software Engineering</span><span class="tag">JavaScript</span><span class="tag">Debugging</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="separating-generation-from-verification-ai-workflows.html">
+        <div class="kicker">AI · Dec 16, 2026 · 5 min read</div>
+        <h2>Separating Creative Generation from Verification in AI Workflows</h2>
+        <p>Generation and verification are different jobs; doing them at the same time corrupts both.</p>
+        <div class="tags"><span class="tag">AI</span><span class="tag">Content Strategy</span><span class="tag">Productivity</span><span class="tag">Writing</span><span class="tag">Workflows</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="keyboard-friendly-forms-for-power-users.html">
+        <div class="kicker">UX · Dec 16, 2026 · 6 min read</div>
+        <h2>Designing Keyboard-Friendly Forms for Power Users</h2>
+        <p>Power users live on the keyboard; a form that fights it is a form they abandon.</p>
+        <div class="tags"><span class="tag">UX</span><span class="tag">Web Development</span><span class="tag">Productivity</span><span class="tag">Accessibility</span><span class="tag">Design</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="plain-markdown-git-beats-complex-cms.html">
+        <div class="kicker">Writing · Dec 16, 2026 · 5 min read</div>
+        <h2>Why Plain Markdown + Git Beats Complex CMS for Solo Publishers</h2>
+        <p>Files you can read, history you can trust, and nothing to update on a Sunday night.</p>
+        <div class="tags"><span class="tag">Writing</span><span class="tag">Web Development</span><span class="tag">Indie Hacking</span><span class="tag">Productivity</span><span class="tag">Blogging</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="wcag-contrast-rules-for-solo-makers.html">
+        <div class="kicker">Accessibility · Dec 16, 2026 · 6 min read</div>
+        <h2>Practical WCAG Contrast Rules Every Solo Maker Should Automate</h2>
+        <p>A 4.5:1 ratio is the line; automate it, and you will never ship unreadable text again.</p>
+        <div class="tags"><span class="tag">Accessibility</span><span class="tag">Web Development</span><span class="tag">Design</span><span class="tag">UX</span><span class="tag">Indie Hacking</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="idea-to-live-url-in-15-minutes.html">
+        <div class="kicker">Web Development · Dec 16, 2026 · 5 min read</div>
+        <h2>From Idea to Live URL in 15 Minutes: My Static Tool Checklist</h2>
+        <p>Fifteen minutes, one page, one job — and a checklist that keeps it that small.</p>
+        <div class="tags"><span class="tag">Web Development</span><span class="tag">Indie Hacking</span><span class="tag">Productivity</span><span class="tag">JavaScript</span><span class="tag">Startups</span></div>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="free-ics-calendar-feeds-growth-channel.html">
+        <div class="kicker">Content Strategy · Dec 16, 2026 · 6 min read</div>
+        <h2>Why Free .ics Calendar Feeds Are an Underrated Growth Channel</h2>
+        <p>A free .ics feed is a subscription that lives in the calendar, not the inbox.</p>
+        <div class="tags"><span class="tag">Content Strategy</span><span class="tag">Marketing</span><span class="tag">Productivity</span><span class="tag">Indie Hacking</span><span class="tag">Growth</span></div>
+        <span class="more">Read article →</span>
+      </a>
+  </main>
+
+  <section class="note">
+    <div>
+      <h2>Every article sits beside a free browser tool</h2>
+      <p>250 calculators, converters and checkers that run entirely on your device — finance, health, code, food, home, travel and more.</p>
+    </div>
+    <a class="btn" href="../index.html">Browse all 250 tools →</a>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 250 free browser tools &amp; practical notes · updated 2026-12-16
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>
