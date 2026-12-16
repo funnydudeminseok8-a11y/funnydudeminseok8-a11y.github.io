@@ -38,8 +38,8 @@
 
     // 2) 광고 슬롯 1개 (scriptUrl 또는 iframeUrl 중 하나만 설정)
     ad: {
-      scriptUrl: "https://example-ad-network.test/banner.js",
-      iframeUrl: "", // 예: "https://www.highperformanceformat.com/xxxxxxxx/invoke.js"
+      
+      iframeUrl: "https://funnydudeminseok8-a11y.github.io/assets/_preview_ad.html",
       containerId: "", // 광고 스크립트가 특정 id 의 div 를 요구할 때만 지정
       width: 728,
       height: 90,
@@ -50,8 +50,8 @@
     affiliate: {
       url: "https://link.coupang.com/a/previewonly",
       text: {
-        ko: "", // 비우면 링크 주소의 도메인을 표시
-        en: ""
+        ko: "노트북 사양별 전기요금 계산기",
+        en: "Laptop electricity cost calculator"
       },
       label: { ko: "관련 도구", en: "Related" }
     }
