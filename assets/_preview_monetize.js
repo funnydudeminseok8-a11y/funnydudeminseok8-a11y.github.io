@@ -50,8 +50,8 @@
     affiliate: {
       url: "https://link.coupang.com/a/previewonly",
       text: {
-        ko: "노트북 사양별 전기요금 계산기",
-        en: "Laptop electricity cost calculator"
+        ko: "노트북 사양별 전기요금 계산기", // 비우면 링크 주소의 도메인을 표시
+        en: ""
       },
       label: { ko: "관련 도구", en: "Related" }
     }
@@ -181,7 +181,7 @@
         fr.src = adFrame;
         fr.width = String(CONFIG.ad.width || 728);
         fr.height = String(CONFIG.ad.height || 90);
-        fr.loading = "lazy";
+        // 숨긴 줄 안의 lazy iframe 은 로드되지 않으므로 eager 로 둔다(로드되면 줄을 보여 준다).
         fr.setAttribute("frameborder", "0");
         fr.setAttribute("scrolling", "no");
         fr.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
