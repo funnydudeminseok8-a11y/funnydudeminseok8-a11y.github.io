@@ -27,6 +27,8 @@
 <p><button type="button" onclick="run()">Calculate / Generate</button><button type="button" class="secondary" onclick="copyOut()">Copy result</button><button type="button" class="secondary" onclick="resetAll()">Reset</button></p>
 <p id="msg" role="status" aria-live="polite"></p><h2>Result</h2><pre id="out" aria-live="polite"></pre><div id="extra"></div></section>
 <section class="card"><h2>How to use</h2><p>Enter two versions to compare precedence, and a range (caret, tilde, comparisons, x-ranges, hyphen ranges, or || alternatives) to test version A. Prerelease versions sort before the matching release.</p><h2>Boundary self-checks</h2><ul id="checks"></ul></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 <footer><strong>Disclaimer:</strong> Implements the common npm-style range grammar; exotic ranges and prerelease inclusion rules of specific package managers may differ. Always verify critical output in your target environment before production use.</footer></main>
 <script>const $=id=>document.getElementById(id);
 function num(id){const v=parseFloat($(id).value);return Number.isFinite(v)?v:NaN}

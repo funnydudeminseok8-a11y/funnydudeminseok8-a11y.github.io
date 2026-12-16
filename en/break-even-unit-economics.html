@@ -40,6 +40,8 @@ button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-
 <h2>Result</h2><pre id="out">Press Run.</pre></div>
 <div class="card"><h2>Boundary self-checks</h2><ul><li>Price &lt;= variable cost flagged, no negative units</li><li>Units rounded up (ceil)</li><li>Zero fixed costs = 0 units</li><li>Margin % of price shown</li><li>Negative inputs rejected</li></ul>
 <p class="small">Privacy: everything runs locally in your browser. No data is uploaded. Accuracy note: results are a reference aid; verify important decisions against primary sources.</p></div>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </main><script>
 const $=id=>document.getElementById(id);
 const s=id=>$(id).value; const v=id=>parseFloat($(id).value);

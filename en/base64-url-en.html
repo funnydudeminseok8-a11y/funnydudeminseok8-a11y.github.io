@@ -67,6 +67,8 @@ th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-al
  <p id="b64Info" style="color:var(--muted)"></p></div>
 </main>
 <section class="faq" aria-label="Frequently asked questions"><h2>Frequently asked questions</h2><details><summary>What is the difference between Base64 and Base64URL?</summary><p>Base64URL replaces + with -, / with _, and usually omits the = padding, so the output is safe to use in URLs and filenames.</p></details><details><summary>Does this handle non-English text?</summary><p>Yes. Text is first converted to UTF-8 bytes, so characters such as accented letters, Korean, and emoji encode and decode correctly.</p></details><details><summary>What is the difference between encodeURI and encodeURIComponent?</summary><p>encodeURIComponent escapes almost everything except letters, digits, and - _ . ! ~ * ' ( ), which is right for a single value such as a query parameter. encodeURI leaves URL structure characters such as : / ? & = intact, which is right for a whole URL.</p></details><details><summary>Is my text uploaded anywhere?</summary><p>No. All encoding and decoding happens locally in your browser.</p></details></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 <footer><p>Free tool. Runs 100% in your browser &mdash; nothing you type is uploaded, stored, or sent anywhere. No account, no sign-up.</p><p><a href="privacy.html">Privacy policy</a> &middot; <a href="index.html">All English tools</a> &middot; <a href="../index.html" hreflang="ko" lang="ko">한국어 도구</a></p>
 </footer>
 </div>

@@ -80,4 +80,6 @@ $('eePayOut').textContent='$'+fmt(pay,2)+' ('+fmt(pp*100,1)+'%)';
 $('eeNet').textContent='$'+fmt(net,2);$('eeMargin').textContent='Net margin: '+(total?(net/total*100).toFixed(1):'0')+'% of buyer-paid total. '+(fp===0&&pp===0?'Note: fee rates are 0 — enter the current official rates for a real estimate.':'');}
 calcEe();
 </script>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </body></html>

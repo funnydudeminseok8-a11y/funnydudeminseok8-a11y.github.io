@@ -76,4 +76,6 @@ const newPeak=num('auPeak',-2)+gain;
 $('auHead').textContent='Estimated true peak after gain: '+newPeak.toFixed(1)+' dBTP — '+(newPeak<=-1?'headroom OK (below −1 dBTP).':'above −1 dBTP: reduce gain or use a limiter.');}
 calcAu();
 </script>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </body></html>

@@ -74,4 +74,6 @@ $('vbSize').textContent=gb.toFixed(2)+' GB ('+fmt(bytes/1e6,0)+' MB)';
 const maxMbps=target*1e9*8/(m*60)/1e6;$('vbRev').textContent='To fit '+target+' GB in '+m+' min, max combined bitrate ≈ '+maxMbps.toFixed(2)+' Mbps (video ≈ '+(maxMbps-a).toFixed(2)+' Mbps after audio).';}
 calcVb();
 </script>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </body></html>

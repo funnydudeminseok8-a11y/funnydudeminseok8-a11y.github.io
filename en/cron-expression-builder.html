@@ -81,4 +81,6 @@ $('cronNext').textContent=out.join('\n')||'No runs in the next 90 days.';}catch(
 function preset(e){const p=e.split(' ');['cMin','cHour','cDom','cMon','cDow'].forEach((id,i)=>$(id).value=p[i]);buildCron();}
 buildCron();
 </script>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </body></html>

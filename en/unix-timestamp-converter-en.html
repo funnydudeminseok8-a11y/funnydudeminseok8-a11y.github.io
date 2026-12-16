@@ -90,6 +90,8 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <section class="card"><h2>Frequently asked questions</h2><details><summary>What is Unix epoch time?</summary><p>The number of seconds (or milliseconds) since 1970-01-01 00:00:00 UTC. It is the standard way computers store instants in time.</p></details><details><summary>Why do some timestamps have 13 digits?</summary><p>13-digit timestamps are milliseconds (used by JavaScript's Date.now()); 10-digit ones are seconds (used by most servers and APIs).</p></details><details><summary>What does the Z mean in an ISO date?</summary><p>Z stands for Zulu time, i.e. UTC. An offset like +09:00 means the local time is 9 hours ahead of UTC.</p></details><details><summary>Does this tool handle leap seconds?</summary><p>No — Unix time skips leap seconds, and so does this converter. For most everyday conversions the difference is under a second and irrelevant.</p></details></section>
 <p class="disclaimer">Accuracy note: conversions use your browser's date engine and ignore leap seconds. Results are for general use; verify critical timestamps against your system clock or server logs.</p>
 </main>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 <footer><p>Free tool. Runs 100% in your browser — no account, no uploads, no data leaves your device.</p></footer>
 <script>
 function toggleTheme(){var h=document.documentElement;var cur=h.getAttribute('data-theme');h.setAttribute('data-theme',cur==='dark'?'light':'dark');}

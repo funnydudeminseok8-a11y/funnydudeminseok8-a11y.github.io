@@ -59,6 +59,8 @@ button:hover{filter:brightness(.96)}
 <h2>Notes &amp; limits</h2><p class="note">Syrup finishing point is judged by density/temperature with local rules; this estimates yield only.</p></div>
 <p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
 <p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </main><script>
 const FIELDS=[{"id": "sapL", "label": "Sap collected", "unit": "L", "defv": 100, "min": 1, "max": 100000, "step": 1}, {"id": "sapBrix", "label": "Sap sugar", "unit": "% (\u00b0Brix)", "defv": 2, "min": 0.3, "max": 8, "step": 0.1}, {"id": "syrupBrix", "label": "Finished syrup sugar", "unit": "% (\u00b0Brix)", "defv": 66, "min": 60, "max": 70, "step": 0.5}, {"id": "taps", "label": "Taps", "unit": "count", "defv": 10, "min": 1, "max": 10000, "step": 1}];
 const PRESETS=[{"name": "Backyard, 10 taps", "values": {"sapL": 100, "sapBrix": 2, "syrupBrix": 66, "taps": 10}}, {"name": "Sweet sap 2.8%", "values": {"sapL": 400, "sapBrix": 2.8, "syrupBrix": 66.5, "taps": 40}}, {"name": "Weak sap 1.2%", "values": {"sapL": 100, "sapBrix": 1.2, "syrupBrix": 66, "taps": 10}}];

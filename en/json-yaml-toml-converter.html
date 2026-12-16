@@ -78,4 +78,6 @@ function convertFmt(){try{const from=$('jFrom').value,to=$('jTo').value;let obj;
 $('jOut').value=to==='JSON'?JSON.stringify(obj,null,2):to==='YAML'?toYAML(obj,0):toTOML(obj,'');$('jMsg').textContent='Converted '+from+' → '+to+'. Subset parser: verify complex files against a full parser.';}catch(e){$('jMsg').textContent='Error: '+e.message;}}
 convertFmt();
 </script>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
 </body></html>
