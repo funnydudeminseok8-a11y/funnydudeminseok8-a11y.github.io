@@ -129,6 +129,22 @@
   }
 
   /* ===== 카드 만들기 ===== */
+  // 구분선은 "화면에 실제로 보이는 줄" 사이에만 그린다(숨은 줄 뒤 첫 줄에 선이 남지 않게).
+  function paintDividers(card) {
+    var rows = card.querySelectorAll(".pk-money__row");
+    var seen = false;
+    var visible = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var vis = !r.hidden && r.style.display !== "none";
+      if (vis && seen) r.className = r.className.replace(/\s*pk-money__row--sep/, "") + " pk-money__row--sep";
+      else r.className = r.className.replace(/\s*pk-money__row--sep/, "");
+      if (vis) { seen = true; visible++; }
+    }
+    // 보이는 줄이 하나도 없으면 빈 카드도 남기지 않는다.
+    card.hidden = visible === 0;
+  }
+
   function build(lg) {
     var sponsorUrl = safeUrl(CONFIG.sponsor.url);
     var adScript = safeUrl(CONFIG.ad.scriptUrl);
@@ -150,9 +166,16 @@
 
     if (adScript || adFrame) {
       var aRow = el("div", "pk-money__row pk-money__row--ad");
+      // 광고가 실제로 로드된 뒤에만 이 줄을 보여 준다(차단·오프라인일 때 빈 '광고' 줄이 남지 않게).
+      aRow.hidden = true;
       aRow.appendChild(el("span", "pk-money__tag", pick(CONFIG.ad.label, lg)));
       var slot = el("div", "pk-money__ad");
       if (CONFIG.ad.containerId) slot.id = String(CONFIG.ad.containerId);
+      var reveal = function () {
+        aRow.hidden = false;
+        var box = aRow.parentNode;
+        if (box) paintDividers(box);
+      };
       if (adFrame) {
         var fr = document.createElement("iframe");
         fr.src = adFrame;
@@ -163,12 +186,14 @@
         fr.setAttribute("scrolling", "no");
         fr.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
         fr.title = pick(CONFIG.ad.label, lg);
+        fr.addEventListener("load", reveal);
         slot.appendChild(fr);
       } else {
         var sc = document.createElement("script");
         sc.async = true;
         sc.src = adScript;
         sc.setAttribute("data-pk-money-ad", "");
+        sc.addEventListener("load", reveal);
         slot.appendChild(sc);
       }
       aRow.appendChild(slot);
@@ -193,6 +218,7 @@
     var box = el("div", "pk-money__card");
     for (var i = 0; i < rows.length; i++) box.appendChild(rows[i]);
     card.appendChild(box);
+    paintDividers(card);
     return card;
   }
 

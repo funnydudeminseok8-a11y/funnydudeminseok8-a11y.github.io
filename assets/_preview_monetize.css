@@ -30,7 +30,8 @@
   gap: 8px 12px;
   margin: 0;
 }
-.pk-money__row + .pk-money__row {
+.pk-money__row + .pk-money__row,
+.pk-money__row--sep {
   padding-top: 12px;
   border-top: 1px solid #eef2f7;
 }
@@ -94,6 +95,10 @@
   .pk-money__row {
     align-items: flex-start;
   }
+}
+.pk-money[hidden],
+.pk-money__row[hidden] {
+  display: none !important;
 }
 @media print {
   .pk-money {
