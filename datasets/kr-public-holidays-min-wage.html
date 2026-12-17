@@ -34,9 +34,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:
 .topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600;margin-right:14px}
 .tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top;word-break:keep-all}
 th{background:var(--soft);font-size:.82rem;color:var(--sub);white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+table{min-width:640px}
 tr.sub td{background:rgba(47,107,255,.06)}
 tr.tmp td{background:rgba(198,40,40,.06)}
 .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--sub);white-space:nowrap}
@@ -87,9 +89,9 @@ footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-heig
 <tr><td>2025-01-29</td><td>수</td><td>설날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 1일</td></tr>
 <tr><td>2025-01-30</td><td>목</td><td>설날 연휴(설날 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 2일</td></tr>
 <tr><td>2025-03-01</td><td>토</td><td>삼일절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">토요일과 겹침</td></tr>
-<tr class="sub"><td>2025-03-03</td><td>월</td><td>대체공휴일(삼일절)<br><span class="small">대신하는 날 2025-03-01</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">삼일절이 토요일이라 다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2025-03-03</td><td>월</td><td>대체공휴일(삼일절)<br><span class="small" style="white-space:nowrap">대신하는 날 2025-03-01</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">삼일절이 토요일이라 다음 첫 비공휴일</td></tr>
 <tr><td>2025-05-05</td><td>월</td><td>어린이날·부처님오신날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제7호·제5호</td><td class="small">두 공휴일이 같은 날(월)에 겹침</td></tr>
-<tr class="sub"><td>2025-05-06</td><td>화</td><td>대체공휴일(부처님오신날)<br><span class="small">대신하는 날 2025-05-05</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제3호</td><td class="small">공휴일끼리 겹쳐 다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2025-05-06</td><td>화</td><td>대체공휴일(부처님오신날)<br><span class="small" style="white-space:nowrap">대신하는 날 2025-05-05</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제3호</td><td class="small">공휴일끼리 겹쳐 다음 첫 비공휴일</td></tr>
 <tr class="tmp"><td>2025-06-03</td><td>화</td><td>임시공휴일(제21대 대통령선거일)</td><td><span class="badge t">임시공휴일</span></td><td class="small">규정 제2조 제11호·제4조 / 인사혁신처 공고 제2025-133호(2025-04-08)</td><td class="small">대통령 궐위로 실시한 선거일을 임시공휴일로 지정</td></tr>
 <tr><td>2025-06-06</td><td>금</td><td>현충일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제8호</td><td class="small"></td></tr>
 <tr><td>2025-08-15</td><td>금</td><td>광복절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
@@ -97,7 +99,7 @@ footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-heig
 <tr><td>2025-10-05</td><td>일</td><td>추석 연휴(추석 전날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 14일</td></tr>
 <tr><td>2025-10-06</td><td>월</td><td>추석</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 15일</td></tr>
 <tr><td>2025-10-07</td><td>화</td><td>추석 연휴(추석 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 16일</td></tr>
-<tr class="sub"><td>2025-10-08</td><td>수</td><td>대체공휴일(추석)<br><span class="small">대신하는 날 2025-10-05</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제2호</td><td class="small">추석 연휴 첫날이 일요일이라 다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2025-10-08</td><td>수</td><td>대체공휴일(추석)<br><span class="small" style="white-space:nowrap">대신하는 날 2025-10-05</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제2호</td><td class="small">추석 연휴 첫날이 일요일이라 다음 첫 비공휴일</td></tr>
 <tr><td>2025-10-09</td><td>목</td><td>한글날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
 <tr><td>2025-12-25</td><td>목</td><td>기독탄신일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제10호</td><td class="small"></td></tr></tbody>
 </table>
@@ -115,21 +117,21 @@ footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-heig
 <tr><td>2026-02-17</td><td>화</td><td>설날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 1일</td></tr>
 <tr><td>2026-02-18</td><td>수</td><td>설날 연휴(설날 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 2일</td></tr>
 <tr><td>2026-03-01</td><td>일</td><td>삼일절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">일요일과 겹침</td></tr>
-<tr class="sub"><td>2026-03-02</td><td>월</td><td>대체공휴일(삼일절)<br><span class="small">대신하는 날 2026-03-01</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">삼일절이 일요일이라 다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2026-03-02</td><td>월</td><td>대체공휴일(삼일절)<br><span class="small" style="white-space:nowrap">대신하는 날 2026-03-01</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">삼일절이 일요일이라 다음 첫 비공휴일</td></tr>
 <tr><td>2026-05-01</td><td>금</td><td>노동절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제6호</td><td class="small">2026년 개정으로 새로 공휴일이 됨(5월 1일 시행)</td></tr>
 <tr><td>2026-05-05</td><td>화</td><td>어린이날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제7호</td><td class="small"></td></tr>
 <tr><td>2026-05-24</td><td>일</td><td>부처님오신날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제5호</td><td class="small">음력 4월 8일, 일요일과 겹침</td></tr>
-<tr class="sub"><td>2026-05-25</td><td>월</td><td>대체공휴일(부처님오신날)<br><span class="small">대신하는 날 2026-05-24</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2026-05-25</td><td>월</td><td>대체공휴일(부처님오신날)<br><span class="small" style="white-space:nowrap">대신하는 날 2026-05-24</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
 <tr><td>2026-06-03</td><td>수</td><td>전국동시지방선거일</td><td><span class="badge v">선거일</span></td><td class="small">규정 제2조 제10호의2(임기만료에 의한 선거의 선거일)</td><td class="small">제9회 전국동시지방선거</td></tr>
 <tr><td>2026-06-06</td><td>토</td><td>현충일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제8호</td><td class="small">토요일과 겹치지만 대체공휴일 대상이 아님</td></tr>
 <tr><td>2026-07-17</td><td>금</td><td>제헌절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">2008년 이후 공휴일에서 빠졌다가 2026년 개정으로 다시 공휴일(5월 11일 시행)</td></tr>
 <tr><td>2026-08-15</td><td>토</td><td>광복절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">토요일과 겹침</td></tr>
-<tr class="sub"><td>2026-08-17</td><td>월</td><td>대체공휴일(광복절)<br><span class="small">대신하는 날 2026-08-15</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2026-08-17</td><td>월</td><td>대체공휴일(광복절)<br><span class="small" style="white-space:nowrap">대신하는 날 2026-08-15</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
 <tr><td>2026-09-24</td><td>목</td><td>추석 연휴(추석 전날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 14일</td></tr>
 <tr><td>2026-09-25</td><td>금</td><td>추석</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 15일</td></tr>
 <tr><td>2026-09-26</td><td>토</td><td>추석 연휴(추석 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">토요일과 겹치지만 추석 연휴는 일요일과 겹칠 때만 대체공휴일이 생김</td></tr>
 <tr><td>2026-10-03</td><td>토</td><td>개천절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">토요일과 겹침</td></tr>
-<tr class="sub"><td>2026-10-05</td><td>월</td><td>대체공휴일(개천절)<br><span class="small">대신하는 날 2026-10-03</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
+<tr class="sub"><td>2026-10-05</td><td>월</td><td>대체공휴일(개천절)<br><span class="small" style="white-space:nowrap">대신하는 날 2026-10-03</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
 <tr><td>2026-10-09</td><td>금</td><td>한글날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
 <tr><td>2026-12-25</td><td>금</td><td>기독탄신일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제10호</td><td class="small"></td></tr></tbody>
 </table>
