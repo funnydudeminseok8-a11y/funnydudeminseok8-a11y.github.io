@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>[임시 검증] Adsterra Native Banner 레이아웃 프리뷰 (모의)</title>
+<style>body{margin:0;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d2330;background:#f5f7fa}main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.6rem}.card{background:#fff;border:1px solid #dde3ec;border-radius:12px;padding:16px}</style>
+</head>
+<body>
+<main>
+<h1>Adsterra Native Banner 레이아웃 검증용 임시 페이지</h1>
+<p>실제 광고 스크립트 대신, 같은 컨테이너 div에 Native Banner 모양의 iframe을 넣어 카드 렌더링만 확인합니다.</p>
+<div class="card">본문 영역입니다.</div>
+<!-- monetize: 비침입형 수익화 슬롯 -->
+<script src="assets/monetize.js" defer></script>
+</main>
+<script>
+/* 실제 Adsterra 스크립트가 컨테이너 안에 iframe 을 넣는 동작을 흉내낸다(레이아웃 검증 전용). */
+setTimeout(function () {
+  var c = document.getElementById("container-e3e68f139cacb73544b86270a3d7eab1");
+  if (!c) return;
+  var f = document.createElement("iframe");
+  f.title = "Adsterra Native Banner (모의 프리뷰)";
+  f.style.width = "100%";
+  f.style.height = "300px";
+  f.style.border = "0";
+  f.srcdoc = '<!doctype html><html lang="ko"><meta charset="utf-8"><style>body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#f7f9fc;color:#1d2330}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:10px}@media(max-width:560px){.g{grid-template-columns:repeat(2,1fr)}}.a{background:#fff;border:1px solid #e1e7f0;border-radius:10px;padding:10px;min-height:120px}.t{height:12px;background:#dfe6f0;border-radius:6px;margin:6px 0}.s{height:8px;background:#eef2f7;border-radius:4px;margin:5px 0;width:70%}</style><body><div class="g"><div class="a"><div class="t"></div><div class="s"></div><div class="s"></div></div><div class="a"><div class="t"></div><div class="s"></div><div class="s"></div></div><div class="a"><div class="t"></div><div class="s"></div><div class="s"></div></div><div class="a"><div class="t"></div><div class="s"></div><div class="s"></div></div></div></body></html>';
+  c.appendChild(f);
+}, 1200);
+</script>
+</body>
+</html>
