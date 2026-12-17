@@ -12,6 +12,8 @@
  *   ad.scriptUrl  광고 스크립트 주소(Adsterra·AdSense 등) 또는
  *   ad.iframeUrl  광고 네트워크가 주는 iframe 주소
  *   affiliate.url 제휴 링크(쿠팡 파트너스 / Amazon 등) 1줄
+ *   affiliate.urlByLang 언어별 제휴 링크(url 보다 우선)
+ *   affiliate.amazon    Amazon Associates 영문 전용 슬롯(태그 + 필수 고지 문구)
  * 값을 비우면 그 줄은 렌더링 자체를 하지 않는다.
  * ------------------------------------------------------------------
  */
@@ -46,14 +48,86 @@
       label: { ko: "광고", en: "Ad" }
     },
 
-    // 3) 관련 도구/추천 1줄 링크
+    // 3) 관련 도구/추천 1줄 링크 (제휴)
     affiliate: {
-      url: "", // 예: "https://link.coupang.com/a/xxxxx"
+      url: "", // 전 언어 공통. 예: "https://link.coupang.com/a/xxxxx"
+      // 언어별 제휴 링크(있으면 url 보다 우선). 국문은 쿠팡 파트너스 링크 수령 전까지 비워 둔다.
+      urlByLang: { ko: "", en: "" },
       text: {
         ko: "", // 비우면 링크 주소의 도메인을 표시
         en: ""
       },
-      label: { ko: "관련 도구", en: "Related" }
+      label: { ko: "관련 도구", en: "Related" },
+
+      // Amazon Associates — 영문 페이지 전용. 운영협약에 따라 고지 문구를 링크와 함께 표시한다.
+      amazon: {
+        enabled: true,
+        tag: "livinglab20-20", // Associates 추적 태그(모든 링크에 ?tag= / &tag= 로 붙는다)
+        host: "www.amazon.com",
+        disclosure: "As an Amazon Associate I earn from qualifying purchases.",
+        // 페이지 경로(슬러그)에 아래 키가 단어 단위로 있으면 그 카테고리의 검색 링크로 보낸다(앞에서부터 먼저 맞는 것).
+        // 어느 것도 맞지 않으면 general 의 베스트셀러 링크로 보낸다.
+        groups: [
+          {
+            keys: ["health", "fitness", "calorie", "calories", "bmi", "bmr", "tdee", "glucose", "a1c",
+              "insulin", "creatinine", "sodium", "qtc", "anion", "news2", "smoking", "pack-year",
+              "pediatric", "hydration", "sleep", "jet-lag", "workout", "marathon", "swim",
+              "korean-age", "heart", "blood", "oxygen", "apnea", "macro", "macros", "protein",
+              "vitamin", "body-fat", "body-weight"],
+            q: "fitness and health books",
+            text: { ko: "", en: "Fitness & health picks on Amazon" }
+          },
+          {
+            keys: ["code", "css", "json", "json-ld", "regex", "api", "cidr", "subnet", "hash", "sha256",
+              "jwt", "uuid", "url", "base64", "csv", "markdown", "semver", "cron", "timestamp", "px-rem",
+              "breakpoint", "touch-target", "contrast", "wcag", "readability", "typing", "utm", "qr-code",
+              "http-status", "schema", "toml", "yaml", "git", "excel", "notion", "dpi", "aspect-ratio",
+              "bitrate", "pixel", "image", "tag-manager", "workflow", "productivity", "sql",
+              "javascript", "python", "privacy", "client-side"],
+            q: "programming and productivity books",
+            text: { ko: "", en: "Programming & productivity picks on Amazon" }
+          },
+          {
+            keys: ["archery", "bow", "bowstring", "arrow", "fishing", "climbing", "rappel", "hiking",
+              "backcountry", "pack-weight", "sail", "boat", "marine", "trolling", "dive", "bicycle", "bike",
+              "golf", "drone", "antenna", "coax", "balun", "dipole", "yagi", "propagation", "muf", "repeater",
+              "nvis", "swr", "star-trail", "focus-stacking", "time-lapse", "welding", "cnc", "3d-print",
+              "laser-engrave", "pcb", "solder", "esc", "hydraulic", "pulley", "torque", "bearing", "rope",
+              "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio"],
+            q: "outdoor hobby and maker gear",
+            text: { ko: "", en: "Outdoor & maker gear on Amazon" }
+          },
+          {
+            keys: ["tax", "taxes", "money", "loan", "mortgage", "interest", "401k", "ira", "salary",
+              "wage", "wages", "payroll", "budget", "credit", "debt", "pension", "refund", "insurance",
+              "invoice", "refinance", "rent", "rental", "cash", "cap-rate", "break-even", "ltv", "cac",
+              "mrr", "revenue", "profit", "margin", "fee", "fees", "royalty", "dividend", "stock", "crypto",
+              "expense", "expenses", "tip-split", "currency", "import-duty", "postage", "utility", "payback",
+              "saas", "subscription", "retirement", "runway", "proration", "accrual", "hoa", "reorder-point",
+              "economic-order", "freelance", "timesheet", "shift-differential", "earnings", "take-home",
+              "w-2", "1099", "settler", "splitter", "closing-cost", "de-minimis", "fund", "ebitda", "pricing",
+              "moq", "plate-margin"],
+            q: "personal finance and tax books",
+            text: { ko: "", en: "Money & tax picks on Amazon" }
+          },
+          {
+            keys: ["recipe", "recipes", "cake", "dough", "pizza", "sourdough", "espresso", "coffee", "bread",
+              "bakers", "sous-vide", "turkey", "bbq", "air-fryer", "cocktail", "wine", "beer", "kombucha",
+              "kimchi", "hot-sauce", "maple", "fermented", "bath-bomb", "soap", "knitting", "quilt", "sewing",
+              "macram", "cross-stitch", "pottery", "kiln", "tile", "flooring", "paint", "wallpaper", "stucco",
+              "plaster", "deck", "concrete", "retaining-wall", "mulch", "soil", "seed", "seeds", "garden",
+              "raised-bed", "drip-irrigation", "rain-barrel", "fertilizer", "fertigation", "lime", "fruit-tree",
+              "crop", "grain",
+              "laundry", "curtain", "rug", "room-lighting", "furniture", "appliance", "dehumidifier",
+              "air-purifier", "water-heater", "water-softener", "septic", "duct", "heat-loss", "solar", "glazing"],
+            q: "home kitchen and garden essentials",
+            text: { ko: "", en: "Home, kitchen & garden picks on Amazon" }
+          },
+        ],
+        general: {
+          text: { ko: "", en: "Top sellers on Amazon" }
+        }
+      }
     }
   };
 
@@ -90,6 +164,61 @@
   function hostOf(url) {
     var m = /^https?:\/\/([^\/?#]+)/i.exec(url);
     return m ? m[1].replace(/^www\./i, "") : url;
+  }
+
+  /* ===== Amazon Associates (영문 전용) ===== */
+  // 태그·호스트를 안전한 문자만 남겨 검증한다(빈 값이면 아무것도 표시하지 않는다).
+  function amazonConf() {
+    var a = CONFIG.affiliate && CONFIG.affiliate.amazon;
+    if (!a || !a.enabled) return null;
+    var tag = String(a.tag || "").replace(/[^A-Za-z0-9._-]/g, "");
+    if (!tag) return null;
+    var host = String(a.host || "www.amazon.com").replace(/[^A-Za-z0-9.-]/g, "");
+    if (!host) return null;
+    return { tag: tag, host: host, cfg: a };
+  }
+
+  // 판단 재료: 페이지 경로(슬러그). 제목·설명 문구는 오탐이 많아 쓰지 않는다.
+  function pageHaystack() {
+    var p = (window.location && window.location.pathname) || "";
+    return p.toLowerCase();
+  }
+
+  // 키워드는 '단어 단위'로만 본다("fee"가 "feed"에, "rent"가 "current"에 걸리지 않게).
+  // 키 안의 '-'는 하이픈/공백 어느 쪽과도 맞춘다(예: take-home ↔ take home).
+  var keyReCache = {};
+  function keyRe(k) {
+    if (keyReCache[k]) return keyReCache[k];
+    var body = String(k)
+      .split("-")
+      .map(function (p) { return p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); })
+      .join("[- ]?");
+    var re = new RegExp("(^|[^a-z0-9])" + body + "([^a-z0-9]|$)");
+    keyReCache[k] = re;
+    return re;
+  }
+
+  // 영문 페이지만 대상. 페이지 성격에 맞는 Amazon 검색·베스트셀러 링크를 돌려준다.
+  function amazonTarget(lg) {
+    if (lg !== "en") return null;
+    var a = amazonConf();
+    if (!a) return null;
+    var base = "https://" + a.host;
+    var hay = pageHaystack();
+    var groups = a.cfg.groups || [];
+    for (var i = 0; i < groups.length; i++) {
+      var keys = groups[i].keys || [];
+      for (var j = 0; j < keys.length; j++) {
+        var k = String(keys[j] || "").toLowerCase();
+        if (k && keyRe(k).test(hay)) {
+          return {
+            url: base + "/s?k=" + encodeURIComponent(groups[i].q) + "&tag=" + a.tag,
+            text: groups[i].text
+          };
+        }
+      }
+    }
+    return { url: base + "/gp/bestsellers/?tag=" + a.tag, text: a.cfg.general && a.cfg.general.text };
   }
 
   // 이 스크립트 옆의 monetize.css 주소(상대경로 그대로 계산).
@@ -149,7 +278,18 @@
     var sponsorUrl = safeUrl(CONFIG.sponsor.url);
     var adScript = safeUrl(CONFIG.ad.scriptUrl);
     var adFrame = safeUrl(CONFIG.ad.iframeUrl);
-    var affUrl = safeUrl(CONFIG.affiliate.url);
+    // 제휴: 언어별 지정 → 전 언어 공통 → (영문) Amazon Associates 순으로 하나만 쓴다.
+    var affUrl = safeUrl(pick(CONFIG.affiliate.urlByLang, lg) || CONFIG.affiliate.url);
+    var affText = CONFIG.affiliate.text;
+    var affDisclosure = "";
+    if (!affUrl) {
+      var amz = amazonTarget(lg);
+      if (amz) {
+        affUrl = safeUrl(amz.url);
+        affText = amz.text;
+        if (affUrl) affDisclosure = String(CONFIG.affiliate.amazon.disclosure || "");
+      }
+    }
     var rows = [];
 
     if (sponsorUrl) {
@@ -220,11 +360,13 @@
     if (affUrl) {
       var fRow = el("div", "pk-money__row pk-money__row--aff");
       fRow.appendChild(el("span", "pk-money__tag", pick(CONFIG.affiliate.label, lg)));
-      var fLink = el("a", "pk-money__link", pick(CONFIG.affiliate.text, lg) || hostOf(affUrl));
+      var fLink = el("a", "pk-money__link", pick(affText, lg) || hostOf(affUrl));
       fLink.href = affUrl;
       fLink.target = "_blank";
       fLink.rel = "sponsored nofollow noopener noreferrer";
       fRow.appendChild(fLink);
+      // Amazon Associates 운영협약 필수 고지: 제휴 링크 바로 아래에 함께 표시한다.
+      if (affDisclosure) fRow.appendChild(el("span", "pk-money__disclosure", affDisclosure));
       rows.push(fRow);
     }
 

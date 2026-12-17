@@ -77,6 +77,13 @@
 .pk-money__link:hover {
   text-decoration: underline;
 }
+/* Amazon Associates 필수 고지 문구: 제휴 링크 아래 줄에 작지만 읽기 쉬운 크기로 표시 */
+.pk-money__disclosure {
+  flex: 1 0 100%;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #5c6675;
+}
 .pk-money__ad {
   display: flex;
   justify-content: center;
