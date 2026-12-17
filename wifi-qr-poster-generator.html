@@ -46,26 +46,30 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
 /* ---------- A4 포스터 ---------- */
 .sheetwrap{overflow-x:auto;background:#e9ecf3;border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:10px}
-.poster{background:#fff;color:#111;width:186mm;min-height:267mm;margin:0 auto;padding:14mm 12mm;display:flex;flex-direction:column;align-items:center;text-align:center;font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;border-radius:2px}
+.poster{background:#fff;color:#111;width:186mm;min-height:267mm;margin:0 auto;padding:14mm 12mm;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;border-radius:2px}
+.poster .ptop,.poster .pmid,.poster .pbot{width:100%}
+.poster .pmid{padding:6mm 0}
 .poster .brandline{font-size:10pt;letter-spacing:.22em;color:#6b7280;margin-bottom:6mm;text-transform:uppercase}
-.poster h2{font-size:30pt;line-height:1.2;margin:0 0 3mm;letter-spacing:-.02em;font-weight:800}
+.poster h2{font-size:33pt;line-height:1.2;margin:0 0 3mm;letter-spacing:-.02em;font-weight:800}
 .poster .lead{font-size:12pt;color:#374151;margin:0 0 8mm}
 .qrbox{border:1.2mm solid #111;border-radius:4mm;padding:5mm;background:#fff}
-.qrbox svg{display:block;width:104mm;height:104mm}
+.qrbox svg{display:block;width:118mm;height:118mm}
 .poster .ssid{font-size:16pt;font-weight:800;margin:7mm 0 1mm;word-break:break-all}
 .poster .ssid small{display:block;font-size:9pt;font-weight:600;color:#6b7280;letter-spacing:.14em;margin-bottom:1mm}
 .poster .pw{font-size:11pt;color:#374151;word-break:break-all}
-.poster .how{margin-top:auto;font-size:10.5pt;color:#4b5563;line-height:1.6;border-top:.4mm solid #d1d5db;padding-top:4mm;width:100%}
+.poster .how{font-size:10.5pt;color:#4b5563;line-height:1.6;border-top:.4mm solid #d1d5db;padding-top:4mm;width:100%}
 .poster .how b{color:#111}
 .poster .tiny{font-size:7.5pt;color:#9ca3af;margin-top:3mm}
 @page{size:A4 portrait;margin:0}
 @media print{
   body{background:#fff}
   .wrap{max-width:none;padding:0}
+  .wrap > *:not(#printArea){display:none!important}
+  #printArea{display:block!important;border:0;padding:0;margin:0}
   .no-print{display:none!important}
   .card{border:0;padding:0;margin:0}
   .sheetwrap{border:0;padding:0;background:#fff;overflow:visible}
-  .poster{width:210mm;min-height:296mm;padding:18mm 16mm;border-radius:0}
+  .poster{width:210mm;min-height:293mm;padding:16mm 14mm;border-radius:0;page-break-inside:avoid}
   footer{display:none!important}
 }
 footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
@@ -111,18 +115,24 @@ footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-heig
 <p class="small" id="status" role="status"></p>
 </section>
 
-<section class="card" aria-label="포스터 미리보기">
+<section class="card" id="printArea" aria-label="포스터 미리보기">
 <h2 class="no-print">3. 포스터 미리보기 (A4)</h2>
 <div class="sheetwrap">
 <div class="poster" id="poster">
-  <div class="brandline" id="pBrand">WI-FI</div>
-  <h2 id="pHead">무료 와이파이</h2>
-  <p class="lead" id="pLead">카메라로 아래 QR을 비추면 바로 연결됩니다</p>
-  <div class="qrbox"><div id="qrSvg"></div></div>
-  <div class="ssid" id="pSsid"><small>와이파이 이름</small>—</div>
-  <div class="pw" id="pPw" hidden></div>
-  <div class="how" id="pHow">연결이 안 되면 휴대폰 설정 → Wi-Fi에서 위 이름을 찾아 비밀번호를 입력하세요.</div>
-  <div class="tiny" id="pTiny">생활 도구 · 무료 QR 포스터 생성기</div>
+  <div class="ptop">
+    <div class="brandline" id="pBrand">WI-FI</div>
+    <h2 id="pHead">무료 와이파이</h2>
+    <p class="lead" id="pLead">카메라로 아래 QR을 비추면 바로 연결됩니다</p>
+  </div>
+  <div class="pmid">
+    <div class="qrbox"><div id="qrSvg"></div></div>
+    <div class="ssid" id="pSsid"><small>와이파이 이름</small>—</div>
+    <div class="pw" id="pPw" hidden></div>
+  </div>
+  <div class="pbot">
+    <div class="how" id="pHow">연결이 안 되면 휴대폰 설정 → Wi-Fi에서 위 이름을 찾아 비밀번호를 입력하세요.</div>
+    <div class="tiny" id="pTiny">생활 도구 · 무료 QR 포스터 생성기</div>
+  </div>
 </div>
 </div>
 </section>

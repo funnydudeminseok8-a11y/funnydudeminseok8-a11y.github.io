@@ -73,6 +73,8 @@ table.hb td.we{background:#fafafa}
 @media print{
   body{background:#fff}
   .wrap{max-width:none;padding:0}
+  .wrap > *:not(#printArea){display:none!important}
+  #printArea{display:block!important;border:0;padding:0;margin:0}
   .no-print{display:none!important}
   .card{border:0;padding:0;margin:0}
   .sheetwrap{border:0;padding:0;background:#fff;overflow:visible}
@@ -115,7 +117,7 @@ table.hb td.we{background:#fafafa}
 <p class="small" id="status" role="status"></p>
 </section>
 
-<section class="card" aria-label="A4 미리보기">
+<section class="card" id="printArea" aria-label="A4 미리보기">
 <h2 class="no-print">2. A4 미리보기</h2>
 <div class="sheetwrap">
 <div class="sheet" id="sheet">
