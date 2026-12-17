@@ -196,7 +196,8 @@
           for (var k = 0; k < kids.length; k++) {
             if (kids[k].tagName !== "SCRIPT") return true;
           }
-          return false;
+          // 일부 광고 스크립트는 컨테이너 옆(같은 줄)에 직접 넣기도 한다.
+          return !!aRow.querySelector("iframe, ins, img, canvas, video, a, div:not(.pk-money__ad)");
         };
         var check = function () { if (hasAd()) reveal(); };
         var sc = document.createElement("script");
