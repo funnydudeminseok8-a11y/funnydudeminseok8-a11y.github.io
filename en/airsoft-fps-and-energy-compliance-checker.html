@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airsoft FPS &amp; Energy Compliance Checker | Free Online Calculator</title>
+<meta name="description" content="Muzzle energy from BB weight and chronographed speed, checked against the limit your field sets.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e8f0e4;color:#26351c;font-family:'Palatino Linotype',Georgia,serif;line-height:1.55}
+main{max-width:1060px;margin:0 auto;padding:1.4rem 1rem 3rem}
+header{padding:.4rem 0 1rem;border-bottom:3px solid #3f6212;margin-bottom:1.2rem}
+h1{margin:0 0.4rem;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;overflow-wrap:break-word}
+header p{margin:0;max-width:68ch}.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:start}.panel{background:#fcfef8;border:1px solid #5f705255;border-radius:0px;padding:1.1rem 1.2rem;min-width:0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.9rem}.field label{display:block;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word}.unit{font-weight:400;color:#5f7052}
+input,select{width:100%;max-width:100%;padding:.55rem.65rem;font:inherit;color:#26351c;background:#fcfef8; border:1.5px solid #5f7052;border-radius:0px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #3f6212;outline-offset:2px}.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{font:inherit;cursor:pointer;padding:.5rem.9rem;border-radius:0px;border:1.5px solid #3f6212; background:transparent;color:#26351c}
+button.primary{background:#3f6212;color:#fff}
+button:hover{filter:brightness(1.07)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem.4rem;border-bottom:1px solid #5f705244;overflow-wrap:break-word}
+td.val{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;max-width:100%}.warn{border-left:5px solid #b91c1c;background:#fef2f2;color:#7f1d1d;padding:.7rem.9rem;margin:.6rem 0;border-radius:4px}.err{border-left:5px solid #b45309;background:#fffbeb;color:#78350f;padding:.7rem.9rem;border-radius:4px}.small{color:#5f7052;font-size:.93rem}
+@media (max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}main{padding:1rem.7rem 2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/airsoft-fps-and-energy-compliance-checker.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/airsoft-fps-and-energy-compliance-checker.html">
+<meta property="og:title" content="Airsoft FPS &amp; Energy Compliance Checker | Free Online Calculator">
+<meta property="og:description" content="Muzzle energy from BB weight and chronographed speed, checked against the limit your field sets.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Airsoft FPS & Energy Compliance Checker",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/airsoft-fps-and-energy-compliance-checker.html",
+  "description": "Muzzle energy from BB weight and chronographed speed, checked against the limit your field sets.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Airsoft FPS &amp; Energy Compliance Checker</h1><p>Muzzle energy from BB weight and chronographed speed, checked against the limit your field sets.</p></header>
+<div class="wrap">
+<section class="panel" aria-label="Inputs">
+<div class="fields">
+<div class="field"><label for="bb">BB weight <span class="unit">(g)</span></label><input id="bb" inputmode="decimal" autocomplete="off" value="0.25"></div><div class="field"><label for="fps">Chronographed speed <span class="unit">(fps)</span></label><input id="fps" inputmode="decimal" autocomplete="off" value="350"></div><div class="field"><label for="lim">Field energy limit <span class="unit">(J)</span></label><input id="lim" inputmode="decimal" autocomplete="off" value="1.5"></div><div class="field"><label for="err">Chronograph error to allow for <span class="unit">(%)</span></label><input id="err" inputmode="decimal" autocomplete="off" value="3"></div>
+</div>
+<div class="btns"><button type="button" class="preset" data-p="0">Example 1</button><button type="button" class="preset" data-p="1">Example 2</button><button type="button" class="preset" data-p="2">Example 3</button>
+<button type="button" id="reset">Reset</button>
+<button type="button" id="copy" class="primary">Copy results</button></div>
+<p class="small">Examples fill the form with sample figures so you can see how the tool behaves. Replace them with your own measurements and the values from your documents, labels or charts.</p>
+</section>
+<section class="panel" aria-label="Results">
+<h2>Results</h2>
+<div id="out" aria-live="polite"></div>
+</section>
+</div> <section>
+<h2>Assumptions and limits</h2>
+<p>Fields measure with their own BBs and chronographs, and joule creep on some setups raises energy with heavier BBs. Figures that depend on a manufacturer, a code, a chart or a care plan are entered by you in the form; this page does not supply them. Where a primary source was not checked while building this tool, treat the method as against that source before relying on it for safety, medical, legal or financial decisions.</p>
+<p class="small">Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const FIELDS=[{"id": "bb", "label": "BB weight", "type": "num", "min": 0.05, "max": 2, "def": 0.25}, {"id": "fps", "label": "Chronographed speed", "type": "num", "min": 10, "max": 1000, "def": 350}, {"id": "lim", "label": "Field energy limit", "type": "num", "min": 0.05, "max": 20, "def": 1.5}, {"id": "err", "label": "Chronograph error to allow for", "type": "num", "min": 0, "max": 30, "def": 3}];
+const PRESETS=[[0.25, 350, 1.5, 3], [0.2, 400, 1.14, 2], [0.32, 300, 2.3, 3]];
+const out=document.getElementById("out");
+function pick(x,thresholds,values){for(let i=0;i<thresholds.length;i++){if(x<=thresholds[i])return values[i];}return values[values.length-1];}
+function parseNum(raw){ if(typeof raw!=="string")return NaN; let s=raw.replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10)).replace(/[．。]/g,".").replace(/－/g,"-").replace(/[,_\s]/g,"").trim(); if(s===""||!/^-?(\d+\.?\d*|\.\d+)$/.test(s))return NaN; const n=Number(s); return Number.isFinite(n)?n:NaN;
+}
+function fmt(n,dec){ if(!Number.isFinite(n))return "not available"; return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+let lastText="";
+function compute(){ const v={};const problems=[]; for(const f of FIELDS){ const el=document.getElementById(f.id); if(f.type==="sel"){v[f.id]=parseNum(el.value);continue;} const n=parseNum(el.value); if(Number.isNaN(n)){problems.push(f.label+": enter a number.");continue;} if(n<f.min||n>f.max){problems.push(f.label+": enter a value between "+f.min+" and "+f.max+".");continue;} v[f.id]=n; } if(problems.length){ lastText=""; out.innerHTML='<div class="err">'+problems.map(p=>p.replace(/</g,"&lt;")).join("<br>")+"</div>"; return; } const rows=[
+["Muzzle energy", 0.5*v.bb/1000*Math.pow(v.fps*0.3048,2), "J", 2],
+["Speed in metres per second", v.fps*0.3048, "m/s", 0],
+["Fastest speed allowed at this BB weight and limit", Math.sqrt(2*v.lim/(v.bb/1000))/0.3048, "fps", 0],
+["Energy margin to the limit", v.lim-0.5*v.bb/1000*Math.pow(v.fps*0.3048,2), "J", 2],
+["Energy if the chronograph reads low by your error allowance", 0.5*v.bb/1000*Math.pow(v.fps*(1+v.err/100)*0.3048,2), "J", 2] ]; const notes=[
+[0.5*v.bb/1000*Math.pow(v.fps*0.3048,2)>v.lim, "Over the limit you entered. Do not use it at that field until it is brought down."] ]; let h='<div class="tblwrap"><table><tbody>';const lines=[]; for(const r of rows){ const val=fmt(r[1],r[3]); h+="<tr><td>"+r[0]+"</td><td class=\"val\">"+val+(r[2]?" "+r[2]:"")+"</td></tr>"; lines.push(r[0]+": "+val+(r[2]?" "+r[2]:"")); } h+="</tbody></table></div>"; for(const nt of notes){if(nt[0]){h+='<div class="warn">'+nt[1]+"</div>";lines.push("Note: "+nt[1]);}} out.innerHTML=h; lastText="Airsoft FPS & Energy Compliance Checker"+"\n"+lines.join("\n");
+}
+for(const f of FIELDS){document.getElementById(f.id).addEventListener("input",compute); document.getElementById(f.id).addEventListener("change",compute);}
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{ const p=PRESETS[Number(btn.dataset.p)]; FIELDS.forEach((f,i)=>{document.getElementById(f.id).value=p[i];}); compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{ FIELDS.forEach(f=>{document.getElementById(f.id).value=f.def;}); compute();
+});
+document.getElementById("copy").addEventListener("click",async ev=>{ if(!lastText){compute();} try{await navigator.clipboard.writeText(lastText);ev.target.textContent="Copied";} catch(e){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta); ta.select();document.execCommand("copy");ta.remove();ev.target.textContent="Copied"; } setTimeout(()=>{ev.target.textContent="Copy results";},1600);
+});
+compute();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Brewing Water Recipe Calculator — Free Online Calculator</title>
+<meta name="description" content="Compute Epsom salt and baking soda amounts for target coffee water hardness and alkalinity.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/coffee-brewing-water-recipe-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/coffee-brewing-water-recipe-calculator.html">
+<meta property="og:title" content="Coffee Brewing Water Recipe Calculator — Free Online Calculator">
+<meta property="og:description" content="Compute Epsom salt and baking soda amounts for target coffee water hardness and alkalinity.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Coffee Brewing Water Recipe Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/coffee-brewing-water-recipe-calculator.html",
+  "description": "Compute Epsom salt and baking soda amounts for target coffee water hardness and alkalinity.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Coffee Brewing Water Recipe Calculator</h1><p>Coffee water recipes are usually expressed as general hardness (GH, from magnesium/calcium) and carbonate hardness/alkalinity (KH), both in ppm as CaCO₃. This calculator turns target GH/KH into grams of Epsom salt and baking soda for your batch volume.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="volL">Water volume <span class="unit">(L)</span></label><input id="volL" name="volL" type="number" inputmode="decimal" step="0.1" min="0.1" max="100" value="4">
+<label for="gh">Target GH <span class="unit">(ppm as CaCO3)</span></label><input id="gh" name="gh" type="number" inputmode="decimal" step="1" min="0" max="400" value="70">
+<label for="kh">Target KH (alkalinity) <span class="unit">(ppm as CaCO3)</span></label><input id="kh" name="kh" type="number" inputmode="decimal" step="1" min="0" max="400" value="40">
+<label for="stockMl">Concentrate bottle volume (0 = direct) <span class="unit">(mL)</span></label><input id="stockMl" name="stockMl" type="number" inputmode="decimal" step="1" min="0" max="5000" value="0">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Epsom salt (MgSO₄·7H₂O, molar mass ≈246.5 g/mol): 1 mg/L adds ≈100/246.5 = 0.406 ppm GH as CaCO₃, so grams = GH × litres ÷ 406. Baking soda (NaHCO₃, ≈84 g/mol): 1 mg/L adds ≈50/84 = 0.595 ppm KH as CaCO₃, so grams = KH × litres ÷ 595. Start from distilled/RO water; if your base water already has minerals, subtract them first. Target ranges are taste conventions.</p>
+<h2>Worked example</h2><p>4 L at GH 70 / KH 40 → 0.69 g Epsom salt and 0.27 g baking soda.</p>
+<h2>Notes &amp; limits</h2><p class="note">Water targets for coffee are preference ranges, not health standards. Do not exceed local drinking-water guidance for sodium/magnesium.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "volL", "label": "Water volume", "unit": "L", "defv": 4, "min": 0.1, "max": 100, "step": 0.1}, {"id": "gh", "label": "Target GH", "unit": "ppm as CaCO3", "defv": 70, "min": 0, "max": 400, "step": 1}, {"id": "kh", "label": "Target KH (alkalinity)", "unit": "ppm as CaCO3", "defv": 40, "min": 0, "max": 400, "step": 1}, {"id": "stockMl", "label": "Concentrate bottle volume (0 = direct)", "unit": "mL", "defv": 0, "min": 0, "max": 5000, "step": 1}];
+const PRESETS=[{"name": "Balanced filter", "values": {"volL": 4, "gh": 70, "kh": 40, "stockMl": 0}}, {"name": "Soft & bright", "values": {"volL": 1, "gh": 50, "kh": 25, "stockMl": 0}}, {"name": "Concentrate for 20 L", "values": {"volL": 20, "gh": 80, "kh": 45, "stockMl": 500}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const epsom=v.gh*v.volL/406, soda=v.kh*v.volL/595; const lines=[['Epsom salt (MgSO4·7H2O)',epsom.toFixed(2)+' g for '+v.volL+' L'],['Baking soda (NaHCO3)',soda.toFixed(2)+' g for '+v.volL+' L'],['GH check',(epsom*406/v.volL).toFixed(0)+' ppm as CaCO3'],['KH check',(soda*595/v.volL).toFixed(0)+' ppm as CaCO3']]; if(v.stockMl>0)lines.push(['Concentrate','dissolve the above in '+v.stockMl+' mL, then dose '+(v.stockMl/v.volL).toFixed(1)+' mL per litre of brewing water']); lines.push(['Note','Assumes mineral-free starting water; subtract existing GH/KH if not']); return lines; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

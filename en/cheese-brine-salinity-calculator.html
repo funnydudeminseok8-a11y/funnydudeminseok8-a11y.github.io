@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheese Brine Salinity Calculator — Free Online Calculator</title>
+<meta name="description" content="Mix cheese brine to a target salinity and estimate brining time by cheese weight.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cheese-brine-salinity-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cheese-brine-salinity-calculator.html">
+<meta property="og:title" content="Cheese Brine Salinity Calculator — Free Online Calculator">
+<meta property="og:description" content="Mix cheese brine to a target salinity and estimate brining time by cheese weight.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cheese Brine Salinity Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cheese-brine-salinity-calculator.html",
+  "description": "Mix cheese brine to a target salinity and estimate brining time by cheese weight.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Cheese Brine Salinity Calculator</h1><p>Brine strength is usually quoted as percent salt by weight; saturated brine is about 26% at room temperature. This calculator gives salt and water amounts, an approximate Baumé reading, and a rough brining-time starting point.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="waterL">Water volume <span class="unit">(L)</span></label><input id="waterL" name="waterL" type="number" inputmode="decimal" step="0.1" min="0.1" max="500" value="4">
+<label for="salinity">Target salinity <span class="unit">(% w/w)</span></label><input id="salinity" name="salinity" type="number" inputmode="decimal" step="0.5" min="1" max="26.4" value="20">
+<label for="cheeseKg">Cheese weight <span class="unit">(kg)</span></label><input id="cheeseKg" name="cheeseKg" type="number" inputmode="decimal" step="0.05" min="0.05" max="100" value="1">
+<label for="hoursPerKg">Brining rate assumption <span class="unit">(hours/kg)</span></label><input id="hoursPerKg" name="hoursPerKg" type="number" inputmode="decimal" step="0.5" min="1" max="48" value="8">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Salt g = water g × salinity/(100 − salinity) for % w/w (water ≈1000 g/L). Baumé (heavy liquids) ≈ 145 − 145/SG, with brine SG approximated as 1 + 0.0071 × salinity%. Brining time = cheese kg × hours/kg — a recipe-dependent assumption you set, not a standard.</p>
+<h2>Worked example</h2><p>4 L water at 20% w/w → 1000 g salt; total brine 5.0 kg.</p>
+<h2>Notes &amp; limits</h2><p class="note">Follow your recipe&#x27;s salinity and time; food-safety and rind outcomes depend on temperature, pH, and calcium balance.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "waterL", "label": "Water volume", "unit": "L", "defv": 4, "min": 0.1, "max": 500, "step": 0.1}, {"id": "salinity", "label": "Target salinity", "unit": "% w/w", "defv": 20, "min": 1, "max": 26.4, "step": 0.5}, {"id": "cheeseKg", "label": "Cheese weight", "unit": "kg", "defv": 1, "min": 0.05, "max": 100, "step": 0.05}, {"id": "hoursPerKg", "label": "Brining rate assumption", "unit": "hours/kg", "defv": 8, "min": 1, "max": 48, "step": 0.5}];
+const PRESETS=[{"name": "Firm cheese, 20% brine", "values": {"waterL": 4, "salinity": 20, "cheeseKg": 1, "hoursPerKg": 8}}, {"name": "Feta-style, 12%", "values": {"waterL": 2, "salinity": 12, "cheeseKg": 0.5, "hoursPerKg": 6}}, {"name": "Saturated brine", "values": {"waterL": 5, "salinity": 26, "cheeseKg": 2, "hoursPerKg": 10}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const salt=v.waterL*1000*v.salinity/(100-v.salinity); const sg=1+0.0071*v.salinity; const baume=145-145/sg; return [['Salt needed',salt.toFixed(0)+' g'],['Water',v.waterL+' L ('+(v.waterL*1000).toFixed(0)+' g)'],['Total brine mass',((v.waterL*1000+salt)/1000).toFixed(2)+' kg'],['Approx. specific gravity',sg.toFixed(3)+' '],['Approx. Baumé',baume.toFixed(1)+' °Bé '],['Estimated brining time',(v.cheeseKg*v.hoursPerKg).toFixed(1)+' hours at your assumed rate'],['Brine-to-cheese ratio',(v.waterL/v.cheeseKg).toFixed(1)+' L per kg cheese']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

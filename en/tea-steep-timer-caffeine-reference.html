@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tea Steep Timer &amp; Caffeine Reference — Free Online Calculator</title>
+<meta name="description" content="Estimate tea caffeine extraction from leaf amount, water volume, temperature, and steep time.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/tea-steep-timer-caffeine-reference.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/tea-steep-timer-caffeine-reference.html">
+<meta property="og:title" content="Tea Steep Timer &amp; Caffeine Reference — Free Online Calculator">
+<meta property="og:description" content="Estimate tea caffeine extraction from leaf amount, water volume, temperature, and steep time.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tea Steep Timer & Caffeine Reference",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/tea-steep-timer-caffeine-reference.html",
+  "description": "Estimate tea caffeine extraction from leaf amount, water volume, temperature, and steep time.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Tea Steep Timer &amp; Caffeine Reference</h1><p>Caffeine extraction rises quickly at first, then levels off. This reference estimates extracted caffeine with a first-order model and shows how temperature and time trade off — useful for comparing steeps, not for medical decisions.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="leaf">Leaf amount <span class="unit">(g)</span></label><input id="leaf" name="leaf" type="number" inputmode="decimal" step="0.1" min="0.2" max="50" value="2.5">
+<label for="water">Water volume <span class="unit">(mL)</span></label><input id="water" name="water" type="number" inputmode="decimal" step="1" min="30" max="3000" value="250">
+<label for="tempC">Water temperature <span class="unit">(°C)</span></label><input id="tempC" name="tempC" type="number" inputmode="decimal" step="1" min="40" max="100" value="90">
+<label for="steep">Steep time <span class="unit">(minutes)</span></label><input id="steep" name="steep" type="number" inputmode="decimal" step="0.25" min="0.1" max="60" value="3">
+<label for="cafPerG">Leaf caffeine content <span class="unit">(mg/g)</span></label><input id="cafPerG" name="cafPerG" type="number" inputmode="decimal" step="1" min="1" max="80" value="30">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Model: extracted fraction = 1 − e^(−k·t), with k = 0.55 × 2^((°C−90)/25) per minute. Total caffeine in leaf = leaf g × mg/g (typical tea leaf ≈20–40 mg/g). Cup concentration = extracted mg ÷ litres. Re-steeps extract a fraction of what remains.</p>
+<h2>Worked example</h2><p>2.5 g leaf at 30 mg/g, 90 °C, 3 min → fraction ≈0.81, about 61 mg extracted.</p>
+<h2>Notes &amp; limits</h2><p class="note">Caffeine content varies widely by cultivar and processing. If caffeine intake matters medically, use product labelling and professional advice.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "leaf", "label": "Leaf amount", "unit": "g", "defv": 2.5, "min": 0.2, "max": 50, "step": 0.1}, {"id": "water", "label": "Water volume", "unit": "mL", "defv": 250, "min": 30, "max": 3000, "step": 1}, {"id": "tempC", "label": "Water temperature", "unit": "\u00b0C", "defv": 90, "min": 40, "max": 100, "step": 1}, {"id": "steep", "label": "Steep time", "unit": "minutes", "defv": 3, "min": 0.1, "max": 60, "step": 0.25}, {"id": "cafPerG", "label": "Leaf caffeine content", "unit": "mg/g", "defv": 30, "min": 1, "max": 80, "step": 1}];
+const PRESETS=[{"name": "Green tea", "values": {"leaf": 2.5, "water": 250, "tempC": 80, "steep": 2, "cafPerG": 25}}, {"name": "Black tea", "values": {"leaf": 3, "water": 300, "tempC": 95, "steep": 4, "cafPerG": 35}}, {"name": "Short gongfu steep", "values": {"leaf": 6, "water": 100, "tempC": 95, "steep": 0.5, "cafPerG": 30}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const k=0.55*Math.pow(2,(v.tempC-90)/25); const frac=1-Math.exp(-k*v.steep); const total=v.leaf*v.cafPerG, ext=total*frac; const remain=total-ext; const second=remain*frac; return [['Caffeine in dry leaf',total.toFixed(0)+' mg'],['Extracted this steep',ext.toFixed(0)+' mg ('+(frac*100).toFixed(0)+' %)'],['Cup concentration',(ext/(v.water/1000)).toFixed(0)+' mg/L'],['Leaf-to-water ratio',(v.leaf/(v.water/1000)).toFixed(1)+' g/L'],['Estimated second steep',second.toFixed(0)+' mg if repeated identically'],['Steep ends','set a timer for '+v.steep+' minutes from pour']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

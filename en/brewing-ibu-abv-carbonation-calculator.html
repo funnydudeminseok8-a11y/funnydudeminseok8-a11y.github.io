@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brewing IBU, ABV &amp; Carbonation Calculator — Free Online Calculator</title>
+<meta name="description" content="Compute beer ABV, attenuation, Tinseth IBU, and priming sugar for target carbonation.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/brewing-ibu-abv-carbonation-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/brewing-ibu-abv-carbonation-calculator.html">
+<meta property="og:title" content="Brewing IBU, ABV &amp; Carbonation Calculator — Free Online Calculator">
+<meta property="og:description" content="Compute beer ABV, attenuation, Tinseth IBU, and priming sugar for target carbonation.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Brewing IBU, ABV & Carbonation Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/brewing-ibu-abv-carbonation-calculator.html",
+  "description": "Compute beer ABV, attenuation, Tinseth IBU, and priming sugar for target carbonation.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Brewing IBU, ABV &amp; Carbonation Calculator</h1><p>Three homebrew numbers in one place: alcohol from gravity drop, bitterness from a hop addition (Tinseth model), and priming sugar for bottle conditioning at a target CO₂ volume.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="og">Original gravity <span class="unit">(SG)</span></label><input id="og" name="og" type="number" inputmode="decimal" step="0.001" min="1.0" max="1.2" value="1.052">
+<label for="fg">Final gravity <span class="unit">(SG)</span></label><input id="fg" name="fg" type="number" inputmode="decimal" step="0.001" min="0.99" max="1.1" value="1.012">
+<label for="hopG">Hop amount (this addition) <span class="unit">(g)</span></label><input id="hopG" name="hopG" type="number" inputmode="decimal" step="1" min="0" max="1000" value="30">
+<label for="alpha">Hop alpha acid <span class="unit">(%)</span></label><input id="alpha" name="alpha" type="number" inputmode="decimal" step="0.1" min="0" max="25" value="6">
+<label for="boilMin">Boil time for this addition <span class="unit">(minutes)</span></label><input id="boilMin" name="boilMin" type="number" inputmode="decimal" step="1" min="0" max="180" value="60">
+<label for="volL">Batch volume <span class="unit">(L)</span></label><input id="volL" name="volL" type="number" inputmode="decimal" step="0.5" min="1" max="1000" value="20">
+<label for="tempC">Beer temperature at bottling <span class="unit">(°C)</span></label><input id="tempC" name="tempC" type="number" inputmode="decimal" step="0.5" min="0" max="35" value="20">
+<label for="co2">Target carbonation <span class="unit">(volumes CO2)</span></label><input id="co2" name="co2" type="number" inputmode="decimal" step="0.1" min="1" max="4.5" value="2.4">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>ABV % ≈ (OG − FG) × 131.25. Apparent attenuation = (OG − FG)/(OG − 1) × 100%. Tinseth utilization U = 1.65 × 0.000125^(OG−1) × (1 − e^(−0.04·minutes))/4.15; IBU = hop g × alpha% × U × 10 ÷ litres. Residual CO₂ (volumes) ≈ 3.0378 − 0.050062·°F + 0.00026555·°F². Priming sugar (sucrose) ≈ (target − residual) × 4 g/L per volume.</p>
+<h2>Worked example</h2><p>OG 1.052 → FG 1.012 gives ABV ≈5.25% and 76.9% attenuation.</p>
+<h2>Notes &amp; limits</h2><p class="note">Models are approximations; over-carbonation can burst bottles. Verify volumes, use pressure-rated bottles, and follow local rules on home production.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "og", "label": "Original gravity", "unit": "SG", "defv": 1.052, "min": 1.0, "max": 1.2, "step": 0.001}, {"id": "fg", "label": "Final gravity", "unit": "SG", "defv": 1.012, "min": 0.99, "max": 1.1, "step": 0.001}, {"id": "hopG", "label": "Hop amount (this addition)", "unit": "g", "defv": 30, "min": 0, "max": 1000, "step": 1}, {"id": "alpha", "label": "Hop alpha acid", "unit": "%", "defv": 6, "min": 0, "max": 25, "step": 0.1}, {"id": "boilMin", "label": "Boil time for this addition", "unit": "minutes", "defv": 60, "min": 0, "max": 180, "step": 1}, {"id": "volL", "label": "Batch volume", "unit": "L", "defv": 20, "min": 1, "max": 1000, "step": 0.5}, {"id": "tempC", "label": "Beer temperature at bottling", "unit": "\u00b0C", "defv": 20, "min": 0, "max": 35, "step": 0.5}, {"id": "co2", "label": "Target carbonation", "unit": "volumes CO2", "defv": 2.4, "min": 1, "max": 4.5, "step": 0.1}];
+const PRESETS=[{"name": "Pale ale", "values": {"og": 1.052, "fg": 1.012, "hopG": 30, "alpha": 6, "boilMin": 60, "volL": 20, "tempC": 20, "co2": 2.4}}, {"name": "Stout, low carb", "values": {"og": 1.06, "fg": 1.018, "hopG": 40, "alpha": 5, "boilMin": 60, "volL": 19, "tempC": 19, "co2": 2.0}}, {"name": "Wheat, high carb", "values": {"og": 1.048, "fg": 1.01, "hopG": 15, "alpha": 4, "boilMin": 45, "volL": 20, "tempC": 21, "co2": 2.8}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); if(v.fg>=v.og)throw new Error('Final gravity must be below original gravity.'); const abv=(v.og-v.fg)*131.25; const att=(v.og-v.fg)/(v.og-1)*100; const U=1.65*Math.pow(0.000125,v.og-1)*(1-Math.exp(-0.04*v.boilMin))/4.15; const ibu=v.hopG*v.alpha*U*10/v.volL; const f=v.tempC*9/5+32; const resid=3.0378-0.050062*f+0.00026555*f*f; const sugar=Math.max(0,(v.co2-resid)*4*v.volL); return [['ABV',abv.toFixed(2)+' %'],['Apparent attenuation',att.toFixed(1)+' %'],['IBU from this addition',ibu.toFixed(1)+' IBU (utilization '+(U*100).toFixed(1)+' %)'],['Residual CO2',resid.toFixed(2)+' volumes at '+v.tempC+' °C'],['Priming sugar (sucrose)',sugar.toFixed(0)+' g for '+v.volL+' L to reach '+v.co2+' volumes'],['Per litre',(sugar/v.volL).toFixed(2)+' g/L']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

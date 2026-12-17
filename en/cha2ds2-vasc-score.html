@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHA2DS2-VASc Score | Free Online Calculator</title>
+<meta name="description" content="CHA2DS2-VASc points from the standard components, with example presets and a note that risk interpretation follows current guidance.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6f2f0;color:#12332e;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+main{max-width:1060px;margin:0 auto;padding:1.4rem 1rem 3rem}
+header{background:#0f766e;color:#fff;padding:1.2rem 1.4rem;border-radius:14px;margin-bottom:1.2rem}
+h1{margin:0 0.4rem;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;overflow-wrap:break-word}
+header p{margin:0;max-width:68ch}.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:start}.panel{background:#f8fdfc;border:1px solid #55706b55;border-radius:14px;padding:1.1rem 1.2rem;min-width:0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.9rem}.field label{display:block;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word}.unit{font-weight:400;color:#55706b}
+input,select{width:100%;max-width:100%;padding:.55rem.65rem;font:inherit;color:#12332e;background:#f8fdfc; border:1.5px solid #55706b;border-radius:8px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #0f766e;outline-offset:2px}.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{font:inherit;cursor:pointer;padding:.5rem.9rem;border-radius:8px;border:1.5px solid #0f766e; background:transparent;color:#12332e}
+button.primary{background:#0f766e;color:#fff}
+button:hover{filter:brightness(1.07)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem.4rem;border-bottom:1px solid #55706b44;overflow-wrap:break-word}
+td.val{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;max-width:100%}.warn{border-left:5px solid #b91c1c;background:#fef2f2;color:#7f1d1d;padding:.7rem.9rem;margin:.6rem 0;border-radius:4px}.err{border-left:5px solid #b45309;background:#fffbeb;color:#78350f;padding:.7rem.9rem;border-radius:4px}.small{color:#55706b;font-size:.93rem}
+@media (max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}main{padding:1rem.7rem 2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cha2ds2-vasc-score.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cha2ds2-vasc-score.html">
+<meta property="og:title" content="CHA2DS2-VASc Score | Free Online Calculator">
+<meta property="og:description" content="CHA2DS2-VASc points from the standard components, with example presets and a note that risk interpretation follows current guidance.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CHA2DS2-VASc Score",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cha2ds2-vasc-score.html",
+  "description": "CHA2DS2-VASc points from the standard components, with example presets and a note that risk interpretation follows current guidance.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>CHA2DS2-VASc Score</h1><p>CHA2DS2-VASc points from the standard components. Annual stroke-risk figures differ between cohorts and guidelines, so this page totals the score and leaves risk interpretation to current guidance.</p></header>
+<div class="wrap">
+<section class="panel" aria-label="Inputs">
+<div class="fields">
+<div class="field"><label for="chf">Congestive heart failure or LV dysfunction</label><select id="chf"><option value="0" selected>No</option><option value="1">Yes (1 point)</option></select></div><div class="field"><label for="htn">Hypertension</label><select id="htn"><option value="0">No</option><option value="1" selected>Yes (1 point)</option></select></div><div class="field"><label for="age">Age <span class="unit">(years)</span></label><input id="age" inputmode="decimal" autocomplete="off" value="71"></div><div class="field"><label for="dm">Diabetes mellitus</label><select id="dm"><option value="0" selected>No</option><option value="1">Yes (1 point)</option></select></div><div class="field"><label for="stroke">Prior stroke, TIA or thromboembolism</label><select id="stroke"><option value="0" selected>No</option><option value="1">Yes (2 points)</option></select></div><div class="field"><label for="vasc">Vascular disease</label><select id="vasc"><option value="0" selected>No</option><option value="1">Yes (1 point)</option></select></div><div class="field"><label for="sex">Sex category in the score</label><select id="sex"><option value="0">Male (0 points)</option><option value="1" selected>Female (1 point)</option></select></div>
+</div>
+<div class="btns"><button type="button" class="preset" data-p="0">Example 1</button><button type="button" class="preset" data-p="1">Example 2</button><button type="button" class="preset" data-p="2">Example 3</button>
+<button type="button" id="reset">Reset</button>
+<button type="button" id="copy" class="primary">Copy results</button></div>
+<p class="small">Examples fill the form with sample figures so you can see how the tool behaves. Replace them with your own measurements and the values from your documents, labels or charts.</p>
+</section>
+<section class="panel" aria-label="Results">
+<h2>Results</h2>
+<div id="out" aria-live="polite"></div>
+</section>
+</div> <section>
+<h2>Assumptions and limits</h2>
+<p>Anticoagulation decisions weigh bleeding risk and current guideline thresholds alongside this score. Figures that depend on a manufacturer, a code, a chart or a care plan are entered by you in the form; this page does not supply them. Where a primary source was not checked while building this tool, treat the method as against that source before relying on it for safety, medical, legal or financial decisions.</p>
+<p class="small">Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const FIELDS=[{"id": "chf", "label": "Congestive heart failure or LV dysfunction", "type": "sel", "min": null, "max": null, "def": 0}, {"id": "htn", "label": "Hypertension", "type": "sel", "min": null, "max": null, "def": 1}, {"id": "age", "label": "Age", "type": "num", "min": 18, "max": 120, "def": 71}, {"id": "dm", "label": "Diabetes mellitus", "type": "sel", "min": null, "max": null, "def": 0}, {"id": "stroke", "label": "Prior stroke, TIA or thromboembolism", "type": "sel", "min": null, "max": null, "def": 0}, {"id": "vasc", "label": "Vascular disease", "type": "sel", "min": null, "max": null, "def": 0}, {"id": "sex", "label": "Sex category in the score", "type": "sel", "min": null, "max": null, "def": 1}];
+const PRESETS=[[0, 1, 71, 0, 0, 0, 1], [1, 1, 78, 1, 1, 1, 0], [0, 0, 58, 0, 0, 0, 0]];
+const out=document.getElementById("out");
+function pick(x,thresholds,values){for(let i=0;i<thresholds.length;i++){if(x<=thresholds[i])return values[i];}return values[values.length-1];}
+function parseNum(raw){ if(typeof raw!=="string")return NaN; let s=raw.replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10)).replace(/[．。]/g,".").replace(/－/g,"-").replace(/[,_\s]/g,"").trim(); if(s===""||!/^-?(\d+\.?\d*|\.\d+)$/.test(s))return NaN; const n=Number(s); return Number.isFinite(n)?n:NaN;
+}
+function fmt(n,dec){ if(!Number.isFinite(n))return "not available"; return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+let lastText="";
+function compute(){ const v={};const problems=[]; for(const f of FIELDS){ const el=document.getElementById(f.id); if(f.type==="sel"){v[f.id]=parseNum(el.value);continue;} const n=parseNum(el.value); if(Number.isNaN(n)){problems.push(f.label+": enter a number.");continue;} if(n<f.min||n>f.max){problems.push(f.label+": enter a value between "+f.min+" and "+f.max+".");continue;} v[f.id]=n; } if(problems.length){ lastText=""; out.innerHTML='<div class="err">'+problems.map(p=>p.replace(/</g,"&lt;")).join("<br>")+"</div>"; return; } const rows=[
+["Age points", pick(v.age,[64,74],[0,1,2]), "points", 0],
+["Total CHA2DS2-VASc score", v.chf+v.htn+pick(v.age,[64,74],[0,1,2])+v.dm+2*v.stroke+v.vasc+v.sex, "points", 0],
+["Score without the sex-category point", v.chf+v.htn+pick(v.age,[64,74],[0,1,2])+v.dm+2*v.stroke+v.vasc, "points", 0],
+["Maximum possible score", 9, "points", 0] ]; const notes=[
+[] ]; let h='<div class="tblwrap"><table><tbody>';const lines=[]; for(const r of rows){ const val=fmt(r[1],r[3]); h+="<tr><td>"+r[0]+"</td><td class=\"val\">"+val+(r[2]?" "+r[2]:"")+"</td></tr>"; lines.push(r[0]+": "+val+(r[2]?" "+r[2]:"")); } h+="</tbody></table></div>"; for(const nt of notes){if(nt[0]){h+='<div class="warn">'+nt[1]+"</div>";lines.push("Note: "+nt[1]);}} out.innerHTML=h; lastText="CHA2DS2-VASc Score"+"\n"+lines.join("\n");
+}
+for(const f of FIELDS){document.getElementById(f.id).addEventListener("input",compute); document.getElementById(f.id).addEventListener("change",compute);}
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{ const p=PRESETS[Number(btn.dataset.p)]; FIELDS.forEach((f,i)=>{document.getElementById(f.id).value=p[i];}); compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{ FIELDS.forEach(f=>{document.getElementById(f.id).value=f.def;}); compute();
+});
+document.getElementById("copy").addEventListener("click",async ev=>{ if(!lastText){compute();} try{await navigator.clipboard.writeText(lastText);ev.target.textContent="Copied";} catch(e){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta); ta.select();document.execCommand("copy");ta.remove();ev.target.textContent="Copied"; } setTimeout(()=>{ev.target.textContent="Copy results";},1600);
+});
+compute();
+</script>
+</body>
+</html>

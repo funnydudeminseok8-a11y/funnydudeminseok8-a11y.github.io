@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRS Digipeater Path Planner | Free Online Calculator</title>
+<meta name="description" content="APRS digipeater path from hop count, beacon interval and packet airtime, with the formula shown and example presets to try.">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f1ec;color:#2b2620;font-family:'Segoe UI',system-ui,sans-serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}.card{background:#ffffff;border-radius:16px;border-bottom:6px solid #31556e;padding:22px 20px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 10px} h2{font-size:1.1rem;margin:24px 0 8px}.field{margin:12px 0} label{display:block;font-weight:600;margin-bottom:4px}.unit{color:#31556e;font-weight:600;white-space:nowrap}
+input{width:100%;max-width:340px;padding:10px;font-size:1rem;border:1.5px solid #b3541e;border-radius:6px;background:#ffffff;color:#2b2620}
+button{padding:9px 14px;margin:4px 6px 4px 0;font-size:.95rem;border:1.5px solid #b3541e;border-radius:6px;background:#ffffff;color:#2b2620;cursor:pointer}
+button:hover{background:#f4f1ec}:focus-visible{outline:3px solid #31556e;outline-offset:2px}.row{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #f4f1ec;flex-wrap:wrap}.row strong{font-size:1.2rem;color:#b3541e}.warn{color:#9c1c1c;font-weight:600;min-height:1.4em}.small{font-size:.9rem} code{background:#f4f1ec;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media (max-width:430px){main{padding:12px 8px 32px}.card{padding:16px 12px}h1{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/aprs-digipeater-path-planner.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/aprs-digipeater-path-planner.html">
+<meta property="og:title" content="APRS Digipeater Path Planner | Free Online Calculator">
+<meta property="og:description" content="APRS digipeater path from hop count, beacon interval and packet airtime, with the formula shown and example presets to try.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "APRS Digipeater Path Planner",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/aprs-digipeater-path-planner.html",
+  "description": "APRS digipeater path from hop count, beacon interval and packet airtime, with the formula shown and example presets to try.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main><div class="card">
+<h1>APRS Digipeater Path Planner</h1>
+<p>Plan an APRS path: how many packets an hour your station sends, and how much airtime that takes.</p>
+<div><button type="button" class="preset" data-preset="0">Preset 1: 2, 10, 0.6</button><button type="button" class="preset" data-preset="1">Preset 2: 1, 30, 0.5</button><button type="button" class="preset" data-preset="2">Preset 3: 3, 5, 0.8</button></div>
+<form id="tool" novalidate>
+<div class="field"><label for="in0">Digipeater hops in the path <span class="unit">(hops)</span></label><input id="in0" type="number" inputmode="decimal" step="any" min="0" max="10" value="2"></div>
+<div class="field"><label for="in1">Beacon interval <span class="unit">(min)</span></label><input id="in1" type="number" inputmode="decimal" step="any" min="0.1" max="1440" value="10"></div>
+<div class="field"><label for="in2">Packet airtime each <span class="unit">(seconds)</span></label><input id="in2" type="number" inputmode="decimal" step="any" min="0.01" max="60" value="0.6"></div> </form>
+<p class="warn" id="warn" role="alert"></p>
+<h2>Result</h2>
+<div id="result" aria-live="polite">
+<div class="row"><span>Packets per hour</span><strong id="out0">-</strong><span class="unit">packets</span></div><div class="row"><span>Relay transmissions per hour</span><strong id="out1">-</strong><span class="unit">packets</span></div><div class="row"><span>Your channel airtime share</span><strong id="out2">-</strong><span class="unit">%</span></div>
+</div>
+<div>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button>
+<span id="copied" class="small" aria-live="polite"></span>
+</div>
+<h2>How it works</h2>
+<p>Packets per hour = 60 / interval. Airtime share = packets x seconds each / 3600 x 100.</p>
+<h2>Limits worth knowing</h2>
+<p>Path conventions are set by local network guidance - wide paths congest busy areas fast.</p>
+<p class="small">Planning aid only, not a substitute for the maker's manual, official tables, or qualified advice. Check any safety-critical number against its primary source before you rely on it. Nothing you type leaves this page.</p>
+</div><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const sqrt=Math.sqrt,log10=Math.log10,log=Math.log,sin=Math.sin,cos=Math.cos,tan=Math.tan,
+asin=Math.asin,ceil=Math.ceil,floor=Math.floor,pi=Math.PI;
+const FIELDS=[{"label": "Digipeater hops in the path", "unit": "hops", "min": 0, "max": 10}, {"label": "Beacon interval", "unit": "min", "min": 0.1, "max": 1440}, {"label": "Packet airtime each", "unit": "seconds", "min": 0.01, "max": 60}], DECS=[2, 2, 3], PRESETS=[[2, 10, 0.6], [1, 30, 0.5], [3, 5, 0.8]];
+const DEFAULTS=FIELDS.map((f,i)=>document.getElementById("in"+i).value);
+function compute(){ const warn=document.getElementById("warn"); const vals=[]; for(let i=0;i<FIELDS.length;i++){ const raw=document.getElementById("in"+i).value.trim(); const v=raw===""?Number("x"):Number(raw); if(!Number.isFinite(v)){warn.textContent=FIELDS[i].label+": enter a number ("+FIELDS[i].unit+").";clearOut();return;} if(v<FIELDS[i].min||v>FIELDS[i].max){warn.textContent=FIELDS[i].label+": keep it between "+FIELDS[i].min+" and "+FIELDS[i].max+" "+FIELDS[i].unit+".";clearOut();return;} vals.push(v); } warn.textContent=""; const [a,b,c,d,e]=vals; const outs=[(60/b),
+(a*60/b),
+((60/b)*c/3600*100)]; outs.forEach((v,i)=>{ document.getElementById("out"+i).textContent=Number.isFinite(v)?v.toFixed(DECS[i]):"check inputs"; });
+}
+function clearOut(){DECS.forEach((_,i)=>document.getElementById("out"+i).textContent="-");}
+document.querySelectorAll("input").forEach(el=>el.addEventListener("input",compute));
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{ PRESETS[Number(btn.dataset.preset)].forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{ DEFAULTS.forEach((v,i)=>document.getElementById("in"+i).value=v);compute();
+});
+document.getElementById("copy").addEventListener("click",async()=>{ const lines=[...document.querySelectorAll("#result.row")].map(r=>r.innerText.replace(/\s+/g," ").trim()); const text="APRS Digipeater Path Planner\n"+lines.join("\n"); try{await navigator.clipboard.writeText(text);} catch(err){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();} document.getElementById("copied").textContent="Copied.";
+});
+compute();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top of Descent &amp; Descent Rate Planner | Free Online Calculator</title>
+<meta name="description" content="Find where to start down for a steady descent rate, and the rate a fixed distance would demand.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f0e6;color:#3d2c17;font-family:'Palatino Linotype',Georgia,serif;line-height:1.55}
+main{max-width:1060px;margin:0 auto;padding:1.4rem 1rem 3rem}
+header{padding:.4rem 0 1rem;border-bottom:3px solid #b45f06;margin-bottom:1.2rem}
+h1{margin:0 0.4rem;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15;overflow-wrap:break-word}
+header p{margin:0;max-width:68ch}.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;align-items:start}.panel{background:#fffdf8;border:1px solid #7d6c5555;border-radius:0px;padding:1.1rem 1.2rem;min-width:0}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.9rem}.field label{display:block;font-weight:600;margin-bottom:.3rem;overflow-wrap:break-word}.unit{font-weight:400;color:#7d6c55}
+input,select{width:100%;max-width:100%;padding:.55rem.65rem;font:inherit;color:#3d2c17;background:#fffdf8; border:1.5px solid #7d6c55;border-radius:0px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #b45f06;outline-offset:2px}.btns{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{font:inherit;cursor:pointer;padding:.5rem.9rem;border-radius:0px;border:1.5px solid #b45f06; background:transparent;color:#3d2c17}
+button.primary{background:#b45f06;color:#fff}
+button:hover{filter:brightness(1.07)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.5rem.4rem;border-bottom:1px solid #7d6c5544;overflow-wrap:break-word}
+td.val{text-align:right;font-weight:700;white-space:nowrap}.tblwrap{overflow-x:auto;max-width:100%}.warn{border-left:5px solid #b91c1c;background:#fef2f2;color:#7f1d1d;padding:.7rem.9rem;margin:.6rem 0;border-radius:4px}.err{border-left:5px solid #b45309;background:#fffbeb;color:#78350f;padding:.7rem.9rem;border-radius:4px}.small{color:#7d6c55;font-size:.93rem}
+@media (max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}main{padding:1rem.7rem 2.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/top-of-descent-and-descent-rate-planner.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/top-of-descent-and-descent-rate-planner.html">
+<meta property="og:title" content="Top of Descent &amp; Descent Rate Planner | Free Online Calculator">
+<meta property="og:description" content="Find where to start down for a steady descent rate, and the rate a fixed distance would demand.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Top of Descent & Descent Rate Planner",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/top-of-descent-and-descent-rate-planner.html",
+  "description": "Find where to start down for a steady descent rate, and the rate a fixed distance would demand.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Top of Descent &amp; Descent Rate Planner</h1><p>Find where to start down for a steady descent rate, and the rate a fixed distance would demand.</p></header>
+<div class="wrap">
+<section class="panel" aria-label="Inputs">
+<div class="fields">
+<div class="field"><label for="cruise">Cruise altitude <span class="unit">(ft)</span></label><input id="cruise" inputmode="decimal" autocomplete="off" value="11000"></div><div class="field"><label for="target">Target altitude <span class="unit">(ft)</span></label><input id="target" inputmode="decimal" autocomplete="off" value="2500"></div><div class="field"><label for="rate">Planned descent rate <span class="unit">(ft/min)</span></label><input id="rate" inputmode="decimal" autocomplete="off" value="700"></div><div class="field"><label for="gs">Groundspeed in the descent <span class="unit">(kt)</span></label><input id="gs" inputmode="decimal" autocomplete="off" value="150"></div><div class="field"><label for="buffer">Extra distance buffer before the fix <span class="unit">(nm)</span></label><input id="buffer" inputmode="decimal" autocomplete="off" value="5"></div><div class="field"><label for="avail">Distance available if you start down late <span class="unit">(nm)</span></label><input id="avail" inputmode="decimal" autocomplete="off" value="25"></div>
+</div>
+<div class="btns"><button type="button" class="preset" data-p="0">Example 1</button><button type="button" class="preset" data-p="1">Example 2</button><button type="button" class="preset" data-p="2">Example 3</button>
+<button type="button" id="reset">Reset</button>
+<button type="button" id="copy" class="primary">Copy results</button></div>
+<p class="small">Examples fill the form with sample figures so you can see how the tool behaves. Replace them with your own measurements and the values from your documents, labels or charts.</p>
+</section>
+<section class="panel" aria-label="Results">
+<h2>Results</h2>
+<div id="out" aria-live="polite"></div>
+</section>
+</div> <section>
+<h2>Assumptions and limits</h2>
+<p>Assumes constant groundspeed and rate. Wind changes and ATC speed instructions will move the point. Figures that depend on a manufacturer, a code, a chart or a care plan are entered by you in the form; this page does not supply them. Where a primary source was not checked while building this tool, treat the method as against that source before relying on it for safety, medical, legal or financial decisions.</p>
+<p class="small">Runs entirely in your browser. Nothing you type is sent anywhere.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const FIELDS=[{"id": "cruise", "label": "Cruise altitude", "type": "num", "min": 500, "max": 60000, "def": 11000}, {"id": "target", "label": "Target altitude", "type": "num", "min": 0, "max": 30000, "def": 2500}, {"id": "rate", "label": "Planned descent rate", "type": "num", "min": 50, "max": 5000, "def": 700}, {"id": "gs", "label": "Groundspeed in the descent", "type": "num", "min": 20, "max": 700, "def": 150}, {"id": "buffer", "label": "Extra distance buffer before the fix", "type": "num", "min": 0, "max": 200, "def": 5}, {"id": "avail", "label": "Distance available if you start down late", "type": "num", "min": 0.1, "max": 1000, "def": 25}];
+const PRESETS=[[11000, 2500, 700, 150, 5, 25], [8000, 1500, 500, 120, 3, 18], [24000, 6000, 1500, 320, 10, 60]];
+const out=document.getElementById("out");
+function pick(x,thresholds,values){for(let i=0;i<thresholds.length;i++){if(x<=thresholds[i])return values[i];}return values[values.length-1];}
+function parseNum(raw){ if(typeof raw!=="string")return NaN; let s=raw.replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10)).replace(/[．。]/g,".").replace(/－/g,"-").replace(/[,_\s]/g,"").trim(); if(s===""||!/^-?(\d+\.?\d*|\.\d+)$/.test(s))return NaN; const n=Number(s); return Number.isFinite(n)?n:NaN;
+}
+function fmt(n,dec){ if(!Number.isFinite(n))return "not available"; return n.toLocaleString("en-US",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
+let lastText="";
+function compute(){ const v={};const problems=[]; for(const f of FIELDS){ const el=document.getElementById(f.id); if(f.type==="sel"){v[f.id]=parseNum(el.value);continue;} const n=parseNum(el.value); if(Number.isNaN(n)){problems.push(f.label+": enter a number.");continue;} if(n<f.min||n>f.max){problems.push(f.label+": enter a value between "+f.min+" and "+f.max+".");continue;} v[f.id]=n; } if(problems.length){ lastText=""; out.innerHTML='<div class="err">'+problems.map(p=>p.replace(/</g,"&lt;")).join("<br>")+"</div>"; return; } const rows=[
+["Altitude to lose", v.cruise-v.target, "ft", 0],
+["Descent time", (v.cruise-v.target)/v.rate, "min", 1],
+["Distance covered while descending", (v.cruise-v.target)/v.rate/60*v.gs, "nm", 1],
+["Start descent this far out, buffer included", (v.cruise-v.target)/v.rate/60*v.gs+v.buffer, "nm", 1],
+["Descent gradient", v.rate/(v.gs/60), "ft/nm", 0],
+["Rate needed if only the available distance remains", (v.cruise-v.target)/(v.avail/v.gs*60), "ft/min", 0] ]; const notes=[
+[v.target>=v.cruise, "Target altitude is not below cruise altitude."],
+[(v.cruise-v.target)/(v.avail/v.gs*60)>1500, "Catching up from that distance needs a steep descent. Slow down, ask for delaying vectors, or accept a longer path."] ]; let h='<div class="tblwrap"><table><tbody>';const lines=[]; for(const r of rows){ const val=fmt(r[1],r[3]); h+="<tr><td>"+r[0]+"</td><td class=\"val\">"+val+(r[2]?" "+r[2]:"")+"</td></tr>"; lines.push(r[0]+": "+val+(r[2]?" "+r[2]:"")); } h+="</tbody></table></div>"; for(const nt of notes){if(nt[0]){h+='<div class="warn">'+nt[1]+"</div>";lines.push("Note: "+nt[1]);}} out.innerHTML=h; lastText="Top of Descent & Descent Rate Planner"+"\n"+lines.join("\n");
+}
+for(const f of FIELDS){document.getElementById(f.id).addEventListener("input",compute); document.getElementById(f.id).addEventListener("change",compute);}
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{ const p=PRESETS[Number(btn.dataset.p)]; FIELDS.forEach((f,i)=>{document.getElementById(f.id).value=p[i];}); compute();
+}));
+document.getElementById("reset").addEventListener("click",()=>{ FIELDS.forEach(f=>{document.getElementById(f.id).value=f.def;}); compute();
+});
+document.getElementById("copy").addEventListener("click",async ev=>{ if(!lastText){compute();} try{await navigator.clipboard.writeText(lastText);ev.target.textContent="Copied";} catch(e){ const ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta); ta.select();document.execCommand("copy");ta.remove();ev.target.textContent="Copied"; } setTimeout(()=>{ev.target.textContent="Copy results";},1600);
+});
+compute();
+</script>
+</body>
+</html>

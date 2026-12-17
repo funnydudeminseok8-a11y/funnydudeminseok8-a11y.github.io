@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutter &amp; Downspout Sizing Calculator — Free Online Calculator</title>
+<meta name="description" content="Size gutters and downspouts from roof area, pitch, and design rainfall intensity.">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1a1d21;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:.2em 0.4em}h2{font-size:1.1rem;margin:1.4em 0.4em}.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{color:#5a6270;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c0ca;border-radius:8px}
+button{padding:9px 14px;border:1px solid #b9c0ca;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem;margin:4px 4px 4px 0}
+button.primary{background:#1458c8;color:#fff;border-color:#1458c8}
+button:hover{filter:brightness(.96)}
+#result table{width:100%;border-collapse:collapse}#result td{padding:7px 6px;border-bottom:1px solid #e6e9ee;vertical-align:top}
+#result td:first-child{font-weight:600;width:45%}.err{color:#b00020;font-weight:600}.note{color:#444;font-size:.92rem}.disc{font-size:.88rem;color:#5a6270;border-top:1px solid #dde1e6;padding-top:10px}
+@media(max-width:480px){main{padding:14px 10px 40px}h1{font-size:1.35rem}#result td:first-child{width:42%}}
+</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gutter-downspout-sizing-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gutter-downspout-sizing-calculator.html">
+<meta property="og:title" content="Gutter &amp; Downspout Sizing Calculator — Free Online Calculator">
+<meta property="og:description" content="Size gutters and downspouts from roof area, pitch, and design rainfall intensity.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gutter & Downspout Sizing Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gutter-downspout-sizing-calculator.html",
+  "description": "Size gutters and downspouts from roof area, pitch, and design rainfall intensity.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Gutter &amp; Downspout Sizing Calculator</h1><p>Gutter sizing starts with how much water the roof delivers in a heavy storm: adjusted roof area × rainfall intensity. This calculator estimates peak flow and how many downspouts of a given size that flow needs.</p>
+<div class="card"><h2>Presets</h2><div id="presets"></div>
+<form id="f" novalidate><label for="roofSqft">Roof plan area draining to this gutter <span class="unit">(sq ft)</span></label><input id="roofSqft" name="roofSqft" type="number" inputmode="decimal" step="10" min="50" max="20000" value="800">
+<label for="pitchFactor">Pitch factor (flat 1.0, steep up to ~1.3) <span class="unit">(×)</span></label><input id="pitchFactor" name="pitchFactor" type="number" inputmode="decimal" step="0.05" min="1" max="1.5" value="1.1">
+<label for="rainInHr">Design rainfall intensity <span class="unit">(inches/hour)</span></label><input id="rainInHr" name="rainInHr" type="number" inputmode="decimal" step="0.25" min="0.5" max="15" value="4">
+<label for="spoutDia">Downspout diameter/width equivalent <span class="unit">(inches)</span></label><input id="spoutDia" name="spoutDia" type="number" inputmode="decimal" step="0.5" min="2" max="8" value="3">
+<label for="gutterWidth">Gutter width <span class="unit">(inches)</span></label><input id="gutterWidth" name="gutterWidth" type="number" inputmode="decimal" step="0.5" min="4" max="8" value="5">
+<p><button type="submit" class="primary">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" id="reset">Reset</button></p></form>
+<div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>How it works</h2><p>Adjusted area = plan area × pitch factor. Peak flow: 1 inch/hour over 1 sq ft = 0.623 gal/hour, so gpm = adjusted sq ft × in/hr × 0.01038. Downspout capacity approximated as ≈7.5 gpm per sq in of cross-section; gutter capacity is length- and slope-dependent, so this tool flags flow per gutter run rather than certifying a size.</p>
+<h2>Worked example</h2><p>800 sq ft ×1.1 pitch at 4 in/hr → 880 sq ft adjusted, ≈36.5 gpm; one 3-in downspout (≈53 gpm) suffices by flow alone.</p>
+<h2>Notes &amp; limits</h2><p class="note">Design rainfall intensity comes from local data/codes.</p></div>
+<p class="disc">Disclaimer: estimates for planning only, not professional, medical, food-safety, or engineering advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result. No data leaves your browser; this page works offline.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const FIELDS=[{"id": "roofSqft", "label": "Roof plan area draining to this gutter", "unit": "sq ft", "defv": 800, "min": 50, "max": 20000, "step": 10}, {"id": "pitchFactor", "label": "Pitch factor (flat 1.0, steep up to ~1.3)", "unit": "\u00d7", "defv": 1.1, "min": 1, "max": 1.5, "step": 0.05}, {"id": "rainInHr", "label": "Design rainfall intensity", "unit": "inches/hour", "defv": 4, "min": 0.5, "max": 15, "step": 0.25}, {"id": "spoutDia", "label": "Downspout diameter/width equivalent", "unit": "inches", "defv": 3, "min": 2, "max": 8, "step": 0.5}, {"id": "gutterWidth", "label": "Gutter width", "unit": "inches", "defv": 5, "min": 4, "max": 8, "step": 0.5}];
+const PRESETS=[{"name": "Typical house side", "values": {"roofSqft": 800, "pitchFactor": 1.1, "rainInHr": 4, "spoutDia": 3, "gutterWidth": 5}}, {"name": "Large steep roof", "values": {"roofSqft": 1600, "pitchFactor": 1.25, "rainInHr": 5, "spoutDia": 4, "gutterWidth": 6}}, {"name": "Small porch", "values": {"roofSqft": 200, "pitchFactor": 1.05, "rainInHr": 3, "spoutDia": 2.5, "gutterWidth": 5}}];
+function validate(v){for(const f of FIELDS){const x=v[f.id]; if(x===null||x===undefined||x===''||typeof x!=='number'||!isFinite(x))throw new Error(f.label+': enter a number ('+f.unit+').'); if(x<f.min)throw new Error(f.label+' must be at least '+f.min+' '+f.unit+' (got '+x+').'); if(x>f.max)throw new Error(f.label+' must be at most '+f.max+' '+f.unit+' (got '+x+').');}return v;}
+function compute(v){validate(v); const adj=v.roofSqft*v.pitchFactor; const gpm=adj*v.rainInHr*0.01038; const spoutArea=Math.PI*Math.pow(v.spoutDia/2,2); const spoutCap=7.5*spoutArea; const count=Math.max(1,Math.ceil(gpm/spoutCap)); return [['Adjusted roof area',adj.toFixed(0)+' sq ft'],['Peak flow',gpm.toFixed(1)+' gallons/minute'],['One downspout capacity','≈'+spoutCap.toFixed(0)+' gpm '],['Downspouts needed',count+' × '+v.spoutDia+' in'],['Flow per downspout',(gpm/count).toFixed(1)+' gpm'],['Gutter width entered',v.gutterWidth+' in — verify capacity for your gutter profile, slope, and run length ']]; }
+if(typeof document!=='undefined'){ const $=id=>document.getElementById(id); const presetBox=$('presets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name; b.onclick=()=>{for(const f of FIELDS)if(p.values[f.id]!==undefined)$(f.id).value=p.values[f.id];run();};presetBox.appendChild(b);}); function read(){const v={};for(const f of FIELDS){const raw=$(f.id).value.trim();v[f.id]=raw===''?NaN:Number(raw);}return v;} function run(){const out=$('result');try{const lines=compute(read()); out.innerHTML='<table>'+lines.map(l=>'<tr><td>'+l[0]+'</td><td>'+l[1]+'</td></tr>').join('')+'</table>'; }catch(e){out.innerHTML='<p class="err">'+e.message+'</p>';}} $('f').addEventListener('submit',e=>{e.preventDefault();run();}); FIELDS.forEach(f=>$(f.id).addEventListener('input',run)); $('reset').onclick=()=>{for(const f of FIELDS)$(f.id).value=f.defv;run();}; $('copy').onclick=async()=>{const t=$('result').innerText;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied!';} catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('copy').textContent='Copied!';} setTimeout(()=>$('copy').textContent='Copy result',1500);}; run();
+}
+</script></body></html>

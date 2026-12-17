@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Converter (Length, Weight, Temperature) | Free Online Tool</title>
+<meta name="description" content="Free imperial to metric unit converter. Convert length, weight, and temperature instantly — inches to cm, pounds to kg, Fahrenheit to Celsius and more.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Unit Converter (Length, Weight, Temperature) | Free Online Tool">
+<meta property="og:description" content="Free imperial to metric unit converter. Convert length, weight, and temperature instantly — inches to cm, pounds to kg, Fahrenheit to Celsius and more.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many cm is 1 inch?", "acceptedAnswer": {"@type": "Answer", "text": "Exactly 2.54 cm, by international definition. So 10 inches = 25.4 cm, and 1 foot (12 inches) = 30.48 cm."}}, {"@type": "Question", "name": "How do I convert pounds to kg?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply pounds by 0.45359237. A 150 lb person weighs about 68.04 kg. To go the other way, multiply kg by 2.20462."}}, {"@type": "Question", "name": "What is 72 \u00b0F in Celsius?", "acceptedAnswer": {"@type": "Answer", "text": "About 22.2 \u00b0C \u2014 room temperature. The formula is (\u00b0F \u2212 32) \u00d7 5/9."}}, {"@type": "Question", "name": "Is a US ton the same as a metric tonne?", "acceptedAnswer": {"@type": "Answer", "text": "No. A US (short) ton is 2,000 lb \u2248 907.18 kg. A metric tonne is 1,000 kg \u2248 2,204.6 lb. A UK (long) ton is 2,240 lb \u2248 1,016 kg."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;font-weight:600;margin-top:12px;margin-right:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+pre.out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px;background:#fff}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/unit-length-weight-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/unit-length-weight-en.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Unit Converter (Length, Weight, Temperature)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/unit-length-weight-en.html",
+  "description": "Free imperial to metric unit converter. Convert length, weight, and temperature instantly — inches to cm, pounds to kg, Fahrenheit to Celsius and more.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>Imperial & Metric Unit Converter (Length / Weight / Temperature)</h1><p class="lede">Convert length, weight, and temperature between imperial and metric — instantly, in your browser.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card"><h2 style="margin-top:0">Your numbers</h2><form id="calcForm" onsubmit="return false;">
+<div class="grid">
+<div><label for="lenVal">Length value</label><input id="lenVal" type="number" step="any" value="10"></div>
+<div><label for="lenUnit">Length unit</label><select id="lenUnit">
+<option value="mm">Millimeters (mm)</option><option value="cm">Centimeters (cm)</option><option value="m" selected>Meters (m)</option><option value="km">Kilometers (km)</option><option value="in">Inches (in)</option><option value="ft">Feet (ft)</option><option value="yd">Yards (yd)</option><option value="mi">Miles (mi)</option></select></div>
+<div><label for="wtVal">Weight value</label><input id="wtVal" type="number" step="any" value="150"></div>
+<div><label for="wtUnit">Weight unit</label><select id="wtUnit">
+<option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="oz">Ounces (oz)</option><option value="lb" selected>Pounds (lb)</option><option value="st">Stone (st)</option><option value="t">Metric tonnes (t)</option><option value="uston">US tons (short ton)</option></select></div>
+<div><label for="tmpVal">Temperature value</label><input id="tmpVal" type="number" step="any" value="72"></div>
+<div><label for="tmpUnit">Temperature unit</label><select id="tmpUnit">
+<option value="C">Celsius (°C)</option><option value="F" selected>Fahrenheit (°F)</option><option value="K">Kelvin (K)</option></select></div>
+</div><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>Conversions use exact definitions where they exist: 1 inch is defined as exactly 2.54 cm, and 1 pound (avoirdupois) is defined as exactly 0.45359237 kg. All other length and weight units are derived from those two definitions, so results are exact to the precision shown.</p>
+<p><strong>Temperature</strong> conversions: °C = (°F − 32) × 5/9; °F = °C × 9/5 + 32; K = °C + 273.15. Unlike length and weight, temperature scales have different zero points, so the conversion is a shift plus a scale.</p>
+<p><strong>Everyday references:</strong> 1 mile = 1.609344 km; 1 km ≈ 0.621 miles; 1 kg ≈ 2.205 lb; 1 oz ≈ 28.35 g; body temperature 98.6 °F = 37 °C; water boils at 100 °C = 212 °F at sea level.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>How many cm is 1 inch?</summary><p>Exactly 2.54 cm, by international definition. So 10 inches = 25.4 cm, and 1 foot (12 inches) = 30.48 cm.</p></details>
+<details><summary>How do I convert pounds to kg?</summary><p>Multiply pounds by 0.45359237. A 150 lb person weighs about 68.04 kg. To go the other way, multiply kg by 2.20462.</p></details>
+<details><summary>What is 72 °F in Celsius?</summary><p>About 22.2 °C — room temperature. The formula is (°F − 32) × 5/9.</p></details>
+<details><summary>Is a US ton the same as a metric tonne?</summary><p>No. A US (short) ton is 2,000 lb ≈ 907.18 kg. A metric tonne is 1,000 kg ≈ 2,204.6 lb. A UK (long) ton is 2,240 lb ≈ 1,016 kg.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function str(id){var el=document.getElementById(id);return el?el.value:'';}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var LEN={mm:0.001,cm:0.01,m:1,km:1000,in:0.0254,ft:0.3048,yd:0.9144,mi:1609.344};
+var LENLBL={mm:'Millimeters',cm:'Centimeters',m:'Meters',km:'Kilometers',in:'Inches',ft:'Feet',yd:'Yards',mi:'Miles'};
+var WT={g:0.001,kg:1,oz:0.028349523125,lb:0.45359237,st:6.35029318,t:1000,uston:907.18474};
+var WTLBL={g:'Grams',kg:'Kilograms',oz:'Ounces',lb:'Pounds',st:'Stone',t:'Metric tonnes',uston:'US tons'};
+function toC(v,u){if(u==='F')return (v-32)*5/9;if(u==='K')return v-273.15;return v;}
+function fromC(c,u){if(u==='F')return c*9/5+32;if(u==='K')return c+273.15;return c;}
+function calculate(){
+ var lv=num('lenVal'),lu=str('lenUnit'),meters=lv*(LEN[lu]||1);
+ var lh='<h3>Length — '+fmt(lv,4)+' '+lu+'</h3>';
+ for(var k in LEN){lh+=stat(LENLBL[k]+' ('+k+')',fmt(meters/LEN[k],4));}
+ var wv=num('wtVal'),wu=str('wtUnit'),kg=wv*(WT[wu]||1);
+ var wh='<h3>Weight — '+fmt(wv,4)+' '+wu+'</h3>';
+ for(var k in WT){wh+=stat(WTLBL[k]+' ('+k+')',fmt(kg/WT[k],4));}
+ var tv=num('tmpVal'),tu=str('tmpUnit'),c=toC(tv,tu);
+ var th='<h3>Temperature — '+fmt(tv,2)+' °'+tu+'</h3>'
+  +stat('Celsius (°C)',fmt(c,2)+' °C')
+  +stat('Fahrenheit (°F)',fmt(fromC(c,'F'),2)+' °F')
+  +stat('Kelvin (K)',fmt(fromC(c,'K'),2)+' K');
+ show('<p class="big">'+fmt(meters/LEN['m'],4)+' m · '+fmt(kg,4)+' kg · '+fmt(c,2)+' °C</p>'+lh+wh+th);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){try{calculate();}catch(e){}});
+try{calculate();}catch(e){}
+</script>
+</body>
+</html>

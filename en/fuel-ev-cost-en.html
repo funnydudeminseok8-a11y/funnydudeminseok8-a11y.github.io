@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas vs EV Road Trip Cost Calculator | Free Online Tool</title>
+<meta name="description" content="Free gas vs EV cost calculator. Compare fuel and electricity costs for a road trip, per mile, and per year — enter your local prices and efficiency.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Gas vs EV Road Trip Cost Calculator | Free Online Tool">
+<meta property="og:description" content="Free gas vs EV cost calculator. Compare fuel and electricity costs for a road trip, per mile, and per year — enter your local prices and efficiency.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does an EV save per mile?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your prices. At $3.50/gallon and 30 mpg, gas costs about $0.117/mile. At $0.17/kWh and 3.5 mi/kWh, an EV costs about $0.049/mile \u2014 roughly 58% less on energy alone. Enter your own numbers above for your exact saving."}}, {"@type": "Question", "name": "What is a typical EV efficiency?", "acceptedAnswer": {"@type": "Answer", "text": "Most modern EVs use about 25\u201335 kWh per 100 miles (roughly 3\u20134 miles per kWh), depending on size, speed, weather, and heating or cooling use. Cold weather can raise consumption noticeably."}}, {"@type": "Question", "name": "Does the calculator work in metric units?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 enter the distance in kilometers and convert your efficiency: L/100 km for gas (mpg = 235.21 \u00f7 L/100 km) and kWh/100 km for the EV (mi/kWh = 62.14 \u00f7 kWh/100 km). The cost formulas are the same."}}, {"@type": "Question", "name": "Why is fast charging more expensive?", "acceptedAnswer": {"@type": "Answer", "text": "Public DC fast chargers include the operator's equipment, demand charges, and margin, so per-kWh prices are usually well above home electricity rates. Home charging is normally the cheapest way to run an EV."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;font-weight:600;margin-top:12px;margin-right:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+pre.out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px;background:#fff}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fuel-ev-cost-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fuel-ev-cost-en.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gas vs EV Road Trip Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fuel-ev-cost-en.html",
+  "description": "Free gas vs EV cost calculator. Compare fuel and electricity costs for a road trip, per mile, and per year — enter your local prices and efficiency.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>Gas vs EV Road Trip Cost Calculator</h1><p class="lede">Compare what a gas car and an EV really cost on the same trip — with your local fuel and electricity prices.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card"><h2 style="margin-top:0">Your numbers</h2><form id="calcForm" onsubmit="return false;">
+<div class="grid">
+<div><label for="dist">Trip distance</label><input id="dist" type="number" min="0" step="any" value="300"></div>
+<div><label for="distUnit">Distance unit</label><select id="distUnit"><option value="mi" selected>Miles</option><option value="km">Kilometers</option></select></div>
+<div><label for="mpg">Gas car efficiency (miles per gallon)</label><input id="mpg" type="number" min="0" step="any" value="30"></div>
+<div><label for="gasPrice">Gas price per gallon ($) — example, enter your local price</label><input id="gasPrice" type="number" min="0" step="any" value="3.50"></div>
+<div><label for="miKwh">EV efficiency (miles per kWh)</label><input id="miKwh" type="number" min="0" step="any" value="3.5"></div>
+<div><label for="elecPrice">Electricity price per kWh ($) — example, enter your local price</label><input id="elecPrice" type="number" min="0" step="any" value="0.17"></div>
+<div><label for="monthly">Your driving per month (same unit as trip)</label><input id="monthly" type="number" min="0" step="any" value="1000"></div>
+<div><label for="cur">Currency symbol</label><select id="cur"><option value="$">$ — USD</option><option value="€">€ — EUR</option><option value="£">£ — GBP</option><option value="₩">₩ — KRW</option></select></div>
+</div>
+<p class="note">Default prices are examples only — replace them with your local pump and charging prices. Fast-charging on the road usually costs more per kWh than home charging.</p><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p><strong>Gas cost</strong> = distance ÷ mpg × price per gallon. <strong>EV cost</strong> = distance ÷ miles-per-kWh × price per kWh. The same formulas work in metric units if you enter L/100 km and kWh/100 km equivalents — convert first (for example, 30 mpg ≈ 7.8 L/100 km; 3.5 mi/kWh ≈ 17.8 kWh/100 km).</p>
+<p><strong>What this leaves out:</strong> purchase price, insurance, maintenance, tires, depreciation, and home-charger installation. EVs usually cost less per mile for energy and have fewer moving parts to maintain, but the total cost of ownership depends on all of those factors, not just fuel.</p>
+<p><strong>Charging reality:</strong> home electricity is usually the cheapest per kWh; public fast charging can cost two to three times more. If most of your charging is on the road, enter that higher price above.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>How much does an EV save per mile?</summary><p>It depends on your prices. At $3.50/gallon and 30 mpg, gas costs about $0.117/mile. At $0.17/kWh and 3.5 mi/kWh, an EV costs about $0.049/mile — roughly 58% less on energy alone. Enter your own numbers above for your exact saving.</p></details>
+<details><summary>What is a typical EV efficiency?</summary><p>Most modern EVs use about 25–35 kWh per 100 miles (roughly 3–4 miles per kWh), depending on size, speed, weather, and heating or cooling use. Cold weather can raise consumption noticeably.</p></details>
+<details><summary>Does the calculator work in metric units?</summary><p>Yes — enter the distance in kilometers and convert your efficiency: L/100 km for gas (mpg = 235.21 ÷ L/100 km) and kWh/100 km for the EV (mi/kWh = 62.14 ÷ kWh/100 km). The cost formulas are the same.</p></details>
+<details><summary>Why is fast charging more expensive?</summary><p>Public DC fast chargers include the operator's equipment, demand charges, and margin, so per-kWh prices are usually well above home electricity rates. Home charging is normally the cheapest way to run an EV.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function str(id){var el=document.getElementById(id);return el?el.value:'';}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function calculate(){
+ var d=num('dist'), unit=str('distUnit'), mpg=Math.max(0.01,num('mpg')), gp=num('gasPrice');
+ var mk=Math.max(0.01,num('miKwh')), ep=num('elecPrice'), monthly=num('monthly'), cur=str('cur')||'$';
+ function money2(n){return cur+fmt(n,2);}
+ var gasCost=d/mpg*gp, evCost=d/mk*ep;
+ var gasPer=d>0?gasCost/d:0, evPer=d>0?evCost/d:0;
+ var save=gasCost-evCost, savePct=gasCost>0?save/gasCost*100:0;
+ var mGas=monthly/mpg*gp, mEv=monthly/mk*ep;
+ var h='<p class="big">'+money2(evCost)+' vs '+money2(gasCost)+'</p><p class="note">EV cost vs gas cost for '+fmt(d,0)+' '+unit+'</p>'
+  +stat('Gas car — trip total',money2(gasCost))
+  +stat('EV — trip total',money2(evCost))
+  +stat('You save on this trip',money2(save)+' ('+fmt(savePct,1)+'% less)')
+  +stat('Gas cost per '+unit,money2(gasPer))
+  +stat('EV cost per '+unit,money2(evPer))
+  +stat('Gas cost per month ('+fmt(monthly,0)+' '+unit+')',money2(mGas))
+  +stat('EV cost per month ('+fmt(monthly,0)+' '+unit+')',money2(mEv))
+  +stat('Monthly saving',money2(mGas-mEv))
+  +stat('Annual saving (est.)',money2((mGas-mEv)*12))
+  +'<p class="note">Energy cost only — purchase price, insurance, maintenance, and charging setup are not included. Prices shown are the example/default values you entered; replace them with your local prices for an accurate result.</p>';
+ show(h);
+}
+
+document.getElementById('calcForm').addEventListener('input',function(){try{calculate();}catch(e){}});
+try{calculate();}catch(e){}
+</script>
+</body>
+</html>

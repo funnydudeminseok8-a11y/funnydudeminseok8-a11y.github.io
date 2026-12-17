@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond Yield &amp; Duration Calculator — Free Online Calculator</title>
+<meta name="description" content="Price a fixed-coupon bond and compute current yield, yield to maturity input, Macaulay and modified duration.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;color:#17202a;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.6rem;margin:.2em 0}.card{background:#fff;border:1px solid #d9dee6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{font-weight:400;color:#5b6b7c;font-size:.9em}
+input,select{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c4d0;border-radius:8px}
+button{padding:10px 14px;margin:6px 6px 0 0;border:1px solid #33506e;background:#33506e;color:#fff;border-radius:8px;font-size:.95rem;cursor:pointer}
+button.secondary{background:#fff;color:#33506e}.presets button{background:#eef3f8;color:#173a5e;border-color:#b9c9da}
+#result{white-space:pre-wrap;word-break:break-word;background:#0f1c2a;color:#eaf2f8;border-radius:10px;padding:14px;min-height:60px;font-family:ui-monospace,Menlo,monospace;font-size:.95rem}.err{color:#b00020;font-weight:600}small,.note{color:#5b6b7c}ul{padding-left:20px}@media(max-width:480px){h1{font-size:1.3rem}main{padding:14px 10px 32px}button{width:100%;margin-right:0}}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/bond-yield-duration-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/bond-yield-duration-calculator.html">
+<meta property="og:title" content="Bond Yield &amp; Duration Calculator — Free Online Calculator">
+<meta property="og:description" content="Price a fixed-coupon bond and compute current yield, yield to maturity input, Macaulay and modified duration.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bond Yield & Duration Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/bond-yield-duration-calculator.html",
+  "description": "Price a fixed-coupon bond and compute current yield, yield to maturity input, Macaulay and modified duration.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Bond Yield &amp; Duration Calculator</h1>
+<p>Price a fixed-coupon bond and compute current yield, yield to maturity input, Macaulay and modified duration. Runs entirely in your browser — no account, no data leaves this page.</p>
+<div class="card">
+<div class="presets" aria-label="Presets"><button type="button" data-preset="0">10y 5% semiannual</button><button type="button" data-preset="1">At par</button><button type="button" data-preset="2">Zero coupon</button></div>
+<label for="face">Face (par) value <span class="unit">(currency units)</span></label><input id="face" type="number" inputmode="decimal" step="any" value="1000">
+<label for="coupon">Annual coupon rate <span class="unit">(% / year)</span></label><input id="coupon" type="number" inputmode="decimal" step="any" value="5">
+<label for="years">Years to maturity <span class="unit">(years)</span></label><input id="years" type="number" inputmode="decimal" step="any" value="10">
+<label for="freq">Coupons per year <span class="unit">(payments/year)</span></label><input id="freq" type="number" inputmode="decimal" step="any" value="2">
+<label for="ytm">Yield to maturity <span class="unit">(% / year)</span></label><input id="ytm" type="number" inputmode="decimal" step="any" value="4.5"> <div>
+<button type="button" id="calc">Calculate</button>
+<button type="button" id="copy" class="secondary">Copy result</button>
+<button type="button" id="reset" class="secondary">Reset</button>
+</div>
+</div>
+<div class="card"><h2>Result</h2><div id="result" aria-live="polite"></div></div>
+<div class="card"><h2>Formulas &amp; assumptions</h2><ul><li>Periodic coupon C = Face × coupon% ÷ frequency; periods N = years × frequency; periodic yield y = YTM% ÷ frequency.</li><li>Price = C×[1−(1+y)^−N]÷y + Face÷(1+y)^N (if y=0, Price = C×N + Face).</li><li>Macaulay duration = Σ(t × PV of cash flow at t) ÷ Price, t in years. Modified duration = Macaulay ÷ (1+y).</li><li>Current yield = annual coupon ÷ Price. Assumes settlement on a coupon date; accrued interest, day-count and call features are not modelled.</li></ul>
+<p class="note">Inputs are validated: empty, non-numeric, disallowed negative/zero and implausibly large values are rejected with an explanation instead of producing NaN or Infinity.</p></div>
+<div class="card"><h2>Disclaimer</h2>
+<p>This tool is for general information and education only and is not professional, financial, medical, engineering or legal advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result.</p></div>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+var FIELDS=[{"id": "face", "label": "Face (par) value", "unit": "currency units", "default": 1000, "min": 0, "max": 1000000000000.0}, {"id": "coupon", "label": "Annual coupon rate", "unit": "% / year", "default": 5, "min": 0, "max": 100, "allowZero": true}, {"id": "years", "label": "Years to maturity", "unit": "years", "default": 10, "min": 0, "max": 100}, {"id": "freq", "label": "Coupons per year", "unit": "payments/year", "default": 2, "min": 0, "max": 12}, {"id": "ytm", "label": "Yield to maturity", "unit": "% / year", "default": 4.5, "min": 0, "max": 100, "allowZero": true}];
+var PRESETS=[{"face": 1000, "coupon": 5, "years": 10, "freq": 2, "ytm": 4.5}, {"face": 1000, "coupon": 4, "years": 5, "freq": 2, "ytm": 4}, {"face": 1000, "coupon": 0, "years": 7, "freq": 1, "ytm": 3.5}];
+function fmt(n,d){if(!isFinite(n))throw new Error("Result is not finite; check inputs.");return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function validateInputs(raw){var errors=[],values={};
+FIELDS.forEach(function(f){var s=raw[f.id];
+if(f.type==="select"){if(f.options.indexOf(s)<0)errors.push(f.label+": choose one of "+f.options.join("/"));else values[f.id]=s;return;}
+if(f.type==="date"){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s)){errors.push(f.label+": enter a valid date (YYYY-MM-DD).");return;}
+var y=Number(s.slice(0,4));if(y<1900||y>2100){errors.push(f.label+": year must be between 1900 and 2100.");return;}values[f.id]=s;return;}
+if(s===""||s===null||s===undefined||String(s).trim()===""){errors.push(f.label+" ("+f.unit+"): value is required.");return;}
+var n=Number(s);if(!isFinite(n)){errors.push(f.label+": enter a finite number.");return;}
+if(!f.allowNeg&&n<0){errors.push(f.label+": negative values are not allowed.");return;}
+if(!f.allowZero&&n===0){errors.push(f.label+": zero is not allowed here.");return;}
+if(f.min!==null&&f.min!==undefined&&n<f.min){errors.push(f.label+": must be at least "+f.min+" "+f.unit+".");return;}
+if(f.max!==null&&f.max!==undefined&&n>f.max){errors.push(f.label+": value is too large (max "+f.max+" "+f.unit+").");return;}
+values[f.id]=n;});
+return{errors:errors,values:values};}
+function compute(v){if(!Number.isInteger(v.freq))throw new Error("Coupons per year must be a whole number.");
+var N=Math.round(v.years*v.freq);if(Math.abs(N-v.years*v.freq)>1e-9||N<1)throw new Error("Years × frequency must give a whole number of periods.");
+var C=v.face*v.coupon/100/v.freq,y=v.ytm/100/v.freq,price=0,wsum=0;
+for(var i=1;i<=N;i++){var cf=C+(i===N?v.face:0),pv=cf/Math.pow(1+y,i);price+=pv;wsum+=pv*(i/v.freq);}
+var mac=wsum/price,mod=mac/(1+y);
+return [["Price",fmt(price,2)+" currency units ("+fmt(price/v.face*100,3)+" % of par)"],["Periodic coupon",fmt(C,2)+" currency units"],["Periods",fmt(N,0)],["Current yield",fmt(v.face*v.coupon/100/price*100,3)+" % / year"],["Macaulay duration",fmt(mac,4)+" years"],["Modified duration",fmt(mod,4)+" (approx. % price change per 1 pp yield change, sign reversed)"]];}
+function runCalc(raw){var chk=validateInputs(raw);if(chk.errors.length)return{ok:false,errors:chk.errors};
+try{var lines=compute(chk.values);var text=lines.map(function(r){return r[0]+": "+r[1];}).join("\n");
+if(/NaN|Infinity/.test(text))return{ok:false,errors:["Result was not finite; check inputs."]};
+return{ok:true,text:text,lines:lines};}catch(e){return{ok:false,errors:[e.message]};}}
+if(typeof document!=="undefined"){
+var lastText="";
+function collect(){var raw={};FIELDS.forEach(function(f){raw[f.id]=document.getElementById(f.id).value;});return raw;}
+function show(){var r=runCalc(collect());var el=document.getElementById("result");
+if(r.ok){lastText="Bond Yield & Duration Calculator\n"+r.text;el.textContent=r.text;el.className="";}
+else{lastText="";el.textContent=r.errors.join("\n");el.className="err";}}
+document.getElementById("calc").addEventListener("click",show);
+FIELDS.forEach(function(f){document.getElementById(f.id).addEventListener("input",show);});
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+var p=PRESETS[Number(b.getAttribute("data-preset"))];FIELDS.forEach(function(f){if(p[f.id]!==undefined)document.getElementById(f.id).value=p[f.id];});show();});});
+document.getElementById("reset").addEventListener("click",function(){FIELDS.forEach(function(f){document.getElementById(f.id).value=f.default;});show();});
+document.getElementById("copy").addEventListener("click",function(){if(!lastText)show();if(lastText&&navigator.clipboard)navigator.clipboard.writeText(lastText);});
+show();
+}
+if(typeof module!=="undefined")module.exports={runCalc:runCalc,validateInputs:validateInputs,compute:compute,FIELDS:FIELDS,PRESETS:PRESETS};
+</script>
+</body>
+</html>

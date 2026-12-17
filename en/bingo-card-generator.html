@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Card Generator – Free Online Tool</title><meta name="description" content="Generate reproducible 75-ball bingo cards from a seed, with the call list and a preview of each card.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/bingo-card-generator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/bingo-card-generator.html">
+<meta property="og:title" content="Bingo Card Generator – Free Online Tool">
+<meta property="og:description" content="Generate reproducible 75-ball bingo cards from a seed, with the call list and a preview of each card.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bingo Card Generator – Free Online Tool",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/bingo-card-generator.html",
+  "description": "Generate reproducible 75-ball bingo cards from a seed, with the call list and a preview of each card.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main>
+<h1>Bingo Card Generator</h1><p>Generate reproducible 75-ball bingo cards from a seed.</p>
+<div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div>
+<label for="seed">Seed (seed)</label><input id="seed" type="number" value="42" inputmode="decimal"><label for="cards">Cards to generate (cards)</label><input id="cards" type="number" value="2" inputmode="decimal">
+<div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div> <h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre>
+<h2>How it works</h2><p>Columns B/I/N/G/O draw without replacement from 1–15 / 16–30 / 31–45 / 46–60 / 61–75; centre is FREE. A seeded PRNG (mulberry32) makes the same seed reproduce the same cards.</p>
+<p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p>
+<p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"seed": "42", "cards": "2"}, {"seed": "7", "cards": "1"}, {"seed": "2026", "cards": "3"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} function compute(){let seed=intv('seed','Seed',1,1e9),n=intv('cards','Cards',1,10);let s=seed>>>0;let rnd=()=>{s+=0x6D2B79F5;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};let out='';for(let c=0;c<n;c++){let cols=[];for(let col=0;col<5;col++){let pool=Array.from({length:15},(_,i)=>col*15+i+1);for(let i=pool.length-1;i>0;i--){let j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}cols.push(pool.slice(0,5));}out+=`Card ${c+1} (seed ${seed})\n B I N G O\n`;for(let r=0;r<5;r++){out+=cols.map((col,ci)=>ci===2&&r===2?'FREE':String(col[r]).padStart(3)).join(' ')+'\n';}out+='\n';}return out.trim();}
+run();
+</script></body></html>

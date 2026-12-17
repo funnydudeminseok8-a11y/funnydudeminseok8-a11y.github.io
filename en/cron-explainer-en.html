@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cron Expression Builder & Human-Readable Explainer | Free Online Tool</title>
+<meta name="description" content="Free cron expression explainer and builder. Type any cron schedule and read it in plain English, see the next run times, or build one from presets.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cron Expression Builder &amp; Human-Readable Explainer | Free Online Tool">
+<meta property="og:description" content="Free cron expression explainer and builder. Type any cron schedule and read it in plain English, see the next run times, or build one from presets.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does */15 * * * * mean?", "acceptedAnswer": {"@type": "Answer", "text": "Every 15 minutes \u2014 at :00, :15, :30, and :45 past every hour, every day. The */n syntax means 'every n units starting from the minimum'."}}, {"@type": "Question", "name": "What is the difference between 0 and 7 for Sunday?", "acceptedAnswer": {"@type": "Answer", "text": "Both mean Sunday in classic cron (0\u20137, where 0 and 7 are both Sunday). Use 0 or SUN to avoid confusion."}}, {"@type": "Question", "name": "Why does my job run on unexpected days?", "acceptedAnswer": {"@type": "Answer", "text": "The classic gotcha: if both day-of-month and day-of-week are restricted, cron runs when either matches (OR). For example, '0 0 1 * 1' runs on the 1st of the month AND on every Monday."}}, {"@type": "Question", "name": "Does cron use my local timezone?", "acceptedAnswer": {"@type": "Answer", "text": "Cron runs in the timezone of the machine or service that executes it \u2014 usually the server's timezone, not yours. Always confirm which timezone your scheduler uses."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--radius:12px}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92rem;min-height:110px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid,.grid3{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}
+.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;font-weight:600;margin-top:12px;margin-right:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}
+.results.show{display:block}
+.big{font-size:1.9rem;font-weight:800;color:var(--accent2);overflow-wrap:anywhere}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}
+.stat b{text-align:right;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:.9em}
+.mono{font-variant-numeric:tabular-nums}
+pre.out{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px;overflow:auto;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}
+canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px;background:#fff}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cron-explainer-en.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cron-explainer-en.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cron Expression Builder & Human-Readable Explainer",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cron-explainer-en.html",
+  "description": "Free cron expression explainer and builder. Type any cron schedule and read it in plain English, see the next run times, or build one from presets.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>Cron Expression Builder & Human-Readable Explainer</h1><p class="lede">Type a cron expression, read it in plain English, and see exactly when it will run next.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card"><h2 style="margin-top:0">Cron expression</h2><form id="calcForm" onsubmit="return false;">
+<div><label for="cron">Cron expression (minute hour day-of-month month day-of-week)</label><input id="cron" type="text" value="30 9 * * MON-FRI" spellcheck="false"></div>
+<div><label for="preset">Or start from a preset</label><select id="preset">
+<option value="">— custom —</option>
+<option value="* * * * *">Every minute</option>
+<option value="0 * * * *">Every hour</option>
+<option value="0 9 * * *">Every day at 09:00</option>
+<option value="0 9 * * MON-FRI">Weekdays at 09:00</option>
+<option value="0 0 * * 0">Every Sunday at midnight</option>
+<option value="0 0 1 * *">1st of every month at midnight</option>
+<option value="*/15 * * * *">Every 15 minutes</option>
+<option value="0 2 * * 1-5">Weekdays at 02:00</option>
+<option value="0 0 * * 1">Every Monday at midnight</option>
+</select></div>
+<p class="note">Standard 5-field cron (minute hour day-of-month month day-of-week). Names work too: JAN–DEC and SUN–SAT. This page explains classic cron; some systems add a seconds field or use AND/OR rules differently — check your scheduler's docs.</p><button class="btn" type="button" onclick="calculate()">Calculate</button></form></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Results</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>A cron expression has five fields, separated by spaces:</p>
+<table><thead><tr><th>Field</th><th>Range</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Minute</td><td>0–59</td><td>Minute of the hour</td></tr>
+<tr><td>Hour</td><td>0–23</td><td>Hour of the day (24-hour)</td></tr>
+<tr><td>Day of month</td><td>1–31</td><td>Day of the month</td></tr>
+<tr><td>Month</td><td>1–12 or JAN–DEC</td><td>Month of the year</td></tr>
+<tr><td>Day of week</td><td>0–7 (0 and 7 = Sunday) or SUN–SAT</td><td>Day of the week</td></tr></tbody></table>
+<p><strong>Special characters:</strong> <code>*</code> means every value; <code>,</code> lists values (1,15); <code>-</code> is a range (1-5); <code>/</code> is a step (<code>*/15</code> = every 15). <code>0 9 * * MON-FRI</code> means “at 09:00 on every weekday”.</p>
+<p><strong>Day-of-month vs day-of-week:</strong> in classic (Vixie) cron, when both are restricted (not <code>*</code>), the job runs when <em>either</em> matches — an OR, not an AND. Many people are surprised by this; when in doubt, keep one of them as <code>*</code>.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What does */15 * * * * mean?</summary><p>Every 15 minutes — at :00, :15, :30, and :45 past every hour, every day. The */n syntax means 'every n units starting from the minimum'.</p></details>
+<details><summary>What is the difference between 0 and 7 for Sunday?</summary><p>Both mean Sunday in classic cron (0–7, where 0 and 7 are both Sunday). Use 0 or SUN to avoid confusion.</p></details>
+<details><summary>Why does my job run on unexpected days?</summary><p>The classic gotcha: if both day-of-month and day-of-week are restricted, cron runs when either matches (OR). For example, '0 0 1 * 1' runs on the 1st of the month AND on every Monday.</p></details>
+<details><summary>Does cron use my local timezone?</summary><p>Cron runs in the timezone of the machine or service that executes it — usually the server's timezone, not yours. Always confirm which timezone your scheduler uses.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are estimates for education and planning only — not financial, tax, legal, or medical advice. Figures, rates, and limits change; verify current numbers with the official source before acting. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function num(id){var el=document.getElementById(id);if(!el)return 0;var v=parseFloat(el.value);return isFinite(v)?v:0;}
+function str(id){var el=document.getElementById(id);return el?el.value:'';}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function money(n){return '$'+fmt(n,2);}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+function copyText(t,btn){function done(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback();});}else{fallback();}
+function fallback(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var MONTHS={JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+var DAYS={SUN:0,MON:1,TUE:2,WED:3,THU:4,FRI:5,SAT:6};
+function parseField(field,min,max,names){
+ field=field.toUpperCase().trim();
+ var set={};
+ function add(v){if(v>=min&&v<=max)set[v]=true;}
+ function expand(a,b,step){for(var v=a;v<=b;v+=step)add(v);}
+ var parts=field.split(',');
+ for(var i=0;i<parts.length;i++){
+   var p=parts[i], step=1;
+   if(p.indexOf('/')>=0){var sp=p.split('/');p=sp[0];step=parseInt(sp[1],10)||1;}
+   if(p==='*'){expand(min,max,step);}
+   else if(p.indexOf('-')>=0){
+     var r=p.split('-');
+     var a=names?(names[r[0]]!==undefined?names[r[0]]:parseInt(r[0],10)):parseInt(r[0],10);
+     var b=names?(names[r[1]]!==undefined?names[r[1]]:parseInt(r[1],10)):parseInt(r[1],10);
+     if(a===7)a=0;if(b===7)b=0;
+     if(isNaN(a)||isNaN(b))throw new Error('Invalid range: '+p);
+     expand(a,b,step);
+   }else{
+     var v=names?(names[p]!==undefined?names[p]:parseInt(p,10)):parseInt(p,10);
+     if(v===7)v=0;
+     if(isNaN(v))throw new Error('Invalid value: '+p);
+     if(step>1){expand(v,max,step);}else add(v);
+   }
+ }
+ var arr=Object.keys(set).map(function(k){return parseInt(k,10);}).sort(function(a,b){return a-b;});
+ if(arr.length===0)throw new Error('Empty field: '+field);
+ return arr;
+}
+function describeField(arr,min,max,unit,singular,plural){
+ if(arr.length===(max-min+1))return 'every '+singular;
+ if(arr.length===1)return 'at '+singular+' '+arr[0];
+ return 'at '+plural+' '+arr.join(', ');
+}
+function fmtTime(d){
+ var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+ var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ function p(n){return (n<10?'0':'')+n;}
+ return days[d.getDay()]+', '+months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function calculate(){
+ var expr=str('cron').trim().replace(/\s+/g,' ');
+ var parts=expr.split(' ');
+ if(parts.length!==5){show('<p class="warn">A cron expression needs exactly 5 fields: minute hour day-of-month month day-of-week. You entered '+parts.length+' field(s).</p>');return;}
+ var f;
+ try{
+   f=[parseField(parts[0],0,59),parseField(parts[1],0,23),parseField(parts[2],1,31),parseField(parts[3],1,12,MONTHS),parseField(parts[4],0,7,DAYS)];
+ }catch(e){show('<p class="warn">Invalid expression: '+esc(e.message)+'</p>');return;}
+ var mins=f[0],hrs=f[1],dom=f[2],mon=f[3],dow=f[4];
+ var h='<p class="big">'+esc(expr)+'</p>'
+  +'<p><strong>In plain English:</strong> Runs '+describeField(mins,0,59,'minute','minute','minutes')
+  +' '+describeField(hrs,0,23,'hour','hour','hours').replace('at hour','at hour')
+  +(dom.length<31?' on day(s) '+dom.join(', '):'')
+  +(mon.length<12?' in month(s) '+mon.map(function(m){return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1];}).join(', '):'')
+  +(dow.length<7?' on '+dow.map(function(d){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d];}).join(', '):'')
+  +'.</p>'
+  +stat('Minute',mins.join(', '))
+  +stat('Hour',hrs.join(', '))
+  +stat('Day of month',dom.join(', '))
+  +stat('Month',mon.join(', '))
+  +stat('Day of week',dow.join(', '));
+ var domRestricted=dom.length<31, dowRestricted=dow.length<7;
+ if(domRestricted&&dowRestricted)h+='<p class="warn">Note: both day-of-month and day-of-week are restricted — classic cron runs when EITHER matches (OR), not both.</p>';
+ var now=new Date();now.setSeconds(0);now.setMilliseconds(0);
+ var next=[],d=new Date(now.getTime()+60000),guard=0;
+ while(next.length<5&&guard<525600){
+   guard++;
+   var okM=mins.indexOf(d.getMinutes())>=0, okH=hrs.indexOf(d.getHours())>=0, okMon=mon.indexOf(d.getMonth()+1)>=0;
+   var okDom=dom.indexOf(d.getDate())>=0, okDow=dow.indexOf(d.getDay())>=0;
+   var okDay;
+   if(domRestricted&&dowRestricted)okDay=okDom||okDow;
+   else if(domRestricted)okDay=okDom;
+   else if(dowRestricted)okDay=okDow;
+   else okDay=true;
+   if(okM&&okH&&okMon&&okDay)next.push(new Date(d.getTime()));
+   d=new Date(d.getTime()+60000);
+ }
+ if(next.length){
+   h+='<h3>Next runs (your browser timezone)</h3>';
+   next.forEach(function(t){h+=stat(fmtTime(t),'');});
+ }else{
+   h+='<p class="warn">No run found in the next year — check the expression.</p>';
+ }
+ show(h);
+}
+document.addEventListener('DOMContentLoaded',function(){
+ var p=document.getElementById('preset');
+ if(p)p.addEventListener('change',function(){if(p.value){document.getElementById('cron').value=p.value;calculate();}});
+});
+
+document.getElementById('calcForm').addEventListener('input',function(){try{calculate();}catch(e){}});
+try{calculate();}catch(e){}
+</script>
+</body>
+</html>
