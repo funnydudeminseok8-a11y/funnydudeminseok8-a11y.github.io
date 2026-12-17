@@ -38,9 +38,9 @@
 
     // 2) 광고 슬롯 1개 (scriptUrl 또는 iframeUrl 중 하나만 설정)
     ad: {
-      scriptUrl: "", // 예: "https://pl12345678.effectivegatecpm.com/xx/yy/zz/script.js"
+      scriptUrl: "https://bauval.org/21/e3e68f139cacb73544b86270a3d7eab1", // Adsterra Native Banner
       iframeUrl: "", // 예: "https://www.highperformanceformat.com/xxxxxxxx/invoke.js"
-      containerId: "", // 광고 스크립트가 특정 id 의 div 를 요구할 때만 지정
+      containerId: "container-e3e68f139cacb73544b86270a3d7eab1", // Adsterra Native Banner 컨테이너 div id
       width: 728,
       height: 90,
       label: { ko: "광고", en: "Ad" }
@@ -189,12 +189,28 @@
         fr.addEventListener("load", reveal);
         slot.appendChild(fr);
       } else {
+        // 광고 스크립트가 컨테이너 안에 실제 광고 요소(iframe 등)를 넣은 뒤에만 줄을 보여 준다.
+        // (스크립트 로드 이벤트만으로는 광고가 비어 있을 수 있어, DOM 변화를 함께 지켜본다.)
+        var hasAd = function () {
+          var kids = slot.children;
+          for (var k = 0; k < kids.length; k++) {
+            if (kids[k].tagName !== "SCRIPT") return true;
+          }
+          return false;
+        };
+        var check = function () { if (hasAd()) reveal(); };
         var sc = document.createElement("script");
         sc.async = true;
         sc.src = adScript;
+        // Adsterra 공식 태그와 동일: Cloudflare Rocket Loader 우회 + 높은 로드 우선순위.
+        sc.setAttribute("data-cfasync", "false");
+        sc.setAttribute("fetchpriority", "high");
         sc.setAttribute("data-pk-money-ad", "");
-        sc.addEventListener("load", reveal);
+        sc.addEventListener("load", check);
         slot.appendChild(sc);
+        if (typeof MutationObserver !== "undefined") {
+          new MutationObserver(check).observe(aRow, { childList: true, subtree: true });
+        }
       }
       aRow.appendChild(slot);
       rows.push(aRow);
