@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 한글·영문 웹폰트 조합 미리보기 &amp; CSS 복사기</title>
+<meta name="description" content="무료 구글 폰트 중 한글·영문 제목과 본문 폰트를 골라 크기·행간·자간을 실시간으로 미리 보고, @import와 font-family가 들어간 CSS를 한 번에 복사하는 무료 도구입니다. 회원가입 없이 브라우저에서 바로 씁니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/font-pair-css-studio.html">
+<meta property="og:title" content="무료 한글·영문 웹폰트 조합 미리보기 &amp; CSS 복사기">
+<meta property="og:description" content="14종 한글·14종 영문 무료 폰트로 제목·본문 조합을 만들고, 크기·행간·자간을 실시간 확인한 뒤 @import + font-family CSS를 원클릭 복사합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/font-pair-css-studio.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f6bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A4%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"무료 한글·영문 웹폰트 조합 미리보기 & CSS 복사기","url":"https://funnydudeminseok8-a11y.github.io/font-pair-css-studio.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--er:#c62828;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--er:#ff8a80;--soft:#141a26}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 10px}h3{font-size:1rem;margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+textarea{min-height:96px;resize:vertical}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:620px){.row{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.small{font-size:.85rem;color:var(--sub)}
+#preview{background:#fff;color:#111;border:1px solid var(--bd);border-radius:12px;padding:24px;overflow:auto}
+#preview .pv-title{margin:0 0 14px}
+#preview .pv-body{margin:0 0 10px}
+pre{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:12px;overflow:auto;font-size:.85rem;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg{font-weight:600;margin:8px 0 0;min-height:1.4em}.ok{color:var(--ok)}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:.78rem;font-weight:700;color:var(--ac);background:var(--soft);border:1px solid var(--bd);border-radius:999px;padding:2px 9px}
+footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+[hidden]{display:none!important}
+@media print{.topnav,.no-print,footer,script{display:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a> · <a href="/hub.html">링크 허브</a></nav>
+<h1>무료 한글·영문 웹폰트 조합 미리보기 &amp; CSS 복사기</h1>
+<p class="sub">제목·본문 폰트를 고르고 크기·행간·자간을 움직이면 아래 미리보기가 바로 바뀝니다. 마음에 드는 조합이 나오면 <code>@import</code>와 <code>font-family</code>가 들어간 CSS를 한 번에 복사해 쓰세요. 모두 구글 폰트의 무료(OFL) 폰트입니다.</p>
+
+<section class="card no-print" aria-label="폰트 조합 설정">
+<h2>1. 폰트 조합 고르기</h2>
+<div class="row">
+<div>
+<label for="titleFont">제목 폰트</label>
+<select id="titleFont" autocomplete="off"></select>
+</div>
+<div>
+<label for="bodyFont">본문 폰트</label>
+<select id="bodyFont" autocomplete="off"></select>
+</div>
+</div>
+<div class="row row3" style="margin-top:4px">
+<div><label for="tSize">제목 크기 (px)</label><input id="tSize" type="number" min="16" max="96" step="1" value="34" inputmode="numeric"></div>
+<div><label for="bSize">본문 크기 (px)</label><input id="bSize" type="number" min="11" max="40" step="1" value="17" inputmode="numeric"></div>
+<div><label for="lh">본문 행간 (배)</label><input id="lh" type="number" min="1" max="2.6" step="0.05" value="1.75" inputmode="decimal"></div>
+</div>
+<div class="row">
+<div><label for="ls">자간 (em)</label><input id="ls" type="number" min="-0.12" max="0.3" step="0.005" value="0" inputmode="decimal"></div>
+<div><label for="tWeight">제목 굵기</label>
+<select id="tWeight"><option value="400">400 보통</option><option value="500">500 조금 굵게</option><option value="700" selected>700 굵게</option><option value="800">800 아주 굵게</option></select></div>
+</div>
+<label for="pvText">미리보기 문구 (직접 고쳐도 됩니다)</label>
+<textarea id="pvText">꾸준함이 만드는 하루
+좋은 글은 읽는 사람의 시간을 아끼고, 좋은 화면은 설명 없이도 뜻이 통합니다. 폰트 조합만 바꿔도 같은 문장이 전혀 다르게 읽힙니다.</textarea>
+<div class="btns"><button type="button" id="reset" class="no-print">기본 조합으로</button><button type="button" id="print" class="no-print">인쇄·PDF로 저장</button></div>
+<p id="loading" class="small" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-label="미리보기">
+<h2>2. 미리보기</h2>
+<div id="preview">
+<p class="pv-title" id="pvTitle">꾸준함이 만드는 하루</p>
+<p class="pv-body" id="pvBody">좋은 글은 읽는 사람의 시간을 아끼고, 좋은 화면은 설명 없이도 뜻이 통합니다. 폰트 조합만 바꿔도 같은 문장이 전혀 다르게 읽힙니다.</p>
+<p class="pv-body" id="pvBody2" style="margin-top:14px">0123456789 · ABCdefGHIj · ￦12,800원 · 가나다라마바사아자차카타파하</p>
+</div>
+<p class="small" id="pairNote"></p>
+</section>
+
+<section class="card" aria-label="CSS 복사">
+<h2>3. CSS 복사</h2>
+<div class="chips" id="chips"></div>
+<pre id="cssOut" aria-live="polite"></pre>
+<div class="btns"><button type="button" class="primary" id="copy">CSS 복사하기</button><button type="button" id="copyImport">@import만 복사</button></div>
+<p id="msg" class="msg" role="status"></p>
+<p class="small">붙여 넣으면 <code>.font-title</code>, <code>.font-body</code> 두 클래스가 바로 동작합니다. 폰트 파일은 구글 폰트에서 내려받으므로 첫 방문에만 잠깐 늦게 뜰 수 있습니다.</p>
+</section>
+
+<section class="card">
+<h2>읽기 좋은 조합 고르는 법</h2>
+<ul>
+<li><b>제목과 본문은 서로 다른 모양</b>으로 두면 위계가 생깁니다. 명조(세리프) 제목 + 고딕(산스) 본문, 또는 굵은 고딕 제목 + 가는 고딕 본문.</li>
+<li><b>본문 행간은 1.6~1.8배</b>가 무난합니다. 한글은 영문보다 글자 높이가 커서 1.5배 이하에서는 답답하게 보입니다.</li>
+<li><b>본문 자간은 건드리지 않는 것</b>이 좋습니다. 제목만 -0.01~-0.03em 정도 좁히면 단단해 보입니다.</li>
+<li><b>본문 크기는 16~18px</b>이 기본입니다. 모바일에서 14px 아래로 내리면 읽는 사람이 확대를 하게 됩니다.</li>
+<li>같은 조합이라도 배경 대비가 낮으면 읽기 어렵습니다. 본문 대비는 4.5:1 이상을 권합니다.</li>
+</ul>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>복사한 CSS를 그대로 써도 되나요?</summary><p>네. 폰트는 모두 구글 폰트가 제공하는 OFL(오픈 폰트 라이선스) 폰트라 웹사이트·앱·상업 페이지에 무료로 쓸 수 있습니다. 다만 폰트 파일 자체를 재판매하거나 이름을 바꿔 배포하는 것은 라이선스가 허용하지 않습니다.</p></details>
+<details><summary>구글 폰트를 쓰면 개인정보 문제가 있나요?</summary><p>@import 방식은 방문자 브라우저가 fonts.googleapis.com에 폰트를 요청하므로 접속 기록이 구글에 남을 수 있습니다. 그것이 부담되면 폰트 파일을 직접 내려받아 self-host하고 @font-face로 연결하세요. 미리보기 화면의 입력값은 어디에도 전송되지 않습니다.</p></details>
+<details><summary>한글 폰트가 늦게 뜨는 이유는?</summary><p>한글 폰트는 글자 수가 많아 파일이 큽니다. 구글 폰트는 필요한 글자만 잘라 주지만 첫 로드에는 시간이 걸릴 수 있어 <code>display=swap</code>을 붙였습니다. 처음에는 대체 폰트로 보이다가 곧 바뀝니다.</p></details>
+<details><summary>회사 로고처럼 상업적으로 써도 되나요?</summary><p>OFL은 인쇄물·로고·영상에도 사용을 허용합니다. 다만 폰트 이름을 브랜드명으로 쓰는 것은 허용되지 않으며, 일부 폰트는 예약 이름(Reserved Font Name)이 있습니다. 배포 전 각 폰트의 OFL 문서를 확인하세요.</p></details>
+</section>
+
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/thumbnail-og-maker.html">유튜브 썸네일·OG 이미지 텍스트 배치기</a> — 같은 제목으로 썸네일까지.</li>
+<li><a href="/a4-printable-calendar-tracker.html">A4 인쇄용 캘린더·습관 트래커</a> — 만든 폰트로 인쇄물까지.</li>
+<li><a href="/greeting-card-image-maker.html">인사말 이미지 생성기</a> — 1080×1080 카드.</li>
+<li><a href="/">생활 도구 전체 보기</a> — 무료 계산기 모음.</li>
+</ul>
+</section>
+
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/monetize.js" defer></script>
+<footer>
+<p class="small">미리보기 입력값은 브라우저 안에서만 쓰이고 서버로 보내지 않습니다. 폰트는 구글 폰트(무료·OFL)에서 불러옵니다. CSS는 참고용으로, 실제 사이트의 기존 스타일과 충돌하지 않는지 확인하고 붙여 넣으세요.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+
+<script>
+var KFONTS=[
+ {n:"Noto Sans KR",w:[400,500,700,900],c:"sans",st:"'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif"},
+ {n:"Noto Serif KR",w:[400,600,700],c:"serif",st:"'Noto Serif KR','Nanum Myeongjo','Apple SD Gothic Neo',serif"},
+ {n:"Nanum Gothic",w:[400,700,800],c:"sans",st:"'Nanum Gothic','Malgun Gothic',sans-serif"},
+ {n:"Nanum Myeongjo",w:[400,700,800],c:"serif",st:"'Nanum Myeongjo','Batang',serif"},
+ {n:"Gowun Dodum",w:[400],c:"sans",st:"'Gowun Dodum','Malgun Gothic',sans-serif"},
+ {n:"Gowun Batang",w:[400,700],c:"serif",st:"'Gowun Batang','Batang',serif"},
+ {n:"IBM Plex Sans KR",w:[300,400,500,600,700],c:"sans",st:"'IBM Plex Sans KR','Malgun Gothic',sans-serif"},
+ {n:"Hahmlet",w:[400,700],c:"serif",st:"'Hahmlet','Batang',serif"},
+ {n:"Do Hyeon",w:[400],c:"display",st:"'Do Hyeon','Malgun Gothic',sans-serif"},
+ {n:"Black Han Sans",w:[400],c:"display",st:"'Black Han Sans','Malgun Gothic',sans-serif"},
+ {n:"Jua",w:[400],c:"display",st:"'Jua','Malgun Gothic',sans-serif"},
+ {n:"Song Myung",w:[400],c:"serif",st:"'Song Myung','Batang',serif"},
+ {n:"Gaegu",w:[300,400,700],c:"display",st:"'Gaegu','Malgun Gothic',cursive"},
+ {n:"Nanum Pen Script",w:[400],c:"display",st:"'Nanum Pen Script','Malgun Gothic',cursive"}
+];
+var LFONTS=[
+ {n:"Inter",w:[400,500,700,800],c:"sans",st:"'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"},
+ {n:"Roboto",w:[400,500,700],c:"sans",st:"'Roboto',system-ui,Arial,sans-serif"},
+ {n:"Open Sans",w:[400,600,700],c:"sans",st:"'Open Sans',system-ui,Arial,sans-serif"},
+ {n:"Lato",w:[400,700,900],c:"sans",st:"'Lato',system-ui,Arial,sans-serif"},
+ {n:"Montserrat",w:[400,600,800],c:"sans",st:"'Montserrat',system-ui,Arial,sans-serif"},
+ {n:"Poppins",w:[400,500,700],c:"sans",st:"'Poppins',system-ui,Arial,sans-serif"},
+ {n:"Work Sans",w:[400,500,700],c:"sans",st:"'Work Sans',system-ui,Arial,sans-serif"},
+ {n:"DM Sans",w:[400,500,700],c:"sans",st:"'DM Sans',system-ui,Arial,sans-serif"},
+ {n:"Space Grotesk",w:[400,500,700],c:"sans",st:"'Space Grotesk',system-ui,Arial,sans-serif"},
+ {n:"Fira Sans",w:[400,500,700],c:"sans",st:"'Fira Sans',system-ui,Arial,sans-serif"},
+ {n:"Merriweather",w:[400,700,900],c:"serif",st:"'Merriweather',Georgia,serif"},
+ {n:"Playfair Display",w:[400,700,900],c:"serif",st:"'Playfair Display',Georgia,serif"},
+ {n:"Libre Baskerville",w:[400,700],c:"serif",st:"'Libre Baskerville',Georgia,serif"},
+ {n:"Bebas Neue",w:[400],c:"display",st:"'Bebas Neue',Impact,sans-serif"}
+];
+var ALL=KFONTS.concat(LFONTS);
+function gfUrl(fams){
+  var parts=[];
+  for(var i=0;i<fams.length;i++){
+    if(!fams[i])continue;
+    var dup=false;
+    for(var j=0;j<i;j++){if(fams[j]&&fams[j].n===fams[i].n)dup=true;}
+    if(dup)continue;
+    var q=fams[i].n.replace(/ /g,"+");
+    parts.push("family="+q+":wght@"+fams[i].w.join(";"));
+  }
+  return "https://fonts.googleapis.com/css2?"+parts.join("&")+"&display=swap";
+}
+function findFont(name){for(var i=0;i<ALL.length;i++){if(ALL[i].n===name)return ALL[i];}return ALL[0];}
+function clampNum(v,min,max,def){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));if(!isFinite(n))return def;return Math.min(max,Math.max(min,n));}
+function buildCss(o){
+  var t=findFont(o.title),b=findFont(o.body);
+  var url=gfUrl([t,b]);
+  var lines=[];
+  lines.push("@import url('"+url+"');");
+  lines.push("");
+  lines.push(":root{");
+  lines.push("  --font-title: "+t.st+";");
+  lines.push("  --font-body: "+b.st+";");
+  lines.push("}");
+  lines.push(".font-title{font-family:var(--font-title);font-size:"+o.tSize+"px;font-weight:"+o.tWeight+";line-height:1.3;letter-spacing:"+fmtEm(o.ls*0.5)+"em}");
+  lines.push(".font-body{font-family:var(--font-body);font-size:"+o.bSize+"px;line-height:"+o.lh+";letter-spacing:"+fmtEm(o.ls)+"em}");
+  return lines.join("\n");
+}
+function fmtEm(v){var s=(Math.round(v*1000)/1000).toString();return s==="-0"?"0":s;}
+function pairLabel(o){return o.title+" + "+o.body;}
+
+function fillSelect(sel,def){
+  function group(label,list){
+    var g=document.createElement("optgroup");g.label=label;
+    for(var i=0;i<list.length;i++){
+      var op=document.createElement("option");op.value=list[i].n;op.textContent=list[i].n+(list[i].c==="serif"?" (명조/세리프)":list[i].c==="display"?" (디스플레이)":" (고딕/산스)");
+      if(list[i].n===def)op.selected=true;
+      g.appendChild(op);
+    }
+    sel.appendChild(g);
+  }
+  group("한글 폰트",KFONTS);group("영문 폰트",LFONTS);
+}
+var els={};
+function $(id){return document.getElementById(id);}
+function read(){
+  return {
+    title:$("titleFont").value,
+    body:$("bodyFont").value,
+    tSize:Math.round(clampNum($("tSize").value,16,96,34)),
+    bSize:Math.round(clampNum($("bSize").value,11,40,17)),
+    lh:clampNum($("lh").value,1,2.6,1.75),
+    ls:clampNum($("ls").value,-0.12,0.3,0),
+    tWeight:$("tWeight").value
+  };
+}
+var gfLink=null;
+function loadFonts(o){
+  var url=gfUrl([findFont(o.title),findFont(o.body)]);
+  if(gfLink){gfLink.parentNode.removeChild(gfLink);}
+  gfLink=document.createElement("link");
+  gfLink.rel="stylesheet";gfLink.href=url;
+  gfLink.onload=function(){$("loading").textContent="폰트를 불러왔습니다.";};
+  gfLink.onerror=function(){$("loading").textContent="폰트를 불러오지 못했습니다. 네트워크를 확인하거나 시스템 폰트로 대체 표시됩니다.";};
+  document.head.appendChild(gfLink);
+  $("loading").textContent="폰트를 불러오는 중…";
+}
+function render(){
+  var o=read();
+  var t=findFont(o.title),b=findFont(o.body);
+  var pv=$("pvTitle"),pb=$("pvBody"),pb2=$("pvBody2");
+  var lines=$("pvText").value.split(/\n+/);
+  pv.textContent=lines[0]||"제목 미리보기";
+  var rest=lines.slice(1).join(" ");
+  pb.textContent=rest||"본문 미리보기 문장입니다. 폰트를 바꾸면 이 문장이 바로 달라집니다.";
+  pv.style.fontFamily=t.st;pv.style.fontSize=o.tSize+"px";pv.style.fontWeight=o.tWeight;pv.style.lineHeight="1.3";pv.style.letterSpacing=(o.ls*0.5)+"em";
+  [pb,pb2].forEach(function(el){el.style.fontFamily=b.st;el.style.fontSize=o.bSize+"px";el.style.lineHeight=o.lh;el.style.letterSpacing=o.ls+"em";});
+  $("pairNote").textContent="지금 조합: 제목 "+o.title+" · 본문 "+o.body+(t.c==="serif"||b.c==="serif"?" — 명조 계열이 섞이면 인쇄물에서 특히 잘 읽힙니다.":" — 고딕 계열끼리는 화면에서 또렷합니다.");
+  $("chips").textContent="";
+  ["제목 "+o.title,"본문 "+o.body,o.tSize+"px / "+o.bSize+"px","행간 "+o.lh+"배"].forEach(function(s){
+    var sp=document.createElement("span");sp.className="chip";sp.textContent=s;$("chips").appendChild(sp);
+  });
+  $("cssOut").textContent=buildCss(o);
+  return o;
+}
+function copyText(text,done){
+  function fb(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb);}else{fb();}
+}
+function init(){
+  fillSelect($("titleFont"),"Noto Serif KR");
+  fillSelect($("bodyFont"),"Noto Sans KR");
+  var inputs=["titleFont","bodyFont","tSize","bSize","lh","ls","tWeight"];
+  for(var i=0;i<inputs.length;i++){
+    $(inputs[i]).addEventListener("input",onChange);
+    $(inputs[i]).addEventListener("change",onChange);
+  }
+  $("pvText").addEventListener("input",render);
+  $("reset").addEventListener("click",function(){
+    $("titleFont").value="Noto Serif KR";$("bodyFont").value="Noto Sans KR";
+    $("tSize").value=34;$("bSize").value=17;$("lh").value=1.75;$("ls").value=0;$("tWeight").value="700";
+    var o=render();loadFonts(o);
+  });
+  $("print").addEventListener("click",function(){window.print();});
+  $("copy").addEventListener("click",function(){
+    copyText($("cssOut").textContent,function(){$("msg").textContent="CSS를 복사했습니다. 스타일시트 맨 위에 붙여 넣으세요.";$("msg").className="msg ok";});
+  });
+  $("copyImport").addEventListener("click",function(){
+    var o=read();
+    var imp="@import url('"+gfUrl([findFont(o.title),findFont(o.body)])+"');";
+    copyText(imp,function(){$("msg").textContent="@import 한 줄을 복사했습니다.";$("msg").className="msg ok";});
+  });
+  var o=render();loadFonts(o);
+}
+function onChange(){var o=render();loadFonts(o);}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+</script>
+</body>
+</html>

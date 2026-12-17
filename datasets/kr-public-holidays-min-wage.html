@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대한민국 공휴일 2025~2026 · 연도별 최저임금 오픈 데이터셋 (JSON·CSV, MIT)</title>
+<meta name="description" content="2025·2026년 관공서 공휴일 41일과 2007~2027년 최저임금 21개년을 1차 공식 출처로 검증해 JSON·CSV로 공개합니다. 대체공휴일·임시공휴일 근거 조문까지 포함한 MIT 라이선스 무료 데이터입니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html">
+<meta property="og:title" content="대한민국 공휴일 2025~2026 · 연도별 최저임금 오픈 데이터셋">
+<meta property="og:description" content="공휴일 41일 + 최저임금 21개년. 공식 출처 대조·근거 조문 포함. JSON·CSV, MIT 라이선스.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f6bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9A%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "대한민국 공휴일 2025–2026 · 연도별 최저임금 2007–2027", "description": "관공서의 공휴일에 관한 규정, 한국천문연구원 월력요항, 인사혁신처 임시공휴일 공고, 최저임금위원회 결정현황을 대조해 만든 공개 데이터셋입니다.", "url": "https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html", "license": "https://opensource.org/license/mit", "creator": {"@type": "Organization", "name": "생활지식 연구소"}, "dateModified": "2026-12-17", "inLanguage": "ko", "isAccessibleForFree": true, "keywords": ["공휴일", "대체공휴일", "임시공휴일", "최저임금", "대한민국", "public holidays", "minimum wage", "South Korea"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://funnydudeminseok8-a11y.github.io/datasets/kr-holidays-2025-2026.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://funnydudeminseok8-a11y.github.io/datasets/kr-holidays-2025-2026.csv"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://funnydudeminseok8-a11y.github.io/datasets/kr-min-wage.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://funnydudeminseok8-a11y.github.io/datasets/kr-min-wage.csv"}]}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--soft:#141a26}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.12rem;margin:0 0 10px}h3{font-size:1rem;margin:16px 0 6px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.sub{color:var(--sub);font-size:.92rem}
+.small{font-size:.85rem;color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+a.btn,button{display:inline-block;min-height:44px;line-height:1.2;padding:12px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;text-decoration:none}
+a.btn.primary,button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600;margin-right:14px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:.82rem;color:var(--sub);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.sub td{background:rgba(47,107,255,.06)}
+tr.tmp td{background:rgba(198,40,40,.06)}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);color:var(--sub);white-space:nowrap}
+.badge.s{color:#1d4ed8;border-color:#bfdbfe;background:#eff6ff}
+.badge.t{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+.badge.v{color:#0a7d3b;border-color:#bbf7d0;background:#f0fdf4}
+pre{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:12px;overflow:auto;font-size:.82rem;line-height:1.55;max-height:320px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.grid2{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.msg{font-weight:600;min-height:1.3em;font-size:.9rem}.ok{color:var(--ok)}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.src ul{margin:6px 0 0;padding-left:18px}.src li{margin:7px 0;font-size:.9rem}.src a{color:var(--ac);word-break:break-all}
+.license{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;background:var(--soft);font-size:.9rem}
+footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구</a><a href="/hub.html">링크 허브</a></nav>
+<h1>대한민국 공휴일 2025~2026 · 연도별 최저임금 오픈 데이터셋</h1>
+<p class="sub">공식 법령·고시를 대조해 만든 <b>공휴일 41일</b>과 <b>최저임금 21개년(2007~2027)</b>입니다. JSON·CSV로 내려받아 앱·엑셀·노션·스프레드시트 어디에나 쓰세요. 출처를 밝히면 상업적 이용도 무료입니다(MIT).</p>
+
+<div class="card">
+<h2>바로 내려받기</h2>
+<div class="btns">
+<a class="btn primary" href="/datasets/kr-holidays-2025-2026.json" download>공휴일 JSON</a>
+<a class="btn" href="/datasets/kr-holidays-2025-2026.csv" download>공휴일 CSV</a>
+<a class="btn primary" href="/datasets/kr-min-wage.json" download>최저임금 JSON</a>
+<a class="btn" href="/datasets/kr-min-wage.csv" download>최저임금 CSV</a>
+</div>
+<p class="small" style="margin-top:10px">CSV는 엑셀에서 한글이 깨지지 않도록 UTF-8(BOM)으로 저장했습니다. 파일을 고치지 않고 그대로 쓰셔도 됩니다.</p>
+<p class="small"><span id="liveCheck">데이터 파일 확인 중…</span></p>
+</div>
+
+<div class="card">
+<h2>2025년 공휴일 19일</h2>
+<p class="small">제헌절은 2025년까지 공휴일이 아니었고, 노동절도 2026년부터 공휴일이 되었습니다. 1월 27일과 6월 3일은 정부가 지정한 임시공휴일입니다.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>날짜</th><th>요일</th><th>공휴일</th><th>구분</th><th>근거</th><th>비고</th></tr></thead>
+<tbody><tr><td>2025-01-01</td><td>수</td><td>신정(1월 1일)</td><td><span class="badge">공휴일</span></td><td class="small">공휴일에 관한 규정 제2조 제3호</td><td class="small">새해 첫날</td></tr>
+<tr class="tmp"><td>2025-01-27</td><td>월</td><td>임시공휴일</td><td><span class="badge t">임시공휴일</span></td><td class="small">규정 제2조 제11호·제4조 / 인사혁신처 공고 제2025-28호(2025-01-15)</td><td class="small">정부가 설 연휴와 이어지도록 임시 지정</td></tr>
+<tr><td>2025-01-28</td><td>화</td><td>설날 연휴(설날 전날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 12월 말일</td></tr>
+<tr><td>2025-01-29</td><td>수</td><td>설날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 1일</td></tr>
+<tr><td>2025-01-30</td><td>목</td><td>설날 연휴(설날 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 2일</td></tr>
+<tr><td>2025-03-01</td><td>토</td><td>삼일절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">토요일과 겹침</td></tr>
+<tr class="sub"><td>2025-03-03</td><td>월</td><td>대체공휴일(삼일절)<br><span class="small">대신하는 날 2025-03-01</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">삼일절이 토요일이라 다음 첫 비공휴일</td></tr>
+<tr><td>2025-05-05</td><td>월</td><td>어린이날·부처님오신날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제7호·제5호</td><td class="small">두 공휴일이 같은 날(월)에 겹침</td></tr>
+<tr class="sub"><td>2025-05-06</td><td>화</td><td>대체공휴일(부처님오신날)<br><span class="small">대신하는 날 2025-05-05</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제3호</td><td class="small">공휴일끼리 겹쳐 다음 첫 비공휴일</td></tr>
+<tr class="tmp"><td>2025-06-03</td><td>화</td><td>임시공휴일(제21대 대통령선거일)</td><td><span class="badge t">임시공휴일</span></td><td class="small">규정 제2조 제11호·제4조 / 인사혁신처 공고 제2025-133호(2025-04-08)</td><td class="small">대통령 궐위로 실시한 선거일을 임시공휴일로 지정</td></tr>
+<tr><td>2025-06-06</td><td>금</td><td>현충일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제8호</td><td class="small"></td></tr>
+<tr><td>2025-08-15</td><td>금</td><td>광복절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
+<tr><td>2025-10-03</td><td>금</td><td>개천절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
+<tr><td>2025-10-05</td><td>일</td><td>추석 연휴(추석 전날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 14일</td></tr>
+<tr><td>2025-10-06</td><td>월</td><td>추석</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 15일</td></tr>
+<tr><td>2025-10-07</td><td>화</td><td>추석 연휴(추석 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 16일</td></tr>
+<tr class="sub"><td>2025-10-08</td><td>수</td><td>대체공휴일(추석)<br><span class="small">대신하는 날 2025-10-05</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제2호</td><td class="small">추석 연휴 첫날이 일요일이라 다음 첫 비공휴일</td></tr>
+<tr><td>2025-10-09</td><td>목</td><td>한글날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
+<tr><td>2025-12-25</td><td>목</td><td>기독탄신일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제10호</td><td class="small"></td></tr></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>2026년 공휴일 22일</h2>
+<p class="small">2026년 4월 30일 개정으로 <b>노동절(5월 1일)</b>과 <b>제헌절(7월 17일)</b>이 새로 공휴일이 되었습니다. 6월 3일은 제9회 전국동시지방선거일입니다. 2026-12-13까지 확인한 공식 발표 기준으로 추가 임시공휴일은 없습니다.</p>
+<div class="tbl">
+<table>
+<thead><tr><th>날짜</th><th>요일</th><th>공휴일</th><th>구분</th><th>근거</th><th>비고</th></tr></thead>
+<tbody><tr><td>2026-01-01</td><td>목</td><td>신정(1월 1일)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제3호</td><td class="small">새해 첫날</td></tr>
+<tr><td>2026-02-16</td><td>월</td><td>설날 연휴(설날 전날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 12월 말일</td></tr>
+<tr><td>2026-02-17</td><td>화</td><td>설날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 1일</td></tr>
+<tr><td>2026-02-18</td><td>수</td><td>설날 연휴(설날 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제4호</td><td class="small">음력 1월 2일</td></tr>
+<tr><td>2026-03-01</td><td>일</td><td>삼일절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">일요일과 겹침</td></tr>
+<tr class="sub"><td>2026-03-02</td><td>월</td><td>대체공휴일(삼일절)<br><span class="small">대신하는 날 2026-03-01</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">삼일절이 일요일이라 다음 첫 비공휴일</td></tr>
+<tr><td>2026-05-01</td><td>금</td><td>노동절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제6호</td><td class="small">2026년 개정으로 새로 공휴일이 됨(5월 1일 시행)</td></tr>
+<tr><td>2026-05-05</td><td>화</td><td>어린이날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제7호</td><td class="small"></td></tr>
+<tr><td>2026-05-24</td><td>일</td><td>부처님오신날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제5호</td><td class="small">음력 4월 8일, 일요일과 겹침</td></tr>
+<tr class="sub"><td>2026-05-25</td><td>월</td><td>대체공휴일(부처님오신날)<br><span class="small">대신하는 날 2026-05-24</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
+<tr><td>2026-06-03</td><td>수</td><td>전국동시지방선거일</td><td><span class="badge v">선거일</span></td><td class="small">규정 제2조 제10호의2(임기만료에 의한 선거의 선거일)</td><td class="small">제9회 전국동시지방선거</td></tr>
+<tr><td>2026-06-06</td><td>토</td><td>현충일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제8호</td><td class="small">토요일과 겹치지만 대체공휴일 대상이 아님</td></tr>
+<tr><td>2026-07-17</td><td>금</td><td>제헌절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">2008년 이후 공휴일에서 빠졌다가 2026년 개정으로 다시 공휴일(5월 11일 시행)</td></tr>
+<tr><td>2026-08-15</td><td>토</td><td>광복절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">토요일과 겹침</td></tr>
+<tr class="sub"><td>2026-08-17</td><td>월</td><td>대체공휴일(광복절)<br><span class="small">대신하는 날 2026-08-15</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
+<tr><td>2026-09-24</td><td>목</td><td>추석 연휴(추석 전날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 14일</td></tr>
+<tr><td>2026-09-25</td><td>금</td><td>추석</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">음력 8월 15일</td></tr>
+<tr><td>2026-09-26</td><td>토</td><td>추석 연휴(추석 다음 날)</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제9호</td><td class="small">토요일과 겹치지만 추석 연휴는 일요일과 겹칠 때만 대체공휴일이 생김</td></tr>
+<tr><td>2026-10-03</td><td>토</td><td>개천절</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small">토요일과 겹침</td></tr>
+<tr class="sub"><td>2026-10-05</td><td>월</td><td>대체공휴일(개천절)<br><span class="small">대신하는 날 2026-10-03</span></td><td><span class="badge s">대체공휴일</span></td><td class="small">규정 제3조 제1항 제1호</td><td class="small">다음 첫 비공휴일</td></tr>
+<tr><td>2026-10-09</td><td>금</td><td>한글날</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제2호(국경일)</td><td class="small"></td></tr>
+<tr><td>2026-12-25</td><td>금</td><td>기독탄신일</td><td><span class="badge">공휴일</span></td><td class="small">규정 제2조 제10호</td><td class="small"></td></tr></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>연도별 최저임금 2007~2027</h2>
+<p class="small">시간급·일급(8시간)은 최저임금위원회 결정현황 그대로입니다. 월급(209시간)은 위원회가 고시한 2016년 이후 값만 넣었고 그 이전은 비워 두었습니다(당시 월 환산 기준시간이 달랐습니다).</p>
+<div class="tbl">
+<table>
+<thead><tr><th>적용 연도</th><th class="n">시간급</th><th class="n">일급(8h)</th><th class="n">월급(209h)</th><th class="n">인상률</th><th class="n">인상액</th><th>고시일</th></tr></thead>
+<tbody><tr><td>2007년</td><td class="n">3,480</td><td class="n">27,840</td><td class="n">—</td><td class="n">12.3%</td><td class="n">+380</td><td>2006-08-03</td></tr>
+<tr><td>2008년</td><td class="n">3,770</td><td class="n">30,160</td><td class="n">—</td><td class="n">8.3%</td><td class="n">+290</td><td>2007-08-01</td></tr>
+<tr><td>2009년</td><td class="n">4,000</td><td class="n">32,000</td><td class="n">—</td><td class="n">6.1%</td><td class="n">+230</td><td>2008-07-23</td></tr>
+<tr><td>2010년</td><td class="n">4,110</td><td class="n">32,880</td><td class="n">—</td><td class="n">2.75%</td><td class="n">+110</td><td>2009-08-03</td></tr>
+<tr><td>2011년</td><td class="n">4,320</td><td class="n">34,560</td><td class="n">—</td><td class="n">5.1%</td><td class="n">+210</td><td>2010-08-03</td></tr>
+<tr><td>2012년</td><td class="n">4,580</td><td class="n">36,640</td><td class="n">—</td><td class="n">6.0%</td><td class="n">+260</td><td>2011-08-01</td></tr>
+<tr><td>2013년</td><td class="n">4,860</td><td class="n">38,880</td><td class="n">—</td><td class="n">6.1%</td><td class="n">+280</td><td>2012-08-01</td></tr>
+<tr><td>2014년</td><td class="n">5,210</td><td class="n">41,680</td><td class="n">—</td><td class="n">7.2%</td><td class="n">+350</td><td>2013-08-02</td></tr>
+<tr><td>2015년</td><td class="n">5,580</td><td class="n">44,640</td><td class="n">—</td><td class="n">7.1%</td><td class="n">+370</td><td>2014-08-04</td></tr>
+<tr><td>2016년</td><td class="n">6,030</td><td class="n">48,240</td><td class="n">1,260,270</td><td class="n">8.1%</td><td class="n">+450</td><td>2015-08-05</td></tr>
+<tr><td>2017년</td><td class="n">6,470</td><td class="n">51,760</td><td class="n">1,352,230</td><td class="n">7.3%</td><td class="n">+440</td><td>2016-08-05</td></tr>
+<tr><td>2018년</td><td class="n">7,530</td><td class="n">60,240</td><td class="n">1,573,770</td><td class="n">16.4%</td><td class="n">+1,060</td><td>2017-08-04</td></tr>
+<tr><td>2019년</td><td class="n">8,350</td><td class="n">66,800</td><td class="n">1,745,150</td><td class="n">10.9%</td><td class="n">+820</td><td>2018-08-03</td></tr>
+<tr><td>2020년</td><td class="n">8,590</td><td class="n">68,720</td><td class="n">1,795,310</td><td class="n">2.87%</td><td class="n">+240</td><td>2019-08-05</td></tr>
+<tr><td>2021년</td><td class="n">8,720</td><td class="n">69,760</td><td class="n">1,822,480</td><td class="n">1.5%</td><td class="n">+130</td><td>2020-08-05</td></tr>
+<tr><td>2022년</td><td class="n">9,160</td><td class="n">73,280</td><td class="n">1,914,440</td><td class="n">5.05%</td><td class="n">+440</td><td>2021-08-05</td></tr>
+<tr><td>2023년</td><td class="n">9,620</td><td class="n">76,960</td><td class="n">2,010,580</td><td class="n">5.0%</td><td class="n">+460</td><td>2022-08-05</td></tr>
+<tr><td>2024년</td><td class="n">9,860</td><td class="n">78,880</td><td class="n">2,060,740</td><td class="n">2.5%</td><td class="n">+240</td><td>2023-08-04</td></tr>
+<tr><td>2025년</td><td class="n">10,030</td><td class="n">80,240</td><td class="n">2,096,270</td><td class="n">1.7%</td><td class="n">+170</td><td>2024-08-05</td></tr>
+<tr style="font-weight:700"><td>2026년</td><td class="n">10,320</td><td class="n">82,560</td><td class="n">2,156,880</td><td class="n">2.9%</td><td class="n">+290</td><td>2025-08-05</td></tr>
+<tr style="font-weight:700"><td>2027년</td><td class="n">10,700</td><td class="n">85,600</td><td class="n">2,236,300</td><td class="n">3.7%</td><td class="n">+380</td><td>2026-08-05</td></tr></tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<h2>데이터 구조</h2>
+<div class="grid2">
+<div>
+<h3>공휴일 JSON</h3>
+<pre><code id="jsonHoliday">{
+  "meta": {
+    "title": "대한민국 관공서 공휴일 2025–2026",
+    "title_en": "South Korea public holidays 2025–2026",
+    "description": "관공서의 공휴일에 관한 규정과 한국천문연구원 월력요항, 인사혁신처 임시공휴일 공고를 대조해 만든 연도별 공휴일 목록입니다.",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "author": "생활지식 연구소 (Living Lab)",
+    "homepage": "https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html",
+    "donate": "https://buymeacoffee.com/livinglab",
+    "counts": {
+      "2025": 19,
+      "2026": 22,
+      "total": 41
+    },
+    "sources": [
+      {
+        "name": "관공서의 공휴일에 관한 규정 (대통령령 제36290호, 2026-04-30 일부개정, 2026-05-11 시행)",
+        "url": "https://www.law.go.kr/법령/관공서의공휴일에관한규정"
+      },
+      {
+        "name": "한국천문연구원 달력자료(월력요항) — 국경일·공휴일·음력 절기",
+        "url": "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2026"
+      },
+  …  (전체는 아래 복사 버튼 또는 파일 내려받기)</code></pre>
+<button type="button" data-copy="jsonHoliday" data-full="fullHolidays">전체 JSON 복사</button>
+</div>
+<div>
+<h3>최저임금 JSON</h3>
+<pre><code id="jsonWage">{
+  "meta": {
+    "title": "대한민국 연도별 최저임금 2007–2027",
+    "title_en": "South Korea minimum wage by year, 2007–2027",
+    "description": "최저임금위원회 연도별 결정현황과 고용노동부 고시를 대조한 시간급·일급·월급(209시간) 데이터입니다.",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "author": "생활지식 연구소 (Living Lab)",
+    "homepage": "https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html",
+    "donate": "https://buymeacoffee.com/livinglab",
+    "counts": {
+      "rows": 21,
+      "first_year": 2007,
+      "last_year": 2027
+    },
+    "sources": [
+      {
+        "name": "최저임금위원회 — 연도별 최저임금 결정현황(2011~2027)",
+        "url": "https://minimumwage.go.kr/minWage/policy/decisionMain.do"
+      },
+      {
+        "name": "고용노동부 고시 제2026-60호 — 2027년 적용 최저임금(2026-08-05 고시)",
+        "url": "https://www.minimumwage.go.kr/customer/notice/list.do"
+      },
+  …  (전체는 아래 복사 버튼 또는 파일 내려받기)</code></pre>
+<button type="button" data-copy="jsonWage" data-full="fullWage">전체 JSON 복사</button>
+</div>
+</div>
+<p class="msg" id="msg" role="status"></p>
+</div>
+
+<div class="card">
+<h2>쓰는 방법</h2>
+<h3>엑셀·구글 스프레드시트</h3>
+<p class="small">CSV를 열면 바로 표가 됩니다. <code>date</code>가 글자로 들어오면 날짜 형식으로 바꾸고, 공휴일만 필요하면 <code>kind</code> 열에서 <code>공휴일</code>·<code>대체공휴일</code>·<code>임시공휴일</code>·<code>선거일</code>로 거르세요.</p>
+<h3>자바스크립트</h3>
+<pre><code>const res = await fetch('/datasets/kr-holidays-2025-2026.json');
+const { meta, holidays } = await res.json();
+const isHoliday = (iso) =&gt; holidays.some(h =&gt; h.date === iso);
+console.log(meta.counts.total, isHoliday('2026-10-05')); // 41 true</code></pre>
+<h3>파이썬</h3>
+<pre><code>import json, pandas as pd
+df = pd.read_csv('/datasets/kr-holidays-2025-2026.csv')
+print(df[df.year == 2026][['date','name','kind']].to_string(index=False))
+wage = pd.read_csv('/datasets/kr-min-wage.csv').set_index('year')
+print(wage.loc[2027, 'hourly_won'])  # 10700</code></pre>
+</div>
+
+<div class="card src">
+<h2>출처와 검증 방법</h2>
+<p class="small">아래 1차 자료를 직접 대조했습니다. 값이 갈리면 법령·고시·공고 원문을 우선했습니다. 확인일 2026-12-17.</p>
+<ul>
+<li>관공서의 공휴일에 관한 규정 (대통령령 제36290호, 2026-04-30 일부개정, 2026-05-11 시행) — <a href="https://www.law.go.kr/법령/관공서의공휴일에관한규정" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/법령/관공서의공휴일에관한규정</a></li>
+<li>한국천문연구원 달력자료(월력요항) — 국경일·공휴일·음력 절기 — <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2026" target="_blank" rel="noopener noreferrer">https://astro.kasi.re.kr/kor/life/post/calendarData?year=2026</a></li>
+<li>인사혁신처 공고 제2025-28호 — 2025-01-27 임시공휴일 지정 — <a href="https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&amp;cntId=904&amp;mode=view" target="_blank" rel="noopener noreferrer">https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&amp;cntId=904&amp;mode=view</a></li>
+<li>인사혁신처 공고 제2025-133호 — 2025-06-03(제21대 대통령선거일) 임시공휴일 지정 — <a href="https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&amp;cntId=928&amp;mode=view" target="_blank" rel="noopener noreferrer">https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&amp;cntId=928&amp;mode=view</a></li>
+<li>인사혁신처 「올해부터 노동절, 제헌절 공휴일로」 (2026-04-29 보도자료) — <a href="https://www.mpm.go.kr/mpm/" target="_blank" rel="noopener noreferrer">https://www.mpm.go.kr/mpm/</a></li>
+<li>법률 제21338호 「공휴일에 관한 법률」 일부개정(2026-02-10 공포, 2026-05-11 시행) — 국경일(제헌절) 공휴일화 — <a href="https://www.law.go.kr/법령/공휴일에관한법률" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/법령/공휴일에관한법률</a></li>
+<li>최저임금위원회 — 연도별 최저임금 결정현황(2011~2027) — <a href="https://minimumwage.go.kr/minWage/policy/decisionMain.do" target="_blank" rel="noopener noreferrer">https://minimumwage.go.kr/minWage/policy/decisionMain.do</a></li>
+<li>고용노동부 고시 제2026-60호 — 2027년 적용 최저임금(2026-08-05 고시) — <a href="https://www.minimumwage.go.kr/customer/notice/list.do" target="_blank" rel="noopener noreferrer">https://www.minimumwage.go.kr/customer/notice/list.do</a></li>
+<li>최저임금법 제10조(최저임금의 고시) — <a href="https://www.law.go.kr/법령/최저임금법" target="_blank" rel="noopener noreferrer">https://www.law.go.kr/법령/최저임금법</a></li>
+</ul>
+<p class="small">대체공휴일은 「관공서의 공휴일에 관한 규정」 제3조를 그대로 적용해 계산했습니다. 일요일(제2조 제1호)은 매년 반복되는 요일이라 목록에서 뺐고, 토요일은 법정 공휴일이 아니므로 넣지 않았습니다.</p>
+</div>
+
+<div class="card">
+<h2>갱신 규칙</h2>
+<ul>
+<li><b>공휴일</b>: 정부가 임시공휴일을 지정하면 그날 바로 반영합니다. 새해 월력요항은 매년 6월 말 발표되므로 다음 연도는 발표 뒤에 추가합니다. 지금은 2025·2026년만 넣었습니다 — 확정되지 않은 연도는 넣지 않습니다.</li>
+<li><b>최저임금</b>: 매년 8월 5일 전후 고시 직후 다음 연도를 추가합니다. 2027년 값(10,700원)은 고용노동부 고시 제2026-60호로 확정된 값입니다.</li>
+<li>값이 바뀌면 <code>meta.version</code>과 <code>meta.updated</code>를 함께 고칩니다.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>라이선스 · 후원</h2>
+<div class="license">
+<p><b>MIT License</b> — 이 데이터셋(JSON·CSV)은 MIT 라이선스로 배포합니다. 출처를 표시하면 상업적 이용·수정·재배포가 모두 가능합니다.</p>
+<p class="small">표시 예시: <code>출처: 생활지식 연구소 — 대한민국 공휴일·최저임금 데이터셋 (MIT)</code></p>
+<p class="small">데이터의 정확성을 위해 노력했지만 법적 판단의 근거로 쓰기 전에는 반드시 원문을 확인하세요. 이 데이터의 사용으로 생긴 결과에 대해 제작자는 책임지지 않습니다.</p>
+<div class="btns"><a class="btn" href="https://buymeacoffee.com/livinglab" target="_blank" rel="noopener noreferrer">☕ 데이터가 도움이 됐다면 커피 한 잔</a></div>
+</div>
+</div>
+
+<div class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>2027년 공휴일은 왜 없나요?</summary><p>2027년 공휴일은 아직 공식 확정 전이라 넣지 않았습니다. 우주항공청이 매년 6월 말 다음 해 월력요항을 발표하고, 정부의 임시공휴일 지정·법령 개정으로 날짜가 바뀔 수 있기 때문입니다. 확정되지 않은 값을 넣으면 오히려 잘못된 일정표가 됩니다.</p></details>
+<details><summary>일요일과 토요일은 왜 빠져 있나요?</summary><p>일요일은 규정 제2조 제1호의 공휴일이지만 매주 반복되는 요일이라 목록에서 뺐습니다. 토요일은 우리나라 법정 공휴일이 아니어서(주 5일제 근무자의 휴무일일 뿐) 넣지 않았습니다. '쉬는 날 수'를 계산할 때는 이 점을 고려하세요.</p></details>
+<details><summary>대체공휴일 규칙은 어떻게 되나요?</summary><p>국경일·부처님오신날·노동절·어린이날·기독탄신일이 토요일이나 일요일과 겹치면, 또 설날·추석 연휴가 일요일과 겹치거나 공휴일끼리 겹치면 다음의 첫 번째 비공휴일이 대체공휴일이 됩니다(규정 제3조). 1월 1일과 현충일은 대체공휴일 대상이 아닙니다.</p></details>
+<details><summary>최저임금 월급은 어떻게 계산하나요?</summary><p>주 40시간 근무 기준으로 주휴 8시간을 더한 주 48시간을 월 평균으로 환산한 209시간에 시간급을 곱합니다. 2027년은 10,700 × 209 = 2,236,300원입니다. 근무시간이 다르면 시간급 × (주 근무시간 + 주휴시간) × 365 ÷ 7 ÷ 12로 직접 계산하세요.</p></details>
+<details><summary>데이터에 오류를 발견하면?</summary><p>원문 출처와 함께 알려 주시면 확인 후 바로 고칩니다. 갱신할 때마다 <code>meta.version</code>을 올리므로, 내려받은 파일의 버전을 비교해 최신인지 확인할 수 있습니다.</p></details>
+</div>
+
+<div class="card">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/a4-printable-calendar-tracker.html">A4 인쇄용 캘린더·습관 트래커</a> — 공휴일을 달력에 표시할 때.</li>
+<li><a href="/min-wage-2027.html">2027 최저임금 월급·주휴수당 계산기</a> — 이 데이터로 바로 계산.</li>
+<li><a href="/unemployment-benefit.html">실업급여 계산기</a> — 이직일별 최저임금 적용.</li>
+<li><a href="/">생활 도구 전체 보기</a> — 무료 도구 모음.</li>
+</ul>
+</div>
+
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/monetize.js" defer></script>
+<footer>
+<p class="small">데이터는 공식 출처를 대조해 만들었고 MIT 라이선스로 배포합니다. 법적 판단 전에는 원문을 확인하세요. 이 페이지는 입력값을 받지 않습니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+
+<script type="application/json" id="fullHolidays">{
+  "meta": {
+    "title": "대한민국 관공서 공휴일 2025–2026",
+    "title_en": "South Korea public holidays 2025–2026",
+    "description": "관공서의 공휴일에 관한 규정과 한국천문연구원 월력요항, 인사혁신처 임시공휴일 공고를 대조해 만든 연도별 공휴일 목록입니다.",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "author": "생활지식 연구소 (Living Lab)",
+    "homepage": "https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html",
+    "donate": "https://buymeacoffee.com/livinglab",
+    "counts": {
+      "2025": 19,
+      "2026": 22,
+      "total": 41
+    },
+    "sources": [
+      {
+        "name": "관공서의 공휴일에 관한 규정 (대통령령 제36290호, 2026-04-30 일부개정, 2026-05-11 시행)",
+        "url": "https://www.law.go.kr/법령/관공서의공휴일에관한규정"
+      },
+      {
+        "name": "한국천문연구원 달력자료(월력요항) — 국경일·공휴일·음력 절기",
+        "url": "https://astro.kasi.re.kr/kor/life/post/calendarData?year=2026"
+      },
+      {
+        "name": "인사혁신처 공고 제2025-28호 — 2025-01-27 임시공휴일 지정",
+        "url": "https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=904&mode=view"
+      },
+      {
+        "name": "인사혁신처 공고 제2025-133호 — 2025-06-03(제21대 대통령선거일) 임시공휴일 지정",
+        "url": "https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=928&mode=view"
+      },
+      {
+        "name": "인사혁신처 「올해부터 노동절, 제헌절 공휴일로」 (2026-04-29 보도자료)",
+        "url": "https://www.mpm.go.kr/mpm/"
+      },
+      {
+        "name": "법률 제21338호 「공휴일에 관한 법률」 일부개정(2026-02-10 공포, 2026-05-11 시행) — 국경일(제헌절) 공휴일화",
+        "url": "https://www.law.go.kr/법령/공휴일에관한법률"
+      },
+      {
+        "name": "법률 제21543호 「공휴일에 관한 법률」 일부개정(2026-04-09 공포, 2026-05-01 시행) — 노동절 공휴일화",
+        "url": "https://www.law.go.kr/법령/공휴일에관한법률"
+      }
+    ],
+    "note": "관공서의 공휴일(대한민국)만 수록했습니다. 일요일은 규정 제2조 제1호의 공휴일이지만 매년 반복되는 요일이라 목록에서 제외했습니다. 토요일은 법정 공휴일이 아니므로 넣지 않았습니다. 임시공휴일은 정부가 국무회의를 거쳐 수시로 지정하므로, 수록 시점 이후에 추가 지정될 수 있습니다. 2026년 임시공휴일은 2026-12-13까지 확인한 공식 발표 기준으로 없습니다.",
+    "fields": {
+      "date": "YYYY-MM-DD (양력)",
+      "day_of_week": "월·화·수·목·금·토·일",
+      "kind": "공휴일 | 대체공휴일 | 임시공휴일 | 선거일",
+      "is_substitute": "대체공휴일이면 true",
+      "is_temporary": "임시공휴일이면 true",
+      "substitute_of": "이 대체공휴일을 만든 원래 공휴일 날짜(없으면 null)",
+      "statute": "근거 조문·공고"
+    }
+  },
+  "holidays": [
+    {
+      "date": "2025-01-01",
+      "year": 2025,
+      "month": 1,
+      "day": 1,
+      "day_of_week": "수",
+      "name": "신정(1월 1일)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "공휴일에 관한 규정 제2조 제3호",
+      "note": "새해 첫날"
+    },
+    {
+      "date": "2025-01-27",
+      "year": 2025,
+      "month": 1,
+      "day": 27,
+      "day_of_week": "월",
+      "name": "임시공휴일",
+      "kind": "임시공휴일",
+      "is_substitute": false,
+      "is_temporary": true,
+      "substitute_of": null,
+      "statute": "규정 제2조 제11호·제4조 / 인사혁신처 공고 제2025-28호(2025-01-15)",
+      "note": "정부가 설 연휴와 이어지도록 임시 지정"
+    },
+    {
+      "date": "2025-01-28",
+      "year": 2025,
+      "month": 1,
+      "day": 28,
+      "day_of_week": "화",
+      "name": "설날 연휴(설날 전날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제4호",
+      "note": "음력 12월 말일"
+    },
+    {
+      "date": "2025-01-29",
+      "year": 2025,
+      "month": 1,
+      "day": 29,
+      "day_of_week": "수",
+      "name": "설날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제4호",
+      "note": "음력 1월 1일"
+    },
+    {
+      "date": "2025-01-30",
+      "year": 2025,
+      "month": 1,
+      "day": 30,
+      "day_of_week": "목",
+      "name": "설날 연휴(설날 다음 날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제4호",
+      "note": "음력 1월 2일"
+    },
+    {
+      "date": "2025-03-01",
+      "year": 2025,
+      "month": 3,
+      "day": 1,
+      "day_of_week": "토",
+      "name": "삼일절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": "토요일과 겹침"
+    },
+    {
+      "date": "2025-03-03",
+      "year": 2025,
+      "month": 3,
+      "day": 3,
+      "day_of_week": "월",
+      "name": "대체공휴일(삼일절)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2025-03-01",
+      "statute": "규정 제3조 제1항 제1호",
+      "note": "삼일절이 토요일이라 다음 첫 비공휴일"
+    },
+    {
+      "date": "2025-05-05",
+      "year": 2025,
+      "month": 5,
+      "day": 5,
+      "day_of_week": "월",
+      "name": "어린이날·부처님오신날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제7호·제5호",
+      "note": "두 공휴일이 같은 날(월)에 겹침"
+    },
+    {
+      "date": "2025-05-06",
+      "year": 2025,
+      "month": 5,
+      "day": 6,
+      "day_of_week": "화",
+      "name": "대체공휴일(부처님오신날)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2025-05-05",
+      "statute": "규정 제3조 제1항 제3호",
+      "note": "공휴일끼리 겹쳐 다음 첫 비공휴일"
+    },
+    {
+      "date": "2025-06-03",
+      "year": 2025,
+      "month": 6,
+      "day": 3,
+      "day_of_week": "화",
+      "name": "임시공휴일(제21대 대통령선거일)",
+      "kind": "임시공휴일",
+      "is_substitute": false,
+      "is_temporary": true,
+      "substitute_of": null,
+      "statute": "규정 제2조 제11호·제4조 / 인사혁신처 공고 제2025-133호(2025-04-08)",
+      "note": "대통령 궐위로 실시한 선거일을 임시공휴일로 지정"
+    },
+    {
+      "date": "2025-06-06",
+      "year": 2025,
+      "month": 6,
+      "day": 6,
+      "day_of_week": "금",
+      "name": "현충일",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제8호",
+      "note": ""
+    },
+    {
+      "date": "2025-08-15",
+      "year": 2025,
+      "month": 8,
+      "day": 15,
+      "day_of_week": "금",
+      "name": "광복절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": ""
+    },
+    {
+      "date": "2025-10-03",
+      "year": 2025,
+      "month": 10,
+      "day": 3,
+      "day_of_week": "금",
+      "name": "개천절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": ""
+    },
+    {
+      "date": "2025-10-05",
+      "year": 2025,
+      "month": 10,
+      "day": 5,
+      "day_of_week": "일",
+      "name": "추석 연휴(추석 전날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제9호",
+      "note": "음력 8월 14일"
+    },
+    {
+      "date": "2025-10-06",
+      "year": 2025,
+      "month": 10,
+      "day": 6,
+      "day_of_week": "월",
+      "name": "추석",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제9호",
+      "note": "음력 8월 15일"
+    },
+    {
+      "date": "2025-10-07",
+      "year": 2025,
+      "month": 10,
+      "day": 7,
+      "day_of_week": "화",
+      "name": "추석 연휴(추석 다음 날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제9호",
+      "note": "음력 8월 16일"
+    },
+    {
+      "date": "2025-10-08",
+      "year": 2025,
+      "month": 10,
+      "day": 8,
+      "day_of_week": "수",
+      "name": "대체공휴일(추석)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2025-10-05",
+      "statute": "규정 제3조 제1항 제2호",
+      "note": "추석 연휴 첫날이 일요일이라 다음 첫 비공휴일"
+    },
+    {
+      "date": "2025-10-09",
+      "year": 2025,
+      "month": 10,
+      "day": 9,
+      "day_of_week": "목",
+      "name": "한글날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": ""
+    },
+    {
+      "date": "2025-12-25",
+      "year": 2025,
+      "month": 12,
+      "day": 25,
+      "day_of_week": "목",
+      "name": "기독탄신일",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제10호",
+      "note": ""
+    },
+    {
+      "date": "2026-01-01",
+      "year": 2026,
+      "month": 1,
+      "day": 1,
+      "day_of_week": "목",
+      "name": "신정(1월 1일)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제3호",
+      "note": "새해 첫날"
+    },
+    {
+      "date": "2026-02-16",
+      "year": 2026,
+      "month": 2,
+      "day": 16,
+      "day_of_week": "월",
+      "name": "설날 연휴(설날 전날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제4호",
+      "note": "음력 12월 말일"
+    },
+    {
+      "date": "2026-02-17",
+      "year": 2026,
+      "month": 2,
+      "day": 17,
+      "day_of_week": "화",
+      "name": "설날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제4호",
+      "note": "음력 1월 1일"
+    },
+    {
+      "date": "2026-02-18",
+      "year": 2026,
+      "month": 2,
+      "day": 18,
+      "day_of_week": "수",
+      "name": "설날 연휴(설날 다음 날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제4호",
+      "note": "음력 1월 2일"
+    },
+    {
+      "date": "2026-03-01",
+      "year": 2026,
+      "month": 3,
+      "day": 1,
+      "day_of_week": "일",
+      "name": "삼일절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": "일요일과 겹침"
+    },
+    {
+      "date": "2026-03-02",
+      "year": 2026,
+      "month": 3,
+      "day": 2,
+      "day_of_week": "월",
+      "name": "대체공휴일(삼일절)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2026-03-01",
+      "statute": "규정 제3조 제1항 제1호",
+      "note": "삼일절이 일요일이라 다음 첫 비공휴일"
+    },
+    {
+      "date": "2026-05-01",
+      "year": 2026,
+      "month": 5,
+      "day": 1,
+      "day_of_week": "금",
+      "name": "노동절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제6호",
+      "note": "2026년 개정으로 새로 공휴일이 됨(5월 1일 시행)"
+    },
+    {
+      "date": "2026-05-05",
+      "year": 2026,
+      "month": 5,
+      "day": 5,
+      "day_of_week": "화",
+      "name": "어린이날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제7호",
+      "note": ""
+    },
+    {
+      "date": "2026-05-24",
+      "year": 2026,
+      "month": 5,
+      "day": 24,
+      "day_of_week": "일",
+      "name": "부처님오신날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제5호",
+      "note": "음력 4월 8일, 일요일과 겹침"
+    },
+    {
+      "date": "2026-05-25",
+      "year": 2026,
+      "month": 5,
+      "day": 25,
+      "day_of_week": "월",
+      "name": "대체공휴일(부처님오신날)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2026-05-24",
+      "statute": "규정 제3조 제1항 제1호",
+      "note": "다음 첫 비공휴일"
+    },
+    {
+      "date": "2026-06-03",
+      "year": 2026,
+      "month": 6,
+      "day": 3,
+      "day_of_week": "수",
+      "name": "전국동시지방선거일",
+      "kind": "선거일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제10호의2(임기만료에 의한 선거의 선거일)",
+      "note": "제9회 전국동시지방선거"
+    },
+    {
+      "date": "2026-06-06",
+      "year": 2026,
+      "month": 6,
+      "day": 6,
+      "day_of_week": "토",
+      "name": "현충일",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제8호",
+      "note": "토요일과 겹치지만 대체공휴일 대상이 아님"
+    },
+    {
+      "date": "2026-07-17",
+      "year": 2026,
+      "month": 7,
+      "day": 17,
+      "day_of_week": "금",
+      "name": "제헌절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": "2008년 이후 공휴일에서 빠졌다가 2026년 개정으로 다시 공휴일(5월 11일 시행)"
+    },
+    {
+      "date": "2026-08-15",
+      "year": 2026,
+      "month": 8,
+      "day": 15,
+      "day_of_week": "토",
+      "name": "광복절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": "토요일과 겹침"
+    },
+    {
+      "date": "2026-08-17",
+      "year": 2026,
+      "month": 8,
+      "day": 17,
+      "day_of_week": "월",
+      "name": "대체공휴일(광복절)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2026-08-15",
+      "statute": "규정 제3조 제1항 제1호",
+      "note": "다음 첫 비공휴일"
+    },
+    {
+      "date": "2026-09-24",
+      "year": 2026,
+      "month": 9,
+      "day": 24,
+      "day_of_week": "목",
+      "name": "추석 연휴(추석 전날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제9호",
+      "note": "음력 8월 14일"
+    },
+    {
+      "date": "2026-09-25",
+      "year": 2026,
+      "month": 9,
+      "day": 25,
+      "day_of_week": "금",
+      "name": "추석",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제9호",
+      "note": "음력 8월 15일"
+    },
+    {
+      "date": "2026-09-26",
+      "year": 2026,
+      "month": 9,
+      "day": 26,
+      "day_of_week": "토",
+      "name": "추석 연휴(추석 다음 날)",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제9호",
+      "note": "토요일과 겹치지만 추석 연휴는 일요일과 겹칠 때만 대체공휴일이 생김"
+    },
+    {
+      "date": "2026-10-03",
+      "year": 2026,
+      "month": 10,
+      "day": 3,
+      "day_of_week": "토",
+      "name": "개천절",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": "토요일과 겹침"
+    },
+    {
+      "date": "2026-10-05",
+      "year": 2026,
+      "month": 10,
+      "day": 5,
+      "day_of_week": "월",
+      "name": "대체공휴일(개천절)",
+      "kind": "대체공휴일",
+      "is_substitute": true,
+      "is_temporary": false,
+      "substitute_of": "2026-10-03",
+      "statute": "규정 제3조 제1항 제1호",
+      "note": "다음 첫 비공휴일"
+    },
+    {
+      "date": "2026-10-09",
+      "year": 2026,
+      "month": 10,
+      "day": 9,
+      "day_of_week": "금",
+      "name": "한글날",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제2호(국경일)",
+      "note": ""
+    },
+    {
+      "date": "2026-12-25",
+      "year": 2026,
+      "month": 12,
+      "day": 25,
+      "day_of_week": "금",
+      "name": "기독탄신일",
+      "kind": "공휴일",
+      "is_substitute": false,
+      "is_temporary": false,
+      "substitute_of": null,
+      "statute": "규정 제2조 제10호",
+      "note": ""
+    }
+  ]
+}</script>
+<script type="application/json" id="fullWage">{
+  "meta": {
+    "title": "대한민국 연도별 최저임금 2007–2027",
+    "title_en": "South Korea minimum wage by year, 2007–2027",
+    "description": "최저임금위원회 연도별 결정현황과 고용노동부 고시를 대조한 시간급·일급·월급(209시간) 데이터입니다.",
+    "version": "1.0.0",
+    "updated": "2026-12-17",
+    "license": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "author": "생활지식 연구소 (Living Lab)",
+    "homepage": "https://funnydudeminseok8-a11y.github.io/datasets/kr-public-holidays-min-wage.html",
+    "donate": "https://buymeacoffee.com/livinglab",
+    "counts": {
+      "rows": 21,
+      "first_year": 2007,
+      "last_year": 2027
+    },
+    "sources": [
+      {
+        "name": "최저임금위원회 — 연도별 최저임금 결정현황(2011~2027)",
+        "url": "https://minimumwage.go.kr/minWage/policy/decisionMain.do"
+      },
+      {
+        "name": "고용노동부 고시 제2026-60호 — 2027년 적용 최저임금(2026-08-05 고시)",
+        "url": "https://www.minimumwage.go.kr/customer/notice/list.do"
+      },
+      {
+        "name": "최저임금법 제10조(최저임금의 고시)",
+        "url": "https://www.law.go.kr/법령/최저임금법"
+      }
+    ],
+    "note": "시간급·일급(8시간)은 모든 연도에 있습니다. 월급(209시간)은 최저임금위원회가 고시한 2016년 이후 값만 넣었고, 그 이전 연도는 null입니다(당시 월 환산 기준시간이 달랐습니다). 인상률·인상액은 위원회 공표값 그대로입니다.",
+    "fields": {
+      "hourly_won": "시간급(원)",
+      "daily_8h_won": "일급(원, 1일 8시간)",
+      "monthly_209h_won": "월급(원, 주 40시간·유급주휴 8시간 포함 209시간 기준). 고시 값이 없는 연도는 null",
+      "increase_rate_pct": "전년 대비 인상률(%)",
+      "increase_amount_won": "전년 대비 인상액(원)"
+    }
+  },
+  "min_wage": [
+    {
+      "year": 2007,
+      "effective_from": "2007-01-01",
+      "effective_to": "2007-12-31",
+      "hourly_won": 3480,
+      "daily_8h_won": 27840,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 12.3,
+      "increase_amount_won": 380,
+      "decided_date": "2006-06-29",
+      "noticed_date": "2006-08-03",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2008,
+      "effective_from": "2008-01-01",
+      "effective_to": "2008-12-31",
+      "hourly_won": 3770,
+      "daily_8h_won": 30160,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 8.3,
+      "increase_amount_won": 290,
+      "decided_date": "2007-06-27",
+      "noticed_date": "2007-08-01",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2009,
+      "effective_from": "2009-01-01",
+      "effective_to": "2009-12-31",
+      "hourly_won": 4000,
+      "daily_8h_won": 32000,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 6.1,
+      "increase_amount_won": 230,
+      "decided_date": "2008-06-27",
+      "noticed_date": "2008-07-23",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2010,
+      "effective_from": "2010-01-01",
+      "effective_to": "2010-12-31",
+      "hourly_won": 4110,
+      "daily_8h_won": 32880,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 2.75,
+      "increase_amount_won": 110,
+      "decided_date": "2009-06-30",
+      "noticed_date": "2009-08-03",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2011,
+      "effective_from": "2011-01-01",
+      "effective_to": "2011-12-31",
+      "hourly_won": 4320,
+      "daily_8h_won": 34560,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 5.1,
+      "increase_amount_won": 210,
+      "decided_date": "2010-07-03",
+      "noticed_date": "2010-08-03",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2012,
+      "effective_from": "2012-01-01",
+      "effective_to": "2012-12-31",
+      "hourly_won": 4580,
+      "daily_8h_won": 36640,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 6.0,
+      "increase_amount_won": 260,
+      "decided_date": "2011-07-13",
+      "noticed_date": "2011-08-01",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2013,
+      "effective_from": "2013-01-01",
+      "effective_to": "2013-12-31",
+      "hourly_won": 4860,
+      "daily_8h_won": 38880,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 6.1,
+      "increase_amount_won": 280,
+      "decided_date": "2012-06-30",
+      "noticed_date": "2012-08-01",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2014,
+      "effective_from": "2014-01-01",
+      "effective_to": "2014-12-31",
+      "hourly_won": 5210,
+      "daily_8h_won": 41680,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 7.2,
+      "increase_amount_won": 350,
+      "decided_date": "2013-07-05",
+      "noticed_date": "2013-08-02",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2015,
+      "effective_from": "2015-01-01",
+      "effective_to": "2015-12-31",
+      "hourly_won": 5580,
+      "daily_8h_won": 44640,
+      "monthly_209h_won": null,
+      "increase_rate_pct": 7.1,
+      "increase_amount_won": 370,
+      "decided_date": "2014-06-27",
+      "noticed_date": "2014-08-04",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2016,
+      "effective_from": "2016-01-01",
+      "effective_to": "2016-12-31",
+      "hourly_won": 6030,
+      "daily_8h_won": 48240,
+      "monthly_209h_won": 1260270,
+      "increase_rate_pct": 8.1,
+      "increase_amount_won": 450,
+      "decided_date": "2015-07-09",
+      "noticed_date": "2015-08-05",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2017,
+      "effective_from": "2017-01-01",
+      "effective_to": "2017-12-31",
+      "hourly_won": 6470,
+      "daily_8h_won": 51760,
+      "monthly_209h_won": 1352230,
+      "increase_rate_pct": 7.3,
+      "increase_amount_won": 440,
+      "decided_date": "2016-07-16",
+      "noticed_date": "2016-08-05",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2018,
+      "effective_from": "2018-01-01",
+      "effective_to": "2018-12-31",
+      "hourly_won": 7530,
+      "daily_8h_won": 60240,
+      "monthly_209h_won": 1573770,
+      "increase_rate_pct": 16.4,
+      "increase_amount_won": 1060,
+      "decided_date": "2017-07-15",
+      "noticed_date": "2017-08-04",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2019,
+      "effective_from": "2019-01-01",
+      "effective_to": "2019-12-31",
+      "hourly_won": 8350,
+      "daily_8h_won": 66800,
+      "monthly_209h_won": 1745150,
+      "increase_rate_pct": 10.9,
+      "increase_amount_won": 820,
+      "decided_date": "2018-07-14",
+      "noticed_date": "2018-08-03",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2020,
+      "effective_from": "2020-01-01",
+      "effective_to": "2020-12-31",
+      "hourly_won": 8590,
+      "daily_8h_won": 68720,
+      "monthly_209h_won": 1795310,
+      "increase_rate_pct": 2.87,
+      "increase_amount_won": 240,
+      "decided_date": "2019-07-12",
+      "noticed_date": "2019-08-05",
+      "notice_no": "고용노동부고시"
+    },
+    {
+      "year": 2021,
+      "effective_from": "2021-01-01",
+      "effective_to": "2021-12-31",
+      "hourly_won": 8720,
+      "daily_8h_won": 69760,
+      "monthly_209h_won": 1822480,
+      "increase_rate_pct": 1.5,
+      "increase_amount_won": 130,
+      "decided_date": "2020-07-14",
+      "noticed_date": "2020-08-05",
+      "notice_no": "고용노동부고시 제2020-110호"
+    },
+    {
+      "year": 2022,
+      "effective_from": "2022-01-01",
+      "effective_to": "2022-12-31",
+      "hourly_won": 9160,
+      "daily_8h_won": 73280,
+      "monthly_209h_won": 1914440,
+      "increase_rate_pct": 5.05,
+      "increase_amount_won": 440,
+      "decided_date": "2021-07-12",
+      "noticed_date": "2021-08-05",
+      "notice_no": "고용노동부고시 제2021-68호"
+    },
+    {
+      "year": 2023,
+      "effective_from": "2023-01-01",
+      "effective_to": "2023-12-31",
+      "hourly_won": 9620,
+      "daily_8h_won": 76960,
+      "monthly_209h_won": 2010580,
+      "increase_rate_pct": 5.0,
+      "increase_amount_won": 460,
+      "decided_date": "2022-06-29",
+      "noticed_date": "2022-08-05",
+      "notice_no": "고용노동부고시 제2022-67호"
+    },
+    {
+      "year": 2024,
+      "effective_from": "2024-01-01",
+      "effective_to": "2024-12-31",
+      "hourly_won": 9860,
+      "daily_8h_won": 78880,
+      "monthly_209h_won": 2060740,
+      "increase_rate_pct": 2.5,
+      "increase_amount_won": 240,
+      "decided_date": "2023-07-19",
+      "noticed_date": "2023-08-04",
+      "notice_no": "고용노동부고시 제2023-48호"
+    },
+    {
+      "year": 2025,
+      "effective_from": "2025-01-01",
+      "effective_to": "2025-12-31",
+      "hourly_won": 10030,
+      "daily_8h_won": 80240,
+      "monthly_209h_won": 2096270,
+      "increase_rate_pct": 1.7,
+      "increase_amount_won": 170,
+      "decided_date": "2024-07-12",
+      "noticed_date": "2024-08-05",
+      "notice_no": "고용노동부고시 제2024-50호"
+    },
+    {
+      "year": 2026,
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-31",
+      "hourly_won": 10320,
+      "daily_8h_won": 82560,
+      "monthly_209h_won": 2156880,
+      "increase_rate_pct": 2.9,
+      "increase_amount_won": 290,
+      "decided_date": "2025-07-10",
+      "noticed_date": "2025-08-05",
+      "notice_no": "고용노동부고시 제2025-47호"
+    },
+    {
+      "year": 2027,
+      "effective_from": "2027-01-01",
+      "effective_to": "2027-12-31",
+      "hourly_won": 10700,
+      "daily_8h_won": 85600,
+      "monthly_209h_won": 2236300,
+      "increase_rate_pct": 3.7,
+      "increase_amount_won": 380,
+      "decided_date": "2026-07-14",
+      "noticed_date": "2026-08-05",
+      "notice_no": "고용노동부고시 제2026-60호"
+    }
+  ]
+}</script>
+<script>
+(function(){
+  function copyText(text,done){
+    function fb(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done();}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb);}else{fb();}
+  }
+  var msg=document.getElementById("msg");
+  var btns=document.querySelectorAll("button[data-copy]");
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click",function(){
+      var el=document.getElementById(this.getAttribute("data-copy"));
+      var full=this.getAttribute("data-full");
+      var src=full?document.getElementById(full):el;
+      copyText(src.textContent,function(){msg.textContent="복사했습니다.";msg.className="msg ok";});
+    });
+  }
+  // 같은 서버의 JSON 파일이 실제로 응답하는지 확인(내려받기 링크 검증)
+  var live=document.getElementById("liveCheck");
+  function check(url,label,expect){
+    return fetch(url,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error(r.status);
+      return r.json();
+    }).then(function(j){
+      var n=label==="holidays"?j.holidays.length:j.min_wage.length;
+      return label+" "+(n===expect?"정상("+n+"건)":"건수 불일치("+n+")");
+    });
+  }
+  if(window.fetch){
+    Promise.all([
+      check("/datasets/kr-holidays-2025-2026.json","holidays",41).catch(function(){return "holidays 파일을 불러오지 못했습니다.";}),
+      check("/datasets/kr-min-wage.json","min_wage",21).catch(function(){return "min_wage 파일을 불러오지 못했습니다.";})
+    ]).then(function(a){live.textContent="실시간 확인 — "+a.join(" · ");live.className="small";});
+  }else{live.textContent="";}
+})();
+</script>
+</body>
+</html>

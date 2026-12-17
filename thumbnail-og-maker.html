@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무료 유튜브 썸네일·블로그 OG 이미지 텍스트 배치기 (1200×630)</title>
+<meta name="description" content="16:9(1280×720) 유튜브 썸네일과 1200×630 OG 이미지에 큰 제목·부제·배지를 넣어 PNG로 바로 저장하는 무료 도구입니다. 배경 그라데이션 8종, 글자 크기 자동 맞춤, 회원가입 없음.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/thumbnail-og-maker.html">
+<meta property="og:title" content="무료 유튜브 썸네일·블로그 OG 이미지 텍스트 배치기">
+<meta property="og:description" content="16:9 / 1200×630 비율 전환, 배경·배지·큰 제목을 넣고 Canvas PNG로 바로 저장합니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/thumbnail-og-maker.html">
+<meta property="og:site_name" content="생활 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2f6bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%96%BC%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"유튜브 썸네일·OG 이미지 텍스트 배치기","url":"https://funnydudeminseok8-a11y.github.io/thumbnail-og-maker.html","applicationCategory":"DesignApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":"ko"}</script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b1f2a;--sub:#5a6272;--ac:#2f6bff;--acx:#fff;--bd:#d9dee8;--ok:#0a7d3b;--soft:#eef2fb}
+@media (prefers-color-scheme:dark){:root{--bg:#10131a;--card:#1a1f2b;--tx:#eef1f7;--sub:#a3acbd;--ac:#6b93ff;--acx:#0b1020;--bd:#2d3546;--ok:#53d38a;--soft:#141a26}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.sub{color:var(--sub);font-size:.92rem}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+textarea{min-height:68px;resize:vertical}
+.row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:620px){.row{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{min-height:44px;min-width:44px;padding:8px 18px;font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+button.primary{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
+.small{font-size:.85rem;color:var(--sub)}
+.topnav{margin:4px 0 6px;font-size:.92rem}.topnav a{display:inline-block;min-height:44px;line-height:44px;color:var(--ac);text-decoration:none;font-weight:600}
+canvas#cv{width:100%;height:auto;border:1px solid var(--bd);border-radius:12px;background:#000}
+.faq details{border-top:1px solid var(--bd);padding:6px 0}.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"＋";color:var(--sub);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:2px 0 10px;color:var(--sub);font-size:.95rem}
+.rel ul{margin:8px 0 0;padding-left:18px}.rel li{margin:6px 0}.rel a{color:var(--ac)}
+.msg{font-weight:600;margin:10px 0 0;min-height:1.4em}.ok{color:var(--ok)}
+footer{margin:24px 0 32px;font-size:.9rem}footer a{display:inline-block;min-height:44px;line-height:44px;margin-right:16px;color:var(--ac)}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a> · <a href="/hub.html">링크 허브</a></nav>
+<h1>유튜브 썸네일·OG 이미지 텍스트 배치기</h1>
+<p class="sub">16:9(1280×720) 썸네일과 1200×630 공유 카드(OG)를 오가며 큰 제목·부제·배지를 배치합니다. 완성하면 PNG로 바로 저장하세요. 사진 없이도 눈에 띄는 카드를 만들 수 있습니다.</p>
+
+<section class="card" aria-label="설정">
+<h2>1. 비율과 문구</h2>
+<div class="row">
+<div><label for="ratio">비율</label><select id="ratio"><option value="169" selected>유튜브 썸네일 16:9 (1280×720)</option><option value="og">블로그·SNS 공유 카드 OG (1200×630)</option></select></div>
+<div><label for="theme">배경</label><select id="theme"></select></div>
+</div>
+<label for="title">큰 제목 (한 줄에 12~18자가 보기 좋습니다)</label>
+<textarea id="title" maxlength="70">월급 300만원 실수령액, 3초 만에 계산</textarea>
+<label for="sub">부제 (선택)</label>
+<input id="subn" type="text" maxlength="60" value="2026년 4대보험·소득세 반영" autocomplete="off">
+<div class="row row3">
+<div><label for="badge">배지 문구</label><input id="badge" type="text" maxlength="12" value="무료" autocomplete="off"></div>
+<div><label for="align">정렬</label><select id="align"><option value="left" selected>왼쪽</option><option value="center">가운데</option></select></div>
+<div><label for="ink">글자색</label><select id="ink"><option value="auto" selected>자동</option><option value="white">흰색</option><option value="black">검정</option></select></div>
+</div>
+<label for="brand">오른쪽 아래 표시 (선택)</label>
+<input id="brandTxt" type="text" maxlength="28" value="생활 도구" autocomplete="off">
+<label class="chk"><input id="chip" type="checkbox" checked> 아래쪽에 강조 띠 넣기</label>
+<div class="btns"><button type="button" class="primary" id="save">PNG로 저장</button><button type="button" id="again">다시 그리기</button></div>
+<p id="msg" class="msg" role="status"></p>
+</section>
+
+<section class="card" aria-label="미리보기">
+<h2>2. 미리보기</h2>
+<canvas id="cv" width="1280" height="720" aria-label="썸네일 미리보기"></canvas>
+<p class="small" id="note"></p>
+</section>
+
+<section class="card">
+<h2>썸네일이 잘 보이는 규칙</h2>
+<ul>
+<li><b>제목은 5~9단어</b>로 끊으세요. 유튜브 썸네일은 모바일에서 손톱만 하게 보입니다.</li>
+<li>가장 중요한 숫자·단어를 <b>맨 앞</b>에 둡니다. 사람은 왼쪽 위부터 읽습니다.</li>
+<li>부제는 제목을 설명하지 말고 <b>결과</b>를 말하세요. "계산기"보다 "3초 만에 끝".</li>
+<li>OG 이미지는 카카오톡·페이스북에서 1200×630으로 잘리지 않고 표시됩니다. 중요한 글자는 <b>가운데 80%</b> 안에 두세요.</li>
+</ul>
+</section>
+
+<section class="card faq">
+<h2>자주 묻는 질문</h2>
+<details><summary>유튜브 썸네일 크기는 얼마인가요?</summary><p>유튜브가 권장하는 크기는 1280×720(16:9), 최소 640×360입니다. 이 도구는 1280×720으로 저장하므로 권장 크기를 그대로 만족합니다. 파일은 PNG라 글자가 깨지지 않습니다.</p></details>
+<details><summary>OG 이미지는 왜 1200×630인가요?</summary><p>페이스북·카카오톡·링크드인 등이 링크 미리보기에 쓰는 표준 비율(1.91:1)입니다. 1200×630이 가장 널리 쓰이고, 1:1이나 16:9는 일부 서비스에서 잘려 보일 수 있습니다.</p></details>
+<details><summary>만든 이미지를 상업용 콘텐츠에 써도 되나요?</summary><p>네. 이 도구로 만든 이미지에는 사용 제한이 없습니다. 다만 배경은 코드로 그린 그라데이션이므로 사진 저작권 문제가 없고, 글꼴은 기기에 설치된 것을 씁니다.</p></details>
+<details><summary>글이 길면 어떻게 되나요?</summary><p>제목이 카드 밖으로 나가지 않도록 글자 크기를 자동으로 줄이고 최대 3줄까지만 그립니다. 3줄을 넘으면 뒤가 잘리니 제목을 줄이는 편이 좋습니다.</p></details>
+</section>
+
+<section class="card rel">
+<h2>함께 쓰면 좋은 도구</h2>
+<ul>
+<li><a href="/greeting-card-image-maker.html">인사말 이미지 생성기</a> — 1080×1080 정사각형 카드.</li>
+<li><a href="/font-pair-css-studio.html">웹폰트 조합 미리보기</a> — 블로그 본문 글꼴 정하기.</li>
+<li><a href="/shortform-source-finder.html">숏폼 리서치 검색어 생성기</a> — 썸네일 문구 아이디어.</li>
+<li><a href="/">생활 도구 전체 보기</a> — 무료 계산기 모음.</li>
+</ul>
+</section>
+
+<link rel="stylesheet" href="/assets/monetize.css">
+<script src="/assets/monetize.js" defer></script>
+<footer>
+<p class="small">이미지는 브라우저 안에서만 그려지고 입력값은 서버로 전송되지 않습니다. 저장한 PNG는 사용자 기기에 남습니다.</p>
+<a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
+</footer>
+</main>
+
+<script>
+var THEMES=[
+ {k:"navy",n:"네이비",c1:"#0b1e3a",c2:"#123a6b",accent:"#facc15",light:false},
+ {k:"red",n:"레드 오렌지",c1:"#7f1d1d",c2:"#ea580c",accent:"#fde68a",light:false},
+ {k:"green",n:"그린",c1:"#064e3b",c2:"#16a34a",accent:"#fef08a",light:false},
+ {k:"purple",n:"퍼플",c1:"#3b0764",c2:"#7c3aed",accent:"#f9a8d4",light:false},
+ {k:"black",n:"블랙",c1:"#0f172a",c2:"#334155",accent:"#38bdf8",light:false},
+ {k:"sky",n:"스카이",c1:"#0369a1",c2:"#0ea5e9",accent:"#fef3c7",light:false},
+ {k:"cream",n:"크림",c1:"#fff7ed",c2:"#fed7aa",accent:"#ea580c",light:true},
+ {k:"mint",n:"민트",c1:"#ecfeff",c2:"#a7f3d0",accent:"#0f766e",light:true}
+];
+var FF='"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif';
+function $(id){return document.getElementById(id);}
+function findTheme(k){for(var i=0;i<THEMES.length;i++){if(THEMES[i].k===k)return THEMES[i];}return THEMES[0];}
+function wrapLines(ctx,text,maxWidth){
+  var out=[],paras=String(text).split(/\n/);
+  for(var p=0;p<paras.length;p++){
+    var words=paras[p].split(/\s+/).filter(function(w){return w.length;});
+    if(!words.length){out.push("");continue;}
+    var line=words[0];
+    for(var i=1;i<words.length;i++){
+      var test=line+" "+words[i];
+      if(ctx.measureText(test).width<=maxWidth)line=test;
+      else{
+        if(ctx.measureText(words[i]).width>maxWidth){
+          var cur=line;
+          for(var ch=0;ch<words[i].length;ch++){
+            var t2=cur+words[i][ch];
+            if(ctx.measureText(t2).width>maxWidth){out.push(cur);cur=words[i][ch];}
+            else cur=t2;
+          }
+          line=cur;
+        }else{out.push(line);line=words[i];}
+      }
+    }
+    out.push(line);
+  }
+  return out;
+}
+function fitFont(ctx,text,maxWidth,maxLines,startSize,minSize,weight){
+  var size=startSize;
+  while(size>minSize){
+    ctx.font=weight+" "+size+"px "+FF;
+    var lines=wrapLines(ctx,text,maxWidth);
+    if(lines.length<=maxLines)return {size:size,lines:lines};
+    size-=2;
+  }
+  ctx.font=weight+" "+minSize+"px "+FF;
+  return {size:minSize,lines:wrapLines(ctx,text,maxWidth).slice(0,maxLines)};
+}
+function inkColor(th,mode){
+  if(mode==="white")return "#ffffff";
+  if(mode==="black")return "#111827";
+  return th.light?"#111827":"#ffffff";
+}
+function draw(){
+  var r=$("ratio").value;
+  var W=r==="og"?1200:1280,H=r==="og"?630:720;
+  var cv=$("cv");
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  var ctx=cv.getContext("2d");
+  var th=findTheme($("theme").value);
+  var g=ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,th.c1);g.addColorStop(1,th.c2);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  // 대각선 강조 도형
+  ctx.save();
+  ctx.globalAlpha=th.light?0.35:0.16;
+  ctx.fillStyle="#ffffff";
+  ctx.beginPath();ctx.moveTo(W*0.62,0);ctx.lineTo(W,0);ctx.lineTo(W,H);ctx.lineTo(W*0.86,H);ctx.closePath();ctx.fill();
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha=th.light?0.5:0.9;
+  ctx.fillStyle=th.accent;
+  ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(W*0.34,H);ctx.lineTo(0,H-70);ctx.closePath();ctx.fill();
+  ctx.restore();
+  var ink=inkColor(th,$("ink").value);
+  var align=$("align").value;
+  var pad=r==="og"?56:64;
+  var maxW=W-pad*2-(align==="center"?40:W*0.12);
+  var title=$("title").value.trim()||"제목을 입력하세요";
+  var sub=$("subn").value.trim();
+  var badge=$("badge").value.trim();
+  var brand=$("brandTxt").value.trim();
+  var startSize=r==="og"?92:112,minSize=r==="og"?40:44,maxLines=r==="og"?3:2;
+  var t=fitFont(ctx,title,maxW,maxLines,startSize,minSize,"800");
+  var x=align==="center"?W/2:pad;
+  ctx.textAlign=align==="center"?"center":"left";
+  ctx.textBaseline="alphabetic";
+  var badgeH=badge?54:0;
+  var subSize=r==="og"?28:32;
+  var subLines=sub?wrapLines((ctx.font="500 "+subSize+"px "+FF,ctx),sub,maxW).slice(0,2):[];
+  var blockH=badgeH+(badge?20:0)+t.lines.length*t.size*1.16+(subLines.length?subLines.length*subSize*1.4+22:0);
+  var y=Math.max(pad+badgeH+30,(H-blockH)/2);
+  if(badge){
+    ctx.font="800 26px "+FF;
+    var bw=ctx.measureText(badge).width+52,bh=54;
+    var bx=align==="center"?W/2-bw/2:pad;
+    ctx.save();
+    ctx.fillStyle=th.accent;
+    ctx.beginPath();
+    var rr=14;
+    ctx.moveTo(bx+rr,y);
+    ctx.lineTo(bx+bw-rr,y);ctx.quadraticCurveTo(bx+bw,y,bx+bw,y+rr);
+    ctx.lineTo(bx+bw,y+bh-rr);ctx.quadraticCurveTo(bx+bw,y+bh,bx+bw-rr,y+bh);
+    ctx.lineTo(bx+rr,y+bh);ctx.quadraticCurveTo(bx,y+bh,bx,y+bh-rr);
+    ctx.lineTo(bx,y+rr);ctx.quadraticCurveTo(bx,y,bx+rr,y);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle=th.light?"#111827":"#0b1220";
+    ctx.textBaseline="middle";
+    var keepAlign=ctx.textAlign;
+    ctx.textAlign="center";
+    ctx.fillText(badge,bx+bw/2,y+bh/2+1);
+    ctx.textAlign=keepAlign;
+    ctx.restore();
+    y+=bh+20;
+  }
+  ctx.textBaseline="alphabetic";
+  ctx.fillStyle=ink;
+  ctx.font="800 "+t.size+"px "+FF;
+  // 그림자로 배경 대비 확보
+  ctx.save();
+  ctx.shadowColor=th.light?"rgba(255,255,255,.6)":"rgba(0,0,0,.35)";
+  ctx.shadowBlur=12;ctx.shadowOffsetY=4;
+  for(var i=0;i<t.lines.length;i++){ctx.fillText(t.lines[i],x,y+t.size);y+=t.size*1.16;}
+  ctx.restore();
+  if(subLines.length){
+    y+=22;
+    ctx.fillStyle=th.light?"rgba(17,24,39,.82)":"rgba(255,255,255,.9)";
+    ctx.font="500 "+subSize+"px "+FF;
+    for(var j=0;j<subLines.length;j++){ctx.fillText(subLines[j],x,y+subSize);y+=subSize*1.4;}
+  }
+  if(brand){
+    ctx.textAlign="right";ctx.textBaseline="alphabetic";
+    ctx.fillStyle=th.light?"rgba(17,24,39,.62)":"rgba(255,255,255,.7)";
+    ctx.font="600 24px "+FF;
+    ctx.fillText(brand,W-pad,H-pad*0.6);
+  }
+  if($("chip").checked){
+    ctx.fillStyle=th.accent;
+    ctx.fillRect(0,H-14,W,14);
+  }
+  $("note").textContent=W+"×"+H+" ("+(r==="og"?"OG 1.91:1":"16:9")+") · 제목 "+t.size+"px · "+t.lines.length+"줄";
+  return {w:W,h:H,size:t.size,lines:t.lines.length};
+}
+function download(){
+  var st=draw(),cv=$("cv"),url;
+  try{url=cv.toDataURL("image/png");}catch(e){$("msg").textContent="이 브라우저에서는 저장이 막혀 있습니다. 캔버스를 길게 눌러 저장해 보세요.";return;}
+  var a=document.createElement("a");
+  a.href=url;a.download="thumbnail-"+st.w+"x"+st.h+"-"+Date.now()+".png";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  $("msg").textContent="PNG 파일을 저장했습니다 ("+st.w+"×"+st.h+").";
+  $("msg").className="msg ok";
+}
+function init(){
+  var ts=$("theme");
+  for(var i=0;i<THEMES.length;i++){var o=document.createElement("option");o.value=THEMES[i].k;o.textContent=THEMES[i].n;ts.appendChild(o);}
+  var ids=["ratio","theme","title","subn","badge","align","ink","brandTxt","chip"];
+  for(var k=0;k<ids.length;k++){$(ids[k]).addEventListener("input",draw);$(ids[k]).addEventListener("change",draw);}
+  $("save").addEventListener("click",download);
+  $("again").addEventListener("click",function(){var st=draw();$("msg").textContent="다시 그렸습니다 · "+st.size+"px · "+st.lines+"줄";$("msg").className="msg";});
+  draw();
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init);}else{init();}
+</script>
+</body>
+</html>
