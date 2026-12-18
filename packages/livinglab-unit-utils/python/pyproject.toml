@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "livinglab-unit-utils"
+version = "0.1.0"
+description = "Tiny zero-dependency unit converter (length, mass, area, volume, speed, data, time, temperature) plus a byte formatter. One of the free browser tools at https://funnydudeminseok8-a11y.github.io/en/"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Minseok Kim (livinglab-kr)" }]
+keywords = ["units", "unit-conversion", "convert", "converter", "measurement", "temperature", "bytes", "zero-dependency"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://funnydudeminseok8-a11y.github.io/en/"
+Source = "https://github.com/funnydudeminseok8-a11y/funnydudeminseok8-a11y.github.io"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
