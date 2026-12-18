@@ -8,6 +8,7 @@
 <meta property="og:title" content="기프티콘 환불 계산기 — 만료 후 90%·95% 환불액">
 <meta property="og:description" content="유효기간 지난 기프티콘의 환불액과 소멸 금액을 3초 만에 계산합니다.">
 <meta property="og:type" content="website">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/gifticon-refund-calculator.html">
 <style>
   :root{
     color-scheme: light;
@@ -361,8 +362,10 @@
   segBind("method", "method");
 
   function getAmount(){
-    var v = parseFloat($("amount").value);
-    if (isNaN(v) || v < 0) v = 0;
+    var raw = String($("amount").value).trim();
+    if (raw === "") return 0;
+    var v = Number(raw.replace(/,/g, ""));
+    if (!Number.isFinite(v) || v < 0) v = 0;
     if (v > 10000000) v = 10000000;
     return Math.floor(v);
   }
