@@ -14,6 +14,7 @@
  *   affiliate.url 제휴 링크(쿠팡 파트너스 / Amazon 등) 1줄
  *   affiliate.urlByLang 언어별 제휴 링크(url 보다 우선)
  *   affiliate.amazon    Amazon Associates 영문 전용 슬롯(태그 + 필수 고지 문구)
+ *   affiliate.coupang   쿠팡 파트너스 국문 전용 슬롯(추천 상품 버튼 + 공정위 필수 고지 문구)
  * 값을 비우면 그 줄은 렌더링 자체를 하지 않는다.
  * ------------------------------------------------------------------
  */
@@ -51,8 +52,27 @@
     // 3) 관련 도구/추천 1줄 링크 (제휴)
     affiliate: {
       url: "", // 전 언어 공통. 예: "https://link.coupang.com/a/xxxxx"
-      // 언어별 제휴 링크(있으면 url 보다 우선). 국문은 쿠팡 파트너스 링크 수령 전까지 비워 둔다.
+      // 언어별 제휴 링크(있으면 url 보다 우선). 국문은 아래 coupang 슬롯에서 다룬다.
       urlByLang: { ko: "", en: "" },
+
+      // 쿠팡 파트너스 — 국문 페이지 전용(영문 페이지에는 표시하지 않는다).
+      // 공정위(표시광고법) 필수 고지 문구는 링크와 함께 항상 표시한다. 고지 문구가 비면 링크도 표시하지 않는다.
+      coupang: {
+        enabled: true,
+        label: { ko: "쿠팡 추천", en: "" },
+        disclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+        // 추천 상품 링크(쿠팡 파트너스 단축 URL). 상품명은 단축 URL 목적지(상품·옵션 ID)로 확인한 이름이다.
+        items: [
+          {
+            url: "https://link.coupang.com/a/jAO4taLFu0",
+            text: "휘오 다이아몬드EC 무라벨 생수, 30개, 2L"
+          },
+          {
+            url: "https://link.coupang.com/a/jAO6l7A6mW",
+            text: "미미네 오리지널 국물떡볶이 2봉 + 어묵많이 국물떡볶이 2봉 (총12인분), 570g"
+          }
+        ]
+      },
       text: {
         ko: "", // 비우면 링크 주소의 도메인을 표시
         en: ""
@@ -257,6 +277,26 @@
     return { parent: document.body, before: null };
   }
 
+  /* ===== 쿠팡 파트너스 (국문 전용) ===== */
+  // 국문 페이지에만 표시한다. 고지 문구나 유효한 상품 링크가 없으면 아무것도 표시하지 않는다.
+  function coupangTarget(lg) {
+    if (lg !== "ko") return null;
+    var c = CONFIG.affiliate && CONFIG.affiliate.coupang;
+    if (!c || !c.enabled) return null;
+    var disclosure = typeof c.disclosure === "string" ? c.disclosure.replace(/^\s+|\s+$/g, "") : "";
+    if (!disclosure) return null;
+    var list = Array.isArray(c.items) ? c.items : [];
+    var items = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i] || {};
+      var url = safeUrl(it.url);
+      var text = typeof it.text === "string" ? it.text.replace(/^\s+|\s+$/g, "") : "";
+      if (url && text) items.push({ url: url, text: text });
+    }
+    if (!items.length) return null;
+    return { items: items, disclosure: disclosure, label: c.label };
+  }
+
   /* ===== 카드 만들기 ===== */
   // 구분선은 "화면에 실제로 보이는 줄" 사이에만 그린다(숨은 줄 뒤 첫 줄에 선이 남지 않게).
   function paintDividers(card) {
@@ -355,6 +395,25 @@
       }
       aRow.appendChild(slot);
       rows.push(aRow);
+    }
+
+    var cg = coupangTarget(lg);
+    if (cg) {
+      var cRow = el("div", "pk-money__row pk-money__row--coupang");
+      var cLabel = pick(cg.label, lg);
+      if (cLabel) cRow.appendChild(el("span", "pk-money__tag", cLabel));
+      var cPicks = el("span", "pk-money__picks");
+      for (var ci = 0; ci < cg.items.length; ci++) {
+        var cLink = el("a", "pk-money__pick", cg.items[ci].text);
+        cLink.href = cg.items[ci].url;
+        cLink.target = "_blank";
+        cLink.rel = "sponsored nofollow noopener noreferrer";
+        cPicks.appendChild(cLink);
+      }
+      cRow.appendChild(cPicks);
+      // 쿠팡 파트너스 필수 고지(표시광고법): 추천 링크 바로 아래에 함께 표시한다.
+      cRow.appendChild(el("span", "pk-money__disclosure", cg.disclosure));
+      rows.push(cRow);
     }
 
     if (affUrl) {

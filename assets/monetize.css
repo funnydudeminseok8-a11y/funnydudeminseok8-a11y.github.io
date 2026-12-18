@@ -61,7 +61,8 @@
   background: #fdf0d8;
 }
 .pk-money__btn:focus-visible,
-.pk-money__link:focus-visible {
+.pk-money__link:focus-visible,
+.pk-money__pick:focus-visible {
   outline: 3px solid #ffb703;
   outline-offset: 2px;
 }
@@ -76,6 +77,36 @@
 }
 .pk-money__link:hover {
   text-decoration: underline;
+}
+/* 쿠팡 파트너스 추천 상품 버튼(국문 전용): 링크 1~2개를 한 줄에 깔끔하게 */
+.pk-money__picks {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pk-money__pick {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #1f2a37;
+  text-decoration: none;
+  background: #f7f9fc;
+  border: 1px solid #dbe3ee;
+  border-radius: 10px;
+}
+.pk-money__pick::after {
+  content: "↗";
+  margin-left: 6px;
+  font-size: 0.82em;
+  color: #7b8698;
+}
+.pk-money__pick:hover {
+  background: #eef3fa;
+  border-color: #c7d3e3;
 }
 /* Amazon Associates 필수 고지 문구: 제휴 링크 아래 줄에 작지만 읽기 쉬운 크기로 표시 */
 .pk-money__disclosure {
