@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camel/Snake/Kebab Case & URL Slug Converter | Free Online Tool</title>
+<meta name="description" content="Free case converter: turn any text into camelCase, PascalCase, snake_case, kebab-case, Title Case, or a URL-safe slug — instantly, in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/case-slug-converter.html">
+<meta property="og:title" content="Camel/Snake/Kebab Case &amp; URL Slug Converter | Free Online Tool">
+<meta property="og:description" content="Free case converter: turn any text into camelCase, PascalCase, snake_case, kebab-case, Title Case, or a URL-safe slug — instantly, in your browser.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a URL slug?", "acceptedAnswer": {"@type": "Answer", "text": "The readable part of a URL after the domain, e.g. example.org/my-first-post. Slugs use lowercase letters, numbers, and hyphens only, with no spaces or special characters."}}, {"@type": "Question", "name": "How are accented characters handled?", "acceptedAnswer": {"@type": "Answer", "text": "They are transliterated to plain ASCII (\u00e9 \u2192 e, \u00fc \u2192 u) so the slug stays URL-safe without percent-encoding."}}, {"@type": "Question", "name": "camelCase vs PascalCase \u2014 what is the difference?", "acceptedAnswer": {"@type": "Answer", "text": "camelCase starts lowercase (userName); PascalCase capitalises every word (UserName). JavaScript variables use camelCase; class names usually use PascalCase."}}, {"@type": "Question", "name": "Why does my slug get cut off?", "acceptedAnswer": {"@type": "Answer", "text": "The max-length setting trims the slug to a whole word boundary so it never ends mid-word or with a trailing separator."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/case-slug-converter.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Camel/Snake/Kebab Case & URL Slug Converter",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/case-slug-converter.html",
+  "description": "Free case converter: turn any text into camelCase, PascalCase, snake_case, kebab-case, Title Case, or a URL-safe slug — instantly, in your browser.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>Camel/Snake/Kebab Case & URL Slug Converter</h1><p class="lede">One input, every case: camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, Title Case, and a clean URL slug.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<label for="caseIn">Text to convert</label>
+<input id="caseIn" type="text" value="Hello World — my first blog post!" oninput="convertCase()">
+<div class="grid">
+<div><label for="slugSep">Slug separator</label><select id="slugSep" onchange="convertCase()"><option value="-">Hyphen (-)</option><option value="_">Underscore (_)</option></select></div>
+<div><label for="slugMax">Slug max length (0 = no limit)</label><input id="slugMax" type="number" value="60" min="0" oninput="convertCase()"></div>
+</div>
+<p class="note">Presets:
+<span class="chip" onclick="setCase('user profile settings page')">Words</span>
+<span class="chip" onclick="setCase('getUserById')">camelCase input</span>
+<span class="chip" onclick="setCase('API_RESPONSE_TIME')">CONSTANT input</span>
+<span class="chip" onclick="setCase('Café &amp; Crème brûlée — 2026!')">Accents &amp; symbols</span></p></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>The converter first splits the input into words: it breaks on spaces, underscores, and hyphens, on camelCase boundaries (<code>userName</code> → <code>user</code> + <code>Name</code>), and on acronym boundaries (<code>HTTPRequest</code> → <code>HTTP</code> + <code>Request</code>). Accented characters are transliterated to plain ASCII for slugs (<code>café</code> → <code>cafe</code>) using Unicode normalisation.</p>
+<p>From the word list it builds each case: <strong>camelCase</strong> (first word lower, rest capitalised), <strong>PascalCase</strong> (all capitalised), <strong>snake_case</strong> (lower, underscore), <strong>kebab-case</strong> (lower, hyphen), <strong>CONSTANT_CASE</strong> (upper, underscore), <strong>Title Case</strong>, and a <strong>URL slug</strong> (lowercase, hyphen-separated, non-alphanumeric removed, trimmed, and optionally length-limited).</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What is a URL slug?</summary><p>The readable part of a URL after the domain, e.g. example.org/my-first-post. Slugs use lowercase letters, numbers, and hyphens only, with no spaces or special characters.</p></details>
+<details><summary>How are accented characters handled?</summary><p>They are transliterated to plain ASCII (é → e, ü → u) so the slug stays URL-safe without percent-encoding.</p></details>
+<details><summary>camelCase vs PascalCase — what is the difference?</summary><p>camelCase starts lowercase (userName); PascalCase capitalises every word (UserName). JavaScript variables use camelCase; class names usually use PascalCase.</p></details>
+<details><summary>Why does my slug get cut off?</summary><p>The max-length setting trims the slug to a whole word boundary so it never ends mid-word or with a trailing separator.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function setCase(s){document.getElementById('caseIn').value=s;convertCase();}
+function splitWords(s){
+ var t=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ t=t.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2');
+ return t.split(/[^A-Za-z0-9]+/).filter(Boolean);
+}
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();}
+function convertCase(){
+ var input=document.getElementById('caseIn').value;
+ var words=splitWords(input);
+ if(!words.length){show('<p class="warn">Type something to convert.</p>');return;}
+ var camel=words[0].toLowerCase()+words.slice(1).map(cap).join('');
+ var pascal=words.map(cap).join('');
+ var snake=words.map(function(w){return w.toLowerCase();}).join('_');
+ var kebab=words.map(function(w){return w.toLowerCase();}).join('-');
+ var constant=words.map(function(w){return w.toUpperCase();}).join('_');
+ var title=words.map(cap).join(' ');
+ var sep=document.getElementById('slugSep').value;
+ var maxLen=+document.getElementById('slugMax').value||0;
+ var slug=words.map(function(w){return w.toLowerCase();}).join(sep);
+ if(maxLen>0&&slug.length>maxLen){slug=slug.slice(0,maxLen);var li=slug.lastIndexOf(sep);if(li>0)slug=slug.slice(0,li);}
+ var dot=words.map(function(w){return w.toLowerCase();}).join('.');
+ function row(label,val){return '<div class="stat"><span>'+label+'</span><b class="mono" style="word-break:break-all">'+esc(val)+'</b></div><button class="btn2" style="margin:2px 0 10px" type="button" onclick="copyText(\''+val.replace(/'/g,"\\'")+'\',this)">Copy</button>';}
+ var h='<p class="note">'+words.length+' word(s): '+esc(words.join(' · '))+'</p>'
+  +row('camelCase',camel)+row('PascalCase',pascal)+row('snake_case',snake)+row('kebab-case',kebab)
+  +row('CONSTANT_CASE',constant)+row('Title Case',title)+row('dot.case',dot)
+  +row('URL slug',slug);
+ show(h);
+}
+convertCase();
+
+</script>
+</body>
+</html>

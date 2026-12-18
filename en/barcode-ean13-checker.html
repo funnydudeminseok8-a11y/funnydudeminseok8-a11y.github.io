@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAN-13 / UPC Check Digit Verifier & Barcode Generator | Free Online Tool</title>
+<meta name="description" content="Free EAN-13 and UPC-A check digit calculator. Verify or complete a barcode number, see the checksum math, and render the barcode as SVG.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/barcode-ean13-checker.html">
+<meta property="og:title" content="EAN-13 / UPC Check Digit Verifier &amp; Barcode Generator | Free Online Tool">
+<meta property="og:description" content="Free EAN-13 and UPC-A check digit calculator. Verify or complete a barcode number, see the checksum math, and render the barcode as SVG.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between EAN-13 and UPC-A?", "acceptedAnswer": {"@type": "Answer", "text": "UPC-A has 12 digits and is used mainly in North America; EAN-13 has 13 digits and is used worldwide. A UPC-A code is the same as an EAN-13 code with a leading 0."}}, {"@type": "Question", "name": "How is the check digit calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Sum the digits with alternating weights 1 and 3 (from the right, excluding the check digit), then take (10 \u2212 sum mod 10) mod 10."}}, {"@type": "Question", "name": "My code fails the check \u2014 is it fake?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. A wrong check digit usually means a typo when copying the number. Re-check each digit; if it still fails, the number was printed or entered incorrectly."}}, {"@type": "Question", "name": "Does a valid check digit mean the product is genuine?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only means the number is well-formed. Counterfeit products can copy a valid barcode."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/barcode-ean13-checker.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EAN-13 / UPC Check Digit Verifier & Barcode Generator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/barcode-ean13-checker.html",
+  "description": "Free EAN-13 and UPC-A check digit calculator. Verify or complete a barcode number, see the checksum math, and render the barcode as SVG.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>EAN-13 / UPC Check Digit Verifier & Barcode Generator</h1><p class="lede">Enter 12 digits (EAN-13) or 11 digits (UPC-A) — get the check digit, verify a full code, and see the barcode drawn as SVG.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<label for="bcIn">Barcode digits (12 for EAN-13, 11 for UPC-A, or a full 13/12-digit code to verify)</label>
+<input id="bcIn" type="text" value="590123412345" oninput="checkBarcode()" placeholder="e.g. 590123412345">
+<div><button class="btn" type="button" onclick="checkBarcode()">Verify / complete</button>
+<button class="btn2" type="button" onclick="copyBarcode(this)">Copy full code</button>
+<button class="btn2" type="button" onclick="downloadBarcode()">Download SVG</button></div>
+<p class="note">Presets:
+<span class="chip" onclick="setBc('590123412345')">EAN-13 (12 digits)</span>
+<span class="chip" onclick="setBc('5901234123457')">EAN-13 full (verify)</span>
+<span class="chip" onclick="setBc('03600029145')">UPC-A (11 digits)</span>
+<span class="chip" onclick="setBc('036000291452')">UPC-A full (verify)</span>
+<span class="chip" onclick="setBc('5901234123450')">Wrong check digit</span></p>
+<div id="barcodeOut" style="margin-top:14px"></div></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p><strong>EAN-13 check digit:</strong> starting from the rightmost digit (excluding the check digit), multiply digits in odd positions by 1 and even positions by 3, sum them, and take <code>(10 − sum mod 10) mod 10</code>. UPC-A uses the same rule on its 11 data digits (a UPC-A code is an EAN-13 code with a leading 0).</p>
+<p>The SVG barcode is drawn from the real EAN-13 encoding tables (L/G/R parity patterns, determined by the first digit), so the bars match what a scanner reads — the number underneath is not just decoration.</p>
+<p><strong>Note:</strong> a valid check digit only proves the number is well-formed; it does not prove the product exists or that the number is registered. GS1 prefixes (e.g. 590 = Poland, 880 = South Korea, 00–13 = US/Canada) identify the numbering organisation, not the country of manufacture.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What is the difference between EAN-13 and UPC-A?</summary><p>UPC-A has 12 digits and is used mainly in North America; EAN-13 has 13 digits and is used worldwide. A UPC-A code is the same as an EAN-13 code with a leading 0.</p></details>
+<details><summary>How is the check digit calculated?</summary><p>Sum the digits with alternating weights 1 and 3 (from the right, excluding the check digit), then take (10 − sum mod 10) mod 10.</p></details>
+<details><summary>My code fails the check — is it fake?</summary><p>Not necessarily. A wrong check digit usually means a typo when copying the number. Re-check each digit; if it still fails, the number was printed or entered incorrectly.</p></details>
+<details><summary>Does a valid check digit mean the product is genuine?</summary><p>No. It only means the number is well-formed. Counterfeit products can copy a valid barcode.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+var L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0111001','0001011'];
+var G=['0100111','0110011','0011011','0100001','0011101','0111001','0000101','0010001','0001001','0010111'];
+var R=['1110010','1100110','1101100','1000010','1011100','1001110','1010000','1000100','1001000','1110100'];
+var PARITY={0:['L','L','L','L','L','L'],1:['L','L','G','L','G','G'],2:['L','L','G','G','L','G'],3:['L','L','G','G','G','L'],4:['L','G','L','L','G','G'],5:['L','G','G','L','L','G'],6:['L','G','G','G','L','L'],7:['L','G','L','G','L','G'],8:['L','G','L','G','G','L'],9:['L','G','G','L','G','L']};
+function setBc(s){document.getElementById('bcIn').value=s;checkBarcode();}
+function checkDigit12(digits){
+ var sum=0;for(var i=0;i<12;i++){var d=+digits[i];sum+=d*((i%2===0)?1:3);}
+ return (10-(sum%10))%10;
+}
+function eanSvg(code){
+ var first=+code[0],par=PARITY[first];
+ var bits='101';
+ for(var i=1;i<=6;i++){var d=+code[i];bits+=par[i-1]==='L'?L[d]:G[d];}
+ bits+='01010';
+ for(var j=7;j<=12;j++){bits+=R[+code[j]];}
+ bits+='101';
+ var w=2,h=80,total=bits.length*w;
+ var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+total+'" height="'+(h+22)+'" viewBox="0 0 '+total+' '+(h+22)+'"><rect width="'+total+'" height="'+(h+22)+'" fill="#fff"/>';
+ for(var k=0;k<bits.length;k++)if(bits[k]==='1')s+='<rect x="'+(k*w)+'" y="0" width="'+w+'" height="'+h+'" fill="#000"/>';
+ s+='<text x="'+(total/2)+'" y="'+(h+18)+'" font-family="monospace" font-size="16" text-anchor="middle">'+code.slice(0,1)+' '+code.slice(1,7)+' '+code.slice(7)+'</text></svg>';
+ return s;
+}
+function copyBarcode(btn){if(window._fullCode)copyText(window._fullCode,btn);}
+function downloadBarcode(){if(!window._bcSvg)return;var blob=new Blob([window._bcSvg],{type:'image/svg+xml'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barcode-ean13.svg';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}
+function checkBarcode(){
+ var raw=document.getElementById('bcIn').value.replace(/[^0-9]/g,'');
+ var out=document.getElementById('barcodeOut');
+ if(!/^\d{11,13}$/.test(raw)){show('<p class="warn">Enter 11 digits (UPC-A), 12 digits (EAN-13 without check digit), or a full 12/13-digit code.</p>');out.innerHTML='';return;}
+ var h='',full='';
+ if(raw.length===12){ // EAN-13 without check digit OR UPC-A full
+   var cd=checkDigit12(raw);full=raw+cd;
+   h='<p class="big">'+full+'</p><p class="note">EAN-13 with computed check digit</p>'+stat('Check digit',cd)+stat('Interpretation','12 digits + check digit '+cd);
+   window._fullCode=full;
+ }else if(raw.length===11){
+   var cd2=checkDigit12('0'+raw);full='0'+raw+cd2;
+   h='<p class="big">'+raw+cd2+'</p><p class="note">UPC-A with computed check digit (EAN-13 form: '+full+')</p>'+stat('Check digit',cd2);
+   window._fullCode=raw+cd2;
+ }else if(raw.length===13){
+   var expect=checkDigit12(raw.slice(0,12));
+   var ok=expect===+raw[12];
+   full=raw;
+   h='<p class="big">'+(ok?'<span class="good">Valid ✓</span>':'<span class="bad">Invalid ✗</span>')+'</p>'
+    +stat('Given check digit',raw[12])+stat('Expected check digit',expect)
+    +(ok?'<p class="good">This EAN-13 number is well-formed.</p>':'<p class="bad">The check digit should be '+expect+'. The number was probably mistyped — check each digit.</p>');
+   window._fullCode=raw;
+ }
+ var ean13 = full.length===13?full:('0'+full);
+ var svg=eanSvg(ean13);window._bcSvg=svg;
+ var prefix=+ean13.slice(0,3);
+ var country=(prefix>=0&&prefix<=139)?'US / Canada (GS1 US)':prefix===590?'Poland':prefix===880?'South Korea':prefix>=400&&prefix<=440?'Germany':prefix>=490&&prefix<=499?'Japan':prefix>=690&&prefix<=699?'China':'GS1 prefix '+prefix+' (numbering organisation — not necessarily the country of manufacture)';
+ h+=stat('GS1 prefix',country);
+ show(h);
+ out.innerHTML=svg;
+}
+checkBarcode();
+
+</script>
+</body>
+</html>

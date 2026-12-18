@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Image to CSS Gradient Approximator – Free Online Tool</title><meta name="description" content="Turn a few sampled colours into a CSS linear-gradient with interpolated stop positions you can paste straight into a stylesheet. Free, works offline in your browser, no sign-up."><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/image-to-css-gradient-approximator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/image-to-css-gradient-approximator.html">
+<meta property="og:title" content="Image to CSS Gradient Approximator – Free Online Tool">
+<meta property="og:description" content="Turn a few sampled colours into a CSS linear-gradient with interpolated stop positions you can paste straight into a stylesheet. Free, works offline in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image to CSS Gradient Approximator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/image-to-css-gradient-approximator.html",
+  "description": "Turn a few sampled colours into a CSS linear-gradient with interpolated stop positions you can paste straight into a stylesheet. Free, works offline in your browser, no sign-up.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Image to CSS Gradient Approximator</h1><p>Turn sampled colours into a CSS linear-gradient with interpolated stops.</p><div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div><label for="angle">Gradient angle (degrees)</label><input id="angle" type="number" value="90" inputmode="decimal"><label for="stops">Stops to output (stops)</label><input id="stops" type="number" value="5" inputmode="decimal"><label for="colors">Sampled colours, comma-separated hex (hex colours)</label><input id="colors" type="text" value="#0f2027,#2c5364,#f8ffae" inputmode="text"><div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div><h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre><h2>How it works</h2><p>Stops are spaced evenly: stop i sits at i/(n−1) × 100%. Midpoint colours interpolate each RGB channel linearly: c = c1 + (c2−c1) × t. Sample colours from your image with any colour picker; this tool does not upload images.</p><p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p><p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"angle": "90", "stops": "5", "colors": "#0f2027,#2c5364,#f8ffae"}, {"angle": "135", "stops": "3", "colors": "#ff9966,#ff5e62"}, {"angle": "45", "stops": "7", "colors": "#000000,#ffffff"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} function compute(){let ang=num('angle','Angle',0.01,360),n=intv('stops','Stops',2,20);let cols=txt('colors','Colours',200).split(',').map(s=>s.trim());if(cols.length<2||cols.some(c=>!/^#[0-9a-fA-F]{6}$/.test(c)))throw Error('Give at least 2 colours like #2c5364.');let rgb=cols.map(c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)));let stops=[];for(let i=0;i<n;i++){let t=i/(n-1)*(rgb.length-1),j=Math.min(Math.floor(t),rgb.length-2),f=t-j;let c=rgb[j].map((v,k)=>Math.round(v+(rgb[j+1][k]-v)*f));stops.push('#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')+' '+(i/(n-1)*100).toFixed(1)+'%');}return `background: linear-gradient(${ang}deg, ${stops.join(', ')});\n${n} stops interpolated from ${cols.length} sampled colours.`;}
+run();</script></body></html>

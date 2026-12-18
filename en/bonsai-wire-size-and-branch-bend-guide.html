@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bonsai Wire Size and Branch Bend Guide | Free Online Tool</title><meta name="description" content="Pick a starting wire gauge from branch thickness and estimate wire length for the branches you plan to wire. Free, works offline in your browser, no sign-up."><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3ea;color:#33291a;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1{font-family:'Courier New',Courier,monospace;font-size:clamp(26px,6vw,40px);line-height:1.15;margin:8px 0 10px;color:#33291a}
+h2{font-family:'Courier New',Courier,monospace;font-size:20px;margin:28px 0 8px}
+p{max-width:72ch}.panel{background:#fffdf7;border:1px solid #e8dcc0;border-radius:4px;padding:18px;margin-top:18px}.fields{display:grid;grid-template-columns:1fr;gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75}
+input{width:100%;padding:10px;font-size:16px;border:1px solid #e8dcc0;border-radius:4px;background:#fffdf7;color:#33291a}
+input:focus,button:focus-visible{outline:3px solid #9a6212;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{padding:9px 14px;font-size:15px;border:1px solid #9a6212;border-radius:4px;background:#fffdf7;color:#9a6212;cursor:pointer}
+button.primary{background:#9a6212;color:#fff}
+#result{margin-top:16px;border-top:2px solid #e8dcc0;padding-top:12px;min-height:24px}
+#result table{border-collapse:collapse;width:100%}
+#result td{padding:6px 8px;border-bottom:1px solid #e8dcc0;vertical-align:top}
+#result td.val{font-family:'Courier New',monospace;font-weight:700;white-space:nowrap}.err{color:#9c1c1c;font-weight:600}.formula{background:#f7f3ea;border-left:4px solid #9a6212;padding:10px 14px;font-family:'Courier New',monospace;font-size:14px;overflow-wrap:anywhere}.note,.disclaimer{font-size:14px;opacity:.88}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/bonsai-wire-size-and-branch-bend-guide.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/bonsai-wire-size-and-branch-bend-guide.html">
+<meta property="og:title" content="Bonsai Wire Size and Branch Bend Guide | Free Online Tool">
+<meta property="og:description" content="Pick a starting wire gauge from branch thickness and estimate wire length for the branches you plan to wire. Free, works offline in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bonsai Wire Size and Branch Bend Guide",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/bonsai-wire-size-and-branch-bend-guide.html",
+  "description": "Pick a starting wire gauge from branch thickness and estimate wire length for the branches you plan to wire. Free, works offline in your browser, no sign-up.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Bonsai Wire Size and Branch Bend Guide</h1><p>Pick a starting wire gauge from branch thickness and estimate wire length for the branches you plan to wire.</p><section class="panel" aria-label="Calculator"><div class="fields"><div class="field"><label for="in-branch">Branch diameter<span class="unit">(mm)</span></label><input id="in-branch" name="branch" type="number" inputmode="decimal" step="0.5" min="1" max="100" value="9"></div><div class="field"><label for="in-divisor">Branch-to-wire divisor you use<span class="unit">(x)</span></label><input id="in-divisor" name="divisor" type="number" inputmode="decimal" step="0.1" min="1.5" max="6" value="3"></div><div class="field"><label for="in-branches">Branches to wire<span class="unit">(branches)</span></label><input id="in-branches" name="branches" type="number" inputmode="decimal" step="1" min="1" max="200" value="8"></div><div class="field"><label for="in-perbranch">Branch length each<span class="unit">(cm)</span></label><input id="in-perbranch" name="perbranch" type="number" inputmode="decimal" step="1" min="2" max="300" value="25"></div><div class="field"><label for="in-wrap">Wrap factor for spirals<span class="unit">(x branch length)</span></label><input id="in-wrap" name="wrap" type="number" inputmode="decimal" step="0.1" min="1" max="4" value="1.6"></div></div><div class="row" aria-label="Presets"><button type="button" class="preset" data-preset="0">Pine primary branches</button><button type="button" class="preset" data-preset="1">Maple fine twigs</button><button type="button" class="preset" data-preset="2">Juniper pads</button></div><div class="row"><button type="button" class="primary" id="calc">Calculate</button><button type="button" id="copy">Copy result</button><button type="button" id="reset">Reset</button></div><div id="result" aria-live="polite"></div></section><h2>How the math works</h2><p class="formula">wire diameter approx. = branch diameter / 3 for aluminium (rule of thumb you can adjust); wire length = branches x length per branch x wrap factor</p><p class="note">Copper grips harder than aluminium at the same gauge, and species bark marks at different speeds by checking wired branches every few weeks in growing season.</p><h2>Before you rely on the number</h2><p class="disclaimer">This page does arithmetic on the values you type in. It does not check them against a manufacturer manual, a tested recipe, a lab result, or a local rule, and it is not a safety certification. Where a value depends on a product label, a current standard, or your own measurements, that value is yours to enter and confirm. If the result will decide anything you eat, wear, climb, burn, or sell, check it against the primary source for your situation first.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+/*CORE-START*/
+var FIELDS=[{"id": "branch", "label": "Branch diameter", "unit": "mm", "min": 1, "max": 100}, {"id": "divisor", "label": "Branch-to-wire divisor you use", "unit": "x", "min": 1.5, "max": 6}, {"id": "branches", "label": "Branches to wire", "unit": "branches", "min": 1, "max": 200}, {"id": "perbranch", "label": "Branch length each", "unit": "cm", "min": 2, "max": 300}, {"id": "wrap", "label": "Wrap factor for spirals", "unit": "x branch length", "min": 1, "max": 4}];
+function validateTool(raw){ var v={}; for(var k=0;k<FIELDS.length;k++){var f=FIELDS[k];var s=String(raw[f.id]==null?'':raw[f.id]).trim(); if(s==='') throw new Error(f.label+' is empty. Enter a number in '+f.unit+'.'); var n=Number(s); if(!isFinite(n)) throw new Error(f.label+' must be a plain number in '+f.unit+'.'); if(n<f.min) throw new Error(f.label+' must be at least '+f.min+' '+f.unit+'.'); if(n>f.max) throw new Error(f.label+' must be at most '+f.max+' '+f.unit+'; larger values are rejected.'); v[f.id]=n;} return v;}
+function computeTool(v){
+var wire=v.branch/v.divisor;return [['Starting wire diameter',wire,'mm'],['Wire length to cut',v.branches*v.perbranch*v.wrap/100,'m'],['Wire cross-section',Math.PI*Math.pow(wire/2,2),'mm2'],['Total branch length',v.branches*v.perbranch,'cm']];
+}
+function fmt(x){if(typeof x==='string')return x;if(!isFinite(x))throw new Error('Result out of range; check the inputs.'); var r=Math.round(x*100)/100;return String(r);}
+function runTool(raw){var v=validateTool(raw);var rows=computeTool(v); return rows.map(function(r){return [r[0],fmt(r[1]),r[2]];});}
+/*CORE-END*/
+var FIELD_IDS=["branch", "divisor", "branches", "perbranch", "wrap"];
+var PRESETS=[[12, 3, 6, 35, 1.6], [4, 3, 20, 15, 1.5], [8, 2.5, 10, 25, 1.7]];
+var DEFAULTS={};
+FIELD_IDS.forEach(function(id){DEFAULTS[id]=document.getElementById('in-'+id).value;});
+function readRaw(){var raw={};FIELD_IDS.forEach(function(id){raw[id]=document.getElementById('in-'+id).value;});return raw;}
+function show(){ var box=document.getElementById('result'); try{ var rows=runTool(readRaw()); var t='<table>'; rows.forEach(function(r){t+='<tr><td>'+r[0]+'</td><td class="val">'+r[1]+' '+r[2]+'</td></tr>';}); box.innerHTML=t+'</table>'; }catch(err){ box.innerHTML='<p class="err">'+err.message+'</p>'; }
+}
+document.getElementById('calc').addEventListener('click',show);
+FIELD_IDS.forEach(function(id){document.getElementById('in-'+id).addEventListener('input',show);});
+document.querySelectorAll('[data-preset]').forEach(function(btn){ btn.addEventListener('click',function(){ var vals=PRESETS[Number(btn.getAttribute('data-preset'))]; FIELD_IDS.forEach(function(id,i){document.getElementById('in-'+id).value=vals[i];}); show(); });
+});
+document.getElementById('reset').addEventListener('click',function(){ FIELD_IDS.forEach(function(id){document.getElementById('in-'+id).value=DEFAULTS[id];}); show();
+});
+document.getElementById('copy').addEventListener('click',function(){ var text=document.getElementById('result').innerText.trim(); if(navigator.clipboard&&text){navigator.clipboard.writeText('Bonsai Wire Size and Branch Bend Guide\n'+text);}
+});
+show();</script></body></html>

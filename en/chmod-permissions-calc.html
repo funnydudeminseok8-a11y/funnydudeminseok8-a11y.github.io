@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Chmod & Umask Calculator | Free Online Tool</title>
+<meta name="description" content="Free Linux chmod calculator: convert between octal and symbolic permissions, see what each permission means, and calculate the result of a umask.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/chmod-permissions-calc.html">
+<meta property="og:title" content="Linux Chmod &amp; Umask Calculator | Free Online Tool">
+<meta property="og:description" content="Free Linux chmod calculator: convert between octal and symbolic permissions, see what each permission means, and calculate the result of a umask.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does chmod 755 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Owner can read, write, and execute (7); group and others can read and execute (5 each). It is the standard mode for directories and executable scripts."}}, {"@type": "Question", "name": "Why is my new file 644 instead of 666?", "acceptedAnswer": {"@type": "Answer", "text": "Because of the umask. Files start at 666 and the umask (usually 022) removes write permission for group and others, leaving 644."}}, {"@type": "Question", "name": "Is chmod 777 safe?", "acceptedAnswer": {"@type": "Answer", "text": "Almost never. It lets anyone read, write, and execute the file. Use it only for a quick local test, then set a restrictive mode."}}, {"@type": "Question", "name": "What is the sticky bit used for?", "acceptedAnswer": {"@type": "Answer", "text": "On shared directories like /tmp, the sticky bit (1777) means users can only delete their own files, even though everyone can write to the directory."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/chmod-permissions-calc.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Linux Chmod & Umask Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/chmod-permissions-calc.html",
+  "description": "Free Linux chmod calculator: convert between octal and symbolic permissions, see what each permission means, and calculate the result of a umask.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>Linux Chmod & Umask Calculator</h1><p class="lede">Click the checkboxes or type an octal mode — get the symbolic form, the chmod command, and what a umask does to it.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<div class="grid">
+<div><label for="oct">Octal mode (e.g. 755)</label><input id="oct" type="text" value="755" maxlength="4" oninput="fromOctal()"></div>
+<div><label for="umask">Umask (e.g. 022)</label><input id="umask" type="text" value="022" maxlength="4" oninput="recalc()"></div>
+</div>
+<div id="boxes"></div>
+<label for="sym">Symbolic (e.g. rwxr-xr-x or u=rwx,go=rx)</label>
+<input id="sym" type="text" value="rwxr-xr-x" oninput="fromSymbolic()">
+<div><button class="btn" type="button" onclick="recalc()">Calculate</button>
+<button class="btn2" type="button" onclick="applyPreset('644')">644 file</button>
+<button class="btn2" type="button" onclick="applyPreset('755')">755 dir/script</button>
+<button class="btn2" type="button" onclick="applyPreset('600')">600 private</button>
+<button class="btn2" type="button" onclick="applyPreset('777')">777 open</button></div>
+<p class="note">Special bits: <span class="chip" onclick="toggleSpecial('suid')">setuid (4)</span> <span class="chip" onclick="toggleSpecial('sgid')">setgid (2)</span> <span class="chip" onclick="toggleSpecial('sticky')">sticky (1)</span></p></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>Unix permissions have three classes — <strong>owner (u)</strong>, <strong>group (g)</strong>, <strong>others (o)</strong> — each with read (r = 4), write (w = 2), and execute (x = 1). The octal mode is the sum per class: <code>rwxr-xr-x</code> is 7-5-5, i.e. <code>755</code>.</p>
+<p><strong>Special bits</strong> add a fourth leading digit: setuid (4) runs a file as its owner, setgid (2) runs as its group (and makes new files inherit the directory's group), sticky (1) lets only a file's owner delete it in a shared directory (like <code>/tmp</code>).</p>
+<p><strong>Umask</strong> subtracts permissions from the default: new files start at 666 and new directories at 777, then the umask bits are removed. With umask 022, a new file is 644 and a new directory is 755.</p>
+<p>Directories need execute permission to be entered and listed; a file with 644 is readable by everyone but only writable by its owner.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What does chmod 755 mean?</summary><p>Owner can read, write, and execute (7); group and others can read and execute (5 each). It is the standard mode for directories and executable scripts.</p></details>
+<details><summary>Why is my new file 644 instead of 666?</summary><p>Because of the umask. Files start at 666 and the umask (usually 022) removes write permission for group and others, leaving 644.</p></details>
+<details><summary>Is chmod 777 safe?</summary><p>Almost never. It lets anyone read, write, and execute the file. Use it only for a quick local test, then set a restrictive mode.</p></details>
+<details><summary>What is the sticky bit used for?</summary><p>On shared directories like /tmp, the sticky bit (1777) means users can only delete their own files, even though everyone can write to the directory.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+var CLASSES=[['u','Owner'],['g','Group'],['o','Others']];
+var PERMS=[['r',4,'Read'],['w',2,'Write'],['x',1,'Execute']];
+var state={u:7,g:5,o:5,special:0};
+function renderBoxes(){
+ var h='<table><thead><tr><th></th><th>Read (4)</th><th>Write (2)</th><th>Execute (1)</th></tr></thead><tbody>';
+ CLASSES.forEach(function(c){
+   h+='<tr><td><b>'+c[1]+'</b></td>';
+   PERMS.forEach(function(p){
+     var on=(state[c[0]]&p[1])!==0;
+     h+='<td><label style="font-weight:400"><input type="checkbox" style="width:auto" '+(on?'checked':'')+' onchange="setPerm(\''+c[0]+'\','+p[1]+',this.checked)"> '+p[2]+'</label></td>';
+   });
+   h+='</tr>';
+ });
+ document.getElementById('boxes').innerHTML=h+'</tbody></table>';
+}
+function setPerm(cls,bit,on){if(on)state[cls]|=bit;else state[cls]&=~bit;recalc();}
+function symStr(){
+ var s='';CLASSES.forEach(function(c){PERMS.forEach(function(p){s+=(state[c[0]]&p[1])?p[0]:'-';});});
+ if(state.special&4)s=s.slice(0,2)+( (state.u&1)?'s':'S' )+s.slice(3);
+ if(state.special&2)s=s.slice(0,5)+( (state.g&1)?'s':'S' )+s.slice(6);
+ if(state.special&1)s=s.slice(0,8)+( (state.o&1)?'t':'T' )+s.slice(9);
+ return s;
+}
+function octStr(){return (state.special?String(state.special):'')+''+state.u+state.g+state.o;}
+function applyPreset(o){var d=parseInt(o,8);state.u=(d>>6)&7;state.g=(d>>3)&7;state.o=d&7;state.special=0;recalc();}
+function toggleSpecial(k){var bit=k==='suid'?4:k==='sgid'?2:1;state.special^=bit;recalc();}
+function fromOctal(){
+ var v=document.getElementById('oct').value.trim();
+ if(!/^[0-7]{3,4}$/.test(v)){show('<p class="warn">Enter 3 or 4 octal digits (0–7), e.g. 755 or 0755.</p>');return;}
+ var d=parseInt(v,8);
+ if(v.length===4)state.special=(d>>9)&7;else state.special=0;
+ state.u=(d>>6)&7;state.g=(d>>3)&7;state.o=d&7;recalc();
+}
+function fromSymbolic(){
+ var v=document.getElementById('sym').value.trim();
+ var m=v.match(/^([r-][w-][x-])([r-][w-][x-])([r-][w-][x-])$/);
+ if(!m){if(v){show('<p class="warn">Symbolic form looks like rwxr-xr-x (9 characters, r/w/x or -).</p>');}return;}
+ ['u','g','o'].forEach(function(c,i){var val=0;if(m[i+1][0]==='r')val+=4;if(m[i+1][1]==='w')val+=2;if(m[i+1][2]==='x')val+=1;state[c]=val;});
+ state.special=0;recalc();
+}
+function recalc(){
+ renderBoxes();
+ var oct=octStr(),sym=symStr();
+ document.getElementById('oct').value=oct;
+ document.getElementById('sym').value=sym;
+ var um=document.getElementById('umask').value.trim();
+ var umNote='';
+ if(/^[0-7]{3,4}$/.test(um)){
+   var u=parseInt(um,8)&0o777;
+   var nf=(0o666&~u).toString(8).padStart(3,'0');
+   var nd=(0o777&~u).toString(8).padStart(3,'0');
+   umNote=stat('With umask '+um+' — new file',nf)+stat('With umask '+um+' — new directory',nd);
+ }
+ var meanings={'7':'read, write, execute','6':'read, write','5':'read, execute','4':'read only','3':'write, execute','2':'write only','1':'execute only','0':'no permissions'};
+ var h='<p class="big">'+oct+' &nbsp;·&nbsp; '+sym+'</p>'
+  +stat('chmod command','<code>chmod '+oct+' &lt;file&gt;</code>')
+  +stat('Owner ('+state.u+')',meanings[state.u])
+  +stat('Group ('+state.g+')',meanings[state.g])
+  +stat('Others ('+state.o+')',meanings[state.o])
+  +stat('Special bits',state.special?(state.special&4?'setuid ':'')+(state.special&2?'setgid ':'')+(state.special&1?'sticky':''):'none')
+  +umNote;
+ if(oct==='777')h+='<p class="warn">777 gives everyone full access — avoid it outside local testing.</p>';
+ if((state.u&2)===0)h+='<p class="note">Note: the owner cannot write to this file (no w bit).</p>';
+ show(h);
+}
+recalc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pendulum &amp; Spring Period Calculator — Free Online Calculator</title><meta name="description" content="Simple-pendulum and mass-spring periods, frequencies and angular frequencies from length, mass and stiffness, with the formulas shown."><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;color:#17202a;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.6rem;margin:.2em 0}.card{background:#fff;border:1px solid #d9dee6;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-weight:600;margin:12px 0 4px}.unit{font-weight:400;color:#5b6b7c;font-size:.9em}
+input,select{width:100%;padding:10px;font-size:1rem;border:1px solid #b9c4d0;border-radius:8px}
+button{padding:10px 14px;margin:6px 6px 0 0;border:1px solid #33506e;background:#33506e;color:#fff;border-radius:8px;font-size:.95rem;cursor:pointer}
+button.secondary{background:#fff;color:#33506e}.presets button{background:#eef3f8;color:#173a5e;border-color:#b9c9da}
+#result{white-space:pre-wrap;word-break:break-word;background:#0f1c2a;color:#eaf2f8;border-radius:10px;padding:14px;min-height:60px;font-family:ui-monospace,Menlo,monospace;font-size:.95rem}.err{color:#b00020;font-weight:600}small,.note{color:#5b6b7c}ul{padding-left:20px}@media(max-width:480px){h1{font-size:1.3rem}main{padding:14px 10px 32px}button{width:100%;margin-right:0}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/pendulum-spring-period-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/pendulum-spring-period-calculator.html">
+<meta property="og:title" content="Pendulum &amp; Spring Period Calculator — Free Online Calculator">
+<meta property="og:description" content="Simple-pendulum and mass-spring periods, frequencies and angular frequencies from length, mass and stiffness, with the formulas shown.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pendulum & Spring Period Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/pendulum-spring-period-calculator.html",
+  "description": "Simple-pendulum and mass-spring periods, frequencies and angular frequencies from length, mass and stiffness, with the formulas shown.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Pendulum &amp; Spring Period Calculator</h1><p>Simple-pendulum and mass–spring periods, frequencies and angular frequencies. Runs entirely in your browser — no account, no data leaves this page.</p><div class="card"><div class="presets" aria-label="Presets"><button type="button" data-preset="0">1 m pendulum</button><button type="button" data-preset="1">Clock pendulum ~0.994 m</button><button type="button" data-preset="2">Stiff spring</button></div><label for="len">Pendulum length<span class="unit">(m)</span></label><input id="len" type="number" inputmode="decimal" step="any" value="1"><label for="mass">Mass (spring)<span class="unit">(kg)</span></label><input id="mass" type="number" inputmode="decimal" step="any" value="0.5"><label for="k">Spring constant k<span class="unit">(N/m)</span></label><input id="k" type="number" inputmode="decimal" step="any" value="50"><label for="g">Gravity g<span class="unit">(m/s²)</span></label><input id="g" type="number" inputmode="decimal" step="any" value="9.80665"><div><button type="button" id="calc">Calculate</button><button type="button" id="copy" class="secondary">Copy result</button><button type="button" id="reset" class="secondary">Reset</button></div></div><div class="card"><h2>Result</h2><div id="result" aria-live="polite"></div></div><div class="card"><h2>Formulas &amp; assumptions</h2><ul><li>Pendulum (small angles): T = 2π√(L÷g), f = 1÷T.</li><li>Mass–spring: T = 2π√(m÷k), angular frequency ω = √(k÷m).</li><li>Large pendulum amplitudes lengthen the period; spring mass and damping are ignored.</li></ul><p class="note">Inputs are validated: empty, non-numeric, disallowed negative/zero and implausibly large values are rejected with an explanation instead of producing NaN or Infinity.</p></div><div class="card"><h2>Disclaimer</h2><p>This tool is for general information and education only and is not professional, financial, medical, engineering or legal advice. Figures that depend on a manufacturer chart, a product label, a contract, or a local rule are taken from the values you enter; confirm them against the current label, chart, or official guidance before you rely on the result.</p></div><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+var FIELDS=[{"id": "len", "label": "Pendulum length", "unit": "m", "default": 1, "min": 0, "max": 1000000.0}, {"id": "mass", "label": "Mass (spring)", "unit": "kg", "default": 0.5, "min": 0, "max": 1000000000.0}, {"id": "k", "label": "Spring constant k", "unit": "N/m", "default": 50, "min": 0, "max": 1000000000000.0}, {"id": "g", "label": "Gravity g", "unit": "m/s\u00b2", "default": 9.80665, "min": 0, "max": 1000}];
+var PRESETS=[{"len": 1, "mass": 0.5, "k": 50, "g": 9.80665}, {"len": 0.994, "mass": 1, "k": 20, "g": 9.80665}, {"len": 0.25, "mass": 2, "k": 500, "g": 9.80665}];
+function fmt(n,d){if(!isFinite(n))throw new Error("Result is not finite; check inputs.");return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function validateInputs(raw){var errors=[],values={};
+FIELDS.forEach(function(f){var s=raw[f.id];
+if(f.type==="select"){if(f.options.indexOf(s)<0)errors.push(f.label+": choose one of "+f.options.join("/"));else values[f.id]=s;return;}
+if(f.type==="date"){if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s)){errors.push(f.label+": enter a valid date (YYYY-MM-DD).");return;}
+var y=Number(s.slice(0,4));if(y<1900||y>2100){errors.push(f.label+": year must be between 1900 and 2100.");return;}values[f.id]=s;return;}
+if(s===""||s===null||s===undefined||String(s).trim()===""){errors.push(f.label+" ("+f.unit+"): value is required.");return;}
+var n=Number(s);if(!isFinite(n)){errors.push(f.label+": enter a finite number.");return;}
+if(!f.allowNeg&&n<0){errors.push(f.label+": negative values are not allowed.");return;}
+if(!f.allowZero&&n===0){errors.push(f.label+": zero is not allowed here.");return;}
+if(f.min!==null&&f.min!==undefined&&n<f.min){errors.push(f.label+": must be at least "+f.min+" "+f.unit+".");return;}
+if(f.max!==null&&f.max!==undefined&&n>f.max){errors.push(f.label+": value is too large (max "+f.max+" "+f.unit+").");return;}
+values[f.id]=n;});
+return{errors:errors,values:values};}
+function compute(v){var Tp=2*Math.PI*Math.sqrt(v.len/v.g),Ts=2*Math.PI*Math.sqrt(v.mass/v.k);
+return [["Pendulum period",fmt(Tp,4)+" s"],["Pendulum frequency",fmt(1/Tp,4)+" Hz"],["Spring period",fmt(Ts,4)+" s"],["Spring frequency",fmt(1/Ts,4)+" Hz"],["Spring angular frequency ω",fmt(Math.sqrt(v.k/v.mass),4)+" rad/s"],["Static spring stretch mg/k",fmt(v.mass*v.g/v.k*100,2)+" cm"]];}
+function runCalc(raw){var chk=validateInputs(raw);if(chk.errors.length)return{ok:false,errors:chk.errors};
+try{var lines=compute(chk.values);var text=lines.map(function(r){return r[0]+": "+r[1];}).join("\n");
+if(/NaN|Infinity/.test(text))return{ok:false,errors:["Result was not finite; check inputs."]};
+return{ok:true,text:text,lines:lines};}catch(e){return{ok:false,errors:[e.message]};}}
+if(typeof document!=="undefined"){
+var lastText="";
+function collect(){var raw={};FIELDS.forEach(function(f){raw[f.id]=document.getElementById(f.id).value;});return raw;}
+function show(){var r=runCalc(collect());var el=document.getElementById("result");
+if(r.ok){lastText="Pendulum & Spring Period Calculator\n"+r.text;el.textContent=r.text;el.className="";}
+else{lastText="";el.textContent=r.errors.join("\n");el.className="err";}}
+document.getElementById("calc").addEventListener("click",show);
+FIELDS.forEach(function(f){document.getElementById(f.id).addEventListener("input",show);});
+document.querySelectorAll("[data-preset]").forEach(function(b){b.addEventListener("click",function(){
+var p=PRESETS[Number(b.getAttribute("data-preset"))];FIELDS.forEach(function(f){if(p[f.id]!==undefined)document.getElementById(f.id).value=p[f.id];});show();});});
+document.getElementById("reset").addEventListener("click",function(){FIELDS.forEach(function(f){document.getElementById(f.id).value=f.default;});show();});
+document.getElementById("copy").addEventListener("click",function(){if(!lastText)show();if(lastText&&navigator.clipboard)navigator.clipboard.writeText(lastText);});
+show();
+}
+if(typeof module!=="undefined")module.exports={runCalc:runCalc,validateInputs:validateInputs,compute:compute,FIELDS:FIELDS,PRESETS:PRESETS};</script></body></html>

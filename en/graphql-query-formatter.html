@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphQL Query Prettifier & Validator | Free Online Tool</title>
+<meta name="description" content="Free GraphQL query formatter: pretty-print queries and mutations, check bracket balance and field structure, and spot common mistakes — in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/graphql-query-formatter.html">
+<meta property="og:title" content="GraphQL Query Prettifier &amp; Validator | Free Online Tool">
+<meta property="og:description" content="Free GraphQL query formatter: pretty-print queries and mutations, check bracket balance and field structure, and spot common mistakes — in your browser.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this validate against my schema?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 this tool checks structure only (braces, strings, empty selections). Field existence and types need your server's schema via introspection."}}, {"@type": "Question", "name": "What is the difference between query, mutation, and subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Queries read data; mutations change data; subscriptions receive real-time updates over a persistent connection. All three use the same field-selection syntax."}}, {"@type": "Question", "name": "Why are variables written as $id: ID! ?", "acceptedAnswer": {"@type": "Answer", "text": "Variables are declared in the operation header with their type. ID! means a required ID. Inside the query they are referenced as $id."}}, {"@type": "Question", "name": "What are fragments (... on Type)?", "acceptedAnswer": {"@type": "Answer", "text": "Fragments reuse a set of fields, often with a type condition (... on User) to select fields that only exist on one type in a union or interface."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/graphql-query-formatter.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GraphQL Query Prettifier & Validator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/graphql-query-formatter.html",
+  "description": "Free GraphQL query formatter: pretty-print queries and mutations, check bracket balance and field structure, and spot common mistakes — in your browser.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>GraphQL Query Prettifier & Validator</h1><p class="lede">Paste a messy GraphQL query — get it pretty-printed with correct indentation, plus a structural check.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<label for="gqlIn">GraphQL query</label>
+<textarea id="gqlIn" rows="10">query GetUser($id: ID!) { user(id: $id) { id name email posts(first: 5) { title createdAt comments { author { name } text } } } }</textarea>
+<div class="grid">
+<div><label for="gqlIndent">Indent</label><select id="gqlIndent" onchange="formatGql()"><option value="2">2 spaces</option><option value="4">4 spaces</option></select></div>
+<div><label for="gqlOp">Operation</label><select id="gqlOp" onchange="formatGql()"><option value="auto">Auto-detect</option><option value="query">query</option><option value="mutation">mutation</option><option value="subscription">subscription</option></select></div>
+</div>
+<div><button class="btn" type="button" onclick="formatGql()">Format &amp; check</button>
+<button class="btn2" type="button" onclick="copyGql(this)">Copy formatted</button>
+<button class="btn2" type="button" onclick="minifyGql()">Minify</button></div>
+<p class="note">Presets:
+<span class="chip" onclick="setGql('query { products { id name price } }')">Simple query</span>
+<span class="chip" onclick="setGql('mutation CreatePost($title: String!, $body: String) { createPost(title: $title, body: $body) { id title } }')">Mutation</span>
+<span class="chip" onclick="setGql('query Search($q: String!) { search(query: $q) { __typename ... on User { name } ... on Post { title } } }')">Fragments</span>
+<span class="chip" onclick="setGql('query Broken { user { name }')">Unbalanced braces</span></p></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>The formatter tokenises the query (names, variables, strings, numbers, punctuation) and re-indents it: <code>{</code> opens a block, <code>}</code> closes one, arguments stay inline, and directives (<code>@include</code>, <code>@skip</code>) are kept with their field. It does not need a schema — it formats by structure alone.</p>
+<p>The structural check verifies balanced braces and parentheses, balanced quotes, and that every field selection set is non-empty. It cannot verify that fields exist on your server — that needs the schema (introspection). Common mistakes it catches: missing closing braces, unclosed strings, and empty selection sets (<code>user { }</code> is invalid GraphQL).</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>Does this validate against my schema?</summary><p>No — this tool checks structure only (braces, strings, empty selections). Field existence and types need your server's schema via introspection.</p></details>
+<details><summary>What is the difference between query, mutation, and subscription?</summary><p>Queries read data; mutations change data; subscriptions receive real-time updates over a persistent connection. All three use the same field-selection syntax.</p></details>
+<details><summary>Why are variables written as $id: ID! ?</summary><p>Variables are declared in the operation header with their type. ID! means a required ID. Inside the query they are referenced as $id.</p></details>
+<details><summary>What are fragments (... on Type)?</summary><p>Fragments reuse a set of fields, often with a type condition (... on User) to select fields that only exist on one type in a union or interface.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function setGql(s){document.getElementById('gqlIn').value=s;formatGql();}
+function copyGql(btn){if(window._gqlOut)copyText(window._gqlOut,btn);}
+function minifyGql(){var s=document.getElementById('gqlIn').value;window._gqlOut=s.replace(/\s+/g,' ').replace(/\s*([{}():,!$@=\[\]])\s*/g,'$1').trim();show('<h3>Minified</h3><pre>'+esc(window._gqlOut)+'</pre><p class="note">'+window._gqlOut.length+' characters (was '+s.length+').</p>');}
+function tokenize(s){
+ var toks=[],i=0;
+ while(i<s.length){
+   var c=s[i];
+   if(/\s/.test(c)){i++;continue;}
+   if(c==='#'){while(i<s.length&&s[i]!=='\n')i++;continue;}
+   if(c==='"'){var j=i+1;while(j<s.length&&s[j]!=='"'){if(s[j]==='\\')j++;j++;}toks.push({t:'str',v:s.slice(i,j+1)});i=j+1;continue;}
+   if('{}():,!$@=[]'.indexOf(c)>-1){toks.push({t:'pun',v:c});i++;continue;}
+   if(c==='.'&&s.slice(i,i+3)==='...'){toks.push({t:'pun',v:'...'});i+=3;continue;}
+   var m=/^[A-Za-z_][A-Za-z0-9_]*/.exec(s.slice(i));
+   if(m){toks.push({t:'name',v:m[0]});i+=m[0].length;continue;}
+   var n=/^-?\d+(\.\d+)?/.exec(s.slice(i));
+   if(n){toks.push({t:'num',v:n[0]});i+=n[0].length;continue;}
+   toks.push({t:'other',v:c});i++;
+ }
+ return toks;
+}
+function formatGql(){
+ var src=document.getElementById('gqlIn').value;
+ var ind=' '.repeat(+document.getElementById('gqlIndent').value);
+ var errs=[];
+ // structural checks
+ var depth=0,par=0,inStr=false,esc2=false;
+ for(var ci=0;ci<src.length;ci++){
+   var ch=src[ci];
+   if(inStr){if(esc2)esc2=false;else if(ch==='\\')esc2=true;else if(ch==='"')inStr=false;continue;}
+   if(ch==='"')inStr=true;
+   else if(ch==='#'){while(ci<src.length&&src[ci]!=='\n')ci++;}
+   else if(ch==='{')depth++;
+   else if(ch==='}'){depth--;if(depth<0){errs.push('Extra closing brace at character '+ci);depth=0;}}
+   else if(ch==='(')par++;
+   else if(ch===')'){par--;if(par<0){errs.push('Extra closing parenthesis at character '+ci);par=0;}}
+ }
+ if(depth>0)errs.push(depth+' unclosed brace(s) — a selection set was never closed.');
+ if(par>0)errs.push(par+' unclosed parenthesis(es) — an argument list was never closed.');
+ if(inStr)errs.push('Unclosed string literal.');
+ if(/\{\s*\}/.test(src))errs.push('Empty selection set { } — GraphQL requires at least one field inside braces.');
+ var toks=tokenize(src);
+ var out='',level=0,lineStart=true,prev=null;
+ function nl(){out+='\n'+ind.repeat(level);lineStart=true;}
+ toks.forEach(function(tk,i){
+   var v=tk.v;
+   if(v==='{'){out+=' {';level++;nl();}
+   else if(v==='}'){level=Math.max(0,level-1);out=out.replace(/\s+$/,'');nl();out+='}';if(i+1<toks.length&&toks[i+1].v!=='}'&&toks[i+1].v!==',')nl();}
+   else if(v==='('){out+='(';}
+   else if(v===')'){out+=')';}
+   else if(v===','){out+=', ';}
+   else if(v===':'){out+=': ';}
+   else if(v==='!'){out+='!';}
+   else if(v==='='){out+=' = ';}
+   else if(v==='$'){out+='$';}
+   else if(v==='@'){out+=' @';}
+   else if(v==='...'){out+='...';}
+   else if(v==='['){out+='[';}
+   else if(v===']'){out+=']';}
+   else{
+     if(!lineStart){
+       var needSpace=!(prev&&(prev.v==='('||prev.v==='['||prev.v==='$'||prev.v==='@'||prev.v==='...'||prev.v===':'));
+       if(needSpace)out+=' ';
+     }
+     out+=v;lineStart=false;
+   }
+   prev=tk;
+ });
+ var formatted=out.replace(/\n\s*\n+/g,'\n').replace(/^\s+|\s+$/g,'');
+ window._gqlOut=formatted;
+ var op=document.getElementById('gqlOp').value;
+ var m=/^(query|mutation|subscription)\b/.exec(formatted);
+ var opNote=op==='auto'?(m?'Detected operation: '+m[1]:'No operation keyword — shorthand query (fields only).'):'Operation filter set to '+op+(m&&m[1]!==op?' — but the query starts with '+m[1]+'!':'');
+ var h='';
+ if(errs.length)h+='<p class="bad">Structural issues ('+errs.length+'):</p><ul>'+errs.map(function(e){return '<li>'+esc(e)+'</li>';}).join('')+'</ul>';
+ else h+='<p class="good">Structure looks OK — braces, parentheses, and strings are balanced.</p>';
+ h+='<p class="note">'+esc(opNote)+'</p><h3>Formatted query</h3><pre>'+esc(formatted)+'</pre>';
+ show(h);
+}
+formatGql();
+
+</script>
+</body>
+</html>

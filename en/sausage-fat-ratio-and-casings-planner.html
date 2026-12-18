@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sausage Fat Ratio and Casings Planner | Free Online Tool</title><meta name="description" content="Split a sausage batch into lean and fat at your target ratio and estimate casing length. Free, works offline in your browser, no sign-up."><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f1f5;color:#2e2233;font-family:'Trebuchet MS','Segoe UI',sans-serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+h1{font-family:'Trebuchet MS','Segoe UI',sans-serif;font-size:clamp(26px,6vw,40px);line-height:1.15;margin:8px 0 10px;color:#2e2233}
+h2{font-family:'Trebuchet MS','Segoe UI',sans-serif;font-size:20px;margin:28px 0 8px}
+p{max-width:72ch}.panel{background:#ffffff;border:1px solid #e3d3de;border-radius:10px;padding:18px;margin-top:18px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75}
+input{width:100%;padding:10px;font-size:16px;border:1px solid #e3d3de;border-radius:10px;background:#ffffff;color:#2e2233}
+input:focus,button:focus-visible{outline:3px solid #7c3a5e;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{padding:9px 14px;font-size:15px;border:1px solid #7c3a5e;border-radius:10px;background:#ffffff;color:#7c3a5e;cursor:pointer}
+button.primary{background:#7c3a5e;color:#fff}
+#result{margin-top:16px;border-top:2px solid #e3d3de;padding-top:12px;min-height:24px}
+#result table{border-collapse:collapse;width:100%}
+#result td{padding:6px 8px;border-bottom:1px solid #e3d3de;vertical-align:top}
+#result td.val{font-family:'Courier New',monospace;font-weight:700;white-space:nowrap}.err{color:#9c1c1c;font-weight:600}.formula{background:#f6f1f5;border-left:4px solid #7c3a5e;padding:10px 14px;font-family:'Courier New',monospace;font-size:14px;overflow-wrap:anywhere}.note,.disclaimer{font-size:14px;opacity:.88}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/sausage-fat-ratio-and-casings-planner.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/sausage-fat-ratio-and-casings-planner.html">
+<meta property="og:title" content="Sausage Fat Ratio and Casings Planner | Free Online Tool">
+<meta property="og:description" content="Split a sausage batch into lean and fat at your target ratio and estimate casing length. Free, works offline in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sausage Fat Ratio and Casings Planner",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/sausage-fat-ratio-and-casings-planner.html",
+  "description": "Split a sausage batch into lean and fat at your target ratio and estimate casing length. Free, works offline in your browser, no sign-up.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Sausage Fat Ratio and Casings Planner</h1><p>Split a sausage batch into lean and fat at your target ratio and estimate casing length.</p><section class="panel" aria-label="Calculator"><div class="fields"><div class="field"><label for="in-total">Total meat block<span class="unit">(kg)</span></label><input id="in-total" name="total" type="number" inputmode="decimal" step="0.1" min="0.1" max="500" value="5"></div><div class="field"><label for="in-fatpct">Target fat<span class="unit">(%)</span></label><input id="in-fatpct" name="fatpct" type="number" inputmode="decimal" step="1" min="1" max="60" value="25"></div><div class="field"><label for="in-saltpct">Salt ratio from your recipe<span class="unit">(% of meat block)</span></label><input id="in-saltpct" name="saltpct" type="number" inputmode="decimal" step="0.1" min="0.1" max="10" value="1.8"></div><div class="field"><label for="in-permetre">Meat per metre of your casing<span class="unit">(kg/m)</span></label><input id="in-permetre" name="permetre" type="number" inputmode="decimal" step="0.01" min="0.05" max="5" value="0.55"></div></div><div class="row" aria-label="Presets"><button type="button" class="preset" data-preset="0">Classic pork sausage</button><button type="button" class="preset" data-preset="1">Leaner batch</button><button type="button" class="preset" data-preset="2">Fatty bratwurst style</button></div><div class="row"><button type="button" class="primary" id="calc">Calculate</button><button type="button" id="copy">Copy result</button><button type="button" id="reset">Reset</button></div><div id="result" aria-live="polite"></div></section><h2>How the math works</h2><p class="formula">fat = total x fat %; lean = total - fat; casing length = total kg / kg per metre of casing</p><p class="note">Casing capacity depends on diameter and how firmly you stuff with a short test link. Keep meat and equipment cold throughout.</p><h2>Before you rely on the number</h2><p class="disclaimer">This page does arithmetic on the values you type in. It does not check them against a manufacturer manual, a tested recipe, a lab result, or a local rule, and it is not a safety certification. Where a value depends on a product label, a current standard, or your own measurements, that value is yours to enter and confirm. If the result will decide anything you eat, wear, climb, burn, or sell, check it against the primary source for your situation first.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+/*CORE-START*/
+var FIELDS=[{"id": "total", "label": "Total meat block", "unit": "kg", "min": 0.1, "max": 500}, {"id": "fatpct", "label": "Target fat", "unit": "%", "min": 1, "max": 60}, {"id": "saltpct", "label": "Salt ratio from your recipe", "unit": "% of meat block", "min": 0.1, "max": 10}, {"id": "permetre", "label": "Meat per metre of your casing", "unit": "kg/m", "min": 0.05, "max": 5}];
+function validateTool(raw){ var v={}; for(var k=0;k<FIELDS.length;k++){var f=FIELDS[k];var s=String(raw[f.id]==null?'':raw[f.id]).trim(); if(s==='') throw new Error(f.label+' is empty. Enter a number in '+f.unit+'.'); var n=Number(s); if(!isFinite(n)) throw new Error(f.label+' must be a plain number in '+f.unit+'.'); if(n<f.min) throw new Error(f.label+' must be at least '+f.min+' '+f.unit+'.'); if(n>f.max) throw new Error(f.label+' must be at most '+f.max+' '+f.unit+'; larger values are rejected.'); v[f.id]=n;} return v;}
+function computeTool(v){
+var fat=v.total*v.fatpct/100;return [['Fat to weigh',fat,'kg'],['Lean to weigh',v.total-fat,'kg'],['Salt',v.total*1000*v.saltpct/100,'g'],['Casing to soak',v.total/v.permetre,'m']];
+}
+function fmt(x){if(typeof x==='string')return x;if(!isFinite(x))throw new Error('Result out of range; check the inputs.'); var r=Math.round(x*100)/100;return String(r);}
+function runTool(raw){var v=validateTool(raw);var rows=computeTool(v); return rows.map(function(r){return [r[0],fmt(r[1]),r[2]];});}
+/*CORE-END*/
+var FIELD_IDS=["total", "fatpct", "saltpct", "permetre"];
+var PRESETS=[[5, 25, 1.8, 0.55], [4, 18, 1.8, 0.5], [6, 30, 1.9, 0.6]];
+var DEFAULTS={};
+FIELD_IDS.forEach(function(id){DEFAULTS[id]=document.getElementById('in-'+id).value;});
+function readRaw(){var raw={};FIELD_IDS.forEach(function(id){raw[id]=document.getElementById('in-'+id).value;});return raw;}
+function show(){ var box=document.getElementById('result'); try{ var rows=runTool(readRaw()); var t='<table>'; rows.forEach(function(r){t+='<tr><td>'+r[0]+'</td><td class="val">'+r[1]+' '+r[2]+'</td></tr>';}); box.innerHTML=t+'</table>'; }catch(err){ box.innerHTML='<p class="err">'+err.message+'</p>'; }
+}
+document.getElementById('calc').addEventListener('click',show);
+FIELD_IDS.forEach(function(id){document.getElementById('in-'+id).addEventListener('input',show);});
+document.querySelectorAll('[data-preset]').forEach(function(btn){ btn.addEventListener('click',function(){ var vals=PRESETS[Number(btn.getAttribute('data-preset'))]; FIELD_IDS.forEach(function(id,i){document.getElementById('in-'+id).value=vals[i];}); show(); });
+});
+document.getElementById('reset').addEventListener('click',function(){ FIELD_IDS.forEach(function(id){document.getElementById('in-'+id).value=DEFAULTS[id];}); show();
+});
+document.getElementById('copy').addEventListener('click',function(){ var text=document.getElementById('result').innerText.trim(); if(navigator.clipboard&&text){navigator.clipboard.writeText('Sausage Fat Ratio and Casings Planner\n'+text);}
+});
+show();</script></body></html>

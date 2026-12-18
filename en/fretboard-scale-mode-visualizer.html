@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fretboard Scale & Mode Visualizer – Free Online Tool</title><meta name="description" content="Show the notes of any scale or mode across a standard-tuned guitar fretboard (E A D G B E) and read the shapes it makes between strings."><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fretboard-scale-mode-visualizer.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fretboard-scale-mode-visualizer.html">
+<meta property="og:title" content="Fretboard Scale &amp; Mode Visualizer – Free Online Tool">
+<meta property="og:description" content="Show the notes of any scale or mode across a standard-tuned guitar fretboard (E A D G B E) and read the shapes it makes between strings.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fretboard Scale & Mode Visualizer",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fretboard-scale-mode-visualizer.html",
+  "description": "Show the notes of any scale or mode across a standard-tuned guitar fretboard (E A D G B E) and read the shapes it makes between strings.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Fretboard Scale & Mode Visualizer</h1><p>Show scale and mode notes across a standard-tuned guitar fretboard.</p><div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div><label for="frets">Frets shown (frets)</label><input id="frets" type="number" value="12" inputmode="decimal"><label for="root">Root pitch class (C=0 … B=11) (semitone class)</label><input id="root" type="number" value="9" inputmode="decimal"><label for="mode">Mode (mode)</label><select id="mode"><option value="major">major</option><option value="dorian">dorian</option><option value="phrygian">phrygian</option><option value="lydian">lydian</option><option value="mixolydian">mixolydian</option><option value="minor" selected>minor</option><option value="locrian">locrian</option></select><div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div><h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre><h2>How it works</h2><p>Pitch class = (open-string pitch class + fret) mod 12. A note is in the scale when (pitch class − root) mod 12 is one of the mode&#x27;s semitone steps. Standard tuning E A D G B E.</p><p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p><p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"frets": "12", "root": "9", "mode": "minor"}, {"frets": "15", "root": "0", "mode": "major"}, {"frets": "12", "root": "2", "mode": "dorian"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];const freq=m=>440*Math.pow(2,(m-69)/12);function compute(){let f=intv('frets','Frets',1,24),r=intv('root','Root',0,11,true);let modes={major:[0,2,4,5,7,9,11],dorian:[0,2,3,5,7,9,10],phrygian:[0,1,3,5,7,8,10],lydian:[0,2,4,6,7,9,11],mixolydian:[0,2,4,5,7,9,10],minor:[0,2,3,5,7,8,10],locrian:[0,1,3,5,6,8,10]};let steps=modes[$('mode').value];let strings=[['e',4],['B',11],['G',7],['D',2],['A',9],['E',4]];let out=`${NN[r]} ${$('mode').value}: `+steps.map(s=>NN[(r+s)%12]).join(' ')+'\n';strings.forEach(([name,open])=>{let row=name+' |';for(let i=0;i<=f;i++){let pc=(open+i)%12;row+=steps.includes((pc-r+12)%12)?NN[pc].padEnd(3):'· ';}out+=row+'\n';});return out+'Fret numbers: 0 (open) to '+f+' frets.';}
+run();</script></body></html>

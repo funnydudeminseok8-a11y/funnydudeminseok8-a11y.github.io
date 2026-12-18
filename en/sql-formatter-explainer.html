@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Formatter & Clause Explainer | Free Online Tool</title>
+<meta name="description" content="Free SQL formatter and clause explainer. Format messy SQL, highlight each clause, and understand what every part of your query does — all in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/sql-formatter-explainer.html">
+<meta property="og:title" content="SQL Formatter &amp; Clause Explainer | Free Online Tool">
+<meta property="og:description" content="Free SQL formatter and clause explainer. Format messy SQL, highlight each clause, and understand what every part of your query does — all in your browser.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this tool run my SQL?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only reformats and explains the text. Nothing is executed, and nothing leaves your browser."}}, {"@type": "Question", "name": "Will it work with PostgreSQL, MySQL, and SQLite?", "acceptedAnswer": {"@type": "Answer", "text": "The formatter is dialect-agnostic: it handles standard keywords and clauses common to all major dialects. Dialect-specific syntax (for example PostgreSQL's :: casts or MySQL backticks) is passed through unchanged but not specially formatted."}}, {"@type": "Question", "name": "Why are my string values unchanged?", "acceptedAnswer": {"@type": "Answer", "text": "The formatter protects single-quoted string literals so values, dates, and names are never altered. Only keywords and whitespace outside strings are changed."}}, {"@type": "Question", "name": "Can it explain subqueries?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 subqueries in parentheses are detected and indented, and the explainer lists the clauses found inside them as well."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/sql-formatter-explainer.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SQL Formatter & Clause Explainer",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/sql-formatter-explainer.html",
+  "description": "Free SQL formatter and clause explainer. Format messy SQL, highlight each clause, and understand what every part of your query does — all in your browser.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>SQL Formatter & Clause Explainer</h1><p class="lede">Paste messy SQL, get clean formatted SQL — plus a plain-English explanation of every clause.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<label for="sqlIn">SQL query</label>
+<textarea id="sqlIn" rows="8">select u.name, count(o.id) as orders from users u left join orders o on o.user_id = u.id where u.created_at >= '2026-01-01' and o.status in ('paid','shipped') group by u.name having count(o.id) > 2 order by orders desc limit 10;</textarea>
+<div><button class="btn" type="button" onclick="formatSql()">Format &amp; explain</button>
+<button class="btn2" type="button" onclick="copyOut(this)">Copy formatted SQL</button>
+<button class="btn2" type="button" onclick="resetSql()">Reset</button></div>
+<p class="note">Presets:
+<span class="chip" onclick="setSql('SELECT * FROM products WHERE price > 100 AND stock > 0 ORDER BY price ASC;')">Simple SELECT</span>
+<span class="chip" onclick="setSql('SELECT department, AVG(salary) AS avg_pay FROM employees WHERE hired_at &gt;= \'2024-01-01\' GROUP BY department HAVING AVG(salary) &gt; 50000 ORDER BY avg_pay DESC;')">GROUP BY + HAVING</span>
+<span class="chip" onclick="setSql('SELECT a.title, b.name FROM articles a INNER JOIN authors b ON a.author_id = b.id WHERE a.published = 1 UNION SELECT title, \'guest\' FROM drafts;')">JOIN + UNION</span>
+<span class="chip" onclick="setSql('INSERT INTO users (name, email) VALUES (\'Ada\', \'ada@example.org\'); UPDATE users SET email = \'ada2@example.org\' WHERE name = \'Ada\'; DELETE FROM users WHERE email IS NULL;')">INSERT / UPDATE / DELETE</span></p>
+<label for="style">Style</label>
+<select id="style"><option value="upper">Uppercase keywords</option><option value="lower">Lowercase keywords</option></select></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>The formatter works on tokens, not a full SQL parser: it uppercases (or lowercases) a built-in list of reserved keywords (<code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, <code>ORDER BY</code>, …), puts major clauses on their own lines, and indents subqueries and parenthesised lists. String literals in single quotes are preserved untouched, so values such as <code>'paid'</code> are never altered.</p>
+<p>The explainer scans the query for recognised clauses and describes each one in plain English — what it filters, joins, groups, or sorts. It covers <code>SELECT</code>, <code>FROM</code>, <code>JOIN</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code>, <code>UNION</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code>.</p>
+<p><strong>Note:</strong> this is a lightweight formatter for readability. It does not validate SQL against a specific database dialect (PostgreSQL, MySQL, SQLite, SQL Server) and does not execute anything. Always test formatted SQL against your database before running it in production.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>Does this tool run my SQL?</summary><p>No. It only reformats and explains the text. Nothing is executed, and nothing leaves your browser.</p></details>
+<details><summary>Will it work with PostgreSQL, MySQL, and SQLite?</summary><p>The formatter is dialect-agnostic: it handles standard keywords and clauses common to all major dialects. Dialect-specific syntax (for example PostgreSQL's :: casts or MySQL backticks) is passed through unchanged but not specially formatted.</p></details>
+<details><summary>Why are my string values unchanged?</summary><p>The formatter protects single-quoted string literals so values, dates, and names are never altered. Only keywords and whitespace outside strings are changed.</p></details>
+<details><summary>Can it explain subqueries?</summary><p>Yes — subqueries in parentheses are detected and indented, and the explainer lists the clauses found inside them as well.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+var KEYWORDS=['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','JOIN','LEFT JOIN','RIGHT JOIN','FULL JOIN','INNER JOIN','CROSS JOIN','ON','AND','OR','NOT','IN','IS','NULL','AS','DISTINCT','UNION','UNION ALL','INTERSECT','EXCEPT','INSERT INTO','VALUES','UPDATE','SET','DELETE FROM','CREATE TABLE','DROP TABLE','ALTER TABLE','CASE','WHEN','THEN','ELSE','END','BETWEEN','LIKE','EXISTS','INTO'];
+function setSql(s){document.getElementById('sqlIn').value=s;formatSql();}
+function resetSql(){document.getElementById('sqlIn').value='';document.getElementById('results').classList.remove('show');}
+function copyOut(btn){var el=document.getElementById('formattedOut');if(el)copyText(el.textContent,btn);}
+function formatSql(){
+ var raw=document.getElementById('sqlIn').value;if(!raw.trim()){show('<p class="warn">Paste a SQL query first.</p>');return;}
+ var upper=document.getElementById('style').value==='upper';
+ // Protect string literals
+ var literals=[];var tmp=raw.replace(/'(?:[^']|'')*'/g,function(m){literals.push(m);return '\u0001'+(literals.length-1)+'\u0001';});
+ var major=['SELECT','FROM','WHERE','GROUP BY','ORDER BY','HAVING','LIMIT','OFFSET','LEFT JOIN','RIGHT JOIN','FULL JOIN','INNER JOIN','CROSS JOIN','JOIN','UNION ALL','UNION','INTERSECT','EXCEPT','INSERT INTO','VALUES','UPDATE','DELETE FROM','SET'];
+ var s=tmp;
+ major.forEach(function(k){var re=new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi');s=s.replace(re,'\n'+k+' ');});
+ s=s.replace(/\s*,\s*/g,',\n  ');
+ s=s.replace(/\(\s*/g,'(\n  ').replace(/\s*\)/g,'\n)');
+ s=s.replace(/\n\s*\n+/g,'\n').replace(/^\s+|\s+$/g,'');
+ var lines=s.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+ var indent=0;var out=lines.map(function(l){
+   if(/^\).*/.test(l))indent=Math.max(0,indent-1);
+   var r='  '.repeat(indent)+l;
+   if(/\(\s*$/.test(l))indent++;
+   return r;});
+ var formatted=out.join('\n');
+ // keyword case
+ var allK=KEYWORDS.slice().sort(function(a,b){return b.length-a.length;});
+ allK.forEach(function(k){var re=new RegExp('\\b'+k.replace(/ /g,'\\s+')+'\\b','gi');formatted=formatted.replace(re,function(m){return upper?k.toUpperCase():k.toLowerCase();});});
+ formatted=formatted.replace(/\u0001(\d+)\u0001/g,function(m,i){return literals[+i];});
+ // Explainer
+ var up=raw.toUpperCase();
+ var CLAUSES=[['SELECT','Returns the columns or expressions listed after it.'],['FROM','The table(s) the data comes from.'],['JOIN','Combines rows from two tables where the ON condition matches.'],['WHERE','Filters rows before any grouping happens — only matching rows continue.'],['GROUP BY','Groups rows with the same values so aggregate functions (COUNT, SUM, AVG) can run per group.'],['HAVING','Filters groups after GROUP BY — like WHERE, but for aggregated results.'],['ORDER BY','Sorts the final result rows (ASC = smallest first, DESC = largest first).'],['LIMIT','Caps how many rows are returned.'],['UNION','Stacks the results of two queries, removing duplicate rows (UNION ALL keeps them).'],['INSERT INTO','Adds new rows to a table.'],['UPDATE','Changes existing rows — always check its WHERE clause, or every row changes.'],['DELETE FROM','Removes rows — always check its WHERE clause, or every row is deleted.'],['CREATE TABLE','Creates a new table with the listed columns.'],['CASE','A conditional expression: returns different values depending on WHEN conditions.']];
+ var found=CLAUSES.filter(function(c){return new RegExp('\\b'+c[0].replace(/ /g,'\\s+')+'\\b').test(up);});
+ var expHtml=found.length?'<ul>'+found.map(function(c){return '<li><b>'+esc(c[0])+'</b> — '+esc(c[1])+'</li>';}).join('')+'</ul>':'<p class="note">No recognised clauses found.</p>';
+ var warnHtml='';
+ if(/\b(UPDATE|DELETE FROM)\b/.test(up)&&!/\bWHERE\b/.test(up))warnHtml='<p class="warn">Warning: UPDATE/DELETE without a WHERE clause affects every row. Double-check before running.</p>';
+ show('<h3>Formatted SQL</h3><pre id="formattedOut">'+esc(formatted)+'</pre>'+warnHtml+'<h3>Clause explainer</h3>'+expHtml+'<p class="note">Statement count: '+raw.split(';').filter(function(x){return x.trim();}).length+' · Keywords found: '+found.length+'</p>');
+}
+formatSql();
+
+</script>
+</body>
+</html>

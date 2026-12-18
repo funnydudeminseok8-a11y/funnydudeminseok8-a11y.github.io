@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cost per Delivery Stop Calculator - Free Online Calculator</title><meta name="description" content="Split daily delivery cost across stops and find the break-even stop count. Free single-page calculator with example presets and a copyable result."><style>
+*{box-sizing:border-box}
+body{margin:0;background:#eceff3;color:#22262b;font-family:Tahoma,system-ui,sans-serif;line-height:1.55}
+main{max-width:1080px;margin:0 auto;padding:1.25rem}
+header{ background:#ffffff;border:2px dashed #334155;padding:1rem;border-radius:0px; }
+h1{font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.15;margin:.2rem 0.5rem}.intro{max-width:68ch;margin:0}.layout{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1rem}
+@media(min-width:768px){.layout{grid-template-columns:1.15fr.85fr}}.panel{background:#ffffff;border:1px solid #33415555;border-radius:0px;padding:1rem;min-width:0}.fields{display:grid;grid-template-columns:1fr;gap:.8rem}
+@media(min-width:560px){.fields{grid-template-columns:1fr 1fr}.field.wide{grid-column:1/-1}}.field label{display:block;font-weight:600;margin-bottom:.25rem;overflow-wrap:anywhere}
+input,textarea{width:100%;padding:.6rem;border:1px solid #334155;border-radius:0px;font:inherit;background:#fff;color:#22262b}
+button{font:inherit;cursor:pointer;border-radius:0px;padding:.6rem 1rem;border:1px solid #c2410c;background:#ffffff;color:#22262b}
+button.primary{background:#c2410c;color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #334155;outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.result.big{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;color:#c2410c;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:.6rem}
+td{padding:.4rem.2rem;border-top:1px solid #33415544;vertical-align:top;overflow-wrap:anywhere}
+td:last-child{text-align:right;font-weight:600;white-space:normal}.note{max-width:72ch}.error{color:#b91c1c;font-weight:700}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cost-per-delivery-stop-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cost-per-delivery-stop-calculator.html">
+<meta property="og:title" content="Cost per Delivery Stop Calculator - Free Online Calculator">
+<meta property="og:description" content="Split daily delivery cost across stops and find the break-even stop count. Free single-page calculator with example presets and a copyable result.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cost per Delivery Stop Calculator - Free Online Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cost-per-delivery-stop-calculator.html",
+  "description": "Split daily delivery cost across stops and find the break-even stop count. Free single-page calculator with example presets and a copyable result.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><header><h1>Cost per Delivery Stop Calculator</h1><p class="intro">Split daily delivery cost across stops and find the break-even stop count.</p></header><div class="layout"><section class="panel" aria-label="Inputs"><h2>Your numbers</h2><div class="fields"><div class="field"><label for="in-fixed">Daily fixed cost</label><input id="in-fixed" type="number" inputmode="decimal" step="any" value="320"></div><div class="field"><label for="in-stops">Stops per route</label><input id="in-stops" type="number" inputmode="decimal" step="any" value="45"></div><div class="field"><label for="in-fuel">Fuel cost per day</label><input id="in-fuel" type="number" inputmode="decimal" step="any" value="85"></div><div class="field"><label for="in-hours">Driver hours per day</label><input id="in-hours" type="number" inputmode="decimal" step="any" value="8"></div><div class="field"><label for="in-hrate">Driver cost per hour</label><input id="in-hrate" type="number" inputmode="decimal" step="any" value="24"></div><div class="field"><label for="in-fee">Revenue per stop</label><input id="in-fee" type="number" inputmode="decimal" step="any" value="18"></div></div><div class="row" role="group" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Small example</button><button type="button" class="preset" data-preset="1">Typical example</button><button type="button" class="preset" data-preset="2">Larger example</button></div><div class="row"><button type="button" class="primary" id="calc">Calculate</button><button type="button" id="reset">Reset</button><button type="button" id="copy">Copy result</button></div></section><section class="panel result" aria-label="Result"><h2>Result</h2><div id="result" aria-live="polite"><p>Enter your numbers, then choose Calculate. The examples above fill the form for you.</p></div></section></div><section class="note"><h2>Assumptions and limits</h2><p>Vehicle wear and failed deliveries belong in fixed cost. Cost per hour and cost per stop are shown separately for a reason.</p><p>Everything runs in your browser on this page. Nothing you type is sent anywhere, and no account is needed.</p></section><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+"use strict";
+var FIELDS=[{"id": "fixed", "type": "number", "allowZero": true}, {"id": "stops", "type": "number", "allowZero": false}, {"id": "fuel", "type": "number", "allowZero": true}, {"id": "hours", "type": "number", "allowZero": false}, {"id": "hrate", "type": "number", "allowZero": true}, {"id": "fee", "type": "number", "allowZero": true}];
+var PRESETS=[{"fixed": 160, "stops": 22.5, "fuel": 42.5, "hours": 4, "hrate": 12, "fee": 9}, {"fixed": 320, "stops": 45, "fuel": 85, "hours": 8, "hrate": 24, "fee": 18}, {"fixed": 576, "stops": 81, "fuel": 153, "hours": 14.4, "hrate": 43.2, "fee": 32.4}];
+var PLABEL="Cost per stop", PUNIT="currency units", PDEC=2;
+function PRIMARY(v){return ((v.fixed+v.fuel+v.hours*v.hrate)/v.stops);}
+function compute(v){var p=PRIMARY(v);return {value:p,lines:[["Total daily cost",(v.fixed+v.fuel+v.hours*v.hrate),"currency units",0],["Driver cost share",(v.hours*v.hrate/(v.fixed+v.fuel+v.hours*v.hrate)*100),"%",0],["Break-even stops at the fee entered",((v.fixed+v.fuel+v.hours*v.hrate)/v.fee),"stops",0],["Margin per stop",(v.fee-p),"currency units",2]]};}
+function fmt(x,d){if(typeof x!=="number")return String(x); if(!Number.isFinite(x))return "out of range"; return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+var lastText="";
+function readValues(){ var v={}; for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i]; var raw=document.getElementById("in-"+f.id).value; if(f.type==="number"){ if(raw.trim()==="")throw "Fill in every number field, then calculate again."; var num=Number(raw); if(!Number.isFinite(num))throw "One field is not a number. Check it and try again."; if(Math.abs(num)>1e9)throw "That number is too large for this calculator. Use a smaller value."; if(num<0)throw "Negative values do not work here. Enter zero or a positive number."; if(num===0&&!f.allowZero)throw "One field is zero, and the calculation needs a positive value there."; v[f.id]=num; }else{ if(raw.trim()==="")throw "Fill in every field, then calculate again."; v[f.id]=raw; }} return v;
+}
+function calculate(){ var box=document.getElementById("result"); try{ var v=readValues(); var r=compute(v); if(typeof r.value==="number"&&!Number.isFinite(r.value))throw "Those numbers fall outside the range this calculator can handle."; var rows=r.lines.map(function(l){ var val=(l[3]>=0)?fmt(l[1],l[3])+(l[2]?" "+l[2]:""):String(l[1]); return "<tr><td>"+l[0]+"</td><td>"+val+"</td></tr>";}).join(""); var head=fmt(r.value,PDEC)+(PUNIT?" "+PUNIT:""); box.innerHTML="<p>"+PLABEL+"</p><p class=\"big\">"+head+"</p><table>"+rows+"</table>"; lastText=PLABEL+": "+head+"\n"+r.lines.map(function(l){ return l[0]+": "+((l[3]>=0)?fmt(l[1],l[3])+(l[2]?" "+l[2]:""):String(l[1]));}).join("\n"); }catch(e){ box.innerHTML="<p class=\"error\">"+String(e&&e.message?e.message:e)+"</p>"; lastText=""; }
+}
+document.getElementById("calc").addEventListener("click",calculate);
+document.getElementById("reset").addEventListener("click",function(){ FIELDS.forEach(function(f){document.getElementById("in-"+f.id).value="";}); document.getElementById("result").innerHTML="<p>Form cleared. Enter your numbers, then choose Calculate.</p>"; lastText="";
+});
+document.getElementById("copy").addEventListener("click",function(){ var box=document.getElementById("result"); if(!lastText){box.innerHTML="<p class=\"error\">Calculate first, then copy the result.</p>";return;} if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(function(){ box.insertAdjacentHTML("beforeend","<p>Copied.</p>");}); }else{ var ta=document.createElement("textarea");ta.value=lastText;document.body.appendChild(ta); ta.select();document.execCommand("copy");document.body.removeChild(ta); box.insertAdjacentHTML("beforeend","<p>Copied.</p>"); }
+});
+Array.prototype.forEach.call(document.querySelectorAll(".preset"),function(btn){ btn.addEventListener("click",function(){ var p=PRESETS[Number(btn.getAttribute("data-preset"))]; FIELDS.forEach(function(f){if(f.id in p)document.getElementById("in-"+f.id).value=p[f.id];}); calculate(); });
+});
+calculate();</script></body></html>

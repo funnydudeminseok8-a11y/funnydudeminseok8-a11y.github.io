@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pixel Art Sprite Editor – Free Online Tool</title><meta name="description" content="Paint a small pixel sprite and export it as text rows or CSS box-shadow art you can paste straight into a page. Free, works offline in your browser, no sign-up."><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/pixel-art-sprite-editor.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/pixel-art-sprite-editor.html">
+<meta property="og:title" content="Pixel Art Sprite Editor – Free Online Tool">
+<meta property="og:description" content="Paint a small pixel sprite and export it as text rows or CSS box-shadow art you can paste straight into a page. Free, works offline in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pixel Art Sprite Editor",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/pixel-art-sprite-editor.html",
+  "description": "Paint a small pixel sprite and export it as text rows or CSS box-shadow art you can paste straight into a page. Free, works offline in your browser, no sign-up.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Pixel Art Sprite Editor</h1><p>Paint a small sprite and export it as text rows and CSS box-shadow art.</p><div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div><label for="size">Grid size (pixels)</label><input id="size" type="number" value="8" inputmode="decimal"><label for="scale">Export pixel size (px)</label><input id="scale" type="number" value="8" inputmode="decimal"><label for="rows">Sprite rows (# = painted,. = empty), comma-separated (rows)</label><input id="rows" type="text" value=".##..##.,########,########,.######.,..####..,...##...,........,........" inputmode="text"><div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div><p>Tip: edit the rows text (# /.) and press Calculate to preview and export.</p><h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre><h2>How it works</h2><p>Each cell is one pixel; export lists rows of palette symbols and a CSS box-shadow with one shadow per painted pixel (offset = column/row × pixel size in px).</p><p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p><p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"size": "8", "scale": "8", "rows": ".##..##.,########,########,.######.,..####..,...##...,........,........"}, {"size": "5", "scale": "12", "rows": "#...#,.#.#.,..#..,.....,#####"}, {"size": "4", "scale": "16", "rows": "####,#..#,#..#,####"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} function compute(){let n=intv('size','Grid size',2,32),sc=intv('scale','Pixel size',1,64);let rows=txt('rows','Rows',2000).split(',').map(r=>r.trim());if(rows.length!==n||rows.some(r=>r.length!==n||!/^[#.]+$/.test(r)))throw Error(`Give ${n} rows of ${n} characters using # and.`);let painted=rows.join('').split('').filter(c=>c==='#').length;let shadows=[];rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')shadows.push(`${x*sc}px ${y*sc}px 0 0 #222`);}));return rows.join('\n')+`\nPainted: ${painted} of ${n*n} pixels (${(painted/(n*n)*100).toFixed(1)}%)\nCSS: width:${sc}px;height:${sc}px;box-shadow:${shadows.join(',')||'none'};`;}
+run();</script></body></html>

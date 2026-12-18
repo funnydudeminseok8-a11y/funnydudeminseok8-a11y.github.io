@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sight-Reading Note Trainer – Free Online Tool</title><meta name="description" content="Identify a note from its staff position in treble or bass clef and check your answer as you practise reading. Free, works offline in your browser, no sign-up."><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/sight-reading-note-trainer.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/sight-reading-note-trainer.html">
+<meta property="og:title" content="Sight-Reading Note Trainer – Free Online Tool">
+<meta property="og:description" content="Identify a note from its staff position in treble or bass clef and check your answer as you practise reading. Free, works offline in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sight-Reading Note Trainer",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/sight-reading-note-trainer.html",
+  "description": "Identify a note from its staff position in treble or bass clef and check your answer as you practise reading. Free, works offline in your browser, no sign-up.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Sight-Reading Note Trainer</h1><p>Identify a note from its staff position in treble or bass clef.</p><div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div><label for="questions">Questions in practice set (questions)</label><input id="questions" type="number" value="10" inputmode="decimal"><label for="step">Staff step from bottom line (0 = bottom line) (staff steps)</label><input id="step" type="number" value="4" inputmode="decimal"><label for="clef">Clef (clef)</label><select id="clef"><option value="treble" selected>treble</option><option value="bass">bass</option></select><label for="guess">Your guess (letter A–G) (letter)</label><input id="guess" type="text" value="B" inputmode="text"><div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div><h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre><h2>How it works</h2><p>Each staff step (line to next space) moves one letter name. Treble bottom line = E4 (MIDI 64); bass top line = A3 (MIDI 57). Frequency = 440 × 2^((MIDI−69)/12) Hz.</p><p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p><p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"questions": "10", "step": "4", "clef": "treble", "guess": "B"}, {"questions": "20", "step": "0", "clef": "bass", "guess": "G"}, {"questions": "5", "step": "8", "clef": "treble", "guess": "F"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];const freq=m=>440*Math.pow(2,(m-69)/12);function compute(){let qs=intv('questions','Questions',1,50);let s=intv('step','Staff step',-4,12,true);let clef=$('clef').value;let base=clef==='treble'?64:43;let letters=['C','D','E','F','G','A','B'];let semi={C:0,D:2,E:4,F:5,G:7,A:9,B:11};let startLetter=clef==='treble'?'E':'G';let idx=letters.indexOf(startLetter)+s;let letter=letters[((idx%7)+7)%7];let oct=(clef==='treble'?4:2)+Math.floor(idx/7);let midi=(oct+1)*12+semi[letter];let g=txt('guess','Guess',2).toUpperCase();if(!/^[A-G]$/.test(g))throw Error('Guess must be one letter A–G.');let staff='';for(let line=8;line>=0;line-=2){staff+=(line===s?'●':'─').repeat(1)+' '+(line===s?letter+oct:'')+'\n';}return staff+`Practice set: ${qs} questions
+Clef: ${clef}, step ${s} staff steps\nNote: ${letter}${oct} (MIDI ${midi}, ${freq(midi).toFixed(1)} Hz)\nYour guess ${g}: ${g===letter?'correct ✓':'not yet'}`;}
+run();</script></body></html>

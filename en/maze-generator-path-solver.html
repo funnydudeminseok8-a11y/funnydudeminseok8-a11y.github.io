@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Maze Generator & Path Solver – Free Online Tool</title><meta name="description" content="Generate a seeded maze and find the shortest path through it with breadth-first search, so the same seed always gives the same puzzle."><style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;margin:0;padding:16px;line-height:1.5;color:#17202a;background:#f7f9fb}main{max-width:760px;margin:auto;background:#fff;padding:20px;border-radius:12px}label{display:block;margin:12px 0 4px;font-weight:600}input,select{width:100%;padding:10px;font-size:16px;border:1px solid #889;border-radius:8px}button{padding:10px 14px;margin:8px 6px 8px 0;border:0;border-radius:8px;background:#1458a6;color:#fff;cursor:pointer}button.secondary{background:#5a6b7a}pre{white-space:pre-wrap;word-break:break-word;background:#eef3f8;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}.note{color:#445;font-size:14px}@media(max-width:480px){body{padding:8px}main{padding:14px}pre{font-size:12px}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/maze-generator-path-solver.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/maze-generator-path-solver.html">
+<meta property="og:title" content="Maze Generator &amp; Path Solver – Free Online Tool">
+<meta property="og:description" content="Generate a seeded maze and find the shortest path through it with breadth-first search, so the same seed always gives the same puzzle.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Maze Generator & Path Solver",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/maze-generator-path-solver.html",
+  "description": "Generate a seeded maze and find the shortest path through it with breadth-first search, so the same seed always gives the same puzzle.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><main><h1>Maze Generator & Path Solver</h1><p>Generate a seeded maze and find the shortest path with breadth-first search.</p><div><button type="button" class="secondary" onclick="applyPreset(0)">Preset 1</button><button type="button" class="secondary" onclick="applyPreset(1)">Preset 2</button><button type="button" class="secondary" onclick="applyPreset(2)">Preset 3</button></div><label for="width">Width (cells)</label><input id="width" type="number" value="12" inputmode="decimal"><label for="height">Height (cells)</label><input id="height" type="number" value="8" inputmode="decimal"><label for="seed">Seed (seed)</label><input id="seed" type="number" value="42" inputmode="decimal"><div><button type="button" onclick="run()">Calculate</button><button type="button" class="secondary" onclick="copyResult()">Copy result</button><button type="button" class="secondary" onclick="resetTool()">Reset</button></div><h2>Result</h2><pre id="result" aria-live="polite">Press Calculate.</pre><h2>How it works</h2><p>Recursive-backtracker carving on a cell grid; BFS over open passages gives a shortest path in steps. Same seed + size reproduces the same maze.</p><p class="note">Units are shown next to every input. Empty, negative, zero (where not allowed), non-numeric and unreasonably large values are rejected with an error instead of producing invalid output. Works offline as a single file; no data leaves your browser.</p><p class="note">Disclaimer: educational tool only. Rules, conventions and reference values can vary — anything unverified is flagged /; check an authoritative source before relying on a result.</p><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><script>
+const PRESETS=[{"width": "12", "height": "8", "seed": "42"}, {"width": "8", "height": "8", "seed": "7"}, {"width": "20", "height": "10", "seed": "2026"}];
+const $=id=>document.getElementById(id);
+function num(id,label,min,max,allowZero){let raw=$(id).value;if(raw===''||raw===null||String(raw).trim()==='')throw Error(label+' is required (empty value rejected).');let x=Number(raw);if(!Number.isFinite(x))throw Error(label+' must be a number.');if(x===0&&!allowZero)throw Error(label+' must be greater than 0.');if(x<0&&min>=0)throw Error(label+' must not be negative.');if(x<min||x>max)throw Error(label+' must be between '+min+' and '+max+'.');return x;}
+function intv(id,label,min,max,allowZero){let x=num(id,label,allowZero?Math.min(0,min):min,max,allowZero);if(!Number.isInteger(x))throw Error(label+' must be a whole number.');return x;}
+function txt(id,label,max){let v=$(id).value;if(!v||!String(v).trim())throw Error(label+' is required (empty value rejected).');if(String(v).length>max)throw Error(label+' is too long (max '+max+' characters).');return String(v).trim();}
+function run(){try{let r=compute();if(/NaN|Infinity|undefined/.test(r))throw Error('Result could not be computed for these inputs.');$('result').textContent=r;}catch(e){$('result').textContent='Error: '+e.message;}}
+function applyPreset(i){let p=PRESETS[i];Object.keys(p).forEach(k=>{$(k).value=p[k];});run();}
+function copyResult(){let t=$('result').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);} }
+function resetTool(){applyPreset(0);} function compute(){let w=intv('width','Width',2,40),h=intv('height','Height',2,40),seed=intv('seed','Seed',1,1e9);let s=seed>>>0,rnd=()=>{s=Math.imul(s^s>>>15,2246822519);s^=s>>>13;return(s>>>0)/4294967296;};let wall=Array.from({length:h},()=>Array(w).fill(15)),vis=Array.from({length:h},()=>Array(w).fill(false));let stack=[[0,0]];vis[0][0]=true;let dirs=[[0,-1,1,4],[1,0,2,8],[0,1,4,1],[-1,0,8,2]];while(stack.length){let [x,y]=stack[stack.length-1];let opts=dirs.filter(([dx,dy])=>x+dx>=0&&x+dx<w&&y+dy>=0&&y+dy<h&&!vis[y+dy][x+dx]);if(!opts.length){stack.pop();continue;}let [dx,dy,a,b]=opts[Math.floor(rnd()*opts.length)];wall[y][x]&=~a;wall[y+dy][x+dx]&=~b;vis[y+dy][x+dx]=true;stack.push([x+dx,y+dy]);}let prev=new Map([['0,0',null]]),q=[[0,0]];while(q.length){let [x,y]=q.shift();if(x===w-1&&y===h-1)break;dirs.forEach(([dx,dy,a])=>{let nx=x+dx,ny=y+dy;if(nx>=0&&nx<w&&ny>=0&&ny<h&&!(wall[y][x]&a)&&!prev.has(nx+','+ny)){prev.set(nx+','+ny,x+','+y);q.push([nx,ny]);}});}let path=new Set(),cur=(w-1)+','+(h-1);while(cur){path.add(cur);cur=prev.get(cur);}let out='';for(let y=0;y<h;y++){let top='',mid='';for(let x=0;x<w;x++){top+='+'+(wall[y][x]&1?'---':' ');mid+=(wall[y][x]&8?'|':' ')+(path.has(x+','+y)?' * ':' ');}out+=top+'+\n'+mid+'|\n';}out+='+---'.repeat(w)+'+\n';return out+`Shortest path: ${path.size-1} steps from top-left to bottom-right (${w}×${h} cells, seed ${seed}).`;}
+run();</script></body></html>

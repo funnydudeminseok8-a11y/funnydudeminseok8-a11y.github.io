@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hardcover Board Cutting Calculator | Free Online Calculator</title><meta name="description" content="Cut hardcover boards and size the whole case from the text block, squares, joints, and spine width. Runs in your browser, no sign-up."><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6efe6;color:#3b2a1c;font-family:Verdana,Geneva,sans-serif;line-height:1.55}.wrap{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+header{border-bottom:3px solid #9a5b2e;padding:10px 0 14px;margin-bottom:18px}.kicker{color:#9a5b2e;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;margin:0}
+h1{font-family:'Palatino Linotype',Palatino,serif;font-size:1.9rem;line-height:1.2;margin:.25em 0}
+h2{font-family:'Palatino Linotype',Palatino,serif;font-size:1.25rem;margin:1.4em 0.4em;color:#9a5b2e}.panel{background:#fffaf2;border:1px solid #5d7a4a;border-radius:6px;padding:18px}.grid{display:grid;grid-template-columns:1fr;gap:18px}.field{margin-bottom:14px}
+label{display:block;font-weight:600;margin-bottom:4px}.unit{color:#9a5b2e;font-weight:400}
+input{width:100%;padding:10px;font-size:1rem;border:1px solid #9a5b2e;border-radius:6px;background:#fff;color:#3b2a1c}
+input:focus,button:focus-visible{outline:3px solid #5d7a4a;outline-offset:2px}
+button{padding:9px 14px;margin:4px 6px 4px 0;font-size:.95rem;border-radius:6px;border:1px solid #9a5b2e;background:#9a5b2e;color:#fff;cursor:pointer}
+button.preset,button.ghost{background:transparent;color:#9a5b2e}
+#result{background:#f6efe6;border-left:5px solid #5d7a4a;padding:14px;border-radius:6px;min-height:64px}
+#result.big{font-size:1.35rem;font-weight:700}.warn{color:#a11;font-weight:600}.formula{font-family:'Courier New',monospace;background:#f6efe6;padding:12px;border-radius:6px;overflow-wrap:break-word}.small{font-size:.9rem}
+@media (max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.5rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/hardcover-board-cutting-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/hardcover-board-cutting-calculator.html">
+<meta property="og:title" content="Hardcover Board Cutting Calculator | Free Online Calculator">
+<meta property="og:description" content="Cut hardcover boards and size the whole case from the text block, squares, joints, and spine width. Runs in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hardcover Board Cutting Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/hardcover-board-cutting-calculator.html",
+  "description": "Cut hardcover boards and size the whole case from the text block, squares, joints, and spine width. Runs in your browser, no sign-up.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head><body><div class="wrap"><header><p class="kicker">Bench notebook</p><h1>Hardcover Board Cutting Calculator</h1><p>Cut hardcover boards and size the whole case from the text block, squares, joints, and spine width.</p></header><main class="grid"><section class="panel" aria-label="Inputs"><h2>Your numbers</h2><div><button type="button" class="preset" data-preset="0">Small job</button><button type="button" class="preset" data-preset="1">Typical job</button><button type="button" class="preset" data-preset="2">Big job</button></div><div class="field"><label for="in_a">Text block height<span class="unit">(cm)</span></label><input id="in_a" type="number" inputmode="decimal" step="any" value="24"></div><div class="field"><label for="in_b">Text block width<span class="unit">(cm)</span></label><input id="in_b" type="number" inputmode="decimal" step="any" value="17"></div><div class="field"><label for="in_c">Square (board overhang)<span class="unit">(mm)</span></label><input id="in_c" type="number" inputmode="decimal" step="any" value="3"></div><div class="field"><label for="in_d">Joint width<span class="unit">(mm)</span></label><input id="in_d" type="number" inputmode="decimal" step="any" value="7"></div><div class="field"><label for="in_e">Spine width<span class="unit">(cm)</span></label><input id="in_e" type="number" inputmode="decimal" step="any" value="3.2"></div><div><button type="button" id="calc">Calculate</button><button type="button" id="copy" class="ghost">Copy result</button><button type="button" id="reset" class="ghost">Reset</button></div><p class="small">Start from a preset, then change any field. Results update as you type. The first field, text block height, is what the presets scale.</p></section><section class="panel" aria-label="Result"><h2>Result</h2><div id="result" aria-live="polite"></div><h2>What you get</h2><ul><li>Board height to cut<span class="unit">(cm)</span></li><li>Board width to cut<span class="unit">(cm)</span></li><li>Full case width, board to board<span class="unit">(cm)</span></li><li>Cover material height with turn-ins<span class="unit">(cm)</span></li></ul></section><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main><section><h2>How the math works</h2><p class="formula">board height = block height + 2 × square; case width = 2 × board width + spine + 2 × joint.</p><p>Every input carries its unit, and the result keeps the same units so you can sanity-check it against a tape measure, scale, or your last job log. If a field is empty, zero, negative, or absurdly large, the page shows a warning instead of a number.</p><h2>Limits of this page</h2><p>Joint width depends on board and covering material thickness; make a dummy case in scrap board first.</p><p>Disclaimer: this is a planning estimate for workshop use, not a specification, safety approval, or guarantee. Values marked / must be checked against the maker, supplier, or governing document for your exact material before you cut, fire, weld, or sell anything.</p></section></div><script>
+"use strict";
+var abs=Math.abs, ceil=Math.ceil, floor=Math.floor, sqrt=Math.sqrt, atan=Math.atan, asin=Math.asin, sin=Math.sin, cos=Math.cos, tan=Math.tan, ln=Math.log, pow=Math.pow, pi=Math.PI;
+function rad(x){return x*Math.PI/180;}
+function deg(x){return x*180/Math.PI;}
+var DEFAULTS=[24, 17, 3, 7, 3.2];
+var PRESETS=[[14.4, 17, 3, 7, 3.2], [24.0, 17, 3, 7, 3.2], [38.4, 17, 3, 7, 3.2]];
+var IDS=["in_a", "in_b", "in_c", "in_d", "in_e"];
+function readValues(){ var vals=[]; for(var i=0;i<IDS.length;i++){ var raw=document.getElementById(IDS[i]).value.trim(); if(raw==="") return null; var v=Number(raw); if(!isFinite(v)||v<=0||v>1e9) return null; vals.push(v); } return vals;
+}
+function calculate(){ var box=document.getElementById("result"); var vals=readValues(); if(vals===null){ box.innerHTML='<p class="warn">Check the fields: every value must be a positive number, not empty, zero, negative, or enormous.</p>'; return; } var a=vals[0],b=vals[1],c=vals[2],d=vals[3],e=vals[4],f=vals[5]; var outputs; try{ outputs=[{label:"Board height to cut", unit:"cm", dec:2, value:(function(){return (a+2*c/10);})()},
+{label:"Board width to cut", unit:"cm", dec:2, value:(function(){return (b-c/10);})()},
+{label:"Full case width, board to board", unit:"cm", dec:2, value:(function(){return (2*(b-c/10)+e+2*d/10);})()},
+{label:"Cover material height with turn-ins", unit:"cm", dec:2, value:(function(){return (a+2*c/10+3);})()}]; }catch(err){ outputs=null; } if(!outputs){ box.innerHTML='<p class="warn">Those numbers do not produce a usable result. Check them and try again.</p>'; return; } for(var i=0;i<outputs.length;i++){ if(!isFinite(outputs[i].value)||outputs[i].value<-1e-9){ box.innerHTML='<p class="warn">Those numbers do not produce a usable result. Check them and try again.</p>'; return; } } var html=""; for(var j=0;j<outputs.length;j++){ var o=outputs[j]; var text=o.label+": "+o.value.toFixed(o.dec)+" "+o.unit; html+= j===0 ? '<p class="big">'+text+"</p>": "<p>"+text+"</p>"; } box.innerHTML=html;
+}
+IDS.forEach(function(id){document.getElementById(id).addEventListener("input",calculate);});
+document.getElementById("calc").addEventListener("click",calculate);
+document.getElementById("reset").addEventListener("click",function(){ IDS.forEach(function(id,i){document.getElementById(id).value=DEFAULTS[i];}); calculate();
+});
+document.querySelectorAll(".preset").forEach(function(btn){ btn.addEventListener("click",function(){ var vals=PRESETS[Number(btn.getAttribute("data-preset"))]; IDS.forEach(function(id,i){document.getElementById(id).value=vals[i];}); calculate(); });
+});
+document.getElementById("copy").addEventListener("click",function(){ var text=document.getElementById("result").innerText; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+});
+calculate();</script></body></html>

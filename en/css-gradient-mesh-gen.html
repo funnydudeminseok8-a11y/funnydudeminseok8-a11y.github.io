@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Linear & Radial Gradient Builder | Free Online Tool</title>
+<meta name="description" content="Free CSS gradient builder: design linear and radial gradients with multiple color stops, preview live, and copy production-ready CSS.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/css-gradient-mesh-gen.html">
+<meta property="og:title" content="CSS Linear &amp; Radial Gradient Builder | Free Online Tool">
+<meta property="og:description" content="Free CSS gradient builder: design linear and radial gradients with multiple color stops, preview live, and copy production-ready CSS.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What angle should I use for a linear gradient?", "acceptedAnswer": {"@type": "Answer", "text": "135deg (top-left to bottom-right) is the most popular for cards and hero sections. 90deg gives a left-to-right blend; 180deg is top-to-bottom."}}, {"@type": "Question", "name": "How do I make a hard color edge instead of a blend?", "acceptedAnswer": {"@type": "Answer", "text": "Place two stops at the same position (e.g. red 0%, red 50%, blue 50%, blue 100%). The transition happens instantly at 50%."}}, {"@type": "Question", "name": "Can I use gradients on text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: set the gradient as the background, then use background-clip: text and color: transparent. It works in all modern browsers."}}, {"@type": "Question", "name": "Do gradients need vendor prefixes?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 linear-gradient and radial-gradient are supported unprefixed in all modern browsers. Very old browsers (IE9 and earlier) do not support them."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/css-gradient-mesh-gen.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CSS Linear & Radial Gradient Builder",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/css-gradient-mesh-gen.html",
+  "description": "Free CSS gradient builder: design linear and radial gradients with multiple color stops, preview live, and copy production-ready CSS.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>CSS Linear & Radial Gradient Builder</h1><p class="lede">Design a gradient with live preview — linear or radial, any angle, as many stops as you like — and copy the CSS.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<div class="grid">
+<div><label for="gType">Type</label><select id="gType" onchange="buildGradient()"><option value="linear">Linear</option><option value="radial">Radial</option></select></div>
+<div><label for="gAngle">Angle (degrees, linear only)</label><input id="gAngle" type="number" value="135" min="0" max="360" oninput="buildGradient()"></div>
+<div><label for="gShape">Radial shape</label><select id="gShape" onchange="buildGradient()"><option value="circle">Circle</option><option value="ellipse">Ellipse</option></select></div>
+<div><label for="gPos">Radial position</label><select id="gPos" onchange="buildGradient()"><option value="center">Center</option><option value="top left">Top left</option><option value="top right">Top right</option><option value="bottom left">Bottom left</option><option value="bottom right">Bottom right</option></select></div>
+</div>
+<label>Color stops</label>
+<div id="stops"></div>
+<div><button class="btn2" type="button" onclick="addStop()">+ Add stop</button></div>
+<div id="previewBox" style="height:160px;border-radius:12px;border:1px solid var(--border);margin-top:16px"></div>
+<div><button class="btn" type="button" onclick="buildGradient()">Update preview</button>
+<button class="btn2" type="button" onclick="copyCss(this)">Copy CSS</button>
+<button class="btn2" type="button" onclick="randomGradient()">Randomize</button></div>
+<p class="note">Presets:
+<span class="chip" onclick="presetGrad(['#667eea','0','#764ba2','100'])">Purple dusk</span>
+<span class="chip" onclick="presetGrad(['#f093fb','0','#f5576c','100'])">Pink sunset</span>
+<span class="chip" onclick="presetGrad(['#43e97b','0','#38f9d7','100'])">Mint fresh</span>
+<span class="chip" onclick="presetGrad(['#fa709a','0','#fee140','50','#30cfd0','100'])">Candy tri-color</span></p></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p>A CSS gradient is a smooth transition between two or more colors. <strong>Linear gradients</strong> run along an angle (0deg = bottom to top, 90deg = left to right, 135deg = diagonal). <strong>Radial gradients</strong> spread out from a point (circle or ellipse, positioned anywhere in the box).</p>
+<p>Each <strong>color stop</strong> is a color at a position (0–100%). Stops at the same position create a hard edge; evenly spaced stops create a smooth blend. The generated CSS works in all modern browsers — no prefixes needed since 2013.</p>
+<p>For text gradients, apply the gradient as a background and use <code>background-clip: text</code> with transparent text color.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What angle should I use for a linear gradient?</summary><p>135deg (top-left to bottom-right) is the most popular for cards and hero sections. 90deg gives a left-to-right blend; 180deg is top-to-bottom.</p></details>
+<details><summary>How do I make a hard color edge instead of a blend?</summary><p>Place two stops at the same position (e.g. red 0%, red 50%, blue 50%, blue 100%). The transition happens instantly at 50%.</p></details>
+<details><summary>Can I use gradients on text?</summary><p>Yes: set the gradient as the background, then use background-clip: text and color: transparent. It works in all modern browsers.</p></details>
+<details><summary>Do gradients need vendor prefixes?</summary><p>No — linear-gradient and radial-gradient are supported unprefixed in all modern browsers. Very old browsers (IE9 and earlier) do not support them.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+var stops=[{c:'#667eea',p:0},{c:'#764ba2',p:100}];
+function renderStops(){
+ var el=document.getElementById('stops');
+ el.innerHTML=stops.map(function(s,i){
+   return '<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="color" value="'+s.c+'" style="width:56px;padding:2px" onchange="setStop('+i+',\'c\',this.value)"><input type="range" min="0" max="100" value="'+s.p+'" style="flex:1" oninput="setStop('+i+',\'p\',+this.value)"><span class="mono" style="width:44px;text-align:right">'+s.p+'%</span>'+(stops.length>2?'<button class="btn2" style="margin:0" type="button" onclick="removeStop('+i+')">✕</button>':'')+'</div>';
+ }).join('');
+}
+function setStop(i,k,v){stops[i][k]=v;buildGradient();}
+function addStop(){var mid=stops.length?Math.round((stops[0].p+stops[stops.length-1].p)/2):50;stops.push({c:'#38f9d7',p:mid});stops.sort(function(a,b){return a.p-b.p;});buildGradient();}
+function removeStop(i){stops.splice(i,1);buildGradient();}
+function presetGrad(arr){stops=[];for(var i=0;i<arr.length;i+=2)stops.push({c:arr[i],p:+arr[i+1]});buildGradient();}
+function randomGradient(){
+ var cols=[];for(var i=0;i<3;i++){cols.push('#'+Math.floor(Math.random()*0xffffff).toString(16).padStart(6,'0'));}
+ stops=[{c:cols[0],p:0},{c:cols[1],p:50},{c:cols[2],p:100}];
+ document.getElementById('gAngle').value=Math.floor(Math.random()*360);
+ buildGradient();
+}
+function gradientCss(){
+ var type=document.getElementById('gType').value;
+ var sorted=stops.slice().sort(function(a,b){return a.p-b.p;});
+ var stopsStr=sorted.map(function(s){return s.c+' '+s.p+'%';}).join(', ');
+ if(type==='linear')return 'linear-gradient('+document.getElementById('gAngle').value+'deg, '+stopsStr+')';
+ return 'radial-gradient('+document.getElementById('gShape').value+' at '+document.getElementById('gPos').value+', '+stopsStr+')';
+}
+function copyCss(btn){copyText('background: '+gradientCss()+';',btn);}
+function buildGradient(){
+ renderStops();
+ var css=gradientCss();
+ document.getElementById('previewBox').style.background=css;
+ window._gradCss=css;
+ show('<h3>Your CSS</h3><pre>background: '+esc(css)+';</pre>'
+  +'<p class="note">Stops: '+stops.length+' · Type: '+document.getElementById('gType').value+'</p>'
+  +'<h3>Text gradient snippet</h3><pre>background: '+esc(css)+';\n-webkit-background-clip: text;\nbackground-clip: text;\ncolor: transparent;</pre>');
+}
+buildGradient();
+
+</script>
+</body>
+</html>

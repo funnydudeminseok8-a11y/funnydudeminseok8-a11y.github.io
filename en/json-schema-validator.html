@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Syntax & Schema Linter | Free Online Tool</title>
+<meta name="description" content="Free JSON validator and schema linter. Check JSON syntax, validate against a JSON Schema (subset), and get clear error messages — in your browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/json-schema-validator.html">
+<meta property="og:title" content="JSON Syntax &amp; Schema Linter | Free Online Tool">
+<meta property="og:description" content="Free JSON validator and schema linter. Check JSON syntax, validate against a JSON Schema (subset), and get clear error messages — in your browser.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What JSON Schema keywords are supported?", "acceptedAnswer": {"@type": "Answer", "text": "type, required, properties, items, enum, minimum, maximum, minLength, maxLength, pattern, minItems, and maxItems. $ref, allOf/anyOf/oneOf, and format are not supported in this subset."}}, {"@type": "Question", "name": "Why does JSON.parse fail on trailing commas?", "acceptedAnswer": {"@type": "Answer", "text": "JSON is stricter than JavaScript: no trailing commas, no comments, no single-quoted strings, and no unquoted keys. Use the error position shown to find the problem."}}, {"@type": "Question", "name": "What does $.address.zip mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is a JSON path: $ is the document root, .address is the address property, .zip is the zip property inside it. Array items use [0], [1], and so on."}}, {"@type": "Question", "name": "Is my JSON uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parsing and validation run entirely in your browser."}}]}</script>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1a1d21;--muted:#5b6470;--border:#dfe3e8;--accent:#0b6fa4;--accent2:#0a7d5c;--good:#0a7d5c;--warn:#b45309;--bad:#b42318;--radius:12px;--codebg:#eef1f4}
+[data-theme="dark"]{--bg:#121417;--card:#1c1f24;--text:#e8eaed;--muted:#9aa3ad;--border:#33383f;--accent:#4db2e8;--accent2:#3ecf9a;--good:#3ecf9a;--warn:#f0a35e;--bad:#f28b82;--codebg:#262b31}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{max-width:960px;margin:0 auto;padding:28px 18px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:26px 0 8px}h3{font-size:1rem;margin:18px 0 6px}
+p.lede{color:var(--muted);margin:0 0 4px}
+main{max-width:960px;margin:0 auto;padding:10px 18px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:14px 0}
+label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--text);font-size:1rem;font-family:inherit}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+button{cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:1rem;font-weight:700;margin-top:16px}
+.btn:hover{opacity:.92}.btn2{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px 16px;font-size:.95rem;margin-top:16px;margin-left:8px}
+.toggle{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:8px 12px;font-size:.9rem;white-space:nowrap}
+.results{display:none}.results.show{display:block}
+.big{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat:last-child{border-bottom:0}.stat b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.note{font-size:.88rem;color:var(--muted)}
+.warn{color:var(--warn);font-weight:600}.bad{color:var(--bad);font-weight:600}.good{color:var(--good);font-weight:600}
+details{margin:8px 0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:700}
+footer{font-size:.85rem;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:14px}
+code{background:var(--codebg);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--codebg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;font-weight:700;background:var(--codebg)}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:.85rem;cursor:pointer;background:var(--card)}
+.chip:hover{border-color:var(--accent)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sw{width:44px;height:44px;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.out{white-space:pre-wrap;word-break:break-word}
+.kbd{font-family:ui-monospace,Menlo,monospace}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/json-schema-validator.html">
+<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JSON Syntax & Schema Linter",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/json-schema-validator.html",
+  "description": "Free JSON validator and schema linter. Check JSON syntax, validate against a JSON Schema (subset), and get clear error messages — in your browser.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top"><div><h1>JSON Syntax & Schema Linter</h1><p class="lede">Paste JSON and a schema — get syntax errors with line numbers and a list of every schema violation.</p></div>
+<button class="toggle" id="themeBtn" type="button" aria-label="Toggle dark mode">Dark mode</button></header>
+<main>
+<section class="card">
+<div class="grid">
+<div><label for="jsonIn">JSON document</label><textarea id="jsonIn" rows="10">{
+  "name": "Ada Lovelace",
+  "age": 36,
+  "email": "ada@example.org",
+  "tags": ["math", "code"],
+  "address": { "city": "London", "zip": "E1 6AN" }
+}</textarea></div>
+<div><label for="schemaIn">JSON Schema (subset: type, required, properties, items, enum, minimum, maximum, minLength, maxLength, pattern, minItems)</label><textarea id="schemaIn" rows="10">{
+  "type": "object",
+  "required": ["name", "email"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "age": { "type": "integer", "minimum": 0, "maximum": 150 },
+    "email": { "type": "string", "pattern": "^[^@\s]+@[^@\s]+\.[^@\s]+$" },
+    "tags": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "address": {
+      "type": "object",
+      "required": ["city"],
+      "properties": { "city": { "type": "string" }, "zip": { "type": "string" } }
+    }
+  }
+}</textarea></div>
+</div>
+<div><button class="btn" type="button" onclick="validateJson()">Validate</button>
+<button class="btn2" type="button" onclick="prettyJson()">Pretty-print JSON</button>
+<button class="btn2" type="button" onclick="copyJson(this)">Copy JSON</button></div>
+<p class="note">Presets:
+<span class="chip" onclick="presetJson('valid')">Valid example</span>
+<span class="chip" onclick="presetJson('type')">Type errors</span>
+<span class="chip" onclick="presetJson('syntax')">Syntax error</span>
+<span class="chip" onclick="presetJson('missing')">Missing required field</span></p></section>
+<section class="card results" id="results" aria-live="polite"><h2 style="margin-top:0">Result</h2><div id="resultBody"></div></section>
+<section class="card"><h2 style="margin-top:0">How it works</h2><p><strong>Step 1 — syntax:</strong> the document is parsed with <code>JSON.parse</code>. Syntax errors are reported with the position and a line/column estimate, plus the offending line.</p>
+<p><strong>Step 2 — schema:</strong> if a schema is supplied, a recursive validator checks the supported keywords: <code>type</code> (string, number, integer, boolean, object, array, null), <code>required</code>, <code>properties</code>, <code>items</code>, <code>enum</code>, <code>minimum</code>/<code>maximum</code>, <code>minLength</code>/<code>maxLength</code>, <code>pattern</code> (regular expression), and <code>minItems</code>/<code>maxItems</code>. Each violation is listed with its JSON path (e.g. <code>$.address.zip</code>).</p>
+<p>This implements a practical subset of JSON Schema (draft 2020-12 compatible for the listed keywords). Full-spec features such as <code>$ref</code>, <code>allOf</code>/<code>anyOf</code>/<code>oneOf</code>, and <code>format</code> assertions are not evaluated — <code>format</code> is ignored, as the spec recommends.</p></section>
+<section><h2>Frequently asked questions</h2><details><summary>What JSON Schema keywords are supported?</summary><p>type, required, properties, items, enum, minimum, maximum, minLength, maxLength, pattern, minItems, and maxItems. $ref, allOf/anyOf/oneOf, and format are not supported in this subset.</p></details>
+<details><summary>Why does JSON.parse fail on trailing commas?</summary><p>JSON is stricter than JavaScript: no trailing commas, no comments, no single-quoted strings, and no unquoted keys. Use the error position shown to find the problem.</p></details>
+<details><summary>What does $.address.zip mean?</summary><p>It is a JSON path: $ is the document root, .address is the address property, .zip is the zip property inside it. Array items use [0], [1], and so on.</p></details>
+<details><summary>Is my JSON uploaded?</summary><p>No. Parsing and validation run entirely in your browser.</p></details></section>
+<footer><p><strong>Privacy:</strong> this tool runs entirely in your browser. Nothing you type is sent, stored, or shared. No account, no sign-up, no external API calls.</p><p><strong>Disclaimer:</strong> results are for education and planning only — verify against the official documentation before using them in production. Tool content prepared December 2026.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+(function(){var s=null;try{s=localStorage.getItem('wt-theme')}catch(e){}
+var prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+var theme=s||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
+var b=document.getElementById('themeBtn');function upd(){b.textContent=theme==='dark'?'Light mode':'Dark mode';}upd();
+b.addEventListener('click',function(){theme=theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',theme);try{localStorage.setItem('wt-theme',theme)}catch(e){}upd();});})();
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function show(html){document.getElementById('resultBody').innerHTML=html;document.getElementById('results').classList.add('show');}
+function copyText(t,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1500);}});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);}}
+function stat(label,val){return '<div class="stat"><span>'+label+'</span><b>'+val+'</b></div>';}
+
+function presetJson(k){
+ var j=document.getElementById('jsonIn');
+ if(k==='valid')j.value='{"name":"Ada Lovelace","age":36,"email":"ada@example.org","tags":["math","code"],"address":{"city":"London","zip":"E1 6AN"}}';
+ else if(k==='type')j.value='{"name":"Ada","age":"thirty-six","email":"not-an-email","tags":[1,2],"address":{"city":"London"}}';
+ else if(k==='syntax')j.value='{"name": "Ada", "age": 36,}';
+ else if(k==='missing')j.value='{"age":36,"tags":[]}';
+ validateJson();
+}
+function copyJson(btn){copyText(document.getElementById('jsonIn').value,btn);}
+function prettyJson(){try{var v=JSON.parse(document.getElementById('jsonIn').value);document.getElementById('jsonIn').value=JSON.stringify(v,null,2);validateJson();}catch(e){validateJson();}}
+function lineCol(text,pos){
+ var upto=text.slice(0,pos);var lines=upto.split('\n');
+ return {line:lines.length,col:lines[lines.length-1].length+1};
+}
+function typeOf(v){if(v===null)return 'null';if(Array.isArray(v))return 'array';if(Number.isInteger(v))return 'integer';return typeof v;}
+function validateValue(val,schema,path,errors){
+ if(!schema||typeof schema!=='object')return;
+ if(schema.type){
+   var types=Array.isArray(schema.type)?schema.type:[schema.type];
+   var actual=typeOf(val);
+   var ok=types.some(function(t){if(t==='number')return actual==='number'||actual==='integer';if(t==='integer')return actual==='integer';return t===actual;});
+   if(!ok)errors.push(path+': expected type '+(types.join(' or '))+', got '+actual);
+ }
+ if(schema.enum&&!schema.enum.some(function(e){return JSON.stringify(e)===JSON.stringify(val);}))errors.push(path+': value '+JSON.stringify(val)+' is not in enum '+JSON.stringify(schema.enum));
+ if(typeof val==='number'){
+   if(schema.minimum!==undefined&&val<schema.minimum)errors.push(path+': '+val+' is less than minimum '+schema.minimum);
+   if(schema.maximum!==undefined&&val>schema.maximum)errors.push(path+': '+val+' is greater than maximum '+schema.maximum);
+ }
+ if(typeof val==='string'){
+   if(schema.minLength!==undefined&&val.length<schema.minLength)errors.push(path+': string length '+val.length+' is less than minLength '+schema.minLength);
+   if(schema.maxLength!==undefined&&val.length>schema.maxLength)errors.push(path+': string length '+val.length+' exceeds maxLength '+schema.maxLength);
+   if(schema.pattern){try{var re=new RegExp(schema.pattern);if(!re.test(val))errors.push(path+': "'+val+'" does not match pattern '+schema.pattern);}catch(e){errors.push(path+': invalid pattern in schema: '+e.message);}}
+ }
+ if(Array.isArray(val)){
+   if(schema.minItems!==undefined&&val.length<schema.minItems)errors.push(path+': array has '+val.length+' items, less than minItems '+schema.minItems);
+   if(schema.maxItems!==undefined&&val.length>schema.maxItems)errors.push(path+': array has '+val.length+' items, more than maxItems '+schema.maxItems);
+   if(schema.items)val.forEach(function(item,i){validateValue(item,schema.items,path+'['+i+']',errors);});
+ }
+ if(val!==null&&typeof val==='object'&&!Array.isArray(val)){
+   if(Array.isArray(schema.required))schema.required.forEach(function(k){if(!(k in val))errors.push(path+'.'+k+': missing required property "'+k+'"');});
+   if(schema.properties)Object.keys(schema.properties).forEach(function(k){if(k in val)validateValue(val[k],schema.properties[k],path+'.'+k,errors);});
+ }
+}
+function validateJson(){
+ var text=document.getElementById('jsonIn').value;
+ var schemaText=document.getElementById('schemaIn').value.trim();
+ var doc;
+ try{doc=JSON.parse(text);}
+ catch(e){
+   var pos=null;var m=e.message.match(/position (\d+)/);if(m)pos=+m[1];
+   var lc=pos!==null?lineCol(text,pos):null;
+   var lines=text.split('\n');
+   var h='<p class="big"><span class="bad">Invalid JSON ✗</span></p><p>'+esc(e.message)+'</p>';
+   if(lc)h+=stat('Location','line '+lc.line+', column '+lc.col)+(lines[lc.line-1]?'<pre>'+esc(lines[lc.line-1])+'</pre>':'');
+   h+='<p class="note">Common causes: trailing commas, single-quoted strings, unquoted keys, comments (JSON does not allow them).</p>';
+   show(h);return;
+ }
+ var schema=null;
+ if(schemaText){
+   try{schema=JSON.parse(schemaText);}catch(e){show('<p class="big"><span class="good">Valid JSON ✓</span></p><p class="bad">But the schema itself is invalid JSON: '+esc(e.message)+'</p>');return;}
+ }
+ var errors=[];
+ if(schema)validateValue(doc,schema,'$',errors);
+ var pretty=JSON.stringify(doc,null,2);
+ var h='<p class="big"><span class="good">Valid JSON ✓</span></p>'
+  +stat('Top-level type',typeOf(doc))
+  +stat('Size',text.length+' characters · '+pretty.split('\n').length+' lines when pretty-printed');
+ if(!schema){h+='<p class="note">No schema supplied — syntax check only. Paste a schema on the right to validate structure.</p>';}
+ else if(errors.length===0){h+='<p class="good">Schema validation passed — no violations found.</p>';}
+ else{h+='<p class="bad">'+errors.length+' schema violation(s):</p><ul>'+errors.map(function(x){return '<li><code>'+esc(x)+'</code></li>';}).join('')+'</ul>';}
+ h+='<h3>Pretty-printed JSON</h3><pre>'+esc(pretty)+'</pre>';
+ show(h);
+}
+validateJson();
+
+</script>
+</body>
+</html>

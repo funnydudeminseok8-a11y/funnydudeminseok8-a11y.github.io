@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bar Revenue Calculator for Mobile Bar Hire | Free Online Tool</title><meta name="description" content="Work out bar revenue for mobile bar hire with the stated formula, labelled units, three presets and clear limits on what the result covers."><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/bar-revenue.html"><meta property="og:title" content="Bar Revenue Calculator for Mobile Bar Hire | Free Online Tool"><meta property="og:description" content="Work out bar revenue for mobile bar hire with the stated formula, labelled units, three presets and clear limits on what the result covers."><meta property="og:type" content="website"><meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/bar-revenue.html"><meta name="twitter:card" content="summary"><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bar Revenue Calculator for Mobile Bar Hire",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/bar-revenue.html",
+  "description": "Work out bar revenue for mobile bar hire with the stated formula, labelled units, three presets and clear limits on what the result covers.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script><style>
+*{box-sizing:border-box}body{margin:0;background:#e8f1f2;color:#12303a;font-family:Georgia,'Times New Roman',serif;line-height:1.55}.wrap{max-width:880px;margin:0 auto;padding:28px 18px 52px}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;margin:0 0 10px}.intro{max-width:68ch;margin:0 0 20px}.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:8px 14px;border:1px solid #0f4c5c;background:#fff;color:#0f4c5c;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid #0f4c5c;outline-offset:2px}.primary{background:#0f4c5c;color:#fff}.panel{background:#fff;border:1px solid #0f4c5c55;border-top:4px solid #0f4c5c;border-radius:8px;padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.field label{display:block;font-weight:600;margin-bottom:5px}.unit{font-weight:400;opacity:.75}
+input{width:100%;font:inherit;padding:10px 12px;border:1px solid #9aa5ad;border-radius:6px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.result{margin-top:18px;font-size:1.15rem}.result strong{font-size:1.5rem;color:#0f4c5c}.err{color:#b91c1c;font-weight:600}
+section.note{margin-top:24px;max-width:76ch}
+code{background:#e8f1f2;padding:2px 6px;border-radius:4px;word-break:break-word}.disclaimer{border-left:4px solid #0f4c5c;padding-left:14px}
+@media(max-width:640px){.fields{grid-template-columns:1fr}.wrap{padding:20px 12px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style><meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head><body><div class="wrap"><header><h1>Bar Revenue</h1><p class="intro">A working calculator for mobile bar hire. Enter your own figures below; the page applies one stated formula and shows its working, so you can check the arithmetic before you rely on it.</p></header><div class="presets"><span>Try an example:</span><button type="button" class="preset" data-preset="0">Typical job</button><button type="button" class="preset" data-preset="1">Small job</button><button type="button" class="preset" data-preset="2">Large job</button></div><div class="panel"><form id="tool" novalidate><div class="fields"><div class="field"><label for="f_units">Units<span class="unit">(units)</span></label><input id="f_units" name="units" type="number" step="any" min="0" inputmode="decimal" value="10"></div><div class="field"><label for="f_avg_price">Avg Price<span class="unit">(units)</span></label><input id="f_avg_price" name="avg_price" type="number" step="any" min="0" inputmode="decimal" value="10"></div></div><div class="actions"><button type="submit" class="primary">Calculate</button><button type="button" id="copy">Copy result</button><button type="button" id="reset">Reset</button></div></form><p class="result" id="result" aria-live="polite"></p></div><section class="note"><h2>How the number is worked out</h2><p>The formula is<code>eur = units*avg_price</code>, and the result is in EUR. Every input keeps its unit label on screen, and no hidden conversion is applied. Constants shown in the formula are used exactly as written.</p><p>Inputs must be numbers of zero or more. Empty fields, text, negative values and results that overflow are rejected with a message instead of showing NaN or Infinity.</p><p class="disclaimer">Planning estimate only. Check the inputs against your own records and any standard that applies to your work before acting on the result; this page does not certify compliance with any regulation.</p></section></div><script>
+const PRESETS=[{"units": 10, "avg_price": 10}, {"units": 5.0, "avg_price": 5.0}, {"units": 20, "avg_price": 20}];
+function sum(x){return x;}
+function count(x){return x?1:0;}
+function days_to(x){return x;} function readNum(name){ const el=document.getElementById('f_'+name); const raw=String(el.value).trim(); if(raw==='') throw new Error(name.replace(/_/g,' ')+' is empty. Enter a number.'); const x=Number(raw); if(!isFinite(x)) throw new Error(name.replace(/_/g,' ')+' is not a number.'); if(x<0) throw new Error(name.replace(/_/g,' ')+' cannot be negative here.'); if(Math.abs(x)>1e12) throw new Error(name.replace(/_/g,' ')+' is too large; check for an extra zero.'); return x;
+}
+let lastText='';
+function calculate(){ const out=document.getElementById('result'); try{
+const units=readNum("units");
+const avg_price=readNum("avg_price"); const eur=(units*avg_price); if(typeof eur==='boolean'){ lastText='eur = '+(eur?'yes':'no'); } else{ if(!isFinite(eur)) throw new Error('That combination is outside the range this tool can handle. Check for a zero divisor.'); lastText='eur = '+Number(eur).toLocaleString('en-US',{maximumFractionDigits:4})+' EUR'; } out.innerHTML='<strong>'+lastText+'</strong>'; }catch(err){ lastText=''; out.innerHTML='<span class="err">'+err.message+'</span>'; }
+}
+document.getElementById('tool').addEventListener('submit',function(ev){ev.preventDefault();calculate();});
+document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){ const p=PRESETS[Number(b.dataset.preset)]; Object.keys(p).forEach(function(k){document.getElementById('f_'+k).value=p[k];}); calculate();
+});});
+document.getElementById('reset').addEventListener('click',function(){ const p=PRESETS[0]; Object.keys(p).forEach(function(k){document.getElementById('f_'+k).value=p[k];}); document.getElementById('result').textContent=''; lastText='';
+});
+document.getElementById('copy').addEventListener('click',function(){ if(lastText && navigator.clipboard) navigator.clipboard.writeText(lastText);
+});
+calculate();</script><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</body></html>
