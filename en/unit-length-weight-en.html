@@ -82,10 +82,10 @@ canvas.qr{display:block;margin:12px auto;border:8px solid #fff;border-radius:4px
 <main>
 <section class="card"><h2 style="margin-top:0">Your numbers</h2><form id="calcForm" onsubmit="return false;">
 <div class="grid">
-<div><label for="lenVal">Length value</label><input id="lenVal" type="number" step="any" value="10"></div>
+<div><label for="lenVal">Length value</label><input id="lenVal" type="number" step="any" min="0" value="10"></div>
 <div><label for="lenUnit">Length unit</label><select id="lenUnit">
 <option value="mm">Millimeters (mm)</option><option value="cm">Centimeters (cm)</option><option value="m" selected>Meters (m)</option><option value="km">Kilometers (km)</option><option value="in">Inches (in)</option><option value="ft">Feet (ft)</option><option value="yd">Yards (yd)</option><option value="mi">Miles (mi)</option></select></div>
-<div><label for="wtVal">Weight value</label><input id="wtVal" type="number" step="any" value="150"></div>
+<div><label for="wtVal">Weight value</label><input id="wtVal" type="number" step="any" min="0" value="150"></div>
 <div><label for="wtUnit">Weight unit</label><select id="wtUnit">
 <option value="g">Grams (g)</option><option value="kg">Kilograms (kg)</option><option value="oz">Ounces (oz)</option><option value="lb" selected>Pounds (lb)</option><option value="st">Stone (st)</option><option value="t">Metric tonnes (t)</option><option value="uston">US tons (short ton)</option></select></div>
 <div><label for="tmpVal">Temperature value</label><input id="tmpVal" type="number" step="any" value="72"></div>
@@ -128,14 +128,21 @@ var WT={g:0.001,kg:1,oz:0.028349523125,lb:0.45359237,st:6.35029318,t:1000,uston:
 var WTLBL={g:'Grams',kg:'Kilograms',oz:'Ounces',lb:'Pounds',st:'Stone',t:'Metric tonnes',uston:'US tons'};
 function toC(v,u){if(u==='F')return (v-32)*5/9;if(u==='K')return v-273.15;return v;}
 function fromC(c,u){if(u==='F')return c*9/5+32;if(u==='K')return c+273.15;return c;}
+var ABS_ZERO={C:-273.15,F:-459.67,K:0};
 function calculate(){
  var lv=num('lenVal'),lu=str('lenUnit'),meters=lv*(LEN[lu]||1);
+ var wv=num('wtVal'),wu=str('wtUnit'),kg=wv*(WT[wu]||1);
+ var tv=num('tmpVal'),tu=str('tmpUnit'),c=toC(tv,tu);
+ var errs=[];
+ if(lv<0)errs.push('Length must be 0 or greater.');
+ if(wv<0)errs.push('Weight must be 0 or greater.');
+ var az=ABS_ZERO[tu];
+ if(az!==undefined&&tv<az)errs.push('Temperature must be at or above absolute zero ('+(tu==='K'?'0 K':tu==='C'?'−273.15 °C':'−459.67 °F')+').');
+ if(errs.length){show('<h3>Invalid input</h3><p class="warn">'+errs.map(esc).join('<br>')+'</p>');return;}
  var lh='<h3>Length — '+fmt(lv,4)+' '+lu+'</h3>';
  for(var k in LEN){lh+=stat(LENLBL[k]+' ('+k+')',fmt(meters/LEN[k],4));}
- var wv=num('wtVal'),wu=str('wtUnit'),kg=wv*(WT[wu]||1);
  var wh='<h3>Weight — '+fmt(wv,4)+' '+wu+'</h3>';
  for(var k in WT){wh+=stat(WTLBL[k]+' ('+k+')',fmt(kg/WT[k],4));}
- var tv=num('tmpVal'),tu=str('tmpUnit'),c=toC(tv,tu);
  var th='<h3>Temperature — '+fmt(tv,2)+' °'+tu+'</h3>'
   +stat('Celsius (°C)',fmt(c,2)+' °C')
   +stat('Fahrenheit (°F)',fmt(fromC(c,'F'),2)+' °F')
