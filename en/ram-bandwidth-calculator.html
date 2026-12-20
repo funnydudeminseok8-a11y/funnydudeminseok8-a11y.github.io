@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAM Bandwidth Calculator From MT/s and Channels | Free Tool</title>
+<meta name="description" content="Calculate theoretical memory bandwidth in gigabytes per second from transfer rate in MT/s, bus width in bits, and the number of memory channels.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/ram-bandwidth-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RAM Bandwidth Calculator From MT/s and Channels | Free Tool">
+<meta property="og:description" content="Calculate theoretical memory bandwidth in gigabytes per second from transfer rate in MT/s, bus width in bits, and the number of memory channels.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/ram-bandwidth-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RAM Bandwidth Calculator From MT/s and Channels | Free Tool">
+<meta name="twitter:description" content="Calculate theoretical memory bandwidth in gigabytes per second from transfer rate in MT/s, bus width in bits, and the number of memory channels.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "RAM Bandwidth Calculator From MT/s and Channels",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/ram-bandwidth-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate theoretical memory bandwidth in gigabytes per second from transfer rate in MT/s, bus width in bits, and the number of memory channels.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#3CC9A7;color:#222222;font-family:Verdana,Geneva,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:2px solid #222222}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.12;margin:14px 0 10px}
+.intro{font-size:17px;margin:0 0 18px;max-width:62ch}
+.card{background:#FFFFFF;border:3px solid #222222;border-radius:18px;padding:18px;box-shadow:7px 7px 0 #FF8C42}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button{font-family:Verdana,Geneva,sans-serif;font-size:14px;font-weight:bold;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #222222;background:#FFF9F0;color:#222222;cursor:pointer}
+button:hover{background:#3CC9A7}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FF8C42;outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.wide{grid-column:1/-1}
+label{font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold}
+.unit{font-weight:normal;color:#222222;opacity:.75}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:12px;background:#FFF9F0;color:#222222;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.primary{background:#FF8C42;color:#FFFFFF}
+.primary:hover{background:#FF8C42}
+.result{margin-top:18px;background:#FFF9F0;border:2px dashed #FF8C42;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.headline{font-size:clamp(24px,6vw,36px);font-weight:bold;line-height:1.2;color:#222222}
+.result ul{margin:10px 0 0;padding-left:20px}
+.result li{margin:6px 0;overflow-wrap:anywhere}
+.error{color:#222222;background:#FFD166;border-radius:10px;padding:12px;font-weight:bold}
+.disclaimer{font-size:14px;margin-top:12px;border-top:2px solid #FFD166;padding-top:10px}
+section{margin-top:28px}
+h2{font-size:22px;margin:0 0 8px}
+.formula{background:#FFD166;border:2px solid #222222;border-radius:14px;padding:14px 16px;font-size:16px;overflow-wrap:anywhere}
+footer{margin-top:32px;font-size:14px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.card{box-shadow:4px 4px 0 #FF8C42;padding:14px}.wrap{padding:16px 12px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<span class="badge">FREE ENGLISH TOOL</span>
+<h1>RAM Bandwidth Calculator</h1>
+<p class="intro">The number on a memory kit, such as 6000, is millions of transfers per second, not megahertz and not bandwidth. Multiply by the bytes moved per transfer and the channel count to get the theoretical peak.</p>
+<div class="card">
+<div class="presets" aria-label="Presets"><button type="button" data-preset="{&quot;transfer_rate&quot;: &quot;6000&quot;, &quot;bus_width&quot;: &quot;64&quot;, &quot;channels&quot;: &quot;2&quot;}">DDR5-6000 dual channel</button><button type="button" data-preset="{&quot;transfer_rate&quot;: &quot;3200&quot;, &quot;bus_width&quot;: &quot;64&quot;, &quot;channels&quot;: &quot;2&quot;}">DDR4-3200 dual channel</button><button type="button" data-preset="{&quot;transfer_rate&quot;: &quot;8000&quot;, &quot;bus_width&quot;: &quot;256&quot;, &quot;channels&quot;: &quot;1&quot;}">Wide bus, single channel</button></div>
+<div class="fields">
+<div class="field"><label for="f_transfer_rate">Transfer rate <span class="unit">(MT/s)</span></label><input id="f_transfer_rate" data-field="transfer_rate" data-default="6000" type="text" inputmode="decimal" autocomplete="off" value="6000"></div>
+<div class="field"><label for="f_bus_width">Bus width per channel <span class="unit">(bits)</span></label><input id="f_bus_width" data-field="bus_width" data-default="64" type="text" inputmode="decimal" autocomplete="off" value="64"></div>
+<div class="field"><label for="f_channels">Memory channels <span class="unit">(channels)</span></label><input id="f_channels" data-field="channels" data-default="2" type="text" inputmode="decimal" autocomplete="off" value="2"></div>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="calcBtn">Calculate</button>
+<button type="button" id="copyBtn">Copy result</button>
+<button type="button" id="resetBtn">Reset</button>
+</div>
+<div class="result" id="result" aria-live="polite"><p>Enter your numbers, then choose Calculate.</p></div>
+</div>
+<section>
+<h2>How the maths works</h2>
+<p class="formula">bandwidth GB/s = transfer rate MT/s × (bus width bits / 8) × channels / 1000. GiB/s = GB/s × 1,000,000,000 / 2^30.</p>
+<p>A standard desktop channel is 64 bits wide, so each transfer carries 8 bytes. Two populated channels double the peak. ECC check bits ride along but carry no user data, so do not count them in the bus width.</p>
+</section>
+<section>
+<h2>Limits worth knowing</h2>
+<p>This is a theoretical peak with every transfer busy. Real workloads reach less because of refresh, bank conflicts, and read-write turnaround.</p>
+<p>Transfer rates and channel widths come from your memory specification; enter the values for your kit.</p>
+</section>
+<footer><p>Runs entirely in your browser. Nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+//CALC_START
+
+function parseNum(v,label,min,max,integer){
+  if(v===void 0||String(v).trim()==="") return {error:label+" is empty. Enter a number between "+min+" and "+max+"."};
+  var s=String(v).trim();
+  if(!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) return {error:label+" must be a number, not text. Enter a value between "+min+" and "+max+"."};
+  var n=Number(s);
+  if(!isFinite(n)) return {error:label+" is too large to calculate. Enter a value between "+min+" and "+max+"."};
+  if(integer && Math.floor(n)!==n) return {error:label+" must be a whole number between "+min+" and "+max+"."};
+  if(n<min){
+    if(n<0) return {error:label+" cannot be negative. Enter a value between "+min+" and "+max+"."};
+    if(n===0) return {error:label+" cannot be zero here. Enter a value between "+min+" and "+max+"."};
+    return {error:label+" is below the supported range. Enter a value between "+min+" and "+max+"."};
+  }
+  if(n>max) return {error:label+" is above the supported range. Enter a value between "+min+" and "+max+"."};
+  return {value:n};
+}
+
+
+function calculate(v){
+  var a=parseNum(v.transfer_rate,"Transfer rate",800,12000,false); if(a.error) return a;
+  var b=parseNum(v.bus_width,"Bus width",8,512,false); if(b.error) return b;
+  var c=parseNum(v.channels,"Channels",1,12,true); if(c.error) return c;
+  var gb=a.value*(b.value/8)*c.value/1000;
+  return {gb_s:gb,gib_s:gb*1e9/Math.pow(2,30),per_channel_gb_s:gb/c.value,bytes_per_transfer:b.value/8*c.value};
+}
+//CALC_END
+var DISCLAIMER="This is a theoretical peak with every transfer busy. Real workloads reach less because of refresh, bank conflicts, and read-write turnaround.";
+
+function render(r){return {headline:fmt(r.gb_s,1)+" GB/s theoretical peak",
+ lines:["That is "+fmt(r.gib_s,2)+" GiB/s in binary units, and "+fmt(r.per_channel_gb_s,1)+" GB/s per channel.",
+ "Each transfer across all channels moves "+fmt(r.bytes_per_transfer,0)+" bytes of user data.",
+ "Benchmarks below this figure are normal; compare kits at the same channel count."]};}
+
+function fmt(n,d){return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+var lastText="";
+function fieldValues(){var v={};document.querySelectorAll("[data-field]").forEach(function(el){v[el.getAttribute("data-field")]=el.value;});return v;}
+function showError(msg){var box=document.getElementById("result");box.innerHTML="";var p=document.createElement("p");p.className="error";p.textContent=msg;box.appendChild(p);lastText=msg;}
+function runCalc(){
+  var r=calculate(fieldValues());
+  if(r.error){showError(r.error);return;}
+  var out=render(r);
+  var box=document.getElementById("result");box.innerHTML="";
+  var h=document.createElement("div");h.className="headline";h.textContent=out.headline;box.appendChild(h);
+  var ul=document.createElement("ul");
+  out.lines.forEach(function(line){var li=document.createElement("li");li.textContent=line;ul.appendChild(li);});
+  box.appendChild(ul);
+  var d=document.createElement("p");d.className="disclaimer";d.textContent=DISCLAIMER;box.appendChild(d);
+  lastText=out.headline+"\n"+out.lines.join("\n")+"\n"+DISCLAIMER;
+}
+document.getElementById("calcBtn").addEventListener("click",runCalc);
+document.getElementById("copyBtn").addEventListener("click",function(){
+  if(!lastText){runCalc();}
+  var done=function(){document.getElementById("copyBtn").textContent="Copied";setTimeout(function(){document.getElementById("copyBtn").textContent="Copy result";},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){showError("Copy was blocked by the browser. Select the result text and copy it manually.");});}
+  else{showError("Copy is not available in this browser. Select the result text and copy it manually.");}
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  document.querySelectorAll("[data-field]").forEach(function(el){el.value=el.getAttribute("data-default");});
+  lastText="";document.getElementById("result").innerHTML="<p>Enter your numbers, then choose Calculate.</p>";
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var vals=JSON.parse(btn.getAttribute("data-preset"));
+    Object.keys(vals).forEach(function(k){var el=document.querySelector('[data-field="'+k+'"]');if(el)el.value=vals[k];});
+    runCalc();
+  });
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();runCalc();}});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drywall Sheet and Mud Calculator for Walls and Ceilings</title>
+<meta name="description" content="Estimate drywall sheets, joint compound, and tape from board area, waste, sheet size, and the coverage rates printed on your products.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/drywall-sheet-and-mud-calculator.html">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Drywall Sheet and Mud Calculator for Walls and Ceilings">
+<meta property="og:description" content="Estimate drywall sheets, joint compound, and tape from board area, waste, sheet size, and the coverage rates printed on your products.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/drywall-sheet-and-mud-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Drywall Sheet and Mud Calculator for Walls and Ceilings">
+<meta name="twitter:description" content="Estimate drywall sheets, joint compound, and tape from board area, waste, sheet size, and the coverage rates printed on your products.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Drywall Sheet and Mud Calculator for Walls and Ceilings",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/drywall-sheet-and-mud-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "description": "Estimate drywall sheets, joint compound, and tape from board area, waste, sheet size, and the coverage rates printed on your products.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>:root{--cream:#FFF9F0;--yellow:#FFD166;--coral:#FF6B6B;--peach:#FFA07A;--mint:#3CC9A7;--lav:#9B7EDE;--orange:#FF8C42;--ink:#222222;--accent:#FF8C42;--accent2:#9B7EDE}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden}.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,var(--accent2),var(--peach));border:3px solid var(--ink);border-radius:22px;padding:26px 22px;margin-bottom:20px}
+.kicker{font-family:Verdana,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 12px}.intro{font-size:18px;line-height:1.55;margin:0;max-width:62ch}
+.card{background:#FFF9F0;border:2px solid var(--ink);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:6px 6px 0 var(--accent2)}
+h2{font-size:22px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-family:Verdana,sans-serif;font-size:14px;font-weight:bold;display:block;margin-bottom:6px}
+input{width:100%;min-height:48px;font-size:18px;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#FFF9F0;color:var(--ink)}
+.unit{font-weight:normal}.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button{min-height:48px;min-width:44px;padding:12px 18px;font-family:Verdana,sans-serif;font-size:15px;font-weight:bold;border:2px solid var(--ink);border-radius:999px;cursor:pointer;background:var(--yellow);color:var(--ink)}
+button.primary{background:var(--accent);color:#FFF9F0}button.ghost{background:#FFF9F0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+:focus-visible{outline:4px solid var(--lav);outline-offset:2px}
+.result{background:var(--ink);color:#FFF9F0;border-radius:18px;padding:22px;margin-bottom:18px}
+.headline{font-size:clamp(30px,7vw,46px);font-weight:bold;line-height:1.1;margin:0 0 10px;color:var(--yellow)}
+.result p{line-height:1.55}.rows{width:100%;border-collapse:collapse;font-family:Verdana,sans-serif;font-size:14px}
+.rows td{padding:8px 4px;border-top:1px solid #FFA07A;vertical-align:top}.rows td:last-child{text-align:right;font-weight:bold}
+.error{background:#FF6B6B;color:#222222;border:2px solid var(--ink);border-radius:12px;padding:14px 16px;font-family:Verdana,sans-serif;font-weight:bold}
+p.body{line-height:1.65;max-width:68ch}.limits{border-left:6px solid var(--coral);padding-left:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:14px 12px 40px}button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<p class="kicker">sheet stack &middot; free calculator</p>
+<h1>Drywall Sheet and Mud Calculator</h1>
+<p class="intro">Sheets are easy to count. Mud and tape are where estimates go wrong, because coverage depends on the product in your hand.</p>
+</header>
+<section class="card" aria-label="Calculator inputs">
+<h2>Start from a preset, then adjust</h2>
+<div class="presets"><button type="button" class="preset" data-values="800,10,32,10,370">One room, 4x8 sheets</button>
+<button type="button" class="preset" data-values="600,15,48,10,370">Ceiling, 4x12 sheets</button>
+<button type="button" class="preset" data-values="120,10,32,10,370">Small repair wall</button></div>
+<div class="grid">
+<div><label for="area">Board area to cover <span class="unit">(ft²)</span></label><input id="area" name="area" type="text" inputmode="decimal" value="800" autocomplete="off"></div>
+<div><label for="waste">Waste allowance <span class="unit">(%)</span></label><input id="waste" name="waste" type="text" inputmode="decimal" value="10" autocomplete="off"></div>
+<div><label for="sheet">Sheet face area: 32, 40, or 48 <span class="unit">(ft²)</span></label><input id="sheet" name="sheet" type="text" inputmode="decimal" value="32" autocomplete="off"></div>
+<div><label for="mudRate">Compound coverage from the product table <span class="unit">(gal per 1,000 ft²)</span></label><input id="mudRate" name="mudRate" type="text" inputmode="decimal" value="10" autocomplete="off"></div>
+<div><label for="tapeRate">Tape coverage from the product table <span class="unit">(ft per 1,000 ft²)</span></label><input id="tapeRate" name="tapeRate" type="text" inputmode="decimal" value="370" autocomplete="off"></div>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="calcBtn">Calculate</button>
+<button type="button" id="copyBtn">Copy result</button>
+<button type="button" class="ghost" id="resetBtn">Reset</button>
+</div>
+<p class="body" id="copyMsg" role="status"></p>
+</section>
+<section class="result" aria-live="polite" id="resultBox">
+<p class="headline" id="headline">Your result will appear here</p>
+<div id="resultBody"><p>Enter your numbers and press Calculate.</p></div>
+</section>
+<section class="card">
+<h2>How the maths works</h2>
+<p class="body">Sheet count is board area plus waste, divided by the sheet face area (32, 40, or 48 square feet) and rounded up. Compound and tape use the coverage rates you copy from the manufacturer&#x27;s table, per 1,000 square feet of board.</p>
+<p class="body limits">Planning estimate only. Openings, corner bead, finish level, and texture change real use, and the label on your compound and tape outranks any general rate.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+var FIELDS=[{"id": "area", "label": "Board area to cover", "unit": "ft\u00b2", "min": 10, "max": 5000}, {"id": "waste", "label": "Waste allowance", "unit": "%", "min": 0, "max": 25}, {"id": "sheet", "label": "Sheet face area: 32, 40, or 48", "unit": "ft\u00b2", "min": 32, "max": 48}, {"id": "mudRate", "label": "Compound coverage from the product table", "unit": "gal per 1,000 ft\u00b2", "min": 1, "max": 30}, {"id": "tapeRate", "label": "Tape coverage from the product table", "unit": "ft per 1,000 ft\u00b2", "min": 50, "max": 1000}];
+/*CALC_START*/
+function fmt(x,d){return Number(x).toFixed(d);}
+function compute(v){if([32,40,48].indexOf(v.sheet)<0)throw new Error("Sheet face area must be 32 (4x8), 40 (4x10), or 48 (4x12) square feet.");var sheets=Math.ceil(v.area*(1+v.waste/100)/v.sheet);var mud=v.area*v.mudRate/1000;var tape=v.area*v.tapeRate/1000;return{value:sheets,headline:fmt(sheets,0)+" sheets",rows:[["Joint compound at your entered rate",fmt(mud,1)+" gal"],["Joint tape at your entered rate",fmt(tape,0)+" ft"],["Board area entered",fmt(v.area,0)+" ft²"]],note:"Order "+fmt(sheets,0)+" sheets to cover "+fmt(v.area,0)+" ft² with "+fmt(v.waste,0)+"% waste, plus about "+fmt(mud,1)+" gallons of compound and "+fmt(tape,0)+" ft of tape at the rates you entered."};}
+function validateAndCompute(raw){
+  var v={};
+  for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i];var s=String((f.id in raw)?raw[f.id]:"").trim();
+    if(s==="")throw new Error(f.label+" is empty. Enter a number in "+f.unit+".");
+    var num=Number(s);
+    if(!isFinite(num))throw new Error(f.label+" must be a number, not text. You entered \""+s+"\".");
+    if(num<f.min||num>f.max)throw new Error(f.label+" must be between "+f.min+" and "+f.max+" "+f.unit+". You entered "+num+".");
+    v[f.id]=num;}
+  var r=compute(v);
+  if(!isFinite(r.value))throw new Error("Those inputs do not produce a usable result. Check each value and try again.");
+  return r;
+}
+/*CALC_END*/
+var lastText="";
+function readRaw(){var raw={};FIELDS.forEach(function(f){raw[f.id]=document.getElementById(f.id).value;});return raw;}
+function showError(msg){document.getElementById("headline").textContent="Check your inputs";document.getElementById("resultBody").innerHTML='<p class="error"></p>';document.querySelector(".error").textContent=msg;lastText="";}
+function run(){
+  try{var r=validateAndCompute(readRaw());
+    document.getElementById("headline").textContent=r.headline;
+    var rows=r.rows.map(function(row){return "<tr><td>"+row[0]+"</td><td>"+row[1]+"</td></tr>";}).join("");
+    document.getElementById("resultBody").innerHTML='<table class="rows">'+rows+"</table><p></p>";
+    document.querySelector("#resultBody p").textContent=r.note;
+    lastText="Drywall Sheet and Mud Calculator: "+r.headline+". "+r.note;
+  }catch(e){showError(e.message);}
+}
+document.getElementById("calcBtn").addEventListener("click",run);
+document.getElementById("resetBtn").addEventListener("click",function(){
+  var defaults={"area": 800, "waste": 10, "sheet": 32, "mudRate": 10, "tapeRate": 370};
+  FIELDS.forEach(function(f){document.getElementById(f.id).value=defaults[f.id];});
+  document.getElementById("copyMsg").textContent="";run();
+});
+document.getElementById("copyBtn").addEventListener("click",function(){
+  var msg=document.getElementById("copyMsg");
+  if(!lastText){msg.textContent="Calculate first, then copy.";return;}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(function(){msg.textContent="Result copied.";},function(){msg.textContent=lastText;});}
+  else{msg.textContent=lastText;}
+});
+document.querySelectorAll(".preset").forEach(function(btn){btn.addEventListener("click",function(){
+  var vals=btn.getAttribute("data-values").split(",");
+  FIELDS.forEach(function(f,i){document.getElementById(f.id).value=vals[i];});run();
+});});
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stair Riser and Tread Calculator for Total Rise | Free Tool</title>
+<meta name="description" content="Split a total stair rise into equal risers from your target riser height, then get tread count, total run, and stringer length in inches.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/stair-riser-tread-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stair Riser and Tread Calculator for Total Rise | Free Tool">
+<meta property="og:description" content="Split a total stair rise into equal risers from your target riser height, then get tread count, total run, and stringer length in inches.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/stair-riser-tread-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stair Riser and Tread Calculator for Total Rise | Free Tool">
+<meta name="twitter:description" content="Split a total stair rise into equal risers from your target riser height, then get tread count, total run, and stringer length in inches.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stair Riser and Tread Calculator for Total Rise",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/stair-riser-tread-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Split a total stair rise into equal risers from your target riser height, then get tread count, total run, and stringer length in inches.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#3CC9A7;color:#222222;font-family:Verdana,Geneva,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:2px solid #222222}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.12;margin:14px 0 10px}
+.intro{font-size:17px;margin:0 0 18px;max-width:62ch}
+.card{background:#FFFFFF;border:3px solid #222222;border-radius:18px;padding:18px;box-shadow:7px 7px 0 #FFA07A}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button{font-family:Verdana,Geneva,sans-serif;font-size:14px;font-weight:bold;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #222222;background:#FFF9F0;color:#222222;cursor:pointer}
+button:hover{background:#3CC9A7}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FF8C42;outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.wide{grid-column:1/-1}
+label{font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold}
+.unit{font-weight:normal;color:#222222;opacity:.75}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:12px;background:#FFF9F0;color:#222222;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.primary{background:#FFA07A;color:#FFFFFF}
+.primary:hover{background:#FF8C42}
+.result{margin-top:18px;background:#FFF9F0;border:2px dashed #FF8C42;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.headline{font-size:clamp(24px,6vw,36px);font-weight:bold;line-height:1.2;color:#222222}
+.result ul{margin:10px 0 0;padding-left:20px}
+.result li{margin:6px 0;overflow-wrap:anywhere}
+.error{color:#222222;background:#FFD166;border-radius:10px;padding:12px;font-weight:bold}
+.disclaimer{font-size:14px;margin-top:12px;border-top:2px solid #FFD166;padding-top:10px}
+section{margin-top:28px}
+h2{font-size:22px;margin:0 0 8px}
+.formula{background:#FFD166;border:2px solid #222222;border-radius:14px;padding:14px 16px;font-size:16px;overflow-wrap:anywhere}
+footer{margin-top:32px;font-size:14px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.card{box-shadow:4px 4px 0 #FFA07A;padding:14px}.wrap{padding:16px 12px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<span class="badge">FREE ENGLISH TOOL</span>
+<h1>Stair Riser and Tread Calculator</h1>
+<p class="intro">Comfortable stairs start with equal risers. Divide the floor-to-floor rise by a target riser height, round to a whole number of risers, and divide again so every step is the same height.</p>
+<div class="card">
+<div class="presets" aria-label="Presets"><button type="button" data-preset="{&quot;total_rise&quot;: &quot;108&quot;, &quot;target_riser&quot;: &quot;7&quot;, &quot;tread_depth&quot;: &quot;10.5&quot;}">9 ft floor to floor</button><button type="button" data-preset="{&quot;total_rise&quot;: &quot;36&quot;, &quot;target_riser&quot;: &quot;6.5&quot;, &quot;tread_depth&quot;: &quot;11&quot;}">Deck steps, 36 in rise</button><button type="button" data-preset="{&quot;total_rise&quot;: &quot;96&quot;, &quot;target_riser&quot;: &quot;7.25&quot;, &quot;tread_depth&quot;: &quot;10&quot;}">Basement, 96 in rise</button></div>
+<div class="fields">
+<div class="field"><label for="f_total_rise">Total rise, floor to floor <span class="unit">(in)</span></label><input id="f_total_rise" data-field="total_rise" data-default="108" type="text" inputmode="decimal" autocomplete="off" value="108"></div>
+<div class="field"><label for="f_target_riser">Target riser height <span class="unit">(in)</span></label><input id="f_target_riser" data-field="target_riser" data-default="7" type="text" inputmode="decimal" autocomplete="off" value="7"></div>
+<div class="field"><label for="f_tread_depth">Tread depth <span class="unit">(in)</span></label><input id="f_tread_depth" data-field="tread_depth" data-default="10.5" type="text" inputmode="decimal" autocomplete="off" value="10.5"></div>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="calcBtn">Calculate</button>
+<button type="button" id="copyBtn">Copy result</button>
+<button type="button" id="resetBtn">Reset</button>
+</div>
+<div class="result" id="result" aria-live="polite"><p>Enter your numbers, then choose Calculate.</p></div>
+</div>
+<section>
+<h2>How the maths works</h2>
+<p class="formula">risers = round(total rise / target riser). Riser height = total rise / risers. Treads = risers − 1. Run = treads × tread depth. Stringer = √(total rise² + run²).</p>
+<p>Measure total rise from finished floor to finished floor, not from subfloor. The top floor acts as the last tread, which is why the tread count is one less than the riser count.</p>
+</section>
+<section>
+<h2>Limits worth knowing</h2>
+<p>Geometry only, not construction or code advice. Stair rules vary by place and building type, so confirm riser, tread, headroom, and handrail requirements with your local building department before building.</p>
+<p>No code limit is built into this page. Check your local code for the riser and tread limits that apply to your project.</p>
+</section>
+<footer><p>Runs entirely in your browser. Nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+//CALC_START
+
+function parseNum(v,label,min,max,integer){
+  if(v===void 0||String(v).trim()==="") return {error:label+" is empty. Enter a number between "+min+" and "+max+"."};
+  var s=String(v).trim();
+  if(!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) return {error:label+" must be a number, not text. Enter a value between "+min+" and "+max+"."};
+  var n=Number(s);
+  if(!isFinite(n)) return {error:label+" is too large to calculate. Enter a value between "+min+" and "+max+"."};
+  if(integer && Math.floor(n)!==n) return {error:label+" must be a whole number between "+min+" and "+max+"."};
+  if(n<min){
+    if(n<0) return {error:label+" cannot be negative. Enter a value between "+min+" and "+max+"."};
+    if(n===0) return {error:label+" cannot be zero here. Enter a value between "+min+" and "+max+"."};
+    return {error:label+" is below the supported range. Enter a value between "+min+" and "+max+"."};
+  }
+  if(n>max) return {error:label+" is above the supported range. Enter a value between "+min+" and "+max+"."};
+  return {value:n};
+}
+
+
+function calculate(v){
+  var a=parseNum(v.total_rise,"Total rise",24,144,false); if(a.error) return a;
+  var b=parseNum(v.target_riser,"Target riser height",4,8,false); if(b.error) return b;
+  var c=parseNum(v.tread_depth,"Tread depth",8,14,false); if(c.error) return c;
+  var risers=Math.round(a.value/b.value);
+  if(risers<2) return {error:"That rise and target give fewer than two risers. Lower the target riser height."};
+  var treads=risers-1;
+  var run_in=treads*c.value;
+  var stringer_in=Math.sqrt(a.value*a.value+run_in*run_in);
+  return {risers:risers,riser_in:a.value/risers,treads:treads,run_in:run_in,stringer_in:stringer_in,stringer_ft:stringer_in/12};
+}
+//CALC_END
+var DISCLAIMER="Geometry only, not construction or code advice. Stair rules vary by place and building type, so confirm riser, tread, headroom, and handrail requirements with your local building department before building.";
+
+function render(r){return {headline:r.risers+" risers at "+fmt(r.riser_in,2)+" in each",
+ lines:["Treads to cut: "+r.treads+". Total run: "+fmt(r.run_in,1)+" inches ("+fmt(r.run_in/12,2)+" ft).",
+ "Stringer diagonal: "+fmt(r.stringer_in,1)+" inches ("+fmt(r.stringer_ft,2)+" ft) before end cuts and seat cuts.",
+ "Every riser is equal by construction. Keep them equal in the build; uneven risers trip people."]};}
+
+function fmt(n,d){return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+var lastText="";
+function fieldValues(){var v={};document.querySelectorAll("[data-field]").forEach(function(el){v[el.getAttribute("data-field")]=el.value;});return v;}
+function showError(msg){var box=document.getElementById("result");box.innerHTML="";var p=document.createElement("p");p.className="error";p.textContent=msg;box.appendChild(p);lastText=msg;}
+function runCalc(){
+  var r=calculate(fieldValues());
+  if(r.error){showError(r.error);return;}
+  var out=render(r);
+  var box=document.getElementById("result");box.innerHTML="";
+  var h=document.createElement("div");h.className="headline";h.textContent=out.headline;box.appendChild(h);
+  var ul=document.createElement("ul");
+  out.lines.forEach(function(line){var li=document.createElement("li");li.textContent=line;ul.appendChild(li);});
+  box.appendChild(ul);
+  var d=document.createElement("p");d.className="disclaimer";d.textContent=DISCLAIMER;box.appendChild(d);
+  lastText=out.headline+"\n"+out.lines.join("\n")+"\n"+DISCLAIMER;
+}
+document.getElementById("calcBtn").addEventListener("click",runCalc);
+document.getElementById("copyBtn").addEventListener("click",function(){
+  if(!lastText){runCalc();}
+  var done=function(){document.getElementById("copyBtn").textContent="Copied";setTimeout(function(){document.getElementById("copyBtn").textContent="Copy result";},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){showError("Copy was blocked by the browser. Select the result text and copy it manually.");});}
+  else{showError("Copy is not available in this browser. Select the result text and copy it manually.");}
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  document.querySelectorAll("[data-field]").forEach(function(el){el.value=el.getAttribute("data-default");});
+  lastText="";document.getElementById("result").innerHTML="<p>Enter your numbers, then choose Calculate.</p>";
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var vals=JSON.parse(btn.getAttribute("data-preset"));
+    Object.keys(vals).forEach(function(k){var el=document.querySelector('[data-field="'+k+'"]');if(el)el.value=vals[k];});
+    runCalc();
+  });
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();runCalc();}});
+
+</script>
+</body>
+</html>

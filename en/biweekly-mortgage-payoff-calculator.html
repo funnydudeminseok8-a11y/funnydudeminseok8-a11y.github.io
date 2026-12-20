@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biweekly Mortgage Payoff Calculator | Interest Saved</title>
+<meta name="description" content="Compare monthly and biweekly mortgage payments to see the payoff month, total interest, and how much interest the extra yearly payment saves you.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/biweekly-mortgage-payoff-calculator.html">
+<meta property="og:title" content="Biweekly Mortgage Payoff Calculator | Interest Saved">
+<meta property="og:description" content="Compare monthly and biweekly mortgage payments to see the payoff month, total interest, and how much interest the extra yearly payment saves you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/biweekly-mortgage-payoff-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Biweekly Mortgage Payoff Calculator | Interest Saved">
+<meta name="twitter:description" content="Compare monthly and biweekly mortgage payments to see the payoff month, total interest, and how much interest the extra yearly payment saves you.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Biweekly Mortgage Payoff Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/biweekly-mortgage-payoff-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "operatingSystem": "Any",
+  "description": "Compare monthly and biweekly mortgage payments to see the payoff month, total interest, and how much interest the extra yearly payment saves you.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.band{background:linear-gradient(120deg,#FFD166,#3CC9A7);border-radius:18px;padding:26px 22px;margin-bottom:20px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+.intro{font-size:1.05rem;margin:0;max-width:65ch}
+.card{background:#FFF9F0;border:2px solid #FFD166;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:1.25rem;margin:0 0 12px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+button{min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;border:2px solid #222222;background:#FFD166;color:#222222;font:inherit;font-weight:bold;cursor:pointer}
+button.primary{background:#3CC9A7;color:#FFF9F0}
+button.secondary{background:#3CC9A7;color:#222222}
+button.ghost{background:#FFF9F0}
+button:hover{filter:brightness(1.05)}
+:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-weight:bold;margin-bottom:4px}
+.unit{font-weight:normal;color:#222222}
+.field input{width:100%;min-height:44px;padding:10px 12px;border:2px solid #FFA07A;border-radius:10px;font:inherit;background:#FFF9F0;color:#222222}
+.help{margin:4px 0 0;font-size:.9rem;color:#222222}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result{background:#FFF9F0;border:2px dashed #3CC9A7;border-radius:14px;padding:18px;margin-top:18px}
+.headline{font-size:1.7rem;font-weight:bold;margin:0 0 8px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #FFD166;vertical-align:top;overflow-wrap:anywhere}
+.error{background:#FF6B6B;color:#FFF9F0;border-radius:10px;padding:12px 14px;font-weight:bold}
+.formula{background:#FFD166;border-radius:12px;padding:14px 16px}
+.limits{font-size:.95rem}
+@media (max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}.headline{font-size:1.4rem}.wrap{padding:14px 10px 36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="band"><h1>Biweekly Mortgage Payoff Calculator</h1><p class="intro">Paying half your monthly payment every two weeks adds up to 26 half-payments a year, which is one full extra monthly payment. This tool works out that extra payment month by month so you can see the earlier payoff date and the interest you avoid.</p></header>
+<section class="card" aria-label="Calculator">
+<h2>Try a preset, then make it yours</h2>
+<div class="presets"><button type="button" class="preset" data-preset="0">Starter home</button><button type="button" class="preset" data-preset="1">Family home</button><button type="button" class="preset" data-preset="2">15-year loan</button></div>
+<div class="grid">
+<div class="field"><label for="principal">Loan principal <span class="unit">(USD)</span></label><input id="principal" name="principal" type="text" inputmode="decimal" value="350000" autocomplete="off"><p class="help">Balance you are starting from today.</p></div>
+<div class="field"><label for="apr">Interest rate (APR) <span class="unit">(% per year)</span></label><input id="apr" name="apr" type="text" inputmode="decimal" value="6.5" autocomplete="off"><p class="help">Fixed annual rate. Use 0 to see a no-interest loan.</p></div>
+<div class="field"><label for="term">Remaining term <span class="unit">(years)</span></label><input id="term" name="term" type="text" inputmode="decimal" value="30" autocomplete="off"><p class="help">Years left on the loan, not the original term if you are part-way through.</p></div>
+</div>
+<div class="actions"><button type="button" class="primary" id="calcBtn">Calculate</button><button type="button" class="secondary" id="copyBtn">Copy result</button><button type="button" class="ghost" id="resetBtn">Reset</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<section class="card"><h2>How the math works</h2><p class="formula">Monthly payment M = P x r(1+r)^N / ((1+r)^N - 1), where r is the monthly rate and N the number of months. The biweekly plan is modeled as M x 13/12 paid each month, then both loans are simulated month by month.</p>
+<p class="limits"><strong>Limits:</strong> This is an educational estimate, not financial advice. Check your own contract, tax position, and fees before acting on the number. Taxes, insurance, escrow, servicer fees, and any prepayment penalty are not included.</p></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+
+function num(v,id,label,mn,mx){var raw=v[id];if(raw==null||String(raw).trim()==='')throw new Error(label+' is empty. Enter a number between '+mn+' and '+mx+'.');var s=String(raw).trim().replace(/,/g,'');if(!/^-?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s))throw new Error(label+' must be a number, not text. Enter a value between '+mn+' and '+mx+'.');var x=Number(s);if(!isFinite(x))throw new Error(label+' is too large to calculate. Enter a value between '+mn+' and '+mx+'.');if(x<mn||x>mx)throw new Error(label+' must be between '+mn+' and '+mx+'. You entered '+x+'.');return x;}
+function fmt(x,d){return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function money(x){var neg=x<0;return (neg?'-$':'$')+fmt(Math.abs(x),2);}
+
+function calc(v){
+var P=num(v,'principal','Loan principal',10000,5000000),apr=num(v,'apr','Interest rate',0,20),yrs=num(v,'term','Remaining term',5,40);
+var r=apr/100/12,N=Math.round(yrs*12);
+var M=r===0?P/N:P*r*Math.pow(1+r,N)/(Math.pow(1+r,N)-1);
+function sim(pay){var bal=P,ti=0,m=0;while(bal>0.005&&m<1200){var it=bal*r;ti+=it;var pr=Math.min(bal,pay-it);if(pr<=0)throw new Error('Payment does not cover monthly interest. Raise the payment or lower the rate.');bal-=pr;m++;}return{months:m,interest:ti};}
+var base=sim(M),bi=sim(M*13/12);
+return{headline:money(base.interest-bi.interest)+' interest saved',rows:[['Monthly payment',money(M)],['Biweekly payment (half, every 2 weeks)',money(M/2)],['Monthly-plan payoff',base.months+' months'],['Biweekly-plan payoff',bi.months+' months'],['Time saved',(base.months-bi.months)+' months'],['Total interest, monthly plan',money(base.interest)],['Total interest, biweekly plan',money(bi.interest)]],note:'The saving comes from the 13th monthly payment each year, not from the two-week timing alone. Your servicer must apply the extra money to principal for this to hold.'};
+}
+/*CALC_END*/
+var IDS=["principal", "apr", "term"],DEFAULTS={"principal": 350000, "apr": 6.5, "term": 30},PRESETS=[{"principal": 250000, "apr": 6.0, "term": 30}, {"principal": 450000, "apr": 6.75, "term": 30}, {"principal": 300000, "apr": 5.5, "term": 15}],lastText="";
+function readInputs(){var v={};IDS.forEach(function(id){v[id]=document.getElementById(id).value;});return v;}
+function render(){var box=document.getElementById('result');try{var r=calc(readInputs());var rows=r.rows.map(function(row){return '<tr><th scope="row">'+row[0]+'</th><td>'+row[1]+'</td></tr>';}).join('');box.innerHTML='<p class="headline">'+r.headline+'</p><table>'+rows+'</table><p>'+r.note+'</p>';lastText=r.headline+'\n'+r.rows.map(function(row){return row[0]+': '+row[1];}).join('\n')+'\n'+r.note;}catch(e){box.innerHTML='<p class="error">'+e.message+'</p>';lastText=e.message;}}
+document.getElementById('calcBtn').addEventListener('click',render);
+document.getElementById('resetBtn').addEventListener('click',function(){IDS.forEach(function(id){document.getElementById(id).value=DEFAULTS[id];});render();});
+document.getElementById('copyBtn').addEventListener('click',function(){if(!lastText)render();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText);}this.textContent='Copied';var b=this;setTimeout(function(){b.textContent='Copy result';},1600);});
+document.querySelectorAll('[data-preset]').forEach(function(btn){btn.addEventListener('click',function(){var p=PRESETS[Number(btn.getAttribute('data-preset'))];IDS.forEach(function(id){if(id in p)document.getElementById(id).value=p[id];});render();});});
+render();
+</script>
+</body>
+</html>

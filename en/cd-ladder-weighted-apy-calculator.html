@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CD Ladder Weighted APY Calculator for Four CD Rungs</title>
+<meta name="description" content="Enter principal and APY for each rung of a certificate of deposit ladder and get the balance-weighted APY plus estimated yearly interest.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cd-ladder-weighted-apy-calculator.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CD Ladder Weighted APY Calculator for Four CD Rungs">
+<meta property="og:description" content="Enter principal and APY for each rung of a certificate of deposit ladder and get the balance-weighted APY plus estimated yearly interest.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cd-ladder-weighted-apy-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CD Ladder Weighted APY Calculator for Four CD Rungs">
+<meta name="twitter:description" content="Enter principal and APY for each rung of a certificate of deposit ladder and get the balance-weighted APY plus estimated yearly interest.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CD Ladder Weighted APY Calculator for Four CD Rungs",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cd-ladder-weighted-apy-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Enter principal and APY for each rung of a certificate of deposit ladder and get the balance-weighted APY plus estimated yearly interest.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>:root{--a:#FFA07A;--a2:#9B7EDE}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222222;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.hero{border:3px solid #222222;border-radius:18px;padding:26px 22px;background:linear-gradient(135deg,var(--a2) 0,#FFF9F0 62%);box-shadow:6px 6px 0 var(--a)}
+.kicker{font-family:Verdana,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 12px}
+.intro{font-size:18px;margin:0;max-width:38em}
+.panel{background:#FFF9F0;border:2px solid #222222;border-radius:16px;padding:20px;margin-top:22px}
+.panel h2{margin:0 0 14px;font-size:24px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+button{font-family:Verdana,sans-serif;font-size:15px;min-height:48px;padding:12px 18px;border:2px solid #222222;border-radius:999px;background:#FFD166;color:#222222;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+button.primary{background:var(--a);color:#222222;font-weight:bold}
+button.ghost{background:#FFF9F0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.field label{display:block;font-family:Verdana,sans-serif;font-size:14px;font-weight:bold;margin-bottom:6px}
+.field .unit{font-weight:normal}
+.field input,.field select{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:10px;background:#ffffff;color:#222222}
+.hint{font-size:14px;margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.result{margin-top:22px;border:3px solid #222222;border-radius:16px;padding:20px;background:var(--a2)}
+.headline{font-size:clamp(34px,8vw,54px);font-weight:bold;line-height:1.05;margin:0;overflow-wrap:anywhere}
+.sub{font-size:17px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:#FFF9F0;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #222222;overflow-wrap:anywhere}
+tr:last-child th,tr:last-child td{border-bottom:none}
+.note{margin:14px 0 0}
+.error{background:#FF6B6B;border:2px solid #222222;border-radius:12px;padding:14px 16px;font-weight:bold}
+.copy-status{font-family:Verdana,sans-serif;font-size:14px;margin:10px 0 0;min-height:1.4em}
+section.copy{margin-top:26px;max-width:44em}
+section.copy h2{font-size:24px;margin:0 0 8px}
+section.copy p{margin:0 0 12px}
+.source{border-left:8px solid var(--a);padding-left:14px}
+:focus-visible{outline:4px solid #9B7EDE;outline-offset:2px}
+@media (max-width:480px){.wrap{padding:12px 10px 36px}.hero,.panel,.result{padding:18px 14px}button{flex:1 1 100%}.presets button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<p class="kicker">Free calculator &middot; no sign-up</p>
+<h1>CD Ladder Weighted APY Calculator</h1>
+<p class="intro">A ladder spreads money across maturities, so no single rung’s rate describes the whole pile. Weighting by principal gives the blended yield.</p>
+</header>
+<section class="panel" aria-labelledby="calc-heading">
+<h2 id="calc-heading">Your numbers</h2>
+<div class="presets" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Even four-rung ladder</button><button type="button" class="preset" data-preset="1">Front-loaded ladder</button><button type="button" class="preset" data-preset="2">Small starter ladder</button></div>
+<form id="tool-form" novalidate>
+<div class="grid"><div class="field"><label for="p1">Rung 1 principal <span class="unit">(USD)</span></label><input id="p1" name="p1" type="text" inputmode="decimal" autocomplete="off" value="10000" data-min="100" data-max="1000000"></div><div class="field"><label for="a1">Rung 1 APY <span class="unit">(%)</span></label><input id="a1" name="a1" type="text" inputmode="decimal" autocomplete="off" value="4.2" data-min="0" data-max="15"></div><div class="field"><label for="p2">Rung 2 principal <span class="unit">(USD)</span></label><input id="p2" name="p2" type="text" inputmode="decimal" autocomplete="off" value="10000" data-min="100" data-max="1000000"></div><div class="field"><label for="a2">Rung 2 APY <span class="unit">(%)</span></label><input id="a2" name="a2" type="text" inputmode="decimal" autocomplete="off" value="4.5" data-min="0" data-max="15"></div><div class="field"><label for="p3">Rung 3 principal <span class="unit">(USD)</span></label><input id="p3" name="p3" type="text" inputmode="decimal" autocomplete="off" value="10000" data-min="100" data-max="1000000"></div><div class="field"><label for="a3">Rung 3 APY <span class="unit">(%)</span></label><input id="a3" name="a3" type="text" inputmode="decimal" autocomplete="off" value="4.8" data-min="0" data-max="15"></div><div class="field"><label for="p4">Rung 4 principal <span class="unit">(USD)</span></label><input id="p4" name="p4" type="text" inputmode="decimal" autocomplete="off" value="10000" data-min="100" data-max="1000000"></div><div class="field"><label for="a4">Rung 4 APY <span class="unit">(%)</span></label><input id="a4" name="a4" type="text" inputmode="decimal" autocomplete="off" value="5.0" data-min="0" data-max="15"></div></div>
+<div class="actions">
+<button type="submit" class="primary" id="calculate">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" class="ghost" id="reset">Reset</button>
+</div>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="copy">
+<h2>How the maths works</h2>
+<p>Weighted APY = sum of (principal × APY) across rungs, divided by total principal. Estimated annual interest is the same weighted sum before dividing, with APY as a percent.</p>
+<h2>What this number cannot tell you</h2>
+<p>Each rung is assumed to earn its entered APY for a full year. Early-withdrawal penalties, renewal rates, taxes, and deposit-insurance limits are not modeled. This is comparison arithmetic, not financial advice.</p>
+<p class="source">Weighted-average definition; a certificate of deposit is a savings instrument that pays interest for a specific term and is redeemable at maturity (FDIC glossary).</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+/*CALC_START*/
+
+function num(v,label,min,max){ if(typeof v==='undef'+'ined'||String(v).trim()==='') return {error:label+' is empty. Enter a number between '+min+' and '+max+'.'};
+ var x=Number(String(v).trim()); if(!isFinite(x)) return {error:label+' must be a number, not text. Enter a value between '+min+' and '+max+'.'};
+ if(x<min||x>max) return {error:label+' must be between '+min+' and '+max+'. You entered '+x+'.'}; return {value:x}; }
+function intg(v,label,min,max){ var r=num(v,label,min,max); if(r.error) return r; if(Math.round(r.value)!==r.value) return {error:label+' must be a whole number between '+min+' and '+max+'.'}; return r; }
+function f1(x){return x.toFixed(1);} function f2(x){return x.toFixed(2);} function f0(x){return String(Math.round(x));}
+function money(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function clock(s){ s=Math.round(s); var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; function p(n){return (n<10?'0':'')+n;} return h>0? h+':'+p(m)+':'+p(ss) : m+':'+p(ss); }
+function bad(e){return {ok:false,error:e};}
+
+function calcTool(v){ var ps=[],as=[],i,r;
+ for(i=1;i<=4;i++){ r=num(v['p'+i],'Rung '+i+' principal',100,1000000); if(r.error) return bad(r.error); ps.push(r.value);
+  r=num(v['a'+i],'Rung '+i+' APY',0,15); if(r.error) return bad(r.error); as.push(r.value); }
+ var total=0,weighted=0; for(i=0;i<4;i++){ total+=ps[i]; weighted+=ps[i]*as[i]; }
+ var wapy=weighted/total; var interest=weighted/100;
+ return {ok:true,headline:f2(wapy)+'%',sub:'Balance-weighted APY across four rungs totalling '+money(total)+'.',
+ rows:[['Total principal',money(total)],['Estimated interest in one year',money(interest)],['Highest rung APY entered',f2(Math.max(as[0],as[1],as[2],as[3]))+'%']],
+ note:'A bigger rung pulls the blended yield toward its own rate. That pull is the whole point of weighting.'}; }
+/*CALC_END*/
+(function(){
+ var FIELDS=["p1", "a1", "p2", "a2", "p3", "a3", "p4", "a4"]; var PRESETS=[{"p1": 10000, "a1": 4.2, "p2": 10000, "a2": 4.5, "p3": 10000, "a3": 4.8, "p4": 10000, "a4": 5.0}, {"p1": 30000, "a1": 4.0, "p2": 15000, "a2": 4.4, "p3": 10000, "a3": 4.7, "p4": 5000, "a4": 5.1}, {"p1": 1000, "a1": 3.8, "p2": 1000, "a2": 4.1, "p3": 2000, "a3": 4.4, "p4": 2000, "a4": 4.6}];
+ var form=document.getElementById('tool-form'), box=document.getElementById('result'), status=document.getElementById('copy-status');
+ var lastText='';
+ function values(){ var v={}; FIELDS.forEach(function(id){ v[id]=document.getElementById(id).value; }); return v; }
+ function show(r){
+  if(!r.ok){ box.innerHTML=''; var e=document.createElement('p'); e.className='error'; e.textContent=r.error; box.appendChild(e); lastText=''; return; }
+  box.innerHTML='';
+  var h=document.createElement('p'); h.className='headline'; h.textContent=r.headline; box.appendChild(h);
+  var s=document.createElement('p'); s.className='sub'; s.textContent=r.sub; box.appendChild(s);
+  var table=document.createElement('table'); var lines=[r.headline,r.sub];
+  r.rows.forEach(function(row){ var tr=document.createElement('tr');
+   var th=document.createElement('th'); th.scope='row'; th.textContent=row[0];
+   var td=document.createElement('td'); td.textContent=row[1];
+   tr.appendChild(th); tr.appendChild(td); table.appendChild(tr); lines.push(row[0]+': '+row[1]); });
+  box.appendChild(table);
+  var n=document.createElement('p'); n.className='note'; n.textContent=r.note; box.appendChild(n);
+  lines.push(r.note); lastText=lines.join('\n');
+ }
+ function run(){ show(calcTool(values())); }
+ form.addEventListener('submit',function(ev){ ev.preventDefault(); status.textContent=''; run(); });
+ document.querySelectorAll('.preset').forEach(function(btn){ btn.addEventListener('click',function(){
+  var p=PRESETS[Number(btn.getAttribute('data-preset'))];
+  FIELDS.forEach(function(id){ if(id in p) document.getElementById(id).value=p[id]; });
+  status.textContent=''; run(); }); });
+ document.getElementById('reset').addEventListener('click',function(){ form.reset(); status.textContent=''; run(); });
+ document.getElementById('copy').addEventListener('click',function(){
+  if(!lastText){ status.textContent='Calculate a valid result first, then copy it.'; return; }
+  function done(){ status.textContent='Result copied.'; }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta);
+   ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ status.textContent='Copy failed in this browser. Select the result text instead.'; }
+   document.body.removeChild(ta); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(done,fallback); } else fallback();
+ });
+ run();
+})();
+</script>
+</body>
+</html>

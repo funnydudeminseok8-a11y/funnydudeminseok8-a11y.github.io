@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Megapixel and Print Size Calculator — Pixels to Inches</title>
+<meta name="description" content="Turn image pixel dimensions into megapixels and printed size in inches and centimetres at the DPI you plan to print, from 72 to 1200 DPI.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/image-megapixel-print-size-calculator.html">
+<meta property="og:title" content="Megapixel and Print Size Calculator — Pixels to Inches">
+<meta property="og:description" content="Turn image pixel dimensions into megapixels and printed size in inches and centimetres at the DPI you plan to print, from 72 to 1200 DPI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/image-megapixel-print-size-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Megapixel and Print Size Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/image-megapixel-print-size-calculator.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Turn image pixel dimensions into megapixels and printed size in inches and centimetres at the DPI you plan to print, from 72 to 1200 DPI.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #9B7EDE;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #FFA07A;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#9B7EDE;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #FFA07A;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #FFA07A}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="Megapixel and Print Size Calculator — Pixels to Inches">
+<meta name="twitter:description" content="Turn image pixel dimensions into megapixels and printed size in inches and centimetres at the DPI you plan to print, from 72 to 1200 DPI.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>Image Megapixel and Print Size Calculator</h1>
+<p class="lede">Megapixels describe the file; print size depends on how tightly you pack those pixels onto paper. Enter the pixel dimensions and a print resolution to see both.</p>
+<section class="panel" aria-label="Calculator">
+<label for="w">Image width (px)</label><input id="w" type="number" min="1" max="50000" step="1" value="6000" inputmode="numeric">
+<label for="h">Image height (px)</label><input id="h" type="number" min="1" max="50000" step="1" value="4000" inputmode="numeric">
+<label for="dpi">Print resolution (DPI)</label><input id="dpi" type="number" min="72" max="1200" step="1" value="300" inputmode="numeric">
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([6000,4000,300])">24 MP at 300 DPI</button>
+<button type="button" onclick="preset([4032,3024,300])">Phone 4032×3024 at 300 DPI</button>
+<button type="button" onclick="preset([1920,1080,72])">Screen 1920×1080 at 72 DPI</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>DPI is a packing density, not a quality score</h2><p>The same 6000-pixel-wide image prints 20 inches wide at 300 DPI and about 83 inches wide at 72 DPI. Nothing about the file changes; the pixels are simply spread thinner. Judge a print by viewing distance as well as DPI: a poster seen from across a room needs far fewer pixels per inch than a photo held in the hand.</p>
+<h2>Inches to centimetres</h2><p>One inch is exactly 2.54 centimetres, following from the international foot of exactly 0.3048 metres. The centimetre figures here use that exact factor, so they agree with metric paper sizes.</p>
+<p class="limit">Limit: printer drivers may resample, and paper margins reduce the printable area. Check the printable area of your printer for borderless claims.</p>
+<footer><p>Source for the definitions used here: <a href="https://www.nist.gov/pml/special-publication-811">NIST SP 811 (1 inch = 2.54 cm exact, via 1 ft = 0.3048 m)</a>. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function compute(widthPx,heightPx,dpi){
+ if(widthPx===""||heightPx===""||dpi==="") return {error:"Enter the width, height, and print resolution."};
+ var w=Number(widthPx),h=Number(heightPx),d=Number(dpi);
+ if(!Number.isInteger(w)||w<1||w>50000) return {error:"Width must be a whole number from 1 to 50,000 px."};
+ if(!Number.isInteger(h)||h<1||h>50000) return {error:"Height must be a whole number from 1 to 50,000 px."};
+ if(!Number.isFinite(d)||d<72||d>1200) return {error:"Print resolution must be between 72 and 1,200 DPI."};
+ var mp=w*h/1e6;
+ var wi=w/d,hi=h/d;
+ return {megapixels:mp,width_in:wi,height_in:hi,width_cm:wi*2.54,height_cm:hi*2.54,
+  aspect:w/h};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function run(){var r=compute(document.getElementById("w").value,document.getElementById("h").value,document.getElementById("dpi").value);
+ if(r.error){showError(r.error);return;}
+ showResult("<strong>"+r.megapixels.toFixed(2)+" megapixels</strong>, printing at "+r.width_in.toFixed(2)+" × "+r.height_in.toFixed(2)+" inches.",
+  [["Megapixels",r.megapixels.toFixed(3)+" MP"],["Print width",r.width_in.toFixed(2)+" in ("+r.width_cm.toFixed(1)+" cm)"],["Print height",r.height_in.toFixed(2)+" in ("+r.height_cm.toFixed(1)+" cm)"],["Aspect ratio (w:h)",r.aspect.toFixed(3)+" : 1"]],
+  "Print size assumes every pixel is used with no cropping. Cropping to a paper shape such as 4×6 or A4 discards pixels and shrinks the usable size.");}
+function preset(v){document.getElementById("w").value=v[0];document.getElementById("h").value=v[1];document.getElementById("dpi").value=v[2];run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame Time Budget Calculator — Hz to Milliseconds Budget</title>
+<meta name="description" content="Convert a display refresh rate into the frame time budget in milliseconds, subtract input latency, and see the frame rate cap that remains.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/frame-time-budget-calculator.html">
+<meta property="og:title" content="Frame Time Budget Calculator — Hz to Milliseconds Budget">
+<meta property="og:description" content="Convert a display refresh rate into the frame time budget in milliseconds, subtract input latency, and see the frame rate cap that remains.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/frame-time-budget-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Frame Time Budget Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/frame-time-budget-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Convert a display refresh rate into the frame time budget in milliseconds, subtract input latency, and see the frame rate cap that remains.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #FFD166;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #FF6B6B;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#FFD166;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #FF6B6B}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="Frame Time Budget Calculator — Hz to Milliseconds Budget">
+<meta name="twitter:description" content="Convert a display refresh rate into the frame time budget in milliseconds, subtract input latency, and see the frame rate cap that remains.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>Frame Time Budget Calculator</h1>
+<p class="lede">At 60 Hz a new frame is due every 16.7 milliseconds. Enter your refresh rate and the latency already spent on input to see how much time is left for rendering.</p>
+<section class="panel" aria-label="Calculator">
+<label for="hz">Display refresh rate (Hz)</label><input id="hz" type="number" min="24" max="1000" step="any" value="144" inputmode="decimal">
+<label for="lat">Input latency already spent (ms)</label><input id="lat" type="number" min="0" max="100" step="any" value="2" inputmode="decimal">
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([60,4])">60 Hz, 4 ms input</button>
+<button type="button" onclick="preset([144,2])">144 Hz, 2 ms input</button>
+<button type="button" onclick="preset([240,1])">240 Hz, 1 ms input</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>Higher refresh, tighter budget</h2><p>Doubling the refresh rate halves the time available per frame. Moving from 60 Hz to 120 Hz cuts the budget from 16.67 ms to 8.33 ms, which is why high-refresh gaming stresses the CPU and GPU far beyond what the frame rate number alone suggests.</p>
+<h2>Latency eats the same clock</h2><p>Time spent sampling input, simulating, and queueing work all comes out of the same frame interval. When latency approaches the frame time, frames start missing refreshes and the displayed rate drops in steps rather than smoothly.</p>
+<p class="limit">Limit: a single average budget hides frame-time spikes. A game averaging 8 ms with regular 20 ms frames will still stutter.</p>
+<footer><p>This tool uses a pure arithmetic definition; no external constant is involved. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function compute(refreshHz,inputLatencyMs){
+ if(refreshHz===""||inputLatencyMs==="") return {error:"Enter the refresh rate and input latency."};
+ var hz=Number(refreshHz),lat=Number(inputLatencyMs);
+ if(!Number.isFinite(hz)||hz<24||hz>1000) return {error:"Refresh rate must be between 24 and 1,000 Hz."};
+ if(!Number.isFinite(lat)||lat<0||lat>100) return {error:"Input latency must be between 0 and 100 ms."};
+ var frameMs=1000/hz;
+ var budget=frameMs-lat;
+ if(budget<=0) return {error:"Input latency of "+lat+" ms already exceeds the "+frameMs.toFixed(2)+" ms frame at "+hz+" Hz; no render budget remains."};
+ return {frame_ms:frameMs,render_budget_ms:budget,fps_cap:1000/budget,latency_share_pct:lat/frameMs*100};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function run(){var r=compute(document.getElementById("hz").value,document.getElementById("lat").value);
+ if(r.error){showError(r.error);return;}
+ showResult("<strong>"+r.render_budget_ms.toFixed(2)+" ms</strong> left to render each frame.",
+  [["Frame interval",r.frame_ms.toFixed(3)+" ms"],["Input latency share",r.latency_share_pct.toFixed(1)+" % of the frame"],["Render budget",r.render_budget_ms.toFixed(3)+" ms"],["Frame rate if the budget is the limit",r.fps_cap.toFixed(1)+" fps"]],
+  "This is a budget, not a promise: vsync, frame pacing, and GPU queueing decide whether a finished frame is shown on the next refresh or the one after.");}
+function preset(v){document.getElementById("hz").value=v[0];document.getElementById("lat").value=v[1];run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

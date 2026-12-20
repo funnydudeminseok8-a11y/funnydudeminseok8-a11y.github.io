@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Ratio Type Scale Calculator — Modular Type Sizes</title>
+<meta name="description" content="Build a modular type scale from a base size and ratio, with the golden ratio 1.618 as the default, showing steps from caption to display.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/golden-ratio-type-scale-calculator.html">
+<meta property="og:title" content="Golden Ratio Type Scale Calculator — Modular Type Sizes">
+<meta property="og:description" content="Build a modular type scale from a base size and ratio, with the golden ratio 1.618 as the default, showing steps from caption to display.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/golden-ratio-type-scale-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Golden Ratio Type Scale Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/golden-ratio-type-scale-calculator.html",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Build a modular type scale from a base size and ratio, with the golden ratio 1.618 as the default, showing steps from caption to display.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #FFA07A;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #9B7EDE;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#FFA07A;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #9B7EDE;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #9B7EDE}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="Golden Ratio Type Scale Calculator — Modular Type Sizes">
+<meta name="twitter:description" content="Build a modular type scale from a base size and ratio, with the golden ratio 1.618 as the default, showing steps from caption to display.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>Golden Ratio Type Scale Calculator</h1>
+<p class="lede">A modular scale keeps heading sizes in a fixed proportion instead of being picked one by one. Set a base size and a ratio; the golden ratio is the classic starting point.</p>
+<section class="panel" aria-label="Calculator">
+<label for="base">Base font size (pt)</label><input id="base" type="number" min="8" max="48" step="any" value="16" inputmode="decimal">
+<label for="ratio">Scale ratio (1.1–2.0)</label><input id="ratio" type="number" min="1.1" max="2" step="any" value="1.618" inputmode="decimal">
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([16,1.618])">16 pt golden 1.618</button>
+<button type="button" onclick="preset([16,1.333])">16 pt perfect fourth 1.333</button>
+<button type="button" onclick="preset([18,1.25])">18 pt major third 1.25</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>One ratio, every size</h2><p>Each step multiplies the previous size by the same ratio, so headings, body text, and captions stay in proportion when the base size changes. The golden ratio, (1 + √5) / 2 ≈ 1.618, produces dramatic jumps that suit display type; ratios near 1.25 give the gentler steps most interfaces need.</p>
+<h2>Choosing a ratio</h2><p>Count how many heading levels the design really uses. With five levels and a ratio of 1.618, the top heading is nearly seven times the base size, which can overwhelm a dense page. Smaller ratios keep more levels usable on one screen.</p>
+<p class="limit">Limit: the scale sets sizes only. Line height, weight, and spacing still need their own decisions, and optical sizes vary between typefaces at the same point size.</p>
+<footer><p>This tool uses a pure arithmetic definition; no external constant is involved. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function compute(basePt,ratio){
+ if(basePt===""||ratio==="") return {error:"Enter the base size and the scale ratio."};
+ var b=Number(basePt),r=Number(ratio);
+ if(!Number.isFinite(b)||b<8||b>48) return {error:"Base size must be between 8 and 48 pt."};
+ if(!Number.isFinite(r)||r<1.1||r>2.0) return {error:"Ratio must be between 1.1 and 2.0."};
+ var steps=[];
+ for(var n=-2;n<=6;n++){steps.push({step:n,size_pt:b*Math.pow(r,n)});}
+ return {base_pt:b,ratio:r,steps:steps};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function run(){var r=compute(document.getElementById("base").value,document.getElementById("ratio").value);
+ if(r.error){showError(r.error);return;}
+ var rows=r.steps.map(function(s){return ["Step "+(s.step>0?"+"+s.step:s.step),s.size_pt.toFixed(2)+" pt"];});
+ showResult("<strong>Base "+r.base_pt+" pt</strong> scaled by "+r.ratio+" across 9 steps.",rows,
+  "Round sizes to whole points or pixels in production, and check the smallest steps for legibility; a mathematically tidy caption can still be too small to read.");}
+function preset(v){document.getElementById("base").value=v[0];document.getElementById("ratio").value=v[1];run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

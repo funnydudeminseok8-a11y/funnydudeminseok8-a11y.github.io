@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Printing Mesh Calculator | Opening and Open Area</title>
+<meta name="description" content="Calculate mesh opening, open area percentage, and theoretical ink volume from mesh count, thread diameter, and fabric thickness for screen printing.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/screen-printing-mesh-count-calculator.html">
+<meta property="og:title" content="Screen Printing Mesh Calculator | Opening and Open Area">
+<meta property="og:description" content="Calculate mesh opening, open area percentage, and theoretical ink volume from mesh count, thread diameter, and fabric thickness for screen printing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/screen-printing-mesh-count-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Screen Printing Mesh Calculator | Opening and Open Area">
+<meta name="twitter:description" content="Calculate mesh opening, open area percentage, and theoretical ink volume from mesh count, thread diameter, and fabric thickness for screen printing.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Screen Printing Mesh Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/screen-printing-mesh-count-calculator.html",
+  "applicationCategory": "LifestyleApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "operatingSystem": "Any",
+  "description": "Calculate mesh opening, open area percentage, and theoretical ink volume from mesh count, thread diameter, and fabric thickness for screen printing.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.band{background:linear-gradient(120deg,#FFA07A,#3CC9A7);border-radius:18px;padding:26px 22px;margin-bottom:20px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+.intro{font-size:1.05rem;margin:0;max-width:65ch}
+.card{background:#FFF9F0;border:2px solid #FFA07A;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:1.25rem;margin:0 0 12px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+button{min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;border:2px solid #222222;background:#FFD166;color:#222222;font:inherit;font-weight:bold;cursor:pointer}
+button.primary{background:#3CC9A7;color:#FFF9F0}
+button.secondary{background:#3CC9A7;color:#222222}
+button.ghost{background:#FFF9F0}
+button:hover{filter:brightness(1.05)}
+:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-weight:bold;margin-bottom:4px}
+.unit{font-weight:normal;color:#222222}
+.field input{width:100%;min-height:44px;padding:10px 12px;border:2px solid #FFA07A;border-radius:10px;font:inherit;background:#FFF9F0;color:#222222}
+.help{margin:4px 0 0;font-size:.9rem;color:#222222}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result{background:#FFF9F0;border:2px dashed #3CC9A7;border-radius:14px;padding:18px;margin-top:18px}
+.headline{font-size:1.7rem;font-weight:bold;margin:0 0 8px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #FFD166;vertical-align:top;overflow-wrap:anywhere}
+.error{background:#FF6B6B;color:#FFF9F0;border-radius:10px;padding:12px 14px;font-weight:bold}
+.formula{background:#FFD166;border-radius:12px;padding:14px 16px}
+.limits{font-size:.95rem}
+@media (max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}.headline{font-size:1.4rem}.wrap{padding:14px 10px 36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="band"><h1>Screen Printing Mesh Calculator</h1><p class="intro">Mesh count alone does not say how much ink passes. Two 230-mesh screens with different thread diameters leave different openings. This tool works out the opening and open area from the thread size, then the ink volume the fabric can hold.</p></header>
+<section class="card" aria-label="Calculator">
+<h2>Try a preset, then make it yours</h2>
+<div class="presets"><button type="button" class="preset" data-preset="0">230 mesh, fine detail</button><button type="button" class="preset" data-preset="1">156 mesh, general work</button><button type="button" class="preset" data-preset="2">305 mesh, halftones</button></div>
+<div class="grid">
+<div class="field"><label for="mesh">Mesh count <span class="unit">(threads per inch)</span></label><input id="mesh" name="mesh" type="text" inputmode="decimal" value="230" autocomplete="off"><p class="help">Nominal count from the fabric data sheet.</p></div>
+<div class="field"><label for="thread">Thread diameter <span class="unit">(mm)</span></label><input id="thread" name="thread" type="text" inputmode="decimal" value="0.04" autocomplete="off"><p class="help">Filament diameter. 40 microns is 0.04 mm.</p></div>
+<div class="field"><label for="thickness">Fabric thickness <span class="unit">(mm)</span></label><input id="thickness" name="thickness" type="text" inputmode="decimal" value="0.07" autocomplete="off"><p class="help">Woven fabric thickness from the data sheet.</p></div>
+</div>
+<div class="actions"><button type="button" class="primary" id="calcBtn">Calculate</button><button type="button" class="secondary" id="copyBtn">Copy result</button><button type="button" class="ghost" id="resetBtn">Reset</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<section class="card"><h2>How the math works</h2><p class="formula">Opening in mm = 25.4 / mesh count - thread diameter. Open area = (opening / (opening + thread diameter))^2 x 100. Theoretical ink volume = open-area fraction x fabric thickness x 1000, in cubic centimeters per square meter.</p>
+<p class="limits"><strong>Limits:</strong> This is ideal square-mesh geometry for planning. Confirm against the fabric maker data sheet and a test print before a production run.</p></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+
+function num(v,id,label,mn,mx){var raw=v[id];if(raw==null||String(raw).trim()==='')throw new Error(label+' is empty. Enter a number between '+mn+' and '+mx+'.');var s=String(raw).trim().replace(/,/g,'');if(!/^-?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s))throw new Error(label+' must be a number, not text. Enter a value between '+mn+' and '+mx+'.');var x=Number(s);if(!isFinite(x))throw new Error(label+' is too large to calculate. Enter a value between '+mn+' and '+mx+'.');if(x<mn||x>mx)throw new Error(label+' must be between '+mn+' and '+mx+'. You entered '+x+'.');return x;}
+function fmt(x,d){return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function money(x){var neg=x<0;return (neg?'-$':'$')+fmt(Math.abs(x),2);}
+
+function calc(v){
+var mc=num(v,'mesh','Mesh count',40,500),d=num(v,'thread','Thread diameter',0.02,0.10),th=num(v,'thickness','Fabric thickness',0.02,0.30);
+var opening=25.4/mc-d;
+if(opening<=0)throw new Error('Thread diameter is wider than the mesh pitch, leaving no opening. Use a thinner thread or a lower mesh count.');
+var frac=Math.pow(opening/(opening+d),2),ink=frac*th*1000;
+return{headline:fmt(opening*1000,0)+' micron mesh opening',rows:[['Opening',fmt(opening,4)+' mm'],['Open area',fmt(frac*100,1)+'%'],['Threads per centimeter',fmt(mc/2.54,1)],['Theoretical ink volume',fmt(ink,1)+' cm3 per m2'],['Wet ink film, roughly',fmt(ink,0)+' microns']],note:'Ink volume is the geometric capacity of the open fabric. Emulsion thickness, squeegee pressure, and ink rheology decide what actually transfers.'};
+}
+/*CALC_END*/
+var IDS=["mesh", "thread", "thickness"],DEFAULTS={"mesh": 230, "thread": 0.04, "thickness": 0.07},PRESETS=[{"mesh": 230, "thread": 0.04, "thickness": 0.07}, {"mesh": 156, "thread": 0.064, "thickness": 0.11}, {"mesh": 305, "thread": 0.034, "thickness": 0.06}],lastText="";
+function readInputs(){var v={};IDS.forEach(function(id){v[id]=document.getElementById(id).value;});return v;}
+function render(){var box=document.getElementById('result');try{var r=calc(readInputs());var rows=r.rows.map(function(row){return '<tr><th scope="row">'+row[0]+'</th><td>'+row[1]+'</td></tr>';}).join('');box.innerHTML='<p class="headline">'+r.headline+'</p><table>'+rows+'</table><p>'+r.note+'</p>';lastText=r.headline+'\n'+r.rows.map(function(row){return row[0]+': '+row[1];}).join('\n')+'\n'+r.note;}catch(e){box.innerHTML='<p class="error">'+e.message+'</p>';lastText=e.message;}}
+document.getElementById('calcBtn').addEventListener('click',render);
+document.getElementById('resetBtn').addEventListener('click',function(){IDS.forEach(function(id){document.getElementById(id).value=DEFAULTS[id];});render();});
+document.getElementById('copyBtn').addEventListener('click',function(){if(!lastText)render();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText);}this.textContent='Copied';var b=this;setTimeout(function(){b.textContent='Copy result';},1600);});
+document.querySelectorAll('[data-preset]').forEach(function(btn){btn.addEventListener('click',function(){var p=PRESETS[Number(btn.getAttribute('data-preset'))];IDS.forEach(function(id){if(id in p)document.getElementById(id).value=p[id];});render();});});
+render();
+</script>
+</body>
+</html>

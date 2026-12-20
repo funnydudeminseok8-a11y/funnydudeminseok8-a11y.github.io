@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC32 Collision Probability Calculator by Count | Free Tool</title>
+<meta name="description" content="Estimate the chance that at least two items share a CRC32 value as your item count grows, using the birthday approximation for 32-bit checksums.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/crc32-collision-probability-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CRC32 Collision Probability Calculator by Count | Free Tool">
+<meta property="og:description" content="Estimate the chance that at least two items share a CRC32 value as your item count grows, using the birthday approximation for 32-bit checksums.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/crc32-collision-probability-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CRC32 Collision Probability Calculator by Count | Free Tool">
+<meta name="twitter:description" content="Estimate the chance that at least two items share a CRC32 value as your item count grows, using the birthday approximation for 32-bit checksums.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CRC32 Collision Probability Calculator by Count",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/crc32-collision-probability-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Estimate the chance that at least two items share a CRC32 value as your item count grows, using the birthday approximation for 32-bit checksums.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#FF6B6B;color:#222222;font-family:Verdana,Geneva,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:2px solid #222222}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.12;margin:14px 0 10px}
+.intro{font-size:17px;margin:0 0 18px;max-width:62ch}
+.card{background:#FFFFFF;border:3px solid #222222;border-radius:18px;padding:18px;box-shadow:7px 7px 0 #9B7EDE}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button{font-family:Verdana,Geneva,sans-serif;font-size:14px;font-weight:bold;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #222222;background:#FFF9F0;color:#222222;cursor:pointer}
+button:hover{background:#FF6B6B}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FF8C42;outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.wide{grid-column:1/-1}
+label{font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold}
+.unit{font-weight:normal;color:#222222;opacity:.75}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:12px;background:#FFF9F0;color:#222222;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.primary{background:#9B7EDE;color:#FFFFFF}
+.primary:hover{background:#FF8C42}
+.result{margin-top:18px;background:#FFF9F0;border:2px dashed #FF8C42;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.headline{font-size:clamp(24px,6vw,36px);font-weight:bold;line-height:1.2;color:#222222}
+.result ul{margin:10px 0 0;padding-left:20px}
+.result li{margin:6px 0;overflow-wrap:anywhere}
+.error{color:#222222;background:#FFD166;border-radius:10px;padding:12px;font-weight:bold}
+.disclaimer{font-size:14px;margin-top:12px;border-top:2px solid #FFD166;padding-top:10px}
+section{margin-top:28px}
+h2{font-size:22px;margin:0 0 8px}
+.formula{background:#FFD166;border:2px solid #222222;border-radius:14px;padding:14px 16px;font-size:16px;overflow-wrap:anywhere}
+footer{margin-top:32px;font-size:14px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.card{box-shadow:4px 4px 0 #9B7EDE;padding:14px}.wrap{padding:16px 12px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<span class="badge">FREE ENGLISH TOOL</span>
+<h1>CRC32 Collision Probability Calculator</h1>
+<p class="intro">A 32-bit checksum has about 4.3 billion possible values, yet collisions arrive far sooner than intuition suggests. With around 77 thousand random items, the chance that two share a value is already about one in two.</p>
+<div class="card">
+<div class="presets" aria-label="Presets"><button type="button" data-preset="{&quot;n&quot;: &quot;10000&quot;}">10 thousand files</button><button type="button" data-preset="{&quot;n&quot;: &quot;77163&quot;}">About the 50% point</button><button type="button" data-preset="{&quot;n&quot;: &quot;1000000&quot;}">One million records</button></div>
+<div class="fields">
+<div class="field"><label for="f_n">Unique items checksummed <span class="unit">(items)</span></label><input id="f_n" data-field="n" data-default="10000" type="text" inputmode="decimal" autocomplete="off" value="10000"></div>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="calcBtn">Calculate</button>
+<button type="button" id="copyBtn">Copy result</button>
+<button type="button" id="resetBtn">Reset</button>
+</div>
+<div class="result" id="result" aria-live="polite"><p>Enter your numbers, then choose Calculate.</p></div>
+</div>
+<section>
+<h2>How the maths works</h2>
+<p class="formula">P(at least one collision) ≈ 1 − exp(−n × (n − 1) / (2 × 2^32)). The 50% point sits near n ≈ √(2 × ln 2 × 2^32) ≈ 77,163 items.</p>
+<p>This is the birthday approximation. It assumes checksum values behave like random draws from all 2^32 possibilities, which is a fair model for varied data and a poor one for near-identical inputs.</p>
+</section>
+<section>
+<h2>Limits worth knowing</h2>
+<p>A CRC detects accidental corruption; it is not a security hash and gives no protection against deliberate tampering. For identity, use a wider hash.</p>
+<p>The estimate treats CRC32 values as 32-bit draws; the count is the only input.</p>
+</section>
+<footer><p>Runs entirely in your browser. Nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+//CALC_START
+
+function parseNum(v,label,min,max,integer){
+  if(v===void 0||String(v).trim()==="") return {error:label+" is empty. Enter a number between "+min+" and "+max+"."};
+  var s=String(v).trim();
+  if(!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) return {error:label+" must be a number, not text. Enter a value between "+min+" and "+max+"."};
+  var n=Number(s);
+  if(!isFinite(n)) return {error:label+" is too large to calculate. Enter a value between "+min+" and "+max+"."};
+  if(integer && Math.floor(n)!==n) return {error:label+" must be a whole number between "+min+" and "+max+"."};
+  if(n<min){
+    if(n<0) return {error:label+" cannot be negative. Enter a value between "+min+" and "+max+"."};
+    if(n===0) return {error:label+" cannot be zero here. Enter a value between "+min+" and "+max+"."};
+    return {error:label+" is below the supported range. Enter a value between "+min+" and "+max+"."};
+  }
+  if(n>max) return {error:label+" is above the supported range. Enter a value between "+min+" and "+max+"."};
+  return {value:n};
+}
+
+
+function calculate(v){
+  var a=parseNum(v.n,"Item count",1,1000000000,true); if(a.error) return a;
+  var n=a.value;
+  var p=1-Math.exp(-n*(n-1)/(2*Math.pow(2,32)));
+  return {probability:p,percent:p*100,threshold:Math.sqrt(2*Math.LN2*Math.pow(2,32)),expected_pairs:n*(n-1)/(2*Math.pow(2,32))};
+}
+//CALC_END
+var DISCLAIMER="A CRC detects accidental corruption; it is not a security hash and gives no protection against deliberate tampering. For identity, use a wider hash.";
+
+function render(r){var h=r.percent<0.01?fmt(r.percent,6)+"% collision chance":fmt(r.percent,2)+"% collision chance";
+ return {headline:h,lines:["Expected colliding pairs at this count: "+fmt(r.expected_pairs,4)+".",
+ "The 50% point is near "+fmt(r.threshold,0)+" items, far below the 4,294,967,296 possible values.",
+ "If a collision would cause real damage, move to a 64-bit or wider hash before the count grows."]};}
+
+function fmt(n,d){return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+var lastText="";
+function fieldValues(){var v={};document.querySelectorAll("[data-field]").forEach(function(el){v[el.getAttribute("data-field")]=el.value;});return v;}
+function showError(msg){var box=document.getElementById("result");box.innerHTML="";var p=document.createElement("p");p.className="error";p.textContent=msg;box.appendChild(p);lastText=msg;}
+function runCalc(){
+  var r=calculate(fieldValues());
+  if(r.error){showError(r.error);return;}
+  var out=render(r);
+  var box=document.getElementById("result");box.innerHTML="";
+  var h=document.createElement("div");h.className="headline";h.textContent=out.headline;box.appendChild(h);
+  var ul=document.createElement("ul");
+  out.lines.forEach(function(line){var li=document.createElement("li");li.textContent=line;ul.appendChild(li);});
+  box.appendChild(ul);
+  var d=document.createElement("p");d.className="disclaimer";d.textContent=DISCLAIMER;box.appendChild(d);
+  lastText=out.headline+"\n"+out.lines.join("\n")+"\n"+DISCLAIMER;
+}
+document.getElementById("calcBtn").addEventListener("click",runCalc);
+document.getElementById("copyBtn").addEventListener("click",function(){
+  if(!lastText){runCalc();}
+  var done=function(){document.getElementById("copyBtn").textContent="Copied";setTimeout(function(){document.getElementById("copyBtn").textContent="Copy result";},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){showError("Copy was blocked by the browser. Select the result text and copy it manually.");});}
+  else{showError("Copy is not available in this browser. Select the result text and copy it manually.");}
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  document.querySelectorAll("[data-field]").forEach(function(el){el.value=el.getAttribute("data-default");});
+  lastText="";document.getElementById("result").innerHTML="<p>Enter your numbers, then choose Calculate.</p>";
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var vals=JSON.parse(btn.getAttribute("data-preset"));
+    Object.keys(vals).forEach(function(k){var el=document.querySelector('[data-field="'+k+'"]');if(el)el.value=vals[k];});
+    runCalc();
+  });
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();runCalc();}});
+
+</script>
+</body>
+</html>

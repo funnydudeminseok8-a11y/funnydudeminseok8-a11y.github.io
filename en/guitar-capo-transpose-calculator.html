@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitar Capo Transpose Calculator | Sounding Chords by Fret</title>
+<meta name="description" content="Type the chord shapes you play with a capo and get the chords that actually sound, transposed up by the fret where the capo sits.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/guitar-capo-transpose-calculator.html">
+<meta property="og:title" content="Guitar Capo Transpose Calculator | Sounding Chords by Fret">
+<meta property="og:description" content="Type the chord shapes you play with a capo and get the chords that actually sound, transposed up by the fret where the capo sits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/guitar-capo-transpose-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Guitar Capo Transpose Calculator | Sounding Chords by Fret">
+<meta name="twitter:description" content="Type the chord shapes you play with a capo and get the chords that actually sound, transposed up by the fret where the capo sits.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Guitar Capo Transpose Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/guitar-capo-transpose-calculator.html",
+  "applicationCategory": "LifestyleApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": "en",
+  "operatingSystem": "Any",
+  "description": "Type the chord shapes you play with a capo and get the chords that actually sound, transposed up by the fret where the capo sits.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.band{background:linear-gradient(120deg,#FFD166,#FF6B6B);border-radius:18px;padding:26px 22px;margin-bottom:20px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+.intro{font-size:1.05rem;margin:0;max-width:65ch}
+.card{background:#FFF9F0;border:2px solid #FFD166;border-radius:16px;padding:20px;margin-bottom:18px}
+h2{font-size:1.25rem;margin:0 0 12px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+button{min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;border:2px solid #222222;background:#FFD166;color:#222222;font:inherit;font-weight:bold;cursor:pointer}
+button.primary{background:#FF6B6B;color:#FFF9F0}
+button.secondary{background:#3CC9A7;color:#222222}
+button.ghost{background:#FFF9F0}
+button:hover{filter:brightness(1.05)}
+:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-weight:bold;margin-bottom:4px}
+.unit{font-weight:normal;color:#222222}
+.field input{width:100%;min-height:44px;padding:10px 12px;border:2px solid #FFA07A;border-radius:10px;font:inherit;background:#FFF9F0;color:#222222}
+.help{margin:4px 0 0;font-size:.9rem;color:#222222}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.result{background:#FFF9F0;border:2px dashed #FF6B6B;border-radius:14px;padding:18px;margin-top:18px}
+.headline{font-size:1.7rem;font-weight:bold;margin:0 0 8px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #FFD166;vertical-align:top;overflow-wrap:anywhere}
+.error{background:#FF6B6B;color:#FFF9F0;border-radius:10px;padding:12px 14px;font-weight:bold}
+.formula{background:#FFD166;border-radius:12px;padding:14px 16px}
+.limits{font-size:.95rem}
+@media (max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.6rem}.headline{font-size:1.4rem}.wrap{padding:14px 10px 36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="band"><h1>Guitar Capo Transpose Calculator</h1><p class="intro">A capo raises every string by one semitone per fret, so the G shape you finger at capo 2 sounds as A. This tool shifts a whole progression, keeping minor, seventh, and suspended qualities intact.</p></header>
+<section class="card" aria-label="Calculator">
+<h2>Try a preset, then make it yours</h2>
+<div class="presets"><button type="button" class="preset" data-preset="0">Capo 2 folk</button><button type="button" class="preset" data-preset="1">Capo 4 pop</button><button type="button" class="preset" data-preset="2">No capo</button></div>
+<div class="grid">
+<div class="field"><label for="capo">Capo position <span class="unit">(fret)</span></label><input id="capo" name="capo" type="text" inputmode="decimal" value="2" autocomplete="off"><p class="help">Fret where the capo sits. 0 means no capo.</p></div>
+<div class="field"><label for="chords">Chord shapes you play <span class="unit">(chords)</span></label><input id="chords" name="chords" type="text"  value="Am7 G C F" autocomplete="off"><p class="help">Space-separated, up to 30 chords. Sharps and flats both work.</p></div>
+</div>
+<div class="actions"><button type="button" class="primary" id="calcBtn">Calculate</button><button type="button" class="secondary" id="copyBtn">Copy result</button><button type="button" class="ghost" id="resetBtn">Reset</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<section class="card"><h2>How the math works</h2><p class="formula">Each chord root moves up by the capo fret in semitones on the twelve-note chromatic circle (C = 0 to B = 11), wrapping around. The chord quality after the root is kept as written.</p>
+<p class="limits"><strong>Limits:</strong> This transposes chord roots only. Voicings, slash-chord bass notes, and retuning after fitting a capo are up to your ears.</p></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+
+function num(v,id,label,mn,mx){var raw=v[id];if(raw==null||String(raw).trim()==='')throw new Error(label+' is empty. Enter a number between '+mn+' and '+mx+'.');var s=String(raw).trim().replace(/,/g,'');if(!/^-?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(s))throw new Error(label+' must be a number, not text. Enter a value between '+mn+' and '+mx+'.');var x=Number(s);if(!isFinite(x))throw new Error(label+' is too large to calculate. Enter a value between '+mn+' and '+mx+'.');if(x<mn||x>mx)throw new Error(label+' must be between '+mn+' and '+mx+'. You entered '+x+'.');return x;}
+function fmt(x,d){return Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function money(x){var neg=x<0;return (neg?'-$':'$')+fmt(Math.abs(x),2);}
+
+function calc(v){
+var capo=Math.round(num(v,'capo','Capo position',0,12));
+var raw=String(v.chords||'').trim();
+if(!raw)throw new Error('Chord shapes are empty. Type at least one chord, such as G or Am7.');
+var parts=raw.split(/\s+/);
+if(parts.length>30)throw new Error('That is more than 30 chords. Shorten the progression and try again.');
+var names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var base={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+var out=parts.map(function(ch){
+  var m=ch.match(/^([A-Ga-g])(#|b)?(.*)$/);
+  if(!m)throw new Error('Could not read the chord "'+ch+'". Start each chord with a letter from A to G.');
+  var idx=base[m[1].toUpperCase()]+(m[2]==='#'?1:m[2]==='b'?-1:0);
+  return names[((idx+capo)%12+12)%12]+m[3];
+});
+return{headline:out.join(' '),rows:[['Shapes you play',parts.join(' ')],['Capo position','Fret '+capo],['Semitone shift','+'+capo],['Chords that sound',out.join(' ')]],note:'Results use sharp names, so a sounding Eb chord appears as D#. Slash-chord bass notes after a / are kept as written, not transposed.'};
+}
+/*CALC_END*/
+var IDS=["capo", "chords"],DEFAULTS={"capo": 2, "chords": "Am7 G C F"},PRESETS=[{"capo": 2, "chords": "G C Em D"}, {"capo": 4, "chords": "C Am F G"}, {"capo": 0, "chords": "Am7 G C F"}],lastText="";
+function readInputs(){var v={};IDS.forEach(function(id){v[id]=document.getElementById(id).value;});return v;}
+function render(){var box=document.getElementById('result');try{var r=calc(readInputs());var rows=r.rows.map(function(row){return '<tr><th scope="row">'+row[0]+'</th><td>'+row[1]+'</td></tr>';}).join('');box.innerHTML='<p class="headline">'+r.headline+'</p><table>'+rows+'</table><p>'+r.note+'</p>';lastText=r.headline+'\n'+r.rows.map(function(row){return row[0]+': '+row[1];}).join('\n')+'\n'+r.note;}catch(e){box.innerHTML='<p class="error">'+e.message+'</p>';lastText=e.message;}}
+document.getElementById('calcBtn').addEventListener('click',render);
+document.getElementById('resetBtn').addEventListener('click',function(){IDS.forEach(function(id){document.getElementById(id).value=DEFAULTS[id];});render();});
+document.getElementById('copyBtn').addEventListener('click',function(){if(!lastText)render();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText);}this.textContent='Copied';var b=this;setTimeout(function(){b.textContent='Copy result';},1600);});
+document.querySelectorAll('[data-preset]').forEach(function(btn){btn.addEventListener('click',function(){var p=PRESETS[Number(btn.getAttribute('data-preset'))];IDS.forEach(function(id){if(id in p)document.getElementById(id).value=p[id];});render();});});
+render();
+</script>
+</body>
+</html>

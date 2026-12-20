@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://funnydudeminseok8-a11y.github.io/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://funnydudeminseok8-a11y.github.io/hub.html</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/hub.html</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/daily-benefits.html</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/dday.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/interest.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -54,7 +54,7 @@
   <url><loc>https://funnydudeminseok8-a11y.github.io/opportunities-feed.html</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/2027-health-insurance-nps-calculator.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/shortform-source-finder.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://funnydudeminseok8-a11y.github.io/en/</loc><lastmod>2026-12-18</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/</loc><lastmod>2026-12-19</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/single-file-html-tools-vs-saas.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/github-json-multi-agent-queue.html</loc><lastmod>2026-12-19</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -546,4 +546,64 @@
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/graphql-query-formatter.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/http-header-csp-builder.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/json-schema-validator.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/base64-encoded-size-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/utf8-byte-length-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ipv4-subnet-split-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ipv6-subnets-from-prefix-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/chmod-octal-symbolic-converter.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/raid-usable-capacity-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/llm-api-cost-estimator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/file-transfer-time-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/compression-ratio-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/frame-time-budget-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/url-encode-length-estimator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ram-bandwidth-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/crc32-collision-probability-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/concept2-watts-from-split-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/concept2-split-from-watts-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/treadmill-grade-road-pace-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cooper-12min-vo2max-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cycling-climb-power-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cycling-cadence-to-speed-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/riegel-race-time-predictor.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/karvonen-heart-rate-zone-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/relay-race-split-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/apy-from-apr-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cd-ladder-weighted-apy-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/credit-card-payoff-months-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/biweekly-mortgage-payoff-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/inflation-adjusted-return-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/drip-shares-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/stock-split-cost-basis-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/net-30-early-payment-discount-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/saas-runway-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/savings-goal-monthly-deposit-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/loan-extra-payment-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/break-even-units-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/rule-of-72-exact-doubling-time-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/image-megapixel-print-size-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/golden-ratio-type-scale-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/break-even-roas-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/tire-diameter-speedometer-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/noaa-heat-index-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/wind-chill-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/altitude-temperature-lapse-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/barometric-pressure-altitude-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/acoustic-wavelength-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/picture-frame-molding-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/guitar-capo-transpose-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/guitar-fret-position-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/knitting-stitch-count-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/screen-printing-mesh-count-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/stair-riser-tread-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/drywall-sheet-and-mud-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/fence-post-spacing-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dining-table-rug-size-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/grout-quantity-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/tankless-heater-gpm-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/curtain-grommet-spacing-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/pizza-dough-hydration-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/desired-dough-temperature-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/drug-half-life-steady-state-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/photo-backup-storage-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

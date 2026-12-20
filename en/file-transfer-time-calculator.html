@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Transfer Time Calculator — Size and Speed to Time</title>
+<meta name="description" content="Estimate how long a file transfer takes from file size and link speed in Mbps, with decimal or binary size units and an overhead allowance.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/file-transfer-time-calculator.html">
+<meta property="og:title" content="File Transfer Time Calculator — Size and Speed to Time">
+<meta property="og:description" content="Estimate how long a file transfer takes from file size and link speed in Mbps, with decimal or binary size units and an overhead allowance.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/file-transfer-time-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "File Transfer Time Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/file-transfer-time-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Estimate how long a file transfer takes from file size and link speed in Mbps, with decimal or binary size units and an overhead allowance.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #3CC9A7;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #FFA07A;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#3CC9A7;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #FFA07A;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #FFA07A}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="File Transfer Time Calculator — Size and Speed to Time">
+<meta name="twitter:description" content="Estimate how long a file transfer takes from file size and link speed in Mbps, with decimal or binary size units and an overhead allowance.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>File Transfer Time Calculator</h1>
+<p class="lede">A 100 Mbps link does not move 100 megabytes a second. Enter a file size and the link speed in megabits to get a transfer time that respects the bits-versus-bytes factor of eight.</p>
+<section class="panel" aria-label="Calculator">
+<label for="size">File size (MB)</label><input id="size" type="number" min="0.001" max="1000000000" step="any" value="700" inputmode="decimal">
+<label for="unit">Size unit convention</label><select id="unit"><option value="decimal">Decimal MB (1 MB = 1,000,000 bytes)</option><option value="binary">Binary MiB (1 MiB = 1,048,576 bytes)</option></select>
+<label for="speed">Link speed (Mbps)</label><input id="speed" type="number" min="0.1" max="100000" step="any" value="100" inputmode="decimal">
+<label for="overhead">Protocol overhead (%)</label><input id="overhead" type="number" min="0" max="100" step="any" value="5" inputmode="decimal">
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([700,&quot;decimal&quot;,100,5])">700 MB on 100 Mbps</button>
+<button type="button" onclick="preset([4700,&quot;binary&quot;,25,8])">4,700 MiB on 25 Mbps</button>
+<button type="button" onclick="preset([50000,&quot;decimal&quot;,1000,3])">50,000 MB on 1 Gbps</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>Bits, bytes, and the factor of eight</h2><p>Link speeds are sold in megabits per second, while file sizes are counted in bytes. Each byte is 8 bits, so the transfer time is the size in bits divided by the speed in bits per second. Skipping that factor is the most common reason an estimate comes out eight times too fast.</p>
+<h2>Decimal MB or binary MiB?</h2><p>Storage vendors and SI prefixes use decimal units: 1 MB is 1,000,000 bytes. Many operating systems historically reported binary units, where 1 MiB is 1,048,576 bytes, about 4.9% larger. Pick the convention that matches where your size number came from.</p>
+<p class="limit">Limit: the overhead percentage is a single allowance for protocol framing and retransmissions. It cannot model a congested or throttled link.</p>
+<footer><p>Source for the definitions used here: <a href="https://www.nist.gov/pml/special-publication-811">NIST SP 811 (SI prefixes and unit conventions)</a>. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function compute(sizeMb,unit,speedMbps,overheadPct){
+ if(sizeMb===""||speedMbps===""||overheadPct==="") return {error:"Enter the file size, link speed, and overhead."};
+ var size=Number(sizeMb),speed=Number(speedMbps),oh=Number(overheadPct);
+ if(!Number.isFinite(size)||size<0.001||size>1e9) return {error:"File size must be between 0.001 and 1,000,000,000 MB."};
+ if(unit!=="decimal"&&unit!=="binary") return {error:"Choose decimal MB or binary MiB."};
+ if(!Number.isFinite(speed)||speed<0.1||speed>100000) return {error:"Link speed must be between 0.1 and 100,000 Mbps."};
+ if(!Number.isFinite(oh)||oh<0||oh>100) return {error:"Overhead must be between 0 and 100 percent."};
+ var bytesPerUnit=unit==="binary"?1048576:1000000;
+ var sizeBytes=size*bytesPerUnit;
+ var seconds=sizeBytes*8/(speed*1e6)*(1+oh/100);
+ return {size_bytes:sizeBytes,seconds:seconds,minutes:seconds/60,hours:seconds/3600,
+  effective_mbps:speed/(1+oh/100)};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function humanTime(s){
+ if(s<60)return s.toFixed(1)+" seconds";
+ if(s<3600)return (s/60).toFixed(1)+" minutes";
+ if(s<86400)return (s/3600).toFixed(2)+" hours";
+ return (s/86400).toFixed(2)+" days";
+}
+function run(){var r=compute(document.getElementById("size").value,document.getElementById("unit").value,document.getElementById("speed").value,document.getElementById("overhead").value);
+ if(r.error){showError(r.error);return;}
+ showResult("<strong>About "+humanTime(r.seconds)+"</strong> for the transfer.",
+  [["File size in bytes",fmt(Math.round(r.size_bytes))],["Transfer time",humanTime(r.seconds)],["Seconds",r.seconds.toFixed(2)],["Minutes",r.minutes.toFixed(2)],["Effective speed after overhead",r.effective_mbps.toFixed(2)+" Mbps"]],
+  "Real transfers also lose time to latency, congestion, disk speed, and the other end's upload limit, so treat this as a best-case floor.");}
+function preset(v){document.getElementById("size").value=v[0];document.getElementById("unit").value=v[1];document.getElementById("speed").value=v[2];document.getElementById("overhead").value=v[3];run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

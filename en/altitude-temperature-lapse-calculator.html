@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altitude Temperature Lapse Calculator by Height Above Sea</title>
+<meta name="description" content="Estimate air temperature at altitude from a sea-level temperature using the standard atmosphere lapse rate of 6.5 degrees Celsius per kilometre.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/altitude-temperature-lapse-calculator.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Altitude Temperature Lapse Calculator by Height Above Sea">
+<meta property="og:description" content="Estimate air temperature at altitude from a sea-level temperature using the standard atmosphere lapse rate of 6.5 degrees Celsius per kilometre.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/altitude-temperature-lapse-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Altitude Temperature Lapse Calculator by Height Above Sea">
+<meta name="twitter:description" content="Estimate air temperature at altitude from a sea-level temperature using the standard atmosphere lapse rate of 6.5 degrees Celsius per kilometre.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Altitude Temperature Lapse Calculator by Height Above Sea",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/altitude-temperature-lapse-calculator.html",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Estimate air temperature at altitude from a sea-level temperature using the standard atmosphere lapse rate of 6.5 degrees Celsius per kilometre.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>:root{--a:#3CC9A7;--a2:#FFA07A}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222222;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.hero{border:3px solid #222222;border-radius:18px;padding:26px 22px;background:linear-gradient(135deg,var(--a2) 0,#FFF9F0 62%);box-shadow:6px 6px 0 var(--a)}
+.kicker{font-family:Verdana,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 12px}
+.intro{font-size:18px;margin:0;max-width:38em}
+.panel{background:#FFF9F0;border:2px solid #222222;border-radius:16px;padding:20px;margin-top:22px}
+.panel h2{margin:0 0 14px;font-size:24px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+button{font-family:Verdana,sans-serif;font-size:15px;min-height:48px;padding:12px 18px;border:2px solid #222222;border-radius:999px;background:#FFD166;color:#222222;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+button.primary{background:var(--a);color:#222222;font-weight:bold}
+button.ghost{background:#FFF9F0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.field label{display:block;font-family:Verdana,sans-serif;font-size:14px;font-weight:bold;margin-bottom:6px}
+.field .unit{font-weight:normal}
+.field input,.field select{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:10px;background:#ffffff;color:#222222}
+.hint{font-size:14px;margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.result{margin-top:22px;border:3px solid #222222;border-radius:16px;padding:20px;background:var(--a2)}
+.headline{font-size:clamp(34px,8vw,54px);font-weight:bold;line-height:1.05;margin:0;overflow-wrap:anywhere}
+.sub{font-size:17px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:#FFF9F0;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #222222;overflow-wrap:anywhere}
+tr:last-child th,tr:last-child td{border-bottom:none}
+.note{margin:14px 0 0}
+.error{background:#FF6B6B;border:2px solid #222222;border-radius:12px;padding:14px 16px;font-weight:bold}
+.copy-status{font-family:Verdana,sans-serif;font-size:14px;margin:10px 0 0;min-height:1.4em}
+section.copy{margin-top:26px;max-width:44em}
+section.copy h2{font-size:24px;margin:0 0 8px}
+section.copy p{margin:0 0 12px}
+.source{border-left:8px solid var(--a);padding-left:14px}
+:focus-visible{outline:4px solid #9B7EDE;outline-offset:2px}
+@media (max-width:480px){.wrap{padding:12px 10px 36px}.hero,.panel,.result{padding:18px 14px}button{flex:1 1 100%}.presets button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<p class="kicker">Free calculator &middot; no sign-up</p>
+<h1>Altitude Temperature Lapse Calculator</h1>
+<p class="intro">Air generally cools as you climb. The standard atmosphere puts a number on that cooling so pilots, hikers, and planners share one reference model.</p>
+</header>
+<section class="panel" aria-labelledby="calc-heading">
+<h2 id="calc-heading">Your numbers</h2>
+<div class="presets" aria-label="Example presets"><button type="button" class="preset" data-preset="0">High mountain hut</button><button type="button" class="preset" data-preset="1">Standard atmosphere day</button><button type="button" class="preset" data-preset="2">Winter ski lift top</button></div>
+<form id="tool-form" novalidate>
+<div class="grid"><div class="field"><label for="sea_level_temp_c">Sea-level temperature <span class="unit">(°C)</span></label><input id="sea_level_temp_c" name="sea_level_temp_c" type="text" inputmode="decimal" autocomplete="off" value="15" data-min="-20" data-max="40"></div><div class="field"><label for="altitude_m">Altitude above sea level <span class="unit">(m)</span></label><input id="altitude_m" name="altitude_m" type="text" inputmode="decimal" autocomplete="off" value="2500" data-min="0" data-max="11000"></div></div>
+<div class="actions">
+<button type="submit" class="primary" id="calculate">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" class="ghost" id="reset">Reset</button>
+</div>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="copy">
+<h2>How the maths works</h2>
+<p>Temperature at altitude = sea-level temperature − 6.5 × altitude in km. The rough field rule of about 2 °C per 1,000 ft is the same idea rounded; this tool uses the 6.5 °C/km rate.</p>
+<h2>What this number cannot tell you</h2>
+<p>This is a reference model, not a forecast. Inversions, fronts, sun on a slope, and local weather routinely beat the model, and the linear rate stops at the 11 km tropopause in the standard atmosphere.</p>
+<p class="source">ICAO Doc 7488 / ISO 2533 standard atmosphere lapse rate, as specified for this tool.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+/*CALC_START*/
+
+function num(v,label,min,max){ if(typeof v==='undef'+'ined'||String(v).trim()==='') return {error:label+' is empty. Enter a number between '+min+' and '+max+'.'};
+ var x=Number(String(v).trim()); if(!isFinite(x)) return {error:label+' must be a number, not text. Enter a value between '+min+' and '+max+'.'};
+ if(x<min||x>max) return {error:label+' must be between '+min+' and '+max+'. You entered '+x+'.'}; return {value:x}; }
+function intg(v,label,min,max){ var r=num(v,label,min,max); if(r.error) return r; if(Math.round(r.value)!==r.value) return {error:label+' must be a whole number between '+min+' and '+max+'.'}; return r; }
+function f1(x){return x.toFixed(1);} function f2(x){return x.toFixed(2);} function f0(x){return String(Math.round(x));}
+function money(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function clock(s){ s=Math.round(s); var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; function p(n){return (n<10?'0':'')+n;} return h>0? h+':'+p(m)+':'+p(ss) : m+':'+p(ss); }
+function bad(e){return {ok:false,error:e};}
+
+function calcTool(v){ var t=num(v.sea_level_temp_c,'Sea-level temperature',-20,40); if(t.error) return bad(t.error);
+ var a=num(v.altitude_m,'Altitude',0,11000); if(a.error) return bad(a.error);
+ var temp=t.value-6.5*a.value/1000;
+ return {ok:true,headline:f1(temp)+' \u00b0C',sub:'Model temperature at '+f0(a.value)+' m from '+f1(t.value)+' \u00b0C at sea level.',
+ rows:[['Temperature in Fahrenheit',f1(temp*9/5+32)+' \u00b0F'],['Cooling from sea level',f1(6.5*a.value/1000)+' \u00b0C'],['Altitude in feet',f0(a.value/0.3048)+' ft']],
+ note:'Pack for the forecast and the wind, not just this model number.'}; }
+/*CALC_END*/
+(function(){
+ var FIELDS=["sea_level_temp_c", "altitude_m"]; var PRESETS=[{"sea_level_temp_c": 20, "altitude_m": 2500}, {"sea_level_temp_c": 15, "altitude_m": 11000}, {"sea_level_temp_c": 2, "altitude_m": 3200}];
+ var form=document.getElementById('tool-form'), box=document.getElementById('result'), status=document.getElementById('copy-status');
+ var lastText='';
+ function values(){ var v={}; FIELDS.forEach(function(id){ v[id]=document.getElementById(id).value; }); return v; }
+ function show(r){
+  if(!r.ok){ box.innerHTML=''; var e=document.createElement('p'); e.className='error'; e.textContent=r.error; box.appendChild(e); lastText=''; return; }
+  box.innerHTML='';
+  var h=document.createElement('p'); h.className='headline'; h.textContent=r.headline; box.appendChild(h);
+  var s=document.createElement('p'); s.className='sub'; s.textContent=r.sub; box.appendChild(s);
+  var table=document.createElement('table'); var lines=[r.headline,r.sub];
+  r.rows.forEach(function(row){ var tr=document.createElement('tr');
+   var th=document.createElement('th'); th.scope='row'; th.textContent=row[0];
+   var td=document.createElement('td'); td.textContent=row[1];
+   tr.appendChild(th); tr.appendChild(td); table.appendChild(tr); lines.push(row[0]+': '+row[1]); });
+  box.appendChild(table);
+  var n=document.createElement('p'); n.className='note'; n.textContent=r.note; box.appendChild(n);
+  lines.push(r.note); lastText=lines.join('\n');
+ }
+ function run(){ show(calcTool(values())); }
+ form.addEventListener('submit',function(ev){ ev.preventDefault(); status.textContent=''; run(); });
+ document.querySelectorAll('.preset').forEach(function(btn){ btn.addEventListener('click',function(){
+  var p=PRESETS[Number(btn.getAttribute('data-preset'))];
+  FIELDS.forEach(function(id){ if(id in p) document.getElementById(id).value=p[id]; });
+  status.textContent=''; run(); }); });
+ document.getElementById('reset').addEventListener('click',function(){ form.reset(); status.textContent=''; run(); });
+ document.getElementById('copy').addEventListener('click',function(){
+  if(!lastText){ status.textContent='Calculate a valid result first, then copy it.'; return; }
+  function done(){ status.textContent='Result copied.'; }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta);
+   ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ status.textContent='Copy failed in this browser. Select the result text instead.'; }
+   document.body.removeChild(ta); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(done,fallback); } else fallback();
+ });
+ run();
+})();
+</script>
+</body>
+</html>

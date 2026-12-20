@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Encode Length Estimator for Percent Encoding | Free Tool</title>
+<meta name="description" content="See how long text becomes after percent-encoding for a URL, counting unreserved characters, spaces, punctuation, and non-ASCII UTF-8 bytes.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/url-encode-length-estimator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="URL Encode Length Estimator for Percent Encoding | Free Tool">
+<meta property="og:description" content="See how long text becomes after percent-encoding for a URL, counting unreserved characters, spaces, punctuation, and non-ASCII UTF-8 bytes.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/url-encode-length-estimator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="URL Encode Length Estimator for Percent Encoding | Free Tool">
+<meta name="twitter:description" content="See how long text becomes after percent-encoding for a URL, counting unreserved characters, spaces, punctuation, and non-ASCII UTF-8 bytes.">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "URL Encode Length Estimator for Percent Encoding",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/url-encode-length-estimator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "See how long text becomes after percent-encoding for a URL, counting unreserved characters, spaces, punctuation, and non-ASCII UTF-8 bytes.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 48px}
+.badge{display:inline-block;background:#FF8C42;color:#222222;font-family:Verdana,Geneva,sans-serif;font-size:12px;font-weight:bold;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:2px solid #222222}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.12;margin:14px 0 10px}
+.intro{font-size:17px;margin:0 0 18px;max-width:62ch}
+.card{background:#FFFFFF;border:3px solid #222222;border-radius:18px;padding:18px;box-shadow:7px 7px 0 #3CC9A7}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+button{font-family:Verdana,Geneva,sans-serif;font-size:14px;font-weight:bold;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid #222222;background:#FFF9F0;color:#222222;cursor:pointer}
+button:hover{background:#FF8C42}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #FF8C42;outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.wide{grid-column:1/-1}
+label{font-family:Verdana,Geneva,sans-serif;font-size:13px;font-weight:bold}
+.unit{font-weight:normal;color:#222222;opacity:.75}
+input,select,textarea{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:12px;background:#FFF9F0;color:#222222;font-family:inherit}
+textarea{min-height:96px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.primary{background:#3CC9A7;color:#FFFFFF}
+.primary:hover{background:#FF8C42}
+.result{margin-top:18px;background:#FFF9F0;border:2px dashed #FF8C42;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.headline{font-size:clamp(24px,6vw,36px);font-weight:bold;line-height:1.2;color:#222222}
+.result ul{margin:10px 0 0;padding-left:20px}
+.result li{margin:6px 0;overflow-wrap:anywhere}
+.error{color:#222222;background:#FFD166;border-radius:10px;padding:12px;font-weight:bold}
+.disclaimer{font-size:14px;margin-top:12px;border-top:2px solid #FFD166;padding-top:10px}
+section{margin-top:28px}
+h2{font-size:22px;margin:0 0 8px}
+.formula{background:#FFD166;border:2px solid #222222;border-radius:14px;padding:14px 16px;font-size:16px;overflow-wrap:anywhere}
+footer{margin-top:32px;font-size:14px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}.card{box-shadow:4px 4px 0 #3CC9A7;padding:14px}.wrap{padding:16px 12px 40px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<span class="badge">FREE ENGLISH TOOL</span>
+<h1>URL Encode Length Estimator</h1>
+<p class="intro">A short search phrase can grow fast once it goes into a URL. Letters, digits, and - . _ ~ pass through as one character. Almost everything else becomes a percent sign plus two hex digits for each UTF-8 byte.</p>
+<div class="card">
+<div class="presets" aria-label="Presets"><button type="button" data-preset="{&quot;text&quot;: &quot;caf\u00e9 menu &amp; prices?&quot;, &quot;space_as_plus&quot;: &quot;percent&quot;}">Accented cafe phrase</button><button type="button" data-preset="{&quot;text&quot;: &quot;red shoes size 10&quot;, &quot;space_as_plus&quot;: &quot;plus&quot;}">Query with plus spaces</button><button type="button" data-preset="{&quot;text&quot;: &quot;\uc11c\uc6b8 \ub0a0\uc528&quot;, &quot;space_as_plus&quot;: &quot;percent&quot;}">Korean text sample</button></div>
+<div class="fields">
+<div class="field wide"><label for="f_text">Text to encode <span class="unit">(characters)</span></label><textarea id="f_text" data-field="text" data-default="café menu &amp; prices?">café menu &amp; prices?</textarea></div>
+<div class="field"><label for="f_space_as_plus">Space handling <span class="unit">(%20 or +)</span></label><select id="f_space_as_plus" data-field="space_as_plus" data-default="percent"><option value="percent" selected>percent</option><option value="plus">plus</option></select></div>
+</div>
+<div class="actions">
+<button type="button" class="primary" id="calcBtn">Calculate</button>
+<button type="button" id="copyBtn">Copy result</button>
+<button type="button" id="resetBtn">Reset</button>
+</div>
+<div class="result" id="result" aria-live="polite"><p>Enter your numbers, then choose Calculate.</p></div>
+</div>
+<section>
+<h2>How the maths works</h2>
+<p class="formula">Unreserved characters (A–Z a–z 0–9 - . _ ~) count as 1. A space counts as 3 as %20, or 1 as + in query strings. Every other ASCII character counts as 3, and each byte of a non-ASCII character in UTF-8 counts as 3.</p>
+<p>This estimator encodes everything outside the unreserved set, which is the safe choice for a single query value. Reserved characters such as / and ? keep their meaning only when they are part of the URL structure, not your data.</p>
+</section>
+<section>
+<h2>Limits worth knowing</h2>
+<p>Length limits differ by browser, server, and proxy, so treat a very long result as a warning to move data into a request body instead.</p>
+<p>Character classes follow RFC 3986 section 2, the URI generic syntax standard.</p>
+</section>
+<footer><p>Runs entirely in your browser. Nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+//CALC_START
+
+function parseNum(v,label,min,max,integer){
+  if(v===void 0||String(v).trim()==="") return {error:label+" is empty. Enter a number between "+min+" and "+max+"."};
+  var s=String(v).trim();
+  if(!/^-?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(s)) return {error:label+" must be a number, not text. Enter a value between "+min+" and "+max+"."};
+  var n=Number(s);
+  if(!isFinite(n)) return {error:label+" is too large to calculate. Enter a value between "+min+" and "+max+"."};
+  if(integer && Math.floor(n)!==n) return {error:label+" must be a whole number between "+min+" and "+max+"."};
+  if(n<min){
+    if(n<0) return {error:label+" cannot be negative. Enter a value between "+min+" and "+max+"."};
+    if(n===0) return {error:label+" cannot be zero here. Enter a value between "+min+" and "+max+"."};
+    return {error:label+" is below the supported range. Enter a value between "+min+" and "+max+"."};
+  }
+  if(n>max) return {error:label+" is above the supported range. Enter a value between "+min+" and "+max+"."};
+  return {value:n};
+}
+
+
+function calculate(v){
+  var text=(typeof v.text==="string"?v.text:"");
+  if(text.length===0) return {error:"Text is empty. Type or paste the text you want to measure."};
+  var chars=Array.from(text);
+  if(chars.length>100000) return {error:"Text is longer than 100,000 characters. Shorten it and measure in parts."};
+  if(v.space_as_plus!=="percent"&&v.space_as_plus!=="plus") return {error:"Choose how spaces are encoded: %20 or plus."};
+  var enc=new TextEncoder(); var out=""; var pct=0;
+  for(var i=0;i<chars.length;i++){
+    var ch=chars[i];
+    if(/^[A-Za-z0-9\-._~]$/.test(ch)){out+=ch;}
+    else if(ch===" "&&v.space_as_plus==="plus"){out+="+";}
+    else{
+      var bytes=enc.encode(ch);
+      for(var j=0;j<bytes.length;j++){out+="%"+bytes[j].toString(16).toUpperCase().padStart(2,"0");pct++;}
+    }
+  }
+  return {encoded:out,encoded_length:out.length,original_chars:chars.length,percent_triplets:pct,growth:out.length/chars.length};
+}
+//CALC_END
+var DISCLAIMER="Length limits differ by browser, server, and proxy, so treat a very long result as a warning to move data into a request body instead.";
+
+function render(r){var shown=r.encoded.length>220?r.encoded.slice(0,220)+" ...":r.encoded;
+ return {headline:r.encoded_length+" characters after encoding",
+ lines:["Original text: "+r.original_chars+" characters. Growth factor: "+fmt(r.growth,2)+"×.",
+ "Percent-encoded bytes: "+r.percent_triplets+".",
+ "Encoded text: "+shown]};}
+
+function fmt(n,d){return Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+var lastText="";
+function fieldValues(){var v={};document.querySelectorAll("[data-field]").forEach(function(el){v[el.getAttribute("data-field")]=el.value;});return v;}
+function showError(msg){var box=document.getElementById("result");box.innerHTML="";var p=document.createElement("p");p.className="error";p.textContent=msg;box.appendChild(p);lastText=msg;}
+function runCalc(){
+  var r=calculate(fieldValues());
+  if(r.error){showError(r.error);return;}
+  var out=render(r);
+  var box=document.getElementById("result");box.innerHTML="";
+  var h=document.createElement("div");h.className="headline";h.textContent=out.headline;box.appendChild(h);
+  var ul=document.createElement("ul");
+  out.lines.forEach(function(line){var li=document.createElement("li");li.textContent=line;ul.appendChild(li);});
+  box.appendChild(ul);
+  var d=document.createElement("p");d.className="disclaimer";d.textContent=DISCLAIMER;box.appendChild(d);
+  lastText=out.headline+"\n"+out.lines.join("\n")+"\n"+DISCLAIMER;
+}
+document.getElementById("calcBtn").addEventListener("click",runCalc);
+document.getElementById("copyBtn").addEventListener("click",function(){
+  if(!lastText){runCalc();}
+  var done=function(){document.getElementById("copyBtn").textContent="Copied";setTimeout(function(){document.getElementById("copyBtn").textContent="Copy result";},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastText).then(done,function(){showError("Copy was blocked by the browser. Select the result text and copy it manually.");});}
+  else{showError("Copy is not available in this browser. Select the result text and copy it manually.");}
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  document.querySelectorAll("[data-field]").forEach(function(el){el.value=el.getAttribute("data-default");});
+  lastText="";document.getElementById("result").innerHTML="<p>Enter your numbers, then choose Calculate.</p>";
+});
+document.querySelectorAll("[data-preset]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var vals=JSON.parse(btn.getAttribute("data-preset"));
+    Object.keys(vals).forEach(function(k){var el=document.querySelector('[data-field="'+k+'"]');if(el)el.value=vals[k];});
+    runCalc();
+  });
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"){e.preventDefault();runCalc();}});
+
+</script>
+</body>
+</html>

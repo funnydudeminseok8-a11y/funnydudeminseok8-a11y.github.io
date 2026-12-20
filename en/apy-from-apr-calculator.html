@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APY From APR Calculator With Compounding Frequency</title>
+<meta name="description" content="Convert a nominal annual rate into annual percentage yield at daily, monthly, quarterly, semiannual, or annual compounding, and compare the gap.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/apy-from-apr-calculator.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APY From APR Calculator With Compounding Frequency">
+<meta property="og:description" content="Convert a nominal annual rate into annual percentage yield at daily, monthly, quarterly, semiannual, or annual compounding, and compare the gap.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/apy-from-apr-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="APY From APR Calculator With Compounding Frequency">
+<meta name="twitter:description" content="Convert a nominal annual rate into annual percentage yield at daily, monthly, quarterly, semiannual, or annual compounding, and compare the gap.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "APY From APR Calculator With Compounding Frequency",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/apy-from-apr-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Convert a nominal annual rate into annual percentage yield at daily, monthly, quarterly, semiannual, or annual compounding, and compare the gap.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>:root{--a:#3CC9A7;--a2:#FFD166}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222222;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.hero{border:3px solid #222222;border-radius:18px;padding:26px 22px;background:linear-gradient(135deg,var(--a2) 0,#FFF9F0 62%);box-shadow:6px 6px 0 var(--a)}
+.kicker{font-family:Verdana,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 12px}
+.intro{font-size:18px;margin:0;max-width:38em}
+.panel{background:#FFF9F0;border:2px solid #222222;border-radius:16px;padding:20px;margin-top:22px}
+.panel h2{margin:0 0 14px;font-size:24px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+button{font-family:Verdana,sans-serif;font-size:15px;min-height:48px;padding:12px 18px;border:2px solid #222222;border-radius:999px;background:#FFD166;color:#222222;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+button.primary{background:var(--a);color:#222222;font-weight:bold}
+button.ghost{background:#FFF9F0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.field label{display:block;font-family:Verdana,sans-serif;font-size:14px;font-weight:bold;margin-bottom:6px}
+.field .unit{font-weight:normal}
+.field input,.field select{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:10px;background:#ffffff;color:#222222}
+.hint{font-size:14px;margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.result{margin-top:22px;border:3px solid #222222;border-radius:16px;padding:20px;background:var(--a2)}
+.headline{font-size:clamp(34px,8vw,54px);font-weight:bold;line-height:1.05;margin:0;overflow-wrap:anywhere}
+.sub{font-size:17px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:#FFF9F0;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #222222;overflow-wrap:anywhere}
+tr:last-child th,tr:last-child td{border-bottom:none}
+.note{margin:14px 0 0}
+.error{background:#FF6B6B;border:2px solid #222222;border-radius:12px;padding:14px 16px;font-weight:bold}
+.copy-status{font-family:Verdana,sans-serif;font-size:14px;margin:10px 0 0;min-height:1.4em}
+section.copy{margin-top:26px;max-width:44em}
+section.copy h2{font-size:24px;margin:0 0 8px}
+section.copy p{margin:0 0 12px}
+.source{border-left:8px solid var(--a);padding-left:14px}
+:focus-visible{outline:4px solid #9B7EDE;outline-offset:2px}
+@media (max-width:480px){.wrap{padding:12px 10px 36px}.hero,.panel,.result{padding:18px 14px}button{flex:1 1 100%}.presets button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<p class="kicker">Free calculator &middot; no sign-up</p>
+<h1>APY From APR Calculator</h1>
+<p class="intro">A stated rate and the yield you actually earn differ once interest starts earning interest. Pick how often the account compounds and see the real yearly yield.</p>
+</header>
+<section class="panel" aria-labelledby="calc-heading">
+<h2 id="calc-heading">Your numbers</h2>
+<div class="presets" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Savings, monthly compounding</button><button type="button" class="preset" data-preset="1">CD, daily compounding</button><button type="button" class="preset" data-preset="2">Quarterly compounding</button></div>
+<form id="tool-form" novalidate>
+<div class="grid"><div class="field"><label for="apr_pct">Nominal annual rate <span class="unit">(%)</span></label><input id="apr_pct" name="apr_pct" type="text" inputmode="decimal" autocomplete="off" value="5" data-min="0" data-max="100"><p class="hint">The stated rate before compounding.</p></div><div class="field"><label for="n">Compounding periods per year <span class="unit">(periods/year)</span></label><select id="n" name="n"><option value="365">Daily (365)</option><option value="12" selected>Monthly (12)</option><option value="4">Quarterly (4)</option><option value="2">Semiannual (2)</option><option value="1">Annual (1)</option></select></div></div>
+<div class="actions">
+<button type="submit" class="primary" id="calculate">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" class="ghost" id="reset">Reset</button>
+</div>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="copy">
+<h2>How the maths works</h2>
+<p>APY = (1 + nominal rate / n)^n − 1, where n is the number of compounding periods in a year: 365 daily, 12 monthly, 4 quarterly, 2 semiannual, 1 annual.</p>
+<h2>What this number cannot tell you</h2>
+<p>The rate is assumed to stay put for a full year with interest left in the account. Fees, minimum balances, rate changes, and tax are not included. This is arithmetic for comparing accounts, not financial advice.</p>
+<p class="source">Compounding definition as specified for this tool; deposit APY disclosure is governed by Regulation DD (Truth in Savings) in the United States.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+/*CALC_START*/
+
+function num(v,label,min,max){ if(typeof v==='undef'+'ined'||String(v).trim()==='') return {error:label+' is empty. Enter a number between '+min+' and '+max+'.'};
+ var x=Number(String(v).trim()); if(!isFinite(x)) return {error:label+' must be a number, not text. Enter a value between '+min+' and '+max+'.'};
+ if(x<min||x>max) return {error:label+' must be between '+min+' and '+max+'. You entered '+x+'.'}; return {value:x}; }
+function intg(v,label,min,max){ var r=num(v,label,min,max); if(r.error) return r; if(Math.round(r.value)!==r.value) return {error:label+' must be a whole number between '+min+' and '+max+'.'}; return r; }
+function f1(x){return x.toFixed(1);} function f2(x){return x.toFixed(2);} function f0(x){return String(Math.round(x));}
+function money(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function clock(s){ s=Math.round(s); var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; function p(n){return (n<10?'0':'')+n;} return h>0? h+':'+p(m)+':'+p(ss) : m+':'+p(ss); }
+function bad(e){return {ok:false,error:e};}
+
+function calcTool(v){ var a=num(v.apr_pct,'Nominal annual rate',0,100); if(a.error) return bad(a.error);
+ var n=intg(v.n,'Compounding periods',1,365); if(n.error) return bad(n.error);
+ if([1,2,4,12,365].indexOf(n.value)<0) return bad('Compounding periods must be 1, 2, 4, 12, or 365 per year.');
+ var apy=(Math.pow(1+a.value/100/n.value,n.value)-1)*100;
+ return {ok:true,headline:f2(apy)+'%',sub:'APY from a '+f2(a.value)+'% nominal rate compounded '+f0(n.value)+' times a year.',
+ rows:[['Nominal rate entered',f2(a.value)+'%'],['Compounding adds',f2(apy-a.value)+' percentage points'],['Interest on $10,000 in one year',money(10000*apy/100)]],
+ note:'Compare deposit accounts APY to APY. A loan APR is a different disclosure and does not convert this way.'}; }
+/*CALC_END*/
+(function(){
+ var FIELDS=["apr_pct", "n"]; var PRESETS=[{"apr_pct": 4.5, "n": 12}, {"apr_pct": 5, "n": 365}, {"apr_pct": 3.25, "n": 4}];
+ var form=document.getElementById('tool-form'), box=document.getElementById('result'), status=document.getElementById('copy-status');
+ var lastText='';
+ function values(){ var v={}; FIELDS.forEach(function(id){ v[id]=document.getElementById(id).value; }); return v; }
+ function show(r){
+  if(!r.ok){ box.innerHTML=''; var e=document.createElement('p'); e.className='error'; e.textContent=r.error; box.appendChild(e); lastText=''; return; }
+  box.innerHTML='';
+  var h=document.createElement('p'); h.className='headline'; h.textContent=r.headline; box.appendChild(h);
+  var s=document.createElement('p'); s.className='sub'; s.textContent=r.sub; box.appendChild(s);
+  var table=document.createElement('table'); var lines=[r.headline,r.sub];
+  r.rows.forEach(function(row){ var tr=document.createElement('tr');
+   var th=document.createElement('th'); th.scope='row'; th.textContent=row[0];
+   var td=document.createElement('td'); td.textContent=row[1];
+   tr.appendChild(th); tr.appendChild(td); table.appendChild(tr); lines.push(row[0]+': '+row[1]); });
+  box.appendChild(table);
+  var n=document.createElement('p'); n.className='note'; n.textContent=r.note; box.appendChild(n);
+  lines.push(r.note); lastText=lines.join('\n');
+ }
+ function run(){ show(calcTool(values())); }
+ form.addEventListener('submit',function(ev){ ev.preventDefault(); status.textContent=''; run(); });
+ document.querySelectorAll('.preset').forEach(function(btn){ btn.addEventListener('click',function(){
+  var p=PRESETS[Number(btn.getAttribute('data-preset'))];
+  FIELDS.forEach(function(id){ if(id in p) document.getElementById(id).value=p[id]; });
+  status.textContent=''; run(); }); });
+ document.getElementById('reset').addEventListener('click',function(){ form.reset(); status.textContent=''; run(); });
+ document.getElementById('copy').addEventListener('click',function(){
+  if(!lastText){ status.textContent='Calculate a valid result first, then copy it.'; return; }
+  function done(){ status.textContent='Result copied.'; }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta);
+   ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ status.textContent='Copy failed in this browser. Select the result text instead.'; }
+   document.body.removeChild(ta); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(done,fallback); } else fallback();
+ });
+ run();
+})();
+</script>
+</body>
+</html>

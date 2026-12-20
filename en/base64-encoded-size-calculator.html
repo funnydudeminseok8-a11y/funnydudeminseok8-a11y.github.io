@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 Encoded Size Calculator — Bytes to Characters</title>
+<meta name="description" content="Work out how many characters Base64 encoding adds to a file, including padding and optional line wrapping at 64 or 76 characters per line.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/base64-encoded-size-calculator.html">
+<meta property="og:title" content="Base64 Encoded Size Calculator — Bytes to Characters">
+<meta property="og:description" content="Work out how many characters Base64 encoding adds to a file, including padding and optional line wrapping at 64 or 76 characters per line.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/base64-encoded-size-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64 Encoded Size Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/base64-encoded-size-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Work out how many characters Base64 encoding adds to a file, including padding and optional line wrapping at 64 or 76 characters per line.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #FF6B6B;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #FFD166;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#FF6B6B;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #FFD166;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #FFD166}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="Base64 Encoded Size Calculator — Bytes to Characters">
+<meta name="twitter:description" content="Work out how many characters Base64 encoding adds to a file, including padding and optional line wrapping at 64 or 76 characters per line.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>Base64 Encoded Size Calculator</h1>
+<p class="lede">Base64 turns every 3 raw bytes into 4 printable characters. Enter a byte count to see the encoded length before you paste data into a JSON field, a data URL, or an email attachment.</p>
+<section class="panel" aria-label="Calculator">
+<label for="raw">Raw size (bytes)</label><input id="raw" type="number" min="0" max="1000000000" step="1" value="1024" inputmode="numeric">
+<label for="wrap">Line wrap (characters per line)</label><select id="wrap"><option value="0">No wrapping</option><option value="64">64 (PEM style)</option><option value="76">76 (MIME style)</option></select>
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([1024,0])">Small icon, 1,024 bytes</button>
+<button type="button" onclick="preset([250000,76])">Photo, 250,000 bytes, MIME wrap</button>
+<button type="button" onclick="preset([3000000,64])">PDF, 3,000,000 bytes, PEM wrap</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>How the size is worked out</h2><p>Encoding reads the input in 24-bit groups: 3 bytes at a time become 4 characters, each carrying 6 bits. A final partial group is rounded up to a full group of 4, and "=" padding fills the gap, so the encoded length is always a multiple of 4. That is why a 1-byte input and a 3-byte input both produce 4 characters.</p>
+<h2>When wrapping matters</h2><p>Mail systems historically wrapped encoded lines at 76 characters, and PEM used 64. Wrapping does not change the encoded characters, but each line break is an extra byte in the file or message. Pick a wrap width above to count those breaks.</p>
+<p class="limit">Limit: this estimates length only. It does not encode your data, and it says nothing about whether Base64 is the right choice; encoding is not encryption, so anyone can decode the result.</p>
+<footer><p>Source for the definitions used here: <a href="https://www.rfc-editor.org/rfc/rfc4648#section-4">IETF RFC 4648 §4 (Base64 encoding)</a>. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function compute(rawBytes,lineWrap){
+ if(rawBytes===""||rawBytes===null||rawBytes===undefined) return {error:"Enter the raw size in bytes."};
+ var n=Number(rawBytes);
+ if(!Number.isFinite(n)||!Number.isInteger(n)) return {error:"Raw size must be a whole number of bytes."};
+ if(n<0) return {error:"Raw size cannot be negative."};
+ if(n>1000000000) return {error:"Raw size is above the 1,000,000,000 byte limit of this tool."};
+ var w=Number(lineWrap);
+ if([0,64,76].indexOf(w)<0) return {error:"Line wrap must be 0, 64, or 76 characters."};
+ var encoded_chars=4*Math.ceil(n/3);
+ var padding=n===0?0:(3-(n%3))%3;
+ var lines=w===0?(encoded_chars===0?0:1):Math.ceil(encoded_chars/w);
+ var lineBreaks=lines>0?lines-1:0;
+ return {raw_bytes:n,encoded_chars:encoded_chars,padding:padding,lines:lines,total_with_line_breaks:encoded_chars+lineBreaks,
+  overhead_pct:n===0?0:((encoded_chars-n)/n*100)};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function run(){var r=compute(document.getElementById("raw").value,document.getElementById("wrap").value);
+ if(r.error){showError(r.error);return;}
+ showResult("<strong>"+fmt(r.encoded_chars)+" characters</strong> for "+fmt(r.raw_bytes)+" raw bytes, with "+r.padding+" padding character(s) (=).",
+  [["Encoded characters",fmt(r.encoded_chars)],["Padding characters",r.padding],["Lines",fmt(r.lines)],["Total incl. line breaks",fmt(r.total_with_line_breaks)],["Size overhead",r.overhead_pct.toFixed(2)+" %"]],
+  "The count covers the encoded text only. A data URL prefix, JSON quotes, or mail headers add more characters on top.");}
+function preset(v){document.getElementById("raw").value=v[0];document.getElementById("wrap").value=v[1];run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPv4 Subnet Split Calculator — Prefix to Subnets Count</title>
+<meta name="description" content="Split an IPv4 prefix into smaller subnets and see how many subnets you get, how many addresses each one holds, and the usable host count.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/ipv4-subnet-split-calculator.html">
+<meta property="og:title" content="IPv4 Subnet Split Calculator — Prefix to Subnets Count">
+<meta property="og:description" content="Split an IPv4 prefix into smaller subnets and see how many subnets you get, how many addresses each one holds, and the usable host count.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/ipv4-subnet-split-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "IPv4 Subnet Split Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/ipv4-subnet-split-calculator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Split an IPv4 prefix into smaller subnets and see how many subnets you get, how many addresses each one holds, and the usable host count.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #FF8C42;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #9B7EDE;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#FF8C42;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #9B7EDE;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #9B7EDE}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="IPv4 Subnet Split Calculator — Prefix to Subnets Count">
+<meta name="twitter:description" content="Split an IPv4 prefix into smaller subnets and see how many subnets you get, how many addresses each one holds, and the usable host count.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>IPv4 Subnet Split Calculator</h1>
+<p class="lede">Borrowing bits from the host part of an IPv4 prefix multiplies your subnet count and shrinks each subnet. Enter the base prefix you have and the longer prefix you want to carve it into.</p>
+<section class="panel" aria-label="Calculator">
+<label for="addr">Base IPv4 address</label><input id="addr" type="text" value="192.168.0.0" autocomplete="off" spellcheck="false">
+<label for="base">Base prefix length (bits, 0–30)</label><input id="base" type="number" min="0" max="30" step="1" value="16" inputmode="numeric">
+<label for="next">New prefix length (bits, base–32)</label><input id="next" type="number" min="0" max="32" step="1" value="24" inputmode="numeric">
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([&quot;192.168.0.0&quot;,16,24])">Office /16 into /24s</button>
+<button type="button" onclick="preset([&quot;10.20.30.0&quot;,24,26])">Branch /24 into /26s</button>
+<button type="button" onclick="preset([&quot;172.16.0.0&quot;,20,28])">Lab /20 into /28s</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>Reading the split</h2><p>Each extra prefix bit doubles the subnet count and halves the addresses in each subnet. Going from /16 to /24 borrows 8 bits, giving 256 subnets of 256 addresses. The first subnet starts at the base network address; later subnets step by the subnet size.</p>
+<h2>Usable hosts</h2><p>On a normal broadcast subnet the all-zeros host address names the network and the all-ones address is the broadcast, so usable hosts are the address count minus 2. That convention is what this tool reports, including 0 usable for /31 and /32.</p>
+<p class="limit">Limit: this counts address space only. It does not check whether the base block is yours to use, whether it overlaps another network, or how a router will aggregate the routes.</p>
+<footer><p>Source for the definitions used here: <a href="https://www.rfc-editor.org/rfc/rfc4632">IETF RFC 4632 (CIDR address assignment and aggregation)</a>. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function parseIPv4(s){
+ if(typeof s!=="string"||s.trim()==="") return null;
+ var parts=s.trim().split("."); if(parts.length!==4) return null;
+ var nums=[];
+ for(var i=0;i<4;i++){if(!/^(0|[1-9][0-9]*)$/.test(parts[i])) return null;var v=Number(parts[i]);if(v>255)return null;nums.push(v);}
+ return nums;
+}
+function compute(address,basePrefix,newPrefix){
+ var octets=parseIPv4(address);
+ if(!octets) return {error:"Enter a valid IPv4 address such as 192.168.0.0."};
+ if(basePrefix===""||newPrefix==="") return {error:"Enter both prefix lengths."};
+ var b=Number(basePrefix),n=Number(newPrefix);
+ if(!Number.isInteger(b)||b<0||b>30) return {error:"Base prefix must be a whole number from 0 to 30."};
+ if(!Number.isInteger(n)||n<b||n>32) return {error:"New prefix must be a whole number from the base prefix up to 32."};
+ var subnets=Math.pow(2,n-b);
+ var addresses=Math.pow(2,32-n);
+ var usable=(n>=31)?0:addresses-2;
+ var ip=((octets[0]*16777216)+(octets[1]*65536)+(octets[2]*256)+octets[3])>>>0;
+ var mask=b===0?0:(0xFFFFFFFF<<(32-b))>>>0;
+ var network=(ip&mask)>>>0;
+ function dotted(v){return [(v>>>24)&255,(v>>>16)&255,(v>>>8)&255,v&255].join(".");}
+ return {subnets:subnets,addresses_per_subnet:addresses,usable_hosts:usable,
+  network:dotted(network)+"/"+b,first_subnet:dotted(network)+"/"+n,
+  netmask:dotted(n===0?0:(0xFFFFFFFF<<(32-n))>>>0)};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function run(){var r=compute(document.getElementById("addr").value,document.getElementById("base").value,document.getElementById("next").value);
+ if(r.error){showError(r.error);return;}
+ showResult("<strong>"+fmt(r.subnets)+" subnet(s)</strong>, each holding "+fmt(r.addresses_per_subnet)+" addresses.",
+  [["Base network",r.network],["Subnets created",fmt(r.subnets)],["Addresses per subnet",fmt(r.addresses_per_subnet)],
+   ["Usable hosts per subnet",fmt(r.usable_hosts)],["First subnet",r.first_subnet],["Subnet mask",r.netmask]],
+  "Usable hosts exclude the network and broadcast addresses, so a /31 or /32 shows 0 here; point-to-point /31 links are a special case some networks configure differently.");}
+function preset(v){document.getElementById("addr").value=v[0];document.getElementById("base").value=v[1];document.getElementById("next").value=v[2];run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

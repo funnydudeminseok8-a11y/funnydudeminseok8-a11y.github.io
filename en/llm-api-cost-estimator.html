@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API Cost Estimator — Tokens to Monthly Spend Plan</title>
+<meta name="description" content="Estimate LLM API spend from input and output token counts and your provider&#x27;s per-million-token prices, per call, per day, and per month.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/llm-api-cost-estimator.html">
+<meta property="og:title" content="LLM API Cost Estimator — Tokens to Monthly Spend Plan">
+<meta property="og:description" content="Estimate LLM API spend from input and output token counts and your provider&#x27;s per-million-token prices, per call, per day, and per month.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/llm-api-cost-estimator.html">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM API Cost Estimator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/llm-api-cost-estimator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Estimate LLM API spend from input and output token counts and your provider's per-million-token prices, per call, per day, and per month.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.lede{font-size:1.08rem}
+.panel{background:#fff;border:2px solid #FF6B6B;border-radius:18px;padding:20px;box-shadow:6px 6px 0 #3CC9A7;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;font:inherit;padding:10px 12px;border:1.5px solid #222;border-radius:10px;background:#FFF9F0;color:#222}
+textarea{resize:vertical}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+button{min-height:48px;font:inherit;font-weight:bold;border:2px solid #222;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#222}
+button.primary{background:#FF6B6B;color:#222}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #222;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#result{margin-top:18px}
+#result .headline{font-size:1.25rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e5d9c8;vertical-align:top;word-break:break-word}
+th{width:45%}
+.note{background:#FFF3D6;border-left:6px solid #3CC9A7;padding:10px 14px;border-radius:0 10px 10px 0}
+.error{background:#FFE3E3;border-left:6px solid #FF6B6B;padding:10px 14px;border-radius:0 10px 10px 0;font-weight:bold}
+.limit{font-style:italic}
+footer{margin-top:36px;font-size:.92rem}
+@media (max-width:480px){main{padding:18px 12px 44px}h1{font-size:1.55rem}.panel{padding:14px;box-shadow:4px 4px 0 #3CC9A7}th,td{display:block;width:100%}td{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:title" content="LLM API Cost Estimator — Tokens to Monthly Spend Plan">
+<meta name="twitter:description" content="Estimate LLM API spend from input and output token counts and your provider&#x27;s per-million-token prices, per call, per day, and per month.">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>LLM API Cost Estimator</h1>
+<p class="lede">Token prices look tiny until call volume multiplies them. Enter the input and output prices from your provider's current price list, plus a typical call shape, to see the per-call and monthly cost before you ship.</p>
+<section class="panel" aria-label="Calculator">
+<label for="tin">Input tokens per call (tokens)</label><input id="tin" type="number" min="0" max="1000000" step="1" value="2000" inputmode="numeric">
+<label for="tout">Output tokens per call (tokens)</label><input id="tout" type="number" min="0" max="1000000" step="1" value="500" inputmode="numeric">
+<label for="pin">Input price (USD per 1M tokens)</label><input id="pin" type="number" min="0" max="1000" step="0.01" value="2" inputmode="decimal">
+<label for="pout">Output price (USD per 1M tokens)</label><input id="pout" type="number" min="0" max="1000" step="0.01" value="10" inputmode="decimal">
+<label for="calls">Calls per day (calls)</label><input id="calls" type="number" min="0" max="1000000" step="1" value="1000" inputmode="numeric">
+<div class="presets" aria-label="Examples"><button type="button" onclick="preset([2000,500,2,10,1000])">Chatbot example</button>
+<button type="button" onclick="preset([300,20,0.5,1.5,50000])">Classifier example</button>
+<button type="button" onclick="preset([30000,4000,5,25,100])">Long report example</button></div>
+<div class="actions">
+<button type="button" class="primary" onclick="run()">Calculate</button>
+<button type="button" onclick="copyResult()">Copy result</button>
+<button type="button" onclick="resetTool()">Reset</button>
+</div>
+<div id="result" aria-live="polite"></div>
+</section>
+<h2>Why output tokens dominate</h2><p>Providers commonly price output tokens several times higher than input tokens, so a shorter answer often saves more than a shorter prompt. The per-call split above shows which side of your call carries the cost.</p>
+<h2>Use your provider's current prices</h2><p>This page deliberately hard-codes no model prices: they change, and tiers such as cached input, batch processing, and regional processing change them again. Copy the two per-million-token rates from the price list that applies to your account, then test a low, typical, and high call volume.</p>
+<p class="limit">Limit: token counts are estimates unless they come from your provider's usage records. Retries, tool calls, and system prompts all add tokens that a rough average can miss.</p>
+<footer><p>Source for the definitions used here: <a href="https://platform.openai.com/docs/pricing">OpenAI API pricing page (per-1M-token price format; rates are user-entered)</a>. This page runs entirely in your browser; nothing you type is sent anywhere.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+/*CALC_START*/
+function compute(inputTokens,outputTokens,priceIn,priceOut,callsPerDay){
+ var fields=[[inputTokens,"Input tokens"],[outputTokens,"Output tokens"],[priceIn,"Input price"],[priceOut,"Output price"],[callsPerDay,"Calls per day"]];
+ for(var i=0;i<fields.length;i++){if(fields[i][0]===""||fields[i][0]===null) return {error:"Enter a value for "+fields[i][1]+"."};}
+ var ti=Number(inputTokens),to=Number(outputTokens),pi=Number(priceIn),po=Number(priceOut),c=Number(callsPerDay);
+ if(!Number.isInteger(ti)||ti<0||ti>1000000) return {error:"Input tokens must be a whole number from 0 to 1,000,000."};
+ if(!Number.isInteger(to)||to<0||to>1000000) return {error:"Output tokens must be a whole number from 0 to 1,000,000."};
+ if(!Number.isFinite(pi)||pi<0||pi>1000) return {error:"Input price must be between 0 and 1,000 USD per 1M tokens."};
+ if(!Number.isFinite(po)||po<0||po>1000) return {error:"Output price must be between 0 and 1,000 USD per 1M tokens."};
+ if(!Number.isInteger(c)||c<0||c>1000000) return {error:"Calls per day must be a whole number from 0 to 1,000,000."};
+ var inputCost=ti/1e6*pi, outputCost=to/1e6*po;
+ var perCall=inputCost+outputCost;
+ return {input_cost_per_call:inputCost,output_cost_per_call:outputCost,cost_per_call:perCall,
+  cost_per_day:perCall*c,monthly_cost:perCall*c*30,monthly_calls:c*30};
+}
+/*CALC_END*/
+function fmt(n){return Number(n).toLocaleString("en-US");}
+function showError(msg){document.getElementById("result").innerHTML='<p class="error">'+msg+'</p>';}
+function showResult(headline,rows,note){
+ var html='<p class="headline">'+headline+'</p><table>';
+ rows.forEach(function(r){html+="<tr><th>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+ html+='</table><p class="note">'+note+'</p>';
+ document.getElementById("result").innerHTML=html;
+}
+function money(v){return "$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:6});}
+function run(){var r=compute(document.getElementById("tin").value,document.getElementById("tout").value,document.getElementById("pin").value,document.getElementById("pout").value,document.getElementById("calls").value);
+ if(r.error){showError(r.error);return;}
+ showResult("<strong>"+money(r.monthly_cost)+" per month</strong> at "+fmt(r.monthly_calls)+" calls (30-day month).",
+  [["Input cost per call",money(r.input_cost_per_call)],["Output cost per call",money(r.output_cost_per_call)],["Total per call",money(r.cost_per_call)],["Cost per day",money(r.cost_per_day)],["Monthly cost (30 days)",money(r.monthly_cost)]],
+  "Prices are the ones you entered. Check your provider's current price list before budgeting; cached-input, batch, and tool charges are not included.");}
+function preset(v){["tin","tout","pin","pout","calls"].forEach(function(id,i){document.getElementById(id).value=v[i];});run();}
+function copyResult(){
+ var el=document.getElementById("result");
+ var text=el.innerText||el.textContent||"";
+ if(!text.trim()){showError("Calculate first, then copy the result.");return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text);}
+}
+function resetTool(){window.location.reload();}
+run();
+</script>
+</body>
+</html>

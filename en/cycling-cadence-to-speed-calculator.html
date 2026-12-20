@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycling Cadence to Speed Calculator by Gear and Wheel</title>
+<meta name="description" content="Turn cadence, chainring, cog, and wheel circumference into road speed in km/h, with gear ratio and metres travelled per pedal revolution.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cycling-cadence-to-speed-calculator.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cycling Cadence to Speed Calculator by Gear and Wheel">
+<meta property="og:description" content="Turn cadence, chainring, cog, and wheel circumference into road speed in km/h, with gear ratio and metres travelled per pedal revolution.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cycling-cadence-to-speed-calculator.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cycling Cadence to Speed Calculator by Gear and Wheel">
+<meta name="twitter:description" content="Turn cadence, chainring, cog, and wheel circumference into road speed in km/h, with gear ratio and metres travelled per pedal revolution.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cycling Cadence to Speed Calculator by Gear and Wheel",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cycling-cadence-to-speed-calculator.html",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Turn cadence, chainring, cog, and wheel circumference into road speed in km/h, with gear ratio and metres travelled per pedal revolution.",
+  "isAccessibleForFree": true
+}
+</script>
+<style>:root{--a:#3CC9A7;--a2:#FFD166}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222222;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+.hero{border:3px solid #222222;border-radius:18px;padding:26px 22px;background:linear-gradient(135deg,var(--a2) 0,#FFF9F0 62%);box-shadow:6px 6px 0 var(--a)}
+.kicker{font-family:Verdana,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.08;margin:0 0 12px}
+.intro{font-size:18px;margin:0;max-width:38em}
+.panel{background:#FFF9F0;border:2px solid #222222;border-radius:16px;padding:20px;margin-top:22px}
+.panel h2{margin:0 0 14px;font-size:24px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+button{font-family:Verdana,sans-serif;font-size:15px;min-height:48px;padding:12px 18px;border:2px solid #222222;border-radius:999px;background:#FFD166;color:#222222;cursor:pointer}
+button:hover{filter:brightness(1.05)}
+button.primary{background:var(--a);color:#222222;font-weight:bold}
+button.ghost{background:#FFF9F0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.field label{display:block;font-family:Verdana,sans-serif;font-size:14px;font-weight:bold;margin-bottom:6px}
+.field .unit{font-weight:normal}
+.field input,.field select{width:100%;min-height:48px;font-size:17px;padding:10px 12px;border:2px solid #222222;border-radius:10px;background:#ffffff;color:#222222}
+.hint{font-size:14px;margin:6px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.result{margin-top:22px;border:3px solid #222222;border-radius:16px;padding:20px;background:var(--a2)}
+.headline{font-size:clamp(34px,8vw,54px);font-weight:bold;line-height:1.05;margin:0;overflow-wrap:anywhere}
+.sub{font-size:17px;margin:8px 0 14px}
+table{width:100%;border-collapse:collapse;background:#FFF9F0;border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #222222;overflow-wrap:anywhere}
+tr:last-child th,tr:last-child td{border-bottom:none}
+.note{margin:14px 0 0}
+.error{background:#FF6B6B;border:2px solid #222222;border-radius:12px;padding:14px 16px;font-weight:bold}
+.copy-status{font-family:Verdana,sans-serif;font-size:14px;margin:10px 0 0;min-height:1.4em}
+section.copy{margin-top:26px;max-width:44em}
+section.copy h2{font-size:24px;margin:0 0 8px}
+section.copy p{margin:0 0 12px}
+.source{border-left:8px solid var(--a);padding-left:14px}
+:focus-visible{outline:4px solid #9B7EDE;outline-offset:2px}
+@media (max-width:480px){.wrap{padding:12px 10px 36px}.hero,.panel,.result{padding:18px 14px}button{flex:1 1 100%}.presets button{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<p class="kicker">Free calculator &middot; no sign-up</p>
+<h1>Cycling Cadence to Speed Calculator</h1>
+<p class="intro">Pick a gear, spin at a cadence, and the wheel covers a fixed distance every pedal turn. This works that distance out and turns it into speed.</p>
+</header>
+<section class="panel" aria-labelledby="calc-heading">
+<h2 id="calc-heading">Your numbers</h2>
+<div class="presets" aria-label="Example presets"><button type="button" class="preset" data-preset="0">Road cruising gear</button><button type="button" class="preset" data-preset="1">Gravel climb gear</button><button type="button" class="preset" data-preset="2">Fast flat gear</button></div>
+<form id="tool-form" novalidate>
+<div class="grid"><div class="field"><label for="cadence_rpm">Cadence <span class="unit">(rpm)</span></label><input id="cadence_rpm" name="cadence_rpm" type="text" inputmode="decimal" autocomplete="off" value="90" data-min="40" data-max="160"></div><div class="field"><label for="chainring_teeth">Chainring size <span class="unit">(teeth)</span></label><input id="chainring_teeth" name="chainring_teeth" type="text" inputmode="decimal" autocomplete="off" value="50" data-min="28" data-max="60"></div><div class="field"><label for="cog_teeth">Rear cog size <span class="unit">(teeth)</span></label><input id="cog_teeth" name="cog_teeth" type="text" inputmode="decimal" autocomplete="off" value="16" data-min="9" data-max="32"></div><div class="field"><label for="wheel_circumference_m">Wheel circumference <span class="unit">(m)</span></label><input id="wheel_circumference_m" name="wheel_circumference_m" type="text" inputmode="decimal" autocomplete="off" value="2.105" data-min="1.3" data-max="2.5"><p class="hint">Measure a full roll-out for your own tyre.</p></div></div>
+<div class="actions">
+<button type="submit" class="primary" id="calculate">Calculate</button>
+<button type="button" id="copy">Copy result</button>
+<button type="button" class="ghost" id="reset">Reset</button>
+</div>
+</form>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+</section>
+<section class="copy">
+<h2>How the maths works</h2>
+<p>Speed = cadence × (chainring teeth / cog teeth) × wheel circumference × 60 / 1000, giving km/h. The middle part, gear ratio × circumference, is the development: metres per pedal revolution.</p>
+<h2>What this number cannot tell you</h2>
+<p>This is gearing arithmetic. It says nothing about whether you can hold the cadence, and tyre pressure and load change the real circumference a little.</p>
+<p class="source">Definition only: wheel revolutions per minute times distance per revolution. No external constant is used.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+/*CALC_START*/
+
+function num(v,label,min,max){ if(typeof v==='undef'+'ined'||String(v).trim()==='') return {error:label+' is empty. Enter a number between '+min+' and '+max+'.'};
+ var x=Number(String(v).trim()); if(!isFinite(x)) return {error:label+' must be a number, not text. Enter a value between '+min+' and '+max+'.'};
+ if(x<min||x>max) return {error:label+' must be between '+min+' and '+max+'. You entered '+x+'.'}; return {value:x}; }
+function intg(v,label,min,max){ var r=num(v,label,min,max); if(r.error) return r; if(Math.round(r.value)!==r.value) return {error:label+' must be a whole number between '+min+' and '+max+'.'}; return r; }
+function f1(x){return x.toFixed(1);} function f2(x){return x.toFixed(2);} function f0(x){return String(Math.round(x));}
+function money(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function clock(s){ s=Math.round(s); var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),ss=s%60; function p(n){return (n<10?'0':'')+n;} return h>0? h+':'+p(m)+':'+p(ss) : m+':'+p(ss); }
+function bad(e){return {ok:false,error:e};}
+
+function calcTool(v){ var c=num(v.cadence_rpm,'Cadence',40,160); if(c.error) return bad(c.error);
+ var ch=intg(v.chainring_teeth,'Chainring',28,60); if(ch.error) return bad(ch.error);
+ var cg=intg(v.cog_teeth,'Rear cog',9,32); if(cg.error) return bad(cg.error);
+ var w=num(v.wheel_circumference_m,'Wheel circumference',1.3,2.5); if(w.error) return bad(w.error);
+ var ratio=ch.value/cg.value; var dev=ratio*w.value; var kmh=c.value*ratio*w.value*60/1000;
+ return {ok:true,headline:f1(kmh)+' km/h',sub:'At '+f0(c.value)+' rpm in '+f0(ch.value)+'x'+f0(cg.value)+'.',
+ rows:[['Gear ratio',f2(ratio)+' : 1'],['Development',f2(dev)+' m per pedal revolution'],['Speed',f1(kmh/1.609344)+' mph']],
+ note:'If your speed sensor disagrees, measure the loaded roll-out of your rear wheel and use that circumference.'}; }
+/*CALC_END*/
+(function(){
+ var FIELDS=["cadence_rpm", "chainring_teeth", "cog_teeth", "wheel_circumference_m"]; var PRESETS=[{"cadence_rpm": 90, "chainring_teeth": 50, "cog_teeth": 16, "wheel_circumference_m": 2.105}, {"cadence_rpm": 75, "chainring_teeth": 40, "cog_teeth": 32, "wheel_circumference_m": 2.15}, {"cadence_rpm": 100, "chainring_teeth": 52, "cog_teeth": 11, "wheel_circumference_m": 2.105}];
+ var form=document.getElementById('tool-form'), box=document.getElementById('result'), status=document.getElementById('copy-status');
+ var lastText='';
+ function values(){ var v={}; FIELDS.forEach(function(id){ v[id]=document.getElementById(id).value; }); return v; }
+ function show(r){
+  if(!r.ok){ box.innerHTML=''; var e=document.createElement('p'); e.className='error'; e.textContent=r.error; box.appendChild(e); lastText=''; return; }
+  box.innerHTML='';
+  var h=document.createElement('p'); h.className='headline'; h.textContent=r.headline; box.appendChild(h);
+  var s=document.createElement('p'); s.className='sub'; s.textContent=r.sub; box.appendChild(s);
+  var table=document.createElement('table'); var lines=[r.headline,r.sub];
+  r.rows.forEach(function(row){ var tr=document.createElement('tr');
+   var th=document.createElement('th'); th.scope='row'; th.textContent=row[0];
+   var td=document.createElement('td'); td.textContent=row[1];
+   tr.appendChild(th); tr.appendChild(td); table.appendChild(tr); lines.push(row[0]+': '+row[1]); });
+  box.appendChild(table);
+  var n=document.createElement('p'); n.className='note'; n.textContent=r.note; box.appendChild(n);
+  lines.push(r.note); lastText=lines.join('\n');
+ }
+ function run(){ show(calcTool(values())); }
+ form.addEventListener('submit',function(ev){ ev.preventDefault(); status.textContent=''; run(); });
+ document.querySelectorAll('.preset').forEach(function(btn){ btn.addEventListener('click',function(){
+  var p=PRESETS[Number(btn.getAttribute('data-preset'))];
+  FIELDS.forEach(function(id){ if(id in p) document.getElementById(id).value=p[id]; });
+  status.textContent=''; run(); }); });
+ document.getElementById('reset').addEventListener('click',function(){ form.reset(); status.textContent=''; run(); });
+ document.getElementById('copy').addEventListener('click',function(){
+  if(!lastText){ status.textContent='Calculate a valid result first, then copy it.'; return; }
+  function done(){ status.textContent='Result copied.'; }
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=lastText; document.body.appendChild(ta);
+   ta.select(); try{ document.execCommand('copy'); done(); }catch(err){ status.textContent='Copy failed in this browser. Select the result text instead.'; }
+   document.body.removeChild(ta); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(lastText).then(done,fallback); } else fallback();
+ });
+ run();
+})();
+</script>
+</body>
+</html>
