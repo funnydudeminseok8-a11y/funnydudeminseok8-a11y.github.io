@@ -7,7 +7,7 @@ and in Python gives the same number.
 - npm: [`livinglab-unit-utils`](https://www.npmjs.com/package/livinglab-unit-utils)
 - PyPI: [`livinglab-unit-utils`](https://pypi.org/project/livinglab-unit-utils/)
 
-It is the library behind the unit and size calculators in **Life Tools**, a set of 350
+It is the library behind the unit and size calculators in **Life Tools**, a set of 510
 free browser tools that run entirely in your browser: <https://funnydudeminseok8-a11y.github.io/en/>
 (한국어: <https://funnydudeminseok8-a11y.github.io/>). No account, no upload — the same idea
 applies here: no dependencies, no network calls.

@@ -148,7 +148,135 @@
           text: { ko: "", en: "Top sellers on Amazon" }
         }
       }
+    },
+
+    // 4) 문맥 맞춤 추천 (상위·시의성 국문 웹툴 20개 전용)
+    //    · 아래 pages 에 있는 슬러그에서는 고정 쿠팡 추천(생수·떡볶이) 대신 이 블록을 보여 준다.
+    //    · 자체 제작 Gumroad 상품(유료, 가격 표기)과 Amazon Associates 검색 링크(태그 + 고지)로 구성한다.
+    //    · 어느 페이지에도 맞지 않으면 아무 일도 일어나지 않는다(기존 동작 그대로).
+    contextual: {
+      enabled: true,
+      label: { ko: "이 주제에 맞는 추천", en: "Related picks" },
+      gumroadLabel: { ko: "직접 만든 자료", en: "Our guides" },
+      amazonLabel: { ko: "Amazon 추천", en: "Amazon" },
+      amazonKoNote: "이 페이지는 Amazon Associates 제휴 활동의 일환으로, 구매 시 일정 수수료를 받을 수 있습니다.",
+      // 자체 제작 Gumroad 상품 3종(무료 도구와 별개인 유료 파일).
+      gumroad: {
+        "a4-calendar-habit-tracker": {
+          url: "https://minseokster2.gumroad.com/l/a4-calendar-habit-tracker",
+          price: "$4",
+          name: {
+            ko: "A4 인쇄용 캘린더·습관 트래커 (편집용 HTML + PDF 안내)",
+            en: "A4 Printable Calendar & Habit Tracker — Editable HTML + PDF Guide"
+          }
+        },
+        "korea-holidays-minimum-wage-dataset": {
+          url: "https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset",
+          price: "$7",
+          name: {
+            ko: "한국 공휴일 2025–2026 · 최저임금 2007–2027 데이터셋 (JSON·CSV·ICS)",
+            en: "South Korea Public Holidays 2025–2026 & Minimum Wage 2007–2027 — Dataset Pack"
+          }
+        },
+        "korean-ai-prompts-20": {
+          url: "https://minseokster2.gumroad.com/l/korean-ai-prompts-20",
+          price: "$3",
+          name: {
+            ko: "실무용 한국어 AI 프롬프트 20종 (HTML·PDF·Markdown)",
+            en: "Korean Workplace AI Prompt Pack — 20 Prompts"
+          }
+        }
+      },
+      // 슬러그(확장자 제외 파일명) → 그 계산기 주제에 맞는 추천.
+      pages: {
+        "a4-printable-calendar-tracker": {
+          why: { ko: "매달 다시 뽑아 쓰는 PDF 안내와 편집용 HTML 파일이 들어 있습니다." },
+          gumroad: ["a4-calendar-habit-tracker"],
+          amazon: { q: "habit tracker planner", text: { ko: "Amazon에서 종이 플래너·습관 트래커 찾기" } }
+        },
+        "ai-prompts": {
+          why: { ko: "프롬프트 20종을 PDF·Markdown·JSON 파일로도 쓸 수 있습니다." },
+          gumroad: ["korean-ai-prompts-20"],
+          amazon: { q: "AI prompt books", text: { ko: "Amazon에서 AI 프롬프트 활용서 찾기" } }
+        },
+        "year-end-checklist": {
+          why: { ko: "2027년 계획을 한 장으로 정리하는 인쇄용 캘린더·습관 트래커가 있습니다." },
+          gumroad: ["a4-calendar-habit-tracker"],
+          amazon: { q: "planner habit tracker", text: { ko: "Amazon에서 2027 플래너 찾기" } }
+        },
+        "min-wage-2027": {
+          why: { ko: "2027년 최저임금과 2025–2026 공휴일을 JSON·CSV·ICS 데이터로 받을 수 있습니다." },
+          gumroad: ["korea-holidays-minimum-wage-dataset"],
+          amazon: { q: "personal finance books", text: { ko: "Amazon에서 재테크·세금 도서 찾기" } }
+        },
+        "juhyu-annual-leave-calculator": {
+          why: { ko: "2027 최저임금·공휴일 데이터가 JSON·CSV 파일로 정리돼 있습니다." },
+          gumroad: ["korea-holidays-minimum-wage-dataset"],
+          amazon: { q: "human resources books", text: { ko: "Amazon에서 인사·노무 도서 찾기" } }
+        },
+        "electricity-calculator": {
+          why: { ko: "사용량을 확인했다면 절전형 난방·가습 가전을 비교해 보세요." },
+          amazon: { q: "space heater", text: { ko: "Amazon에서 온풍기·가습기 찾기" } }
+        },
+        "winter-electricity-tiers": {
+          why: { ko: "난방 가전을 늘리기 전에 전력 소비를 비교해 보세요." },
+          amazon: { q: "energy efficient space heater", text: { ko: "Amazon에서 절전형 난방 가전 찾기" } }
+        },
+        "gas-bill-estimator": {
+          why: { ko: "도시가스 요금을 줄이는 단열·보온 용품을 비교해 보세요." },
+          amazon: { q: "window insulation kit", text: { ko: "Amazon에서 단열·보온 용품 찾기" } }
+        },
+        "mvno-plan-finder": {
+          why: { ko: "알뜰폰 요금제를 고르고 있다면 자급제 단말기·유심도 함께 비교해 보세요." },
+          amazon: { q: "unlocked smartphones", text: { ko: "Amazon에서 자급제 단말기 찾기" } }
+        },
+        "2027-health-insurance-nps-calculator": {
+          why: { ko: "보험료·연금 부담을 줄이려면 소득·납입 계획을 함께 점검해 보세요." },
+          amazon: { q: "personal finance books", text: { ko: "Amazon에서 재테크·세금 도서 찾기" } }
+        },
+        "health-dependent-2027": {
+          why: { ko: "피부양자 자격과 보험료를 정리한 안내서를 함께 보면 좋습니다." },
+          amazon: { q: "health insurance books", text: { ko: "Amazon에서 건강보험 안내서 찾기" } }
+        },
+        "jeonwolse-conversion": {
+          why: { ko: "월세와 전세를 비교할 때 임대차 계약·세금 안내서가 도움이 됩니다." },
+          amazon: { q: "real estate investing books", text: { ko: "Amazon에서 부동산·임대차 도서 찾기" } }
+        },
+        "housing-loan-calc": {
+          why: { ko: "대출 한도를 계산했다면 상환 계획을 세울 때 참고할 책을 살펴보세요." },
+          amazon: { q: "mortgage books", text: { ko: "Amazon에서 주택담보대출 도서 찾기" } }
+        },
+        "pension-makeup-calc": {
+          why: { ko: "추납 후 노후 현금흐름을 점검할 때 참고할 은퇴 설계 도서." },
+          amazon: { q: "retirement planning books", text: { ko: "Amazon에서 은퇴·연금 설계 도서 찾기" } }
+        },
+        "pension-irp-tax-credit": {
+          why: { ko: "연금저축·IRP 세액공제를 최대한 받으려면 납입 계획을 함께 보세요." },
+          amazon: { q: "retirement planning books", text: { ko: "Amazon에서 연금·은퇴 설계 도서 찾기" } }
+        },
+        "card-deduction-split": {
+          why: { ko: "12월 소득공제를 정리한 뒤 내년 소비 계획을 세워 보세요." },
+          amazon: { q: "personal finance books", text: { ko: "Amazon에서 재테크·세금 도서 찾기" } }
+        },
+        "year-end-deduction-sim": {
+          why: { ko: "의료비·교육비·기부금 공제를 정리할 때 참고할 세금 안내서." },
+          amazon: { q: "tax planning books", text: { ko: "Amazon에서 세금·연말정산 도서 찾기" } }
+        },
+        "gifticon-refund-calculator": {
+          why: { ko: "환불 대신 다음 유효기한을 관리하려면 상품권·선물 정리 용품을 살펴보세요." },
+          amazon: { q: "gift card organizer", text: { ko: "Amazon에서 상품권 정리용품 찾기" } }
+        },
+        "car-tax-annual": {
+          why: { ko: "1월 연납 할인을 챙겼다면 차량 관리 용품도 함께 살펴보세요." },
+          amazon: { q: "car accessories", text: { ko: "Amazon에서 차량 용품 찾기" } }
+        },
+        "unemployment-benefit": {
+          why: { ko: "실업급여를 받는 동안 다음 일자리를 준비할 때 참고할 구직 안내서." },
+          amazon: { q: "job search books", text: { ko: "Amazon에서 구직·커리어 도서 찾기" } }
+        }
+      }
     }
+
   };
 
   /* ===== 내부 도우미 ===== */
@@ -297,6 +425,59 @@
     return { items: items, disclosure: disclosure, label: c.label };
   }
 
+  /* ===== 문맥 맞춤 추천 (상위·시의성 국문 웹툴 20개) ===== */
+  // 지금 페이지의 슬러그(파일명, 확장자 제외).
+  function pageSlug() {
+    var p = (window.location && window.location.pathname) || "";
+    var last = p.split("/").pop() || "";
+    try { last = decodeURIComponent(last); } catch (e) {}
+    return last.replace(/\.html?$/i, "").toLowerCase();
+  }
+
+  // 이 페이지가 문맥 추천 대상이면 표시할 항목(검증된 URL·문구만)을 돌려준다. 아니면 null.
+  function contextualTarget(lg) {
+    if (lg !== "ko") return null;
+    var c = CONFIG.contextual;
+    if (!c || !c.enabled) return null;
+    var pages = c.pages || {};
+    var slug = pageSlug();
+    if (!Object.prototype.hasOwnProperty.call(pages, slug)) return null;
+    var def = pages[slug] || {};
+
+    var gum = [];
+    var gmap = c.gumroad || {};
+    var ids = Array.isArray(def.gumroad) ? def.gumroad : [];
+    for (var i = 0; i < ids.length; i++) {
+      var g = gmap[ids[i]];
+      if (!g) continue;
+      var gurl = safeUrl(g.url);
+      var gname = pick(g.name, lg);
+      if (!gurl || !gname) continue;
+      gum.push({ url: gurl, text: gname + (g.price ? " · " + g.price : "") });
+    }
+
+    var amz = null;
+    if (def.amazon && typeof def.amazon.q === "string" && def.amazon.q.replace(/^\s+|\s+$/g, "")) {
+      var ac = amazonConf();
+      if (ac) {
+        amz = {
+          url: "https://" + ac.host + "/s?k=" + encodeURIComponent(def.amazon.q) + "&tag=" + ac.tag,
+          text: pick(def.amazon.text, lg) || def.amazon.q,
+          disclosure: String(ac.cfg.disclosure || "")
+        };
+      }
+    }
+    if (!gum.length && !amz) return null;
+    return {
+      why: pick(def.why, lg),
+      gumroad: gum,
+      amazon: amz,
+      gumroadLabel: c.gumroadLabel,
+      amazonLabel: c.amazonLabel,
+      amazonKoNote: c.amazonKoNote || ""
+    };
+  }
+
   /* ===== 카드 만들기 ===== */
   // 구분선은 "화면에 실제로 보이는 줄" 사이에만 그린다(숨은 줄 뒤 첫 줄에 선이 남지 않게).
   function paintDividers(card) {
@@ -397,7 +578,9 @@
       rows.push(aRow);
     }
 
-    var cg = coupangTarget(lg);
+    // 문맥 추천 대상 페이지에서는 고정 쿠팡 추천 대신 문맥 블록을 보여 준다.
+    var ctx = contextualTarget(lg);
+    var cg = ctx ? null : coupangTarget(lg);
     if (cg) {
       var cRow = el("div", "pk-money__row pk-money__row--coupang");
       var cLabel = pick(cg.label, lg);
@@ -414,6 +597,40 @@
       // 쿠팡 파트너스 필수 고지(표시광고법): 추천 링크 바로 아래에 함께 표시한다.
       cRow.appendChild(el("span", "pk-money__disclosure", cg.disclosure));
       rows.push(cRow);
+    }
+
+    if (ctx) {
+      if (ctx.gumroad.length) {
+        var gRow = el("div", "pk-money__row pk-money__row--context pk-money__row--gumroad");
+        var gLabel = pick(ctx.gumroadLabel, lg);
+        if (gLabel) gRow.appendChild(el("span", "pk-money__tag", gLabel));
+        var gPicks = el("span", "pk-money__picks");
+        for (var gi = 0; gi < ctx.gumroad.length; gi++) {
+          var gLink = el("a", "pk-money__pick", ctx.gumroad[gi].text);
+          gLink.href = ctx.gumroad[gi].url;
+          gLink.target = "_blank";
+          gLink.rel = "noopener noreferrer";
+          gPicks.appendChild(gLink);
+        }
+        gRow.appendChild(gPicks);
+        if (ctx.why) gRow.appendChild(el("span", "pk-money__why", ctx.why));
+        rows.push(gRow);
+      }
+      if (ctx.amazon) {
+        var mRow = el("div", "pk-money__row pk-money__row--context pk-money__row--amazon");
+        var mLabel = pick(ctx.amazonLabel, lg);
+        if (mLabel) mRow.appendChild(el("span", "pk-money__tag", mLabel));
+        var mLink = el("a", "pk-money__link", ctx.amazon.text);
+        mLink.href = ctx.amazon.url;
+        mLink.target = "_blank";
+        mLink.rel = "sponsored nofollow noopener noreferrer";
+        mRow.appendChild(mLink);
+        if (ctx.amazon.disclosure) {
+          mRow.appendChild(el("span", "pk-money__disclosure", ctx.amazon.disclosure + (ctx.amazonKoNote ? " " + ctx.amazonKoNote : "")));
+        }
+        if (ctx.why && !ctx.gumroad.length) mRow.appendChild(el("span", "pk-money__why", ctx.why));
+        rows.push(mRow);
+      }
     }
 
     if (affUrl) {

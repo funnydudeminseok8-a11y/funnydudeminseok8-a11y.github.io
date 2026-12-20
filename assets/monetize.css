@@ -115,6 +115,12 @@
   line-height: 1.45;
   color: #5c6675;
 }
+.pk-money__why {
+  flex: 1 0 100%;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #5c6675;
+}
 .pk-money__ad {
   display: flex;
   justify-content: center;
