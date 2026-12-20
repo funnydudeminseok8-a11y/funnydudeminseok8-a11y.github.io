@@ -1,6 +1,6 @@
 {
   "name": "livinglab-unit-utils",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Zero-dependency unit converter for JavaScript and Python — length, mass, area, volume, speed, data, time, temperature — plus a byte formatter.",
   "type": "module",
   "main": "./index.js",

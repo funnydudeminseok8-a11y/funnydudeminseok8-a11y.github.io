@@ -12,7 +12,7 @@ from typing import Dict, Mapping, Tuple
 
 __all__ = ["convert", "format_bytes", "categories", "units", "UnitError"]
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 class UnitError(ValueError):
