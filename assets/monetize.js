@@ -93,7 +93,9 @@
               "insulin", "creatinine", "sodium", "qtc", "anion", "news2", "smoking", "pack-year",
               "pediatric", "hydration", "sleep", "jet-lag", "workout", "marathon", "swim",
               "korean-age", "heart", "blood", "oxygen", "apnea", "macro", "macros", "protein",
-              "vitamin", "body-fat", "body-weight"],
+              "vitamin", "body-fat", "body-weight",
+              "caffeine", "drug", "iv-drip", "dose", "nutrition", "cooper", "vo2max", "treadmill",
+              "cycling", "rowing", "concept2", "relay", "riegel", "wilks", "powerlifting", "cha2ds2"],
             q: "fitness and health books",
             text: { ko: "", en: "Fitness & health picks on Amazon" }
           },
@@ -103,7 +105,9 @@
               "breakpoint", "touch-target", "contrast", "wcag", "readability", "typing", "utm", "qr-code",
               "http-status", "schema", "toml", "yaml", "git", "excel", "notion", "dpi", "aspect-ratio",
               "bitrate", "pixel", "image", "tag-manager", "workflow", "productivity", "sql",
-              "javascript", "python", "privacy", "client-side"],
+              "javascript", "python", "privacy", "client-side",
+              "ipv6", "chmod", "graphql", "csp", "utf8", "crc32", "barcode", "slug", "file-transfer",
+              "backup", "raid", "ram", "dithering", "type-scale", "font-size"],
             q: "programming and productivity books",
             text: { ko: "", en: "Programming & productivity picks on Amazon" }
           },
@@ -113,7 +117,8 @@
               "golf", "drone", "antenna", "coax", "balun", "dipole", "yagi", "propagation", "muf", "repeater",
               "nvis", "swr", "star-trail", "focus-stacking", "time-lapse", "welding", "cnc", "3d-print",
               "laser-engrave", "pcb", "solder", "esc", "hydraulic", "pulley", "torque", "bearing", "rope",
-              "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio"],
+              "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio",
+              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater"],
             q: "outdoor hobby and maker gear",
             text: { ko: "", en: "Outdoor & maker gear on Amazon" }
           },
@@ -126,7 +131,11 @@
               "saas", "subscription", "retirement", "runway", "proration", "accrual", "hoa", "reorder-point",
               "economic-order", "freelance", "timesheet", "shift-differential", "earnings", "take-home",
               "w-2", "1099", "settler", "splitter", "closing-cost", "de-minimis", "fund", "ebitda", "pricing",
-              "moq", "plate-margin"],
+              "moq", "plate-margin",
+              "apy", "apr", "bond", "cd-ladder", "depreciation", "drip-shares", "inflation", "rule-of-72",
+              "wacc", "savings-goal", "net-30", "early-payment", "retainer", "burn-down", "scope-change",
+              "youtube", "rpm", "inventory", "freight", "volumetric", "warehouse", "container",
+              "delivery-stop", "food-cost"],
             q: "personal finance and tax books",
             text: { ko: "", en: "Money & tax picks on Amazon" }
           },
@@ -139,9 +148,94 @@
               "raised-bed", "drip-irrigation", "rain-barrel", "fertilizer", "fertigation", "lime", "fruit-tree",
               "crop", "grain",
               "laundry", "curtain", "rug", "room-lighting", "furniture", "appliance", "dehumidifier",
-              "air-purifier", "water-heater", "water-softener", "septic", "duct", "heat-loss", "solar", "glazing"],
+              "air-purifier", "water-heater", "water-softener", "septic", "duct", "heat-loss", "solar", "glazing",
+              "chocolate", "caramel", "custard", "danish", "ice-cream", "jam", "miso", "mozzarella",
+              "mushroom", "pastry", "sausage", "sauerkraut", "spice", "sugar", "tea", "vinegar", "yogurt",
+              "charcuterie", "cheese", "brine", "dehydrator", "canning", "fermentation", "headspace",
+              "aquaponics", "dwc", "hydroponic", "grow-light", "ppfd", "frost", "compost", "orchid",
+              "succulent", "terrarium", "bonsai", "acorn", "foraged", "catering", "party", "brewing"],
             q: "home kitchen and garden essentials",
             text: { ko: "", en: "Home, kitchen & garden picks on Amazon" }
+          },
+
+          {
+            keys: ["car", "ev", "fuel", "tire", "battery", "inverter", "compression-ratio", "road-trip"],
+            q: "car accessories and EV charging gear",
+            text: { ko: "", en: "Car & EV gear on Amazon" }
+          },
+          {
+            keys: ["asphalt", "attic", "insulation", "r-value", "beam-deflection", "block-wall", "mortar",
+              "rebar", "miter", "drywall", "fence", "gravel", "driveway", "grout", "gutter", "downspout",
+              "lumber", "board-foot", "circuit", "pipe-flow", "reynolds", "press-brake", "ramp", "shed",
+              "rafter", "shingle", "roof", "router-bit", "snow-load", "stair", "riser", "sump-pump",
+              "tankless", "trench", "shoring", "voltage", "wire-gauge", "ampacity", "well-pump",
+              "pressure-tank", "btu", "evaporative-cooler", "air-compressor"],
+            q: "home improvement tools and hardware",
+            text: { ko: "", en: "Home improvement picks on Amazon" }
+          },
+          {
+            keys: ["acoustic", "wavelength", "molarity", "stoichiometry", "gas-law", "nucleic", "pendulum",
+              "pka", "buffer-capacity", "population-growth", "radioactive", "decay", "serial-dilution",
+              "staining", "spectroscope", "grating", "barometric", "lapse", "wind-chill", "heat-index",
+              "noaa", "percentage-change", "unit-length", "unit-cooking", "metric-conv", "map-scale",
+              "model-scale", "hex-map", "projectile"],
+            q: "science lab supplies and reference books",
+            text: { ko: "", en: "Science & lab picks on Amazon" }
+          },
+          {
+            keys: ["guitar", "capo", "fretboard", "chord", "drum", "rudiment", "ear-training", "solfege",
+              "sight-reading", "tap-tempo", "tempo", "bpm", "podcast", "lufs", "audio"],
+            q: "music instruments and audio gear",
+            text: { ko: "", en: "Music & audio gear on Amazon" }
+          },
+          {
+            keys: ["bingo", "blackjack", "boggle", "bridge", "chess", "dice", "initiative", "turn-order",
+              "maze", "rpg", "scrabble", "shuffle", "sudoku", "texas-holdem", "holdem", "poker"],
+            q: "board games and puzzle books",
+            text: { ko: "", en: "Games & puzzle picks on Amazon" }
+          },
+          {
+            keys: ["candle", "wick", "crochet", "dye-bath", "glass-annealing", "hardcover", "lino",
+              "pate-de-verre", "picture-frame", "screen-printing", "silver-clay", "upholstery", "vinyl-cut",
+              "weaving", "bezel", "gemstone", "carat", "mainspring", "ring-size", "precious-metal",
+              "metal-polishing", "nettle", "fiber", "screen-exposure"],
+            q: "craft and hobby supplies",
+            text: { ko: "", en: "Craft & hobby supplies on Amazon" }
+          },
+          {
+            keys: ["hair-dye", "nail", "perfume", "tattoo", "foundation-shade"],
+            q: "beauty and personal care",
+            text: { ko: "", en: "Beauty & personal care on Amazon" }
+          },
+          {
+            keys: ["binocular", "astronomy", "bortle", "moon", "planet", "telescope", "aerial", "photo",
+              "camera"],
+            q: "telescopes, binoculars and camera gear",
+            text: { ko: "", en: "Astronomy & photo gear on Amazon" }
+          },
+          {
+            keys: ["flight", "layover", "crosswind", "landing", "descent", "altimeter", "weight-and-balance",
+              "density-altitude"],
+            q: "aviation pilot gear and flight supplies",
+            text: { ko: "", en: "Aviation & flight gear on Amazon" }
+          },
+          {
+            keys: ["moving", "route-stop", "travel", "luggage"],
+            q: "travel accessories and moving supplies",
+            text: { ko: "", en: "Travel & moving gear on Amazon" }
+          },
+          {
+            keys: ["gpa", "rubric", "grade", "test-item", "score-curve", "lesson", "syllabus",
+              "spaced-repetition", "date-diff", "deadline", "working-hours", "notice-period",
+              "recurring-event", "meeting-room", "room-capacity", "shift-coverage", "on-call",
+              "manuscript", "screenplay", "read-aloud", "audiobook", "age-exact"],
+            q: "study supplies and office stationery",
+            text: { ko: "", en: "Study & office supplies on Amazon" }
+          },
+          {
+            keys: ["baby", "pet"],
+            q: "baby and pet supplies",
+            text: { ko: "", en: "Baby & pet picks on Amazon" }
           },
         ],
         general: {
