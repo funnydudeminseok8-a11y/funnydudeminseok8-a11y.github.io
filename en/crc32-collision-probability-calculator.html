@@ -67,6 +67,7 @@ h2{font-size:22px;margin:0 0 8px}
 footer{margin-top:32px;font-size:14px}
 @media (max-width:560px){.fields{grid-template-columns:1fr}.card{box-shadow:4px 4px 0 #9B7EDE;padding:14px}.wrap{padding:16px 12px 40px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.source{border-left:6px solid #3CC9A7;padding-left:14px}
 </style>
 <meta property="og:site_name" content="Life Tools — free browser tools">
 <meta property="og:locale" content="en_US">
@@ -97,6 +98,7 @@ footer{margin-top:32px;font-size:14px}
 <h2>Limits worth knowing</h2>
 <p>A CRC detects accidental corruption; it is not a security hash and gives no protection against deliberate tampering. For identity, use a wider hash.</p>
 <p>The estimate treats CRC32 values as 32-bit draws; the count is the only input.</p>
+<p class="source">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1952" rel="noopener">IETF RFC 1952, §8 (CRC-32)</a> — the 32-bit CRC; <a href="https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-107r1.pdf" rel="noopener">NIST SP 800-107 Rev. 1, §4.1</a> — collision-resistance strength is half the digest length (birthday bound).</p>
 </section>
 <footer><p>Runs entirely in your browser. Nothing you type is sent anywhere.</p></footer>
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
