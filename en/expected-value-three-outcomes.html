@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expected Value (Three Outcomes) - Free Online Calculator</title>
+<meta name="description" content="Combine three possible payoffs and their probabilities into one expected value. Free online calculator with instant results in your browser, no sign-up.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#FFF9F0;color:#222222}
+main{max-width:680px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}p{line-height:1.6}
+.card{background:#ffffff;border:3px solid #FF6B6B;border-radius:18px;padding:22px;margin:22px 0;box-shadow:8px 8px 0 #FFD166}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:12px;font-size:1.05rem;border:2px solid #222222;border-radius:10px}
+input:focus{outline:3px solid #FF6B6B;outline-offset:2px}
+button{margin-top:20px;background:#FF6B6B;color:#ffffff;border:0;border-radius:999px;padding:13px 26px;font-size:1.05rem;font-weight:bold;cursor:pointer}
+button:focus-visible{outline:3px solid #222222;outline-offset:3px}
+#result{font-size:1.5rem;font-weight:bold;margin-top:18px;min-height:1.4em}
+.formula{background:#FFD166;border-radius:12px;padding:14px 16px}
+a{color:#222222}@media (max-width:480px){h1{font-size:1.6rem}main{padding:22px 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/expected-value-three-outcomes.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/expected-value-three-outcomes.html">
+<meta property="og:title" content="Expected Value (Three Outcomes) - Free Online Calculator">
+<meta property="og:description" content="Combine three possible payoffs and their probabilities into one expected value. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Expected Value (Three Outcomes) - Free Online Calculator">
+<meta name="twitter:description" content="Combine three possible payoffs and their probabilities into one expected value. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Expected Value (Three Outcomes)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/expected-value-three-outcomes.html",
+  "description": "Combine three possible payoffs and their probabilities into one expected value. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Expected Value (Three Outcomes)</h1>
+<p>Combine three possible payoffs and their probabilities into one expected value.</p>
+<div class="card">
+<label for="x1">Outcome 1 value</label><input id="x1" type="number" step="any" value="10"><label for="p1">Outcome 1 probability</label><input id="p1" type="number" step="any" value="0.5"><label for="x2">Outcome 2 value</label><input id="x2" type="number" step="any" value="4"><label for="p2">Outcome 2 probability</label><input id="p2" type="number" step="any" value="0.3"><label for="x3">Outcome 3 value</label><input id="x3" type="number" step="any" value="-2"><label for="p3">Outcome 3 probability</label><input id="p3" type="number" step="any" value="0.2">
+<button type="button" id="go">Calculate</button>
+<div id="result" aria-live="polite"></div>
+</div>
+<p class="formula"><strong>Formula:</strong> x1p1 + x2p2 + x3p3</p>
+<p>Enter your numbers, press Calculate, and read the result in expected value. Check that each input uses the unit shown in its label before you rely on the answer.</p>
+<p>Reference: <a href="https://openstax.org/details/books/introductory-statistics-2e">OpenStax Introductory Statistics 2e</a>. Constants, where used, follow the values stated in the formula.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+function calc(x1,p1,x2,p2,x3,p3){return x1*p1+x2*p2+x3*p3;}
+function fmt(x){if(!isFinite(x))return null;if(x!==0&&(Math.abs(x)>=1e12||Math.abs(x)<1e-6))return x.toExponential(6);return String(Math.round(x*1e10)/1e10);}
+document.getElementById("go").addEventListener("click",function(){
+var x1=parseFloat(document.getElementById("x1").value);var p1=parseFloat(document.getElementById("p1").value);var x2=parseFloat(document.getElementById("x2").value);var p2=parseFloat(document.getElementById("p2").value);var x3=parseFloat(document.getElementById("x3").value);var p3=parseFloat(document.getElementById("p3").value);
+var out;
+try{out=calc(x1,p1,x2,p2,x3,p3);}catch(e){out=NaN;}
+var s=fmt(out);
+document.getElementById("result").textContent=s===null?"Please enter valid numbers in every field.":s+" expected value";
+});
+</script>
+</body>
+</html>

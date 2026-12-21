@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Cadence and Stride Speed</title>
+<meta name="description" content="See the pace that follows from your step rate and stride length. Enter cadence and stride length for an instant answer in your browser — free, no sign-up.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222222}
+main{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+header{border-top:10px solid #FF6B6B;padding-top:18px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+.lede{font-size:1.05rem;line-height:1.55}
+.card{background:#ffffff;border:2px solid #FFD166;border-radius:18px;padding:20px;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:12px;font-size:1rem;border:2px solid #222222;border-radius:10px;background:#FFF9F0}
+button{margin-top:20px;width:100%;padding:14px;font-size:1.05rem;font-weight:bold;border:0;border-radius:999px;background:#FF6B6B;color:#ffffff;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #222222;outline-offset:2px}
+#result{font-size:1.5rem;font-weight:bold;margin:18px 0 0;min-height:1.6em}
+.note{line-height:1.55}footer{font-size:.9rem;line-height:1.5}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/running-cadence-stride-speed.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/running-cadence-stride-speed.html">
+<meta property="og:title" content="Running Cadence and Stride Speed">
+<meta property="og:description" content="See the pace that follows from your step rate and stride length. Enter cadence and stride length for an instant answer in your browser — free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Running Cadence and Stride Speed">
+<meta name="twitter:description" content="See the pace that follows from your step rate and stride length. Enter cadence and stride length for an instant answer in your browser — free, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Running Cadence and Stride Speed",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/running-cadence-stride-speed.html",
+  "description": "See the pace that follows from your step rate and stride length. Enter cadence and stride length for an instant answer in your browser — free, no sign-up.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Running Cadence and Stride Speed</h1><p class="lede">See the pace that follows from your step rate and stride length.</p></header>
+<section class="card" aria-label="Calculator">
+<label for="cadence">Cadence (steps/min)</label><input id="cadence" type="number" step="2" value="180" min="0">
+<label for="stride">Stride length (m)</label><input id="stride" type="number" step="0.05" value="1.1" min="0">
+<button type="button" id="calc">Calculate</button>
+<p id="result" aria-live="polite"></p>
+</section>
+<section>
+<h2>How the maths works</h2>
+<p class="note">Speed = cadence x stride length, converted from metres per minute to kilometres per hour.</p>
+<h2>One practical tip</h2>
+<p class="note">Count steps for 30 seconds and double it if your watch does not report cadence.</p>
+</section>
+<footer><p>Units follow SI conventions; see the <a href="https://www.nist.gov/pml/owm/metric-si/si-units">NIST guide to SI units</a>. This page is a planning estimate. Check product labels and local rules where safety or compliance matters.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+document.getElementById("calc").addEventListener("click",function(){
+const cadence=parseFloat(document.getElementById("cadence").value);
+const stride=parseFloat(document.getElementById("stride").value);
+const out=document.getElementById("result");
+if(!isFinite(cadence)||cadence<0||!isFinite(stride)||stride<0){out.textContent="Enter numbers of zero or more in every field.";return;}
+const value=cadence*stride*60/1000;
+if(!isFinite(value)){out.textContent="That combination does not produce a usable result. Check for a zero divisor.";return;}
+out.textContent=value.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km/h";
+});
+</script>
+</body>
+</html>

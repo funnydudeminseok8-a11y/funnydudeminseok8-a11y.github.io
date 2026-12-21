@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium Heater Wattage Guide</title>
+<meta name="description" content="A starting heater size from tank volume and the lift above room temperature. Free online calculator with instant results in your browser, no sign-up.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222222}
+main{max-width:680px;margin:0 auto;padding:28px 18px 48px}
+header{border-top:10px solid #FF8C42;padding-top:18px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+.lede{font-size:1.05rem;line-height:1.55}
+.card{background:#ffffff;border:2px solid #3CC9A7;border-radius:18px;padding:20px;margin:22px 0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input{width:100%;padding:12px;font-size:1rem;border:2px solid #222222;border-radius:10px;background:#FFF9F0}
+button{margin-top:20px;width:100%;padding:14px;font-size:1.05rem;font-weight:bold;border:0;border-radius:999px;background:#FF8C42;color:#ffffff;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #222222;outline-offset:2px}
+#result{font-size:1.5rem;font-weight:bold;margin:18px 0 0;min-height:1.6em}
+.note{line-height:1.55}footer{font-size:.9rem;line-height:1.5}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/aquarium-heater-wattage-guide.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/aquarium-heater-wattage-guide.html">
+<meta property="og:title" content="Aquarium Heater Wattage Guide">
+<meta property="og:description" content="A starting heater size from tank volume and the lift above room temperature. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aquarium Heater Wattage Guide">
+<meta name="twitter:description" content="A starting heater size from tank volume and the lift above room temperature. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Aquarium Heater Wattage Guide",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/aquarium-heater-wattage-guide.html",
+  "description": "A starting heater size from tank volume and the lift above room temperature. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Aquarium Heater Wattage Guide</h1><p class="lede">A starting heater size from tank volume and the lift above room temperature.</p></header>
+<section class="card" aria-label="Calculator">
+<label for="liters">Tank volume (L)</label><input id="liters" type="number" step="10" value="100" min="0">
+<label for="lift">Degrees above room (C)</label><input id="lift" type="number" step="1" value="5" min="0">
+<button type="button" id="calc">Calculate</button>
+<p id="result" aria-live="polite"></p>
+</section>
+<section>
+<h2>How the maths works</h2>
+<p class="note">Rule of thumb: about 0.6 W per litre for each degree Celsius above room temperature. This is a sizing estimate, not a guarantee for cold rooms.</p>
+<h2>One practical tip</h2>
+<p class="note">Two smaller heaters fail safer than one large heater.</p>
+</section>
+<footer><p>Units follow SI conventions; see the <a href="https://www.nist.gov/pml/owm/metric-si/si-units">NIST guide to SI units</a>. This page is a planning estimate. Check product labels and local rules where safety or compliance matters.</p></footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main>
+<script>
+document.getElementById("calc").addEventListener("click",function(){
+const liters=parseFloat(document.getElementById("liters").value);
+const lift=parseFloat(document.getElementById("lift").value);
+const out=document.getElementById("result");
+if(!isFinite(liters)||liters<0||!isFinite(lift)||lift<0){out.textContent="Enter numbers of zero or more in every field.";return;}
+const value=liters*lift*0.6;
+if(!isFinite(value)){out.textContent="That combination does not produce a usable result. Check for a zero divisor.";return;}
+out.textContent=value.toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0})+" watts suggested (rule of thumb)";
+});
+</script>
+</body>
+</html>

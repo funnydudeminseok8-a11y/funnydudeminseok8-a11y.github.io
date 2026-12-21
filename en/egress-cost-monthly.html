@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly Egress Cost</title><meta name="description" content="Data transfer bill from volume and a per-gigabyte price you enter. Enter egress and price per GB for an instant answer in your browser — free, no sign-up.">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:640px;margin:auto}h1{color:#3CC9A7;font-size:2rem;line-height:1.15}label{display:block;margin:14px 0;font-size:.9rem}input{display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:6px;border:2px solid #3CC9A7;border-radius:10px;font-size:1.1rem;background:#fff}input:focus{outline:3px solid #FFD166}#out{background:#3CC9A7;color:#fff;border-radius:14px;padding:20px;font-size:1.6rem;margin:20px 0}a{color:#FF6B6B}@media(max-width:480px){h1{font-size:1.5rem}body{padding:16px}}@media(prefers-reduced-motion:reduce){*{transition:none}}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/egress-cost-monthly.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/egress-cost-monthly.html">
+<meta property="og:title" content="Monthly Egress Cost">
+<meta property="og:description" content="Data transfer bill from volume and a per-gigabyte price you enter. Enter egress and price per GB for an instant answer in your browser — free, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Monthly Egress Cost">
+<meta name="twitter:description" content="Data transfer bill from volume and a per-gigabyte price you enter. Enter egress and price per GB for an instant answer in your browser — free, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Monthly Egress Cost",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/egress-cost-monthly.html",
+  "description": "Data transfer bill from volume and a per-gigabyte price you enter. Enter egress and price per GB for an instant answer in your browser — free, no sign-up.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Monthly Egress Cost</h1><p>Data transfer bill from volume and a per-gigabyte price you enter.</p><label>Egress (GB)<input id="gb" type="number" step="any" value="1200"></label><label>Price per GB (USD)<input id="price" type="number" step="any" value="0.09"></label><div id="out" aria-live="polite"></div><p>Enter your provider price; free tiers are not assumed.</p>
+<p>Reference: <a href="https://www.rfc-editor.org/rfc/rfc9110.html">RFC 9110 HTTP Semantics</a> (checked 2026-12-21, HTTP 200). Prices, where shown, are values you enter; no vendor rate is assumed.</p>
+<script>const ids=["gb", "price"];function calc(){let v=ids.map(id=>parseFloat(document.getElementById(id).value)||0);let r=v[0]*v[1];if(!isFinite(r))r=0;document.getElementById('out').textContent=r.toLocaleString('en-US',{maximumFractionDigits:2})+' USD / month';}ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();</script>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
+</main></body></html>
