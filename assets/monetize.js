@@ -101,7 +101,7 @@
               "vitamin", "body-fat", "body-weight",
               "caffeine", "drug", "iv-drip", "dose", "nutrition", "cooper", "vo2max", "treadmill",
               "cycling", "rowing", "concept2", "relay", "riegel", "wilks", "powerlifting", "cha2ds2",
-              "running", "stride"],
+              "running", "stride", "mean-arterial", "widmark", "one-rep", "epley"],
             q: "fitness and health books",
             text: { ko: "", en: "Fitness & health picks on Amazon" }
           },
@@ -125,7 +125,7 @@
               "nvis", "swr", "star-trail", "focus-stacking", "time-lapse", "welding", "cnc", "3d-print",
               "laser-engrave", "pcb", "solder", "esc", "hydraulic", "pulley", "torque", "bearing", "rope",
               "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio",
-              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater"],
+              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor"],
             q: "outdoor hobby and maker gear",
             text: { ko: "", en: "Outdoor & maker gear on Amazon" }
           },
@@ -142,7 +142,7 @@
               "apy", "apr", "bond", "cd-ladder", "depreciation", "drip-shares", "inflation", "rule-of-72",
               "wacc", "savings-goal", "net-30", "early-payment", "retainer", "burn-down", "scope-change",
               "youtube", "rpm", "inventory", "freight", "volumetric", "warehouse", "container",
-              "delivery-stop", "food-cost", "down-payment", "price-per-square-foot", "security-deposit"],
+              "delivery-stop", "food-cost", "down-payment", "price-per-square-foot", "security-deposit", "kelly", "markup", "stacked-discount", "two-coupon", "rent-share", "price-per-100g", "grocery"],
             q: "personal finance and tax books",
             text: { ko: "", en: "Money & tax picks on Amazon" }
           },
@@ -153,7 +153,7 @@
               "macram", "cross-stitch", "pottery", "kiln", "tile", "flooring", "paint", "wallpaper", "stucco",
               "plaster", "deck", "concrete", "retaining-wall", "mulch", "soil", "seed", "seeds", "garden",
               "raised-bed", "drip-irrigation", "rain-barrel", "fertilizer", "fertigation", "lime", "fruit-tree",
-              "crop", "grain",
+              "crop-yield", "grain",
               "laundry", "curtain", "rug", "room-lighting", "furniture", "appliance", "dehumidifier",
               "air-purifier", "water-heater", "water-softener", "septic", "duct", "heat-loss", "solar", "glazing",
               "chocolate", "caramel", "custard", "danish", "ice-cream", "jam", "miso", "mozzarella",
@@ -161,7 +161,7 @@
               "charcuterie", "cheese", "brine", "dehydrator", "canning", "fermentation", "headspace",
               "aquaponics", "dwc", "hydroponic", "grow-light", "ppfd", "frost", "compost", "orchid",
               "succulent", "terrarium", "bonsai", "acorn", "foraged", "catering", "party", "brewing",
-              "firewood", "greenhouse", "pool", "rain-volume", "rainwater"],
+              "firewood", "greenhouse", "pool", "rain-volume", "rainwater", "chicken-feed", "pool-volume"],
             q: "home kitchen and garden essentials",
             text: { ko: "", en: "Home, kitchen & garden picks on Amazon" }
           },
@@ -179,7 +179,7 @@
               "rafter", "shingle", "roof", "router-bit", "snow-load", "stair", "riser", "sump-pump",
               "tankless", "trench", "shoring", "voltage", "wire-gauge", "ampacity", "well-pump",
               "pressure-tank", "btu", "evaporative-cooler", "air-compressor",
-              "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts"],
+              "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts", "capacitive", "inductive", "reactance", "capacitor", "parallel-resistors", "rc-cutoff", "rl-time", "lc-resonance", "rlc", "led-series", "dbm", "transformer", "three-phase", "heat-pump", "ladder", "paver", "skin-depth"],
             q: "home improvement tools and hardware",
             text: { ko: "", en: "Home improvement picks on Amazon" }
           },
@@ -193,14 +193,14 @@
               "newtons", "freezing-point", "gravitational", "potential-energy", "ideal-gas",
               "kinetic-energy", "moles", "momentum", "ohms-law", "avogadro", "percent-yield",
               "chemistry", "hydrogen-ion", "power-watts", "solution-mass", "wave-speed", "joules",
-              "z-score", "celsius", "fahrenheit", "snow-water"],
+              "z-score", "celsius", "fahrenheit", "snow-water", "aerodynamic-drag", "antoine", "arithmetic-series", "geometric-series", "bohr", "bragg", "brewster", "chi-square", "compton", "coulomb", "cyclotron", "damping", "doppler", "escape-velocity", "faraday", "roche", "gibbs", "henderson", "heron", "hill-sphere", "hohmann", "hydrostatic", "kepler", "linear-regression", "mach", "magnetic", "magnitude", "moment-of-inertia", "nernst", "one-sample", "osmotic", "parallax", "probability-at-least", "quadratic-roots", "shannon", "stefan", "synodic", "tsiolkovsky", "van-der-waals", "vis-viva", "fourier", "heat-exchanger", "hazen", "manning", "thermal-expansion", "torricelli"],
             q: "science lab supplies and reference books",
             text: { ko: "", en: "Science & lab picks on Amazon" }
           },
           {
             keys: ["guitar", "capo", "fretboard", "chord", "drum", "rudiment", "ear-training", "solfege",
               "sight-reading", "tap-tempo", "tempo", "bpm", "podcast", "lufs", "audio",
-              "speaker", "decibel", "decibels", "nyquist", "sample-rate"],
+              "speaker", "decibel", "decibels", "nyquist", "sample-rate", "midi-note", "sabine", "schroeder", "sound-delay", "song-duration", "fundamental-frequency"],
             q: "music instruments and audio gear",
             text: { ko: "", en: "Music & audio gear on Amazon" }
           },
@@ -225,7 +225,7 @@
           },
           {
             keys: ["binocular", "astronomy", "bortle", "moon", "planet", "telescope", "aerial", "photo",
-              "camera", "projector", "exposure"],
+              "camera", "projector", "exposure", "aperture", "hyperfocal", "crop-factor", "thin-lens", "f-number"],
             q: "telescopes, binoculars and camera gear",
             text: { ko: "", en: "Astronomy & photo gear on Amazon" }
           },
@@ -236,7 +236,7 @@
             text: { ko: "", en: "Aviation & flight gear on Amazon" }
           },
           {
-            keys: ["moving", "route-stop", "travel", "luggage", "trip-speed", "utc", "timezone"],
+            keys: ["moving", "route-stop", "travel", "luggage", "trip-speed", "utc", "timezone", "haversine", "great-circle"],
             q: "travel accessories and moving supplies",
             text: { ko: "", en: "Travel & moving gear on Amazon" }
           },

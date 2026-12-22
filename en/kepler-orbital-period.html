@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kepler Orbital Period Calculator</title>
+<meta name="description" content="Orbital period from semi-major axis (solar system units). Formula, worked example and instant result. Free, instant, no sign-up.">
+
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/kepler-orbital-period.html">
+<meta property="og:title" content="Kepler Orbital Period Calculator">
+<meta property="og:description" content="Orbital period from semi-major axis (solar system units). Formula, worked example and instant result. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/kepler-orbital-period.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kepler Orbital Period Calculator",
+  "description": "Orbital period from semi-major axis (solar system units). Formula, worked example and instant result. Free, instant, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/kepler-orbital-period.html",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>body{font-family:system-ui,sans-serif;background:#FFF9F0;color:#333;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:3px solid #FFD166;border-radius:18px;padding:24px}h1{color:#FF6B6B}label{display:block;margin:12px 0 4px;font-weight:600}input{width:100%;padding:10px;border:2px solid #FFA07A;border-radius:10px;box-sizing:border-box}button{background:#3CC9A7;color:#fff;border:0;padding:12px 20px;border-radius:999px;font-size:1rem;cursor:pointer;margin-top:16px}.formula{background:#FFF9F0;border-left:6px solid #9B7EDE;padding:12px;border-radius:8px}#out{font-size:1.3rem;font-weight:700;color:#3CC9A7;margin-top:16px;min-height:1.5em}a{color:#9B7EDE}</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kepler Orbital Period Calculator">
+<meta name="twitter:description" content="Orbital period from semi-major axis (solar system units). Formula, worked example and instant result. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<h1>Kepler Orbital Period Calculator</h1>
+<p>Orbital period from semi-major axis (solar system units).</p>
+<p class="formula"><strong>Formula:</strong> T (years) = √(a³), a in AU</p>
+<form id="calc-form">
+<label for="a">Semi-major axis (AU)</label><input id="a" name="a" type="number" step="any" value="1">
+<button type="submit">Calculate</button>
+</form>
+<p id="out" aria-live="polite"></p>
+<h2>Worked example</h2>
+<p>With Semi-major axis (AU) = 1, the result is <strong>1 years</strong>. Earth (1 AU) gives 1 year by construction.</p>
+<h2>Source</h2>
+<p>Reference: <a href="https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion">https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion</a> (HTTP status checked 200, 2026-12-22 KST).</p>
+<p><a href="./">Browse all free English tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+
+<script>
+function fact(n){let r=1;for(let i=2;i<=n;i++)r*=i;return r;}
+function comb(n,k){k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
+function calc(v){
+  const vals=Object.values(v);
+  if(vals.some(x=>typeof x!=="number"||!Number.isFinite(x))) return {error:"Please enter a number in every field."};
+  if(!(v.a>0)) return {error:"Those values are outside the valid range for this formula."};
+  const result=Math.sqrt(v.a*v.a*v.a);
+  if(!Number.isFinite(result)) return {error:"That combination does not produce a finite result."};
+  return {result:result,unit:"years"};
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  const v={}; v.a=parseFloat(document.getElementById("a").value);
+  const r=calc(v); const out=document.getElementById("out");
+  out.textContent=r.error?r.error:("Result: "+Number(r.result.toPrecision(8))+" "+r.unit);
+});
+</script>
+</body>
+</html>

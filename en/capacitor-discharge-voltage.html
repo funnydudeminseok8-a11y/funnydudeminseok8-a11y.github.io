@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitor Discharge Voltage Calculator</title>
+<meta name="description" content="Find the voltage left on a capacitor after discharging through a resistor for a set time. Free, instant, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/capacitor-discharge-voltage.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Capacitor Discharge Voltage Calculator">
+<meta property="og:description" content="Find the voltage left on a capacitor after discharging through a resistor for a set time. Free, instant, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/capacitor-discharge-voltage.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Capacitor Discharge Voltage Calculator",
+  "description": "Find the voltage left on a capacitor after discharging through a resistor for a set time. Free, instant, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/capacitor-discharge-voltage.html",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+header{background:#FFD166;padding:1.4rem 1rem;border-bottom:4px solid #FF6B6B}main{max-width:720px;margin:0 auto;padding:1rem}
+h1{margin:0 0 .4rem;font-size:1.55rem;overflow-wrap:break-word}.card{background:#fff;border:2px solid #9B7EDE;border-radius:14px;padding:1rem;margin:1rem 0;box-shadow:0 3px 0 #3CC9A7}
+label{display:block;font-weight:600;margin:.7rem 0 .25rem}input{width:100%;max-width:100%;padding:.6rem;border:2px solid #222222;border-radius:8px;font-size:1rem;background:#FFF9F0;color:#222222}
+button{margin-top:1rem;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:10px;padding:.65rem 1.3rem;font-size:1rem;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #3CC9A7;outline-offset:2px}
+#result{margin-top:1rem;background:#3CC9A7;border-radius:10px;padding:.8rem 1rem;font-size:1.15rem;font-weight:700;overflow-wrap:break-word}
+#error{margin-top:1rem;background:#FFD166;border:2px dashed #FF6B6B;border-radius:10px;padding:.8rem 1rem;font-weight:600}
+.formula{background:#FFF9F0;border-left:6px solid #9B7EDE;padding:.6rem .9rem;overflow-wrap:break-word}small{color:#222222}
+footer{max-width:720px;margin:0 auto;padding:0 1rem 2rem}</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capacitor Discharge Voltage Calculator">
+<meta name="twitter:description" content="Find the voltage left on a capacitor after discharging through a resistor for a set time. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<header><h1>Capacitor Discharge Voltage Calculator</h1><p>Find the voltage left on a capacitor after discharging through a resistor for a set time.</p></header>
+<main>
+<section class="card" aria-label="Calculator">
+<label for="v0">Initial voltage (V)</label>
+<input id="v0" name="v0" type="number" step="any" value="12" min="0.001" max="10000" required>
+<label for="r">Resistance (Ω)</label>
+<input id="r" name="r" type="number" step="any" value="1000" min="0.1" max="1000000000.0" required>
+<label for="c">Capacitance (µF)</label>
+<input id="c" name="c" type="number" step="any" value="470" min="0.001" max="1000000.0" required>
+<label for="t">Elapsed time (s)</label>
+<input id="t" name="t" type="number" step="any" value="0.3" min="0" max="1000000.0" required>
+<button type="button" id="calc-btn">Calculate</button>
+<div id="result" aria-live="polite"></div>
+<div id="error" aria-live="polite" hidden></div>
+</section>
+<section class="card" aria-label="How it works">
+<h2>How it works</h2>
+<p class="formula">V(t) = V0·exp(−t/(R·C))</p>
+<p>Ideal components. Leakage and capacitor tolerance shift real readings.</p>
+
+</section>
+
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<footer><small>Free tool. Runs entirely in your browser; nothing you type is sent anywhere.</small></footer>
+<script id="calc">
+"use strict";
+function calculate(v0, r, c, t) {
+  const vals = [v0, r, c, t];
+  for (const v of vals) { if (typeof v !== "number" || !Number.isFinite(v)) throw new Error("Please enter a valid number in every field."); }
+  return v0*Math.exp(-t/(r*c*1e-6));
+}
+const RANGES = {"v0": [0.001, 10000], "r": [0.1, 1000000000.0], "c": [0.001, 1000000.0], "t": [0, 1000000.0]};
+const LABELS = {"v0": "Initial voltage", "r": "Resistance", "c": "Capacitance", "t": "Elapsed time"};
+const OUT_LABEL = "Voltage after time t";
+const OUT_UNIT = "V";
+const DECIMALS = 4;
+if (typeof document === "object") {
+  const btn = document.getElementById("calc-btn");
+  const result = document.getElementById("result");
+  const error = document.getElementById("error");
+  function run() {
+    result.textContent = ""; error.hidden = true; error.textContent = "";
+    const args = [];
+    for (const id of Object.keys(RANGES)) {
+      const raw = document.getElementById(id).value.trim();
+      const v = raw === "" ? NaN : Number(raw);
+      if (!Number.isFinite(v)) { error.textContent = LABELS[id] + ": please enter a valid number."; error.hidden = false; return; }
+      const lo = RANGES[id][0], hi = RANGES[id][1];
+      if (v < lo || v > hi) { error.textContent = LABELS[id] + " must be between " + lo + " and " + hi + "."; error.hidden = false; return; }
+      args.push(v);
+    }
+    try {
+      const out = calculate.apply(null, args);
+      if (!Number.isFinite(out)) throw new Error("That combination does not produce a finite result. Check your inputs.");
+      result.textContent = OUT_LABEL + ": " + out.toFixed(DECIMALS) + (OUT_UNIT ? " " + OUT_UNIT : "");
+    } catch (e) { error.textContent = e.message; error.hidden = false; }
+  }
+  btn.addEventListener("click", run);
+  run();
+}
+</script>
+</body>
+</html>

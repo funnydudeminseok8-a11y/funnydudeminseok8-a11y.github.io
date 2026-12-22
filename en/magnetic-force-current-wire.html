@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic Force on a Current-Carrying Wire Calculator</title>
+<meta name="description" content="Find the sideways force on a straight wire carrying current through a magnetic field. Free online calculator with instant results in your browser, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/magnetic-force-current-wire.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Magnetic Force on a Current-Carrying Wire Calculator">
+<meta property="og:description" content="Find the sideways force on a straight wire carrying current through a magnetic field. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/magnetic-force-current-wire.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Magnetic Force on a Current-Carrying Wire Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/magnetic-force-current-wire.html",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "description": "Find the sideways force on a straight wire carrying current through a magnetic field. Free online calculator with instant results in your browser, no sign-up.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+header{background:#FFA07A;padding:28px 18px}header .wrap,main{max-width:760px;margin:0 auto}h1{margin:0 0 8px;font-size:1.7rem;line-height:1.2}.cat{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem}
+main{padding:20px 18px 40px}.card{background:#FFF9F0;border:3px solid #FFA07A;border-radius:16px;padding:18px;margin:16px 0;box-shadow:6px 6px 0 #FFD166}
+label{display:block;font-weight:650;margin:14px 0 4px}input{width:100%;max-width:100%;padding:12px;font-size:1.05rem;border:2px solid #222222;border-radius:10px;background:#FFF9F0;color:#222222}
+button{margin-top:18px;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:999px;padding:12px 26px;font-size:1.05rem;font-weight:750;cursor:pointer}
+button:hover{background:#FFD166}:focus-visible{outline:4px solid #9B7EDE;outline-offset:2px}
+.result{font-size:1.35rem;font-weight:800;background:#FFD166;border-radius:12px;padding:14px;margin-top:16px;overflow-wrap:anywhere}
+.formula{background:#FFA07A;border-radius:12px;padding:12px 14px;font-weight:650;overflow-wrap:anywhere}.slot{border:2px dashed #3CC9A7;border-radius:12px;padding:14px;text-align:center;color:#222222;margin:16px 0}
+a{color:#222222}footer{font-size:.9rem;margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Magnetic Force on a Current-Carrying Wire Calculator">
+<meta name="twitter:description" content="Find the sideways force on a straight wire carrying current through a magnetic field. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<header><div class="wrap"><p class="cat">Electromagnetism</p><h1>Magnetic Force on a Current-Carrying Wire Calculator</h1><p>Find the sideways force on a straight wire carrying current through a magnetic field.</p></div></header>
+<main>
+<section class="card" aria-label="Calculator">
+<form id="calc" novalidate>
+<label for="b">Magnetic field strength (tesla)</label>
+<input id="b" name="b" type="number" inputmode="decimal" step="any" value="0.5" data-min="0" data-max="100" data-label="Magnetic field strength">
+<label for="amp">Current (A)</label>
+<input id="amp" name="amp" type="number" inputmode="decimal" step="any" value="10" data-min="0" data-max="100000" data-label="Current">
+<label for="l">Wire length in field (m)</label>
+<input id="l" name="l" type="number" inputmode="decimal" step="any" value="0.2" data-min="0.001" data-max="1000" data-label="Wire length in field">
+<label for="ang">Angle between wire and field (degrees)</label>
+<input id="ang" name="ang" type="number" inputmode="decimal" step="any" value="90" data-min="0" data-max="180" data-label="Angle between wire and field">
+<button type="submit">Calculate</button>
+</form>
+<div class="result" id="result" aria-live="polite">Enter values, then press Calculate.</div>
+<p id="note"></p>
+</section>
+<section class="card"><h2>Formula</h2><p class="formula">F = B I L sin θ, with θ between the wire and the field.</p>
+<p>Formula source: Lorentz force on a straight conductor. Constants in the formula are the standard textbook values named above. Check a result that drives a purchase, a build, or a safety call against a measured value from your own setup.</p></section>
+
+<footer><p><a href="./">Browse all free English tools</a></p>
+</footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function ok(value,unit,note){return {value:value,unit:unit,note:note};}
+function err(message){return {error:message};}
+function compute(v){return ok(v.b*v.amp*v.l*Math.sin(v.ang*Math.PI/180),'newtons','The field is treated as even along the wire. A wire running along the field feels no force.');}
+function fmt(x){if(Math.abs(x)!==0&&(Math.abs(x)<0.0001||Math.abs(x)>=1000000))return x.toExponential(5);return String(Math.round(x*10000)/10000);}
+document.getElementById('calc').addEventListener('submit',function(e){e.preventDefault();
+var out=document.getElementById('result'),note=document.getElementById('note'),v={},els=document.querySelectorAll('input[data-min]');
+for(var i=0;i<els.length;i++){var el=els[i],raw=el.value.trim(),num=Number(raw),lo=Number(el.dataset.min),hi=Number(el.dataset.max);
+if(raw===''||!isFinite(num)){out.textContent='Please enter a number for '+el.dataset.label+'.';note.textContent='';return;}
+if(num<lo||num>hi){out.textContent=el.dataset.label+' needs a value from '+lo+' to '+hi+'.';note.textContent='';return;}
+if(el.dataset.int&&Math.floor(num)!==num){out.textContent=el.dataset.label+' needs a whole number.';note.textContent='';return;}
+v[el.id]=num;}
+var r=compute(v);
+if(r.error){out.textContent=r.error;note.textContent='';return;}
+if(!isFinite(r.value)){out.textContent='Those values give a result outside the range this page can show. Try smaller or larger inputs within the stated limits.';note.textContent='';return;}
+out.textContent=fmt(r.value)+' '+r.unit;note.textContent=r.note;});
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LC Resonance Frequency Calculator</title>
+<meta name="description" content="Find the resonant frequency of an inductor and capacitor pair from values in microhenries and picofarads. Free, instant, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/lc-resonance-frequency-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LC Resonance Frequency Calculator">
+<meta property="og:description" content="Find the resonant frequency of an inductor and capacitor pair from values in microhenries and picofarads. Free, instant, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/lc-resonance-frequency-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LC Resonance Frequency Calculator",
+  "description": "Find the resonant frequency of an inductor and capacitor pair from values in microhenries and picofarads. Free, instant, no sign-up.",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/lc-resonance-frequency-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,system-ui,sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+header{background:#FF6B6B;padding:28px 20px 22px}header .wrap,main .wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 8px;font-size:1.9rem;line-height:1.2;letter-spacing:-.01em}header p{margin:0;max-width:62ch}
+main{padding:24px 20px 40px}.card{background:#FFFFFF;border:2px solid #222222;border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:5px 5px 0 #FF6B6B}
+label{display:block;font-weight:700;margin:14px 0 4px}label:first-child{margin-top:0}
+input{width:100%;padding:10px 12px;font-size:1rem;border:2px solid #222222;border-radius:8px;background:#FFF9F0;color:#222222}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.unit{font-weight:400;color:#555555}button{margin-top:18px;background:#FF6B6B;color:#FFFFFF;border:2px solid #222222;border-radius:999px;padding:11px 26px;font-size:1rem;font-weight:700;cursor:pointer}
+.result{background:#FFD166;border:2px solid #222222;border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.result .main{font-size:1.7rem;font-weight:800;line-height:1.25}.result table{border-collapse:collapse;margin-top:10px}
+.result td{padding:3px 18px 3px 0}.formula{background:#FFF9F0;border-left:6px solid #3CC9A7;padding:12px 16px;margin:0 0 18px}
+.note{border-left:6px solid #9B7EDE;padding:4px 0 4px 16px;margin:0 0 18px}a{color:#222222;font-weight:700}
+nav{margin-top:8px}nav a{margin-right:18px}@media (max-width:480px){h1{font-size:1.5rem}.result .main{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LC Resonance Frequency Calculator">
+<meta name="twitter:description" content="Find the resonant frequency of an inductor and capacitor pair from values in microhenries and picofarads. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<header><div class="wrap"><h1>LC Resonance Frequency Calculator</h1><p>Find the resonant frequency of an inductor and capacitor pair from values in microhenries and picofarads.</p></div></header>
+<main><div class="wrap">
+<p>Enter inductance and capacitance in the units RF work usually uses. The result is the ideal resonant frequency before stray capacitance and losses enter the picture.</p>
+<div class="card">
+<label for="l">Inductance <span class="unit">(uH)</span></label>
+<input id="l" name="l" type="number" inputmode="decimal" step="any" value="10">
+<label for="c">Capacitance <span class="unit">(pF)</span></label>
+<input id="c" name="c" type="number" inputmode="decimal" step="any" value="100">
+<button id="calc" type="button">Calculate</button>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+<h2>How it works</h2>
+<p class="formula">Frequency = 1 / (2 x pi x sqrt(L x C)), with L in henries and C in farads.</p>
+<h2>Before you rely on it</h2>
+<p class="note">Real coils have self-capacitance and real capacitors have lead inductance, so a built circuit will resonate a little away from this figure. Measure and trim.</p>
+<nav><a href="./">Browse all free English tools</a><a href="./dipole-antenna-length-calculator.html">Next: Half-Wave Dipole Length Calculator</a></nav>
+</div><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function R(main,label,unit,rows){return{main:main,label:label,unit:unit,rows:rows};}
+/*CALC_START*/
+function computeTool(v){var f=1/(2*Math.PI*Math.sqrt(v.l*1e-6*v.c*1e-12));return R(f/1e6,'Resonant frequency','MHz',[['Frequency',f/1000,'kHz'],['Wavelength at resonance',299792458/f,'m']]);}
+/*CALC_END*/
+function fmt(x){if(!isFinite(x))return 'out of range';var a=Math.abs(x);var s;
+if(a!==0&&(a<0.0001||a>=1e12))s=x.toExponential(4);else s=Number(x.toPrecision(7)).toLocaleString('en-US',{maximumFractionDigits:6});
+return s;}
+function run(){var out=document.getElementById('result');var v={};var fields=[{"id": "l", "label": "Inductance", "excl": true, "minv": 0}, {"id": "c", "label": "Capacitance", "excl": true, "minv": 0}];
+for(var i=0;i<fields.length;i++){var f=fields[i];var el=document.getElementById(f.id);var raw=el.value.trim();
+if(raw===''){out.innerHTML='<p>Enter a value for '+f.label+'.</p>';return;}
+var num=Number(raw);
+if(!isFinite(num)){out.innerHTML='<p>'+f.label+' needs to be a number.</p>';return;}
+if(Math.abs(num)>1e12){out.innerHTML='<p>'+f.label+' is too large for this calculator.</p>';return;}
+if(f.excl&&num<=f.minv){out.innerHTML='<p>'+f.label+' must be more than '+f.minv+'.</p>';return;}
+if(!f.excl&&num<f.minv){out.innerHTML='<p>'+f.label+' cannot be below '+f.minv+'.</p>';return;}
+v[f.id]=num;}
+var r=computeTool(v);
+if(r.error){out.innerHTML='<p>'+r.error+'</p>';return;}
+if(!isFinite(r.main)){out.innerHTML='<p>Those values are outside the range this calculator can handle.</p>';return;}
+var html='<div class="main">'+r.label+': '+fmt(r.main)+(r.unit?' '+r.unit:'')+'</div><table>';
+for(var j=0;j<r.rows.length;j++){html+='<tr><td>'+r.rows[j][0]+'</td><td><strong>'+fmt(r.rows[j][1])+(r.rows[j][2]?' '+r.rows[j][2]:'')+'</strong></td></tr>';}
+out.innerHTML=html+'</table>';}
+document.getElementById('calc').addEventListener('click',run);
+var inputs=document.querySelectorAll('input');
+for(var k=0;k<inputs.length;k++){inputs[k].addEventListener('input',run);}
+run();
+</script>
+</body>
+</html>

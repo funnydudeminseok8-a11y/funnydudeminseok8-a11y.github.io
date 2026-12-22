@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Pump COP and Running Cost Calculator</title>
+<meta name="description" content="Turn metered heat output and electricity use into a coefficient of performance and a cost per unit of heat, at a price you enter. Free, instant, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/heat-pump-cop-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Heat Pump COP and Running Cost Calculator">
+<meta property="og:description" content="Turn metered heat output and electricity use into a coefficient of performance and a cost per unit of heat, at a price you enter. Free, instant, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/heat-pump-cop-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Heat Pump COP and Running Cost Calculator",
+  "description": "Turn metered heat output and electricity use into a coefficient of performance and a cost per unit of heat, at a price you enter. Free, instant, no sign-up.",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/heat-pump-cop-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,system-ui,sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+header{background:#FFD166;padding:28px 20px 22px}header .wrap,main .wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 8px;font-size:1.9rem;line-height:1.2;letter-spacing:-.01em}header p{margin:0;max-width:62ch}
+main{padding:24px 20px 40px}.card{background:#FFFFFF;border:2px solid #222222;border-radius:14px;padding:20px;margin:0 0 18px;box-shadow:5px 5px 0 #FFD166}
+label{display:block;font-weight:700;margin:14px 0 4px}label:first-child{margin-top:0}
+input{width:100%;padding:10px 12px;font-size:1rem;border:2px solid #222222;border-radius:8px;background:#FFF9F0;color:#222222}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.unit{font-weight:400;color:#555555}button{margin-top:18px;background:#FF6B6B;color:#FFFFFF;border:2px solid #222222;border-radius:999px;padding:11px 26px;font-size:1rem;font-weight:700;cursor:pointer}
+.result{background:#FFD166;border:2px solid #222222;border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.result .main{font-size:1.7rem;font-weight:800;line-height:1.25}.result table{border-collapse:collapse;margin-top:10px}
+.result td{padding:3px 18px 3px 0}.formula{background:#FFF9F0;border-left:6px solid #3CC9A7;padding:12px 16px;margin:0 0 18px}
+.note{border-left:6px solid #9B7EDE;padding:4px 0 4px 16px;margin:0 0 18px}a{color:#222222;font-weight:700}
+nav{margin-top:8px}nav a{margin-right:18px}@media (max-width:480px){h1{font-size:1.5rem}.result .main{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Heat Pump COP and Running Cost Calculator">
+<meta name="twitter:description" content="Turn metered heat output and electricity use into a coefficient of performance and a cost per unit of heat, at a price you enter. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<header><div class="wrap"><h1>Heat Pump COP and Running Cost Calculator</h1><p>Turn metered heat output and electricity use into a coefficient of performance and a cost per unit of heat, at a price you enter.</p></div></header>
+<main><div class="wrap">
+<p>If you have heat delivered and electricity consumed over the same period, their ratio is the COP for that period. Add your electricity price to see what each unit of heat cost.</p>
+<div class="card">
+<label for="heat">Heat delivered <span class="unit">(kWh)</span></label>
+<input id="heat" name="heat" type="number" inputmode="decimal" step="any" value="10">
+<label for="elec">Electricity used <span class="unit">(kWh)</span></label>
+<input id="elec" name="elec" type="number" inputmode="decimal" step="any" value="2.5">
+<label for="price">Electricity price <span class="unit">(per kWh)</span></label>
+<input id="price" name="price" type="number" inputmode="decimal" step="any" value="0.3">
+<button id="calc" type="button">Calculate</button>
+</div>
+<div class="result" id="result" aria-live="polite"></div>
+<h2>How it works</h2>
+<p class="formula">COP = heat delivered (kWh) / electricity used (kWh). Cost per kWh of heat = electricity price / COP.</p>
+<h2>Before you rely on it</h2>
+<p class="note">COP shifts with outdoor temperature and flow temperature, so a single period figure does not describe a whole season. Your tariff is an input; nothing here assumes a price.</p>
+<nav><a href="./">Browse all free English tools</a><a href="./compost-carbon-nitrogen-calculator.html">Next: Compost Carbon to Nitrogen Ratio Calculator</a></nav>
+</div><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function R(main,label,unit,rows){return{main:main,label:label,unit:unit,rows:rows};}
+/*CALC_START*/
+function computeTool(v){var cop=v.heat/v.elec;return R(cop,'Coefficient of performance (COP)','',[['Electricity cost for the period',v.elec*v.price,''],['Cost per kWh of heat',v.price/cop,'']]);}
+/*CALC_END*/
+function fmt(x){if(!isFinite(x))return 'out of range';var a=Math.abs(x);var s;
+if(a!==0&&(a<0.0001||a>=1e12))s=x.toExponential(4);else s=Number(x.toPrecision(7)).toLocaleString('en-US',{maximumFractionDigits:6});
+return s;}
+function run(){var out=document.getElementById('result');var v={};var fields=[{"id": "heat", "label": "Heat delivered", "excl": true, "minv": 0}, {"id": "elec", "label": "Electricity used", "excl": true, "minv": 0}, {"id": "price", "label": "Electricity price", "excl": false, "minv": 0}];
+for(var i=0;i<fields.length;i++){var f=fields[i];var el=document.getElementById(f.id);var raw=el.value.trim();
+if(raw===''){out.innerHTML='<p>Enter a value for '+f.label+'.</p>';return;}
+var num=Number(raw);
+if(!isFinite(num)){out.innerHTML='<p>'+f.label+' needs to be a number.</p>';return;}
+if(Math.abs(num)>1e12){out.innerHTML='<p>'+f.label+' is too large for this calculator.</p>';return;}
+if(f.excl&&num<=f.minv){out.innerHTML='<p>'+f.label+' must be more than '+f.minv+'.</p>';return;}
+if(!f.excl&&num<f.minv){out.innerHTML='<p>'+f.label+' cannot be below '+f.minv+'.</p>';return;}
+v[f.id]=num;}
+var r=computeTool(v);
+if(r.error){out.innerHTML='<p>'+r.error+'</p>';return;}
+if(!isFinite(r.main)){out.innerHTML='<p>Those values are outside the range this calculator can handle.</p>';return;}
+var html='<div class="main">'+r.label+': '+fmt(r.main)+(r.unit?' '+r.unit:'')+'</div><table>';
+for(var j=0;j<r.rows.length;j++){html+='<tr><td>'+r.rows[j][0]+'</td><td><strong>'+fmt(r.rows[j][1])+(r.rows[j][2]?' '+r.rows[j][2]:'')+'</strong></td></tr>';}
+out.innerHTML=html+'</table>';}
+document.getElementById('calc').addEventListener('click',run);
+var inputs=document.querySelectorAll('input');
+for(var k=0;k<inputs.length;k++){inputs[k].addEventListener('input',run);}
+run();
+</script>
+</body>
+</html>

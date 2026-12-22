@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop Factor Focal Length Calculator</title>
+<meta name="description" content="Convert a lens focal length to its full-frame equivalent and estimate the horizontal field of view. Free, instant, no sign-up.">
+<meta name="keywords" content="crop factor, equivalent focal length, field of view">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/crop-factor-focal-length-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crop Factor Focal Length Calculator">
+<meta property="og:description" content="Convert a lens focal length to its full-frame equivalent and estimate the horizontal field of view. Free, instant, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/crop-factor-focal-length-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crop Factor Focal Length Calculator",
+  "description": "Convert a lens focal length to its full-frame equivalent and estimate the horizontal field of view. Free, instant, no sign-up.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/crop-factor-focal-length-calculator.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Verdana,Geneva,sans-serif;line-height:1.55}
+header{background:#9B7EDE;padding:28px 18px 22px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px}
+.lede{margin:0;font-size:1.02rem}
+main{padding:22px 0 8px}
+.card{background:#FFF9F0;border:3px solid #9B7EDE;border-radius:18px;padding:18px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}}
+label{font-weight:bold;display:block;margin:0 0 5px;font-size:.92rem}
+input{width:100%;padding:11px;border:2px solid #222222;border-radius:10px;font-size:1rem;background:#FFF9F0;color:#222222}
+input:focus-visible,a:focus-visible{outline:3px solid #FF8C42;outline-offset:2px}
+.unit{font-weight:normal;font-size:.85rem}
+.result{background:#FFD166;border-radius:14px;padding:16px;margin-top:16px}
+.result p{margin:4px 0;font-size:1.05rem}
+.result strong{font-size:1.2rem}
+h2{font-size:1.25rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid #FFA07A;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#FFA07A}
+.tscroll{overflow-x:auto}
+footer{padding:10px 0 34px;font-size:.9rem}
+a{color:#222222;font-weight:bold}
+.chip{display:inline-block;background:#9B7EDE;border-radius:999px;padding:2px 12px;font-weight:bold;font-size:.82rem;margin:0 0 10px}
+ul.tools{list-style:none;padding:0;margin:0}
+ul.tools li{margin:0 0 12px;border-left:10px solid #FF6B6B;padding:6px 0 6px 14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Crop Factor Focal Length Calculator">
+<meta name="twitter:description" content="Convert a lens focal length to its full-frame equivalent and estimate the horizontal field of view. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<header><div class="wrap"><span class="chip">Free calculator</span><h1>Crop Factor Focal Length Calculator</h1><p class="lede">Convert a lens focal length to its full-frame equivalent and estimate the horizontal field of view.</p></div></header>
+<main class="wrap">
+<p>A 35 mm lens on a cropped sensor frames tighter than the same lens on full frame. Multiply by the crop factor to compare framing across bodies.</p>
+<section class="card" aria-label="Calculator">
+<div class="grid">
+<div><label for="focal">Lens focal length <span class="unit">(mm)</span></label><input id="focal" type="number" inputmode="decimal" step="any" value="35"></div>
+<div><label for="crop">Crop factor <span class="unit">(x)</span></label><input id="crop" type="number" inputmode="decimal" step="any" value="1.5"></div>
+<div><label for="sw">Comparison sensor width <span class="unit">(mm)</span></label><input id="sw" type="number" inputmode="decimal" step="any" value="36"></div>
+</div>
+<div class="result" aria-live="polite" id="result">
+<p>Equivalent focal length (mm): <strong id="out0">-</strong></p><p>Horizontal field of view (degrees): <strong id="out1">-</strong></p><p id="msg"></p>
+</div>
+</section>
+<section class="card"><h2>How the maths works</h2><p>Equivalent focal length = focal length x crop factor. Horizontal field of view = 2 x atan(sensor width / (2 x equivalent focal length)).</p><p>The sensor width field is yours to set. The starting value is a common full-frame width, and you can change it to match the body you are comparing against.</p></section>
+<section class="card"><h2>Worked checks</h2><p>These six input sets were run through the same formula before this page was finished, from very small values to very large ones.</p>
+<div class="tscroll"><table><thead><tr><th>Inputs</th><th>Results</th></tr></thead><tbody>
+<tr><td>Lens focal length: 0.35, Crop factor: 0.015, Comparison sensor width: 0.36</td><td>Equivalent focal length (mm): 0.0052; Horizontal field of view (degrees): 176.6587</td></tr><tr><td>Lens focal length: 17.5, Crop factor: 0.75, Comparison sensor width: 18</td><td>Equivalent focal length (mm): 13.125; Horizontal field of view (degrees): 68.878</td></tr><tr><td>Lens focal length: 35, Crop factor: 1.5, Comparison sensor width: 36</td><td>Equivalent focal length (mm): 52.5; Horizontal field of view (degrees): 37.8493</td></tr><tr><td>Lens focal length: 70, Crop factor: 3, Comparison sensor width: 72</td><td>Equivalent focal length (mm): 210; Horizontal field of view (degrees): 19.4552</td></tr><tr><td>Lens focal length: 350, Crop factor: 15, Comparison sensor width: 360</td><td>Equivalent focal length (mm): 5,250; Horizontal field of view (degrees): 3.9273</td></tr><tr><td>Lens focal length: 3,500, Crop factor: 150, Comparison sensor width: 3,600</td><td>Equivalent focal length (mm): 525,000; Horizontal field of view (degrees): 0.3929</td></tr>
+</tbody></table></div></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<footer class="wrap"><p><a href="./">Browse all free English tools</a></p>
+<p>Results are arithmetic from the numbers you enter. Check anything safety-related against the product instructions.</p></footer>
+<script>
+var IDS=["focal", "crop", "sw"];
+var MAX={};
+function fmt(x){var r=Math.round(x*10000)/10000;return r.toLocaleString('en-US',{maximumFractionDigits:4});}
+function show(m){document.getElementById('msg').textContent=m;}
+function calc(v){var e=v.focal*v.crop; return [e, 2*Math.atan(v.sw/(2*e))*180/Math.PI];}
+function run(){
+ var v={},i,el,val;
+ for(i=0;i<IDS.length;i++){el=document.getElementById(IDS[i]);val=parseFloat(el.value);
+  if(!Number.isFinite(val)||val<=0||val>1e12){show('Enter a number above zero in every field. Very large values above 1,000,000,000,000 are not accepted.');return;}
+  if(MAX[IDS[i]]&&val>MAX[IDS[i]]){show('One field is above its sensible maximum of '+MAX[IDS[i]]+'. Check that value.');return;}
+  v[IDS[i]]=val;}
+ 
+ var out=calc(v);
+ for(i=0;i<out.length;i++){if(!Number.isFinite(out[i])||Math.abs(out[i])>1e15){show('Those numbers give a result too large to show sensibly. Try smaller values.');return;}}
+ show('');
+ for(i=0;i<out.length;i++){document.getElementById('out'+i).textContent=fmt(out[i]);}
+}
+IDS.forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+run();
+</script>
+</body>
+</html>

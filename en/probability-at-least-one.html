@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability of At Least One Success Calculator</title>
+<meta name="description" content="When each try has the same chance, the chance of at least one success grows with the number of tries. Free, instant, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/probability-at-least-one.html">
+<meta property="og:title" content="Probability of At Least One Success Calculator">
+<meta property="og:description" content="When each try has the same chance, the chance of at least one success grows with the number of tries. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/probability-at-least-one.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Probability of At Least One Success Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/probability-at-least-one.html",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "description": "When each try has the same chance, the chance of at least one success grows with the number of tries. Free, instant, no sign-up.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,'Times New Roman',serif;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 18px 48px}h1{font-size:2rem;line-height:1.15;margin:.4em 0}
+.badge{display:inline-block;background:#FFD166;padding:2px 12px;border-radius:999px;font-family:Verdana,sans-serif;font-size:.8rem}
+.card{background:#FFF9F0;border:3px solid #FFA07A;border-radius:18px;padding:20px;margin:20px 0}
+label{display:block;font-family:Verdana,sans-serif;font-size:.9rem;margin:14px 0 4px}
+input{width:100%;max-width:320px;padding:10px;font-size:1rem;border:2px solid #222222;border-radius:10px;background:#FFF9F0;color:#222222}
+button{margin-top:18px;background:#FFA07A;color:#222222;border:2px solid #222222;border-radius:999px;padding:12px 26px;font-size:1rem;cursor:pointer;font-family:Verdana,sans-serif}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+#result{font-size:1.25rem;margin-top:18px;min-height:1.6em;overflow-wrap:break-word}
+table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border:1px solid #FFA07A;padding:6px 8px;text-align:left;overflow-wrap:break-word}
+.formula{background:#FFD166;border-radius:12px;padding:12px 16px;font-family:Verdana,sans-serif;overflow-wrap:break-word}
+a{color:#FF6B6B}.note{font-size:.95rem}ul{padding-left:1.2em}
+@media (max-width:480px){h1{font-size:1.55rem}main{padding:16px 12px 40px}table{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Probability of At Least One Success Calculator">
+<meta name="twitter:description" content="When each try has the same chance, the chance of at least one success grows with the number of tries. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<main>
+<span class="badge">Probability</span>
+<h1>Chance of at Least One Success</h1>
+<p>When each try has the same chance, the chance of at least one success grows with the number of tries. It approaches certainty but the arithmetic never quite gets there.</p>
+<p class="formula">Formula: chance % = (1 - (1 - p/100)^tries) x 100</p>
+<section class="card" aria-label="Calculator">
+<label for="in-p">Chance per try (%)</label><input id="in-p" name="p" type="number" step="any" value="10" inputmode="decimal"><label for="in-n">Number of tries (tries)</label><input id="in-n" name="n" type="number" step="any" value="7" inputmode="decimal">
+<button type="button" id="go">Calculate</button>
+<p id="result" aria-live="polite"></p>
+</section>
+<h2>Worked checks</h2>
+<p>These five sets were run through the same formula before this page was published, including edge values.</p>
+<table><thead><tr><th>Inputs</th><th>Result</th></tr></thead><tbody><tr><td>Chance per try 10 %, Number of tries 7 tries</td><td>At least one success 52.1703 %; No success at all 47.8297 %</td></tr><tr><td>Chance per try 0 %, Number of tries 7 tries</td><td>At least one success 0 %; No success at all 100 %</td></tr><tr><td>Chance per try 100 %, Number of tries 1 tries</td><td>At least one success 100 %; No success at all 0 %</td></tr><tr><td>Chance per try 50 %, Number of tries 1 tries</td><td>At least one success 50 %; No success at all 50 %</td></tr><tr><td>Chance per try 5 %, Number of tries 0 tries</td><td>At least one success 0 %; No success at all 100 %</td></tr></tbody></table>
+<h2>Good to know</h2>
+<p class="note">Tries must be independent with the same chance each time. Changing odds need a different model.</p>
+<p><a href="./">Browse all free English tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+
+<script>
+"use strict";
+const RULES={"p": "pct", "n": "nonneg"};
+function calc(v){const c=(1-Math.pow(1-v.p/100,v.n))*100;return [['At least one success',c,'%'],['No success at all',100-c,'%']];}
+function fmt(x){if(!Number.isFinite(x))return "out of range";const s=x.toFixed(4).replace(/\.?0+$/,"");return s==="-0"||s===""?"0":s;}
+function run(){
+ const v={};let err="";
+ for(const k of Object.keys(RULES)){
+  const raw=document.getElementById("in-"+k).value.trim();
+  const num=raw===""?Number('x'):Number(raw);v[k]=num;
+  if(!Number.isFinite(num))err="Please enter a number in every field.";
+  else if(RULES[k]==="pos"&&num<=0)err="Values marked as amounts, rates, or sizes here must be above zero.";
+  else if(RULES[k]==="nonneg"&&num<0)err="Negative values do not make sense for these fields.";
+  else if(RULES[k]==="pct"&&(num<0||num>100))err="Percentages must sit between 0 and 100.";
+  else if(RULES[k]==="intpos"&&(!Number.isInteger(num)||num<=0))err="Counts of steps or layers must be whole numbers above zero.";
+ }
+ const out=document.getElementById("result");
+ if(err){out.textContent=err;return;}
+ const parts=calc(v).map(r=>r[0]+": "+fmt(r[1])+(r[2]?" "+r[2]:""));
+ out.textContent=parts.join("  |  ");
+}
+document.getElementById("go").addEventListener("click",run);
+run();
+</script>
+</body>
+</html>

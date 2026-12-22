@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadratic Equation Roots Calculator</title><meta name="description" content="Solve ax^2 + bx + c = 0 and see the discriminant, so you know whether real roots exist at all. Free, instant, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/quadratic-roots.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Quadratic Equation Roots Calculator"><meta property="og:description" content="Solve ax^2 + bx + c = 0 and see the discriminant, so you know whether real roots exist at all. Free, instant, no sign-up."><meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/quadratic-roots.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Quadratic Equation Roots Calculator",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/quadratic-roots.html",
+  "description": "Solve ax^2 + bx + c = 0 and see the discriminant, so you know whether real roots exist at all. Free, instant, no sign-up.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+header{background:#3CC9A7;padding:28px 20px}header p{margin:0 0 6px;font-size:14px}h1{margin:0;font-size:32px;line-height:1.2}
+main{max-width:760px;margin:0 auto;padding:20px}.card{background:#FFD166;border:3px solid #222222;border-radius:18px;padding:20px;margin:18px 0}
+label{display:block;font-weight:bold;margin:14px 0 4px}input{width:100%;padding:12px;font-size:18px;border:2px solid #222222;border-radius:10px;background:#FFF9F0;color:#222222}
+button{margin-top:18px;background:#FF6B6B;color:#222222;border:3px solid #222222;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:bold;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #9B7EDE;outline-offset:2px}
+#result{background:#3CC9A7;border:3px solid #222222;border-radius:18px;padding:18px;margin:18px 0;font-size:20px;overflow-wrap:anywhere}
+#result small{display:block;font-size:15px;margin-top:6px}.formula{background:#FFA07A;border-radius:12px;padding:12px 16px;font-weight:bold;overflow-wrap:anywhere}
+a{color:#222222;text-decoration-color:#FF6B6B;text-decoration-thickness:3px}footer{padding:20px;font-size:14px;max-width:760px;margin:0 auto}
+@media (max-width:480px){h1{font-size:25px}main{padding:14px}.card{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none}}</style><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quadratic Equation Roots Calculator">
+<meta name="twitter:description" content="Solve ax^2 + bx + c = 0 and see the discriminant, so you know whether real roots exist at all. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head><body>
+<header><p>Free calculator, no sign-up</p><h1>Quadratic Equation Roots Calculator</h1></header>
+<main><p>Solve ax^2 + bx + c = 0 and see the discriminant, so you know whether real roots exist at all.</p><p class="formula">Formula: x = [-b +/- sqrt(b^2 - 4ac)] / (2a)</p>
+<div class="card"><label for="f0">Coefficient a ()</label><input id="f0" type="number" step="any" value="1" inputmode="decimal"><label for="f1">Coefficient b ()</label><input id="f1" type="number" step="any" value="-5" inputmode="decimal"><label for="f2">Coefficient c ()</label><input id="f2" type="number" step="any" value="6" inputmode="decimal"><button type="button" id="go">Calculate</button></div>
+<div id="result" aria-live="polite">Enter values and press Calculate.</div>
+<h2>Getting a sensible answer</h2><p>Keep the signs from your equation. A term written as -5x means b = -5.</p>
+<p>Empty fields, text, and values outside the range this formula accepts produce a plain message instead of a broken number. Results are rounded for display; keep extra digits if you feed them into another calculation.</p>
+<p>Source checked 2026-12-22 09:10 KST (applies to 2026): <a href="https://mathworld.wolfram.com/QuadraticFormula.html">Wolfram MathWorld, Quadratic Formula</a> (HTTP 200 on check).</p>
+
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main><footer><a href="./">Browse all free English tools</a></footer>
+<script>
+function fmt(x){if(!isFinite(x))return 'out of range';var r=Math.round(x*10000)/10000;return String(r);}
+function err(m){return ['Check inputs',m];}
+function compute(a,b,c){if(a===0)return err('Coefficient a cannot be zero in a quadratic.');var d=b*b-4*a*c;if(d<0)return ['No real roots','Discriminant is '+fmt(d)+', so the roots are complex.'];var r=Math.sqrt(d);return ['x = '+fmt((-b+r)/(2*a))+' or '+fmt((-b-r)/(2*a)),'Discriminant: '+fmt(d)+'.']}
+function num(id,allowAny){var el=document.getElementById(id);var v=el.value.trim();if(v==='')return null;var n=Number(v);if(!isFinite(n))return null;if(!allowAny&&n<=0)return null;return n;}
+function showErr(){document.getElementById('result').innerHTML='Check inputs<small>Fill every field with a valid number in the accepted range.</small>';}
+function run(){var a=num("f0",true);if(a===null)return showErr();;var b=num("f1",true);if(b===null)return showErr();;var c=num("f2",true);if(c===null)return showErr();var r=compute(a,b,c);document.getElementById('result').innerHTML=r[0]+'<small>'+r[1]+'</small>';}
+document.getElementById('go').addEventListener('click',run);run();
+</script></body></html>

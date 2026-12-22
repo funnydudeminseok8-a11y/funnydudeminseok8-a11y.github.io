@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelly Criterion Fraction Calculator</title><meta name="description" content="Kelly sizing assumes the probability and odds you enter are right. They rarely are, so many people use a fraction of full Kelly. Free, instant, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/kelly-criterion-fraction.html"><meta property="og:title" content="Kelly Criterion Fraction Calculator"><meta property="og:description" content="Kelly sizing assumes the probability and odds you enter are right. They rarely are, so many people use a fraction of full Kelly. Free, instant, no sign-up."><meta property="og:type" content="website"><meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/kelly-criterion-fraction.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kelly Criterion Fraction Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/kelly-criterion-fraction.html",
+  "applicationCategory": "FinanceApplication",
+  "description": "Kelly sizing assumes the probability and odds you enter are right. They rarely are, so many people use a fraction of full Kelly. Free, instant, no sign-up.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "operatingSystem": "Any"
+}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}header{background:linear-gradient(120deg,#FFD166,#FFA07A,#FF6B6B);padding:28px 20px}main{max-width:860px;margin:0 auto;padding:20px}h1{margin:0 0 8px;font-size:1.9rem}.card{background:#FFF9F0;border:2px solid #FFD166;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 4px 14px rgba(34,34,34,.12)}.card.alt{border-color:#3CC9A7}.card.violet{border-color:#9B7EDE}label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;padding:10px;border:2px solid #FF8C42;border-radius:10px;font-size:1rem;background:#FFF9F0;color:#222222}button{margin-top:16px;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer}button:hover{background:#FFD166}:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}#result{background:#FFD166;border-radius:12px;padding:14px;margin-top:16px;font-weight:600;min-height:3em}a{color:#222222;text-decoration-color:#FF6B6B;text-decoration-thickness:2px}.tag{display:inline-block;background:#3CC9A7;border-radius:999px;padding:2px 12px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.grid .card{margin:0}@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style><meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kelly Criterion Fraction Calculator">
+<meta name="twitter:description" content="Kelly sizing assumes the probability and odds you enter are right. They rarely are, so many people use a fraction of full Kelly. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head><body><header><p><span class="tag">Batch 111</span></p><h1>Kelly Criterion Fraction</h1><p>Kelly sizing assumes the probability and odds you enter are right. They rarely are, so many people use a fraction of full Kelly.</p></header>
+<main><section class="card"><h2>Calculator</h2><form id="calc"><label for="p">Win probability (0 to 1)</label><input id="p" name="p" type="number" step="any" value="0.55"><label for="b">Net odds b (profit per 1 staked)</label><input id="b" name="b" type="number" step="any" value="1.2"><button type="submit">Calculate</button></form>
+<p id="result" aria-live="polite">Enter values, then calculate.</p></section>
+<section class="card alt"><h2>Formula</h2><p>f = (b x p - (1 - p)) / b</p><p>Worked check inputs are listed in the batch test log kept with this draft. Results round for display only; the math runs at full precision.</p></section>
+<section class="card violet"><h2>Before you trust the number</h2><p>Kelly sizing assumes the probability and odds you enter are right. They rarely are, so many people use a fraction of full Kelly. Check units first, then check whether the formula's assumptions fit your case.</p><p><a href="./">Browse all free English tools</a></p></section><!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function fmt(x){if(!Number.isFinite(x))throw new Error('The result is not finite. Check the inputs.');return Math.abs(x)>=10000||(Math.abs(x)<0.001&&x!==0)?x.toExponential(6):String(Math.round(x*1000000)/1000000);}
+function calc(v){if(v.p<0||v.p>1||v.b<=0)throw new Error('Use a probability from 0 to 1 and odds above 0.');return 'Full Kelly fraction f = '+fmt((v.b*v.p-(1-v.p))/v.b)+' of bankroll. A negative value means the bet has no edge at these inputs.'}
+document.getElementById('calc').addEventListener('submit',function(e){e.preventDefault();var v={};var ok=true;["p", "b"].forEach(function(id){var n=Number(document.getElementById(id).value);if(!Number.isFinite(n))ok=false;v[id]=n;});var out=document.getElementById('result');if(!ok){out.textContent='Please enter a number in every field.';return;}try{out.textContent=calc(v);}catch(err){out.textContent=err.message;}});
+</script>
+</body></html>

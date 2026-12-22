@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chicken Feed Calculator</title>
+<meta name="description" content="Plan feed purchases from flock size, daily ration per bird, and the days you want to cover. Free, instant, no sign-up.">
+<meta name="keywords" content="chicken feed amount, feed bags, flock feed planning">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/chicken-feed-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chicken Feed Calculator">
+<meta property="og:description" content="Plan feed purchases from flock size, daily ration per bird, and the days you want to cover. Free, instant, no sign-up.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/chicken-feed-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Chicken Feed Calculator",
+  "description": "Plan feed purchases from flock size, daily ration per bird, and the days you want to cover. Free, instant, no sign-up.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/chicken-feed-calculator.html",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FFF9F0;color:#222222;font-family:Verdana,Geneva,sans-serif;line-height:1.55}
+header{background:#FF6B6B;padding:28px 18px 22px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+h1{font-size:1.9rem;line-height:1.15;margin:0 0 8px}
+.lede{margin:0;font-size:1.02rem}
+main{padding:22px 0 8px}
+.card{background:#FFF9F0;border:3px solid #FF6B6B;border-radius:18px;padding:18px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:1.55rem}}
+label{font-weight:bold;display:block;margin:0 0 5px;font-size:.92rem}
+input{width:100%;padding:11px;border:2px solid #222222;border-radius:10px;font-size:1rem;background:#FFF9F0;color:#222222}
+input:focus-visible,a:focus-visible{outline:3px solid #FF8C42;outline-offset:2px}
+.unit{font-weight:normal;font-size:.85rem}
+.result{background:#FFD166;border-radius:14px;padding:16px;margin-top:16px}
+.result p{margin:4px 0;font-size:1.05rem}
+.result strong{font-size:1.2rem}
+h2{font-size:1.25rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid #FFA07A;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#FFA07A}
+.tscroll{overflow-x:auto}
+footer{padding:10px 0 34px;font-size:.9rem}
+a{color:#222222;font-weight:bold}
+.chip{display:inline-block;background:#FF6B6B;border-radius:999px;padding:2px 12px;font-weight:bold;font-size:.82rem;margin:0 0 10px}
+ul.tools{list-style:none;padding:0;margin:0}
+ul.tools li{margin:0 0 12px;border-left:10px solid #FF6B6B;padding:6px 0 6px 14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chicken Feed Calculator">
+<meta name="twitter:description" content="Plan feed purchases from flock size, daily ration per bird, and the days you want to cover. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+</head>
+<body>
+<header><div class="wrap"><span class="chip">Free calculator</span><h1>Chicken Feed Calculator</h1><p class="lede">Plan feed purchases from flock size, daily ration per bird, and the days you want to cover.</p></div></header>
+<main class="wrap">
+<p>Feed runs out faster than intuition says once a flock grows. Enter birds, the daily ration you feed, and the period to cover.</p>
+<section class="card" aria-label="Calculator">
+<div class="grid">
+<div><label for="birds">Birds <span class="unit">(birds)</span></label><input id="birds" type="number" inputmode="decimal" step="any" value="12"></div>
+<div><label for="grams">Feed per bird per day <span class="unit">(g)</span></label><input id="grams" type="number" inputmode="decimal" step="any" value="120"></div>
+<div><label for="days">Days to cover <span class="unit">(days)</span></label><input id="days" type="number" inputmode="decimal" step="any" value="30"></div>
+<div><label for="bag">Bag size <span class="unit">(kg)</span></label><input id="bag" type="number" inputmode="decimal" step="any" value="20"></div>
+</div>
+<div class="result" aria-live="polite" id="result">
+<p>Feed needed (kg): <strong id="out0">-</strong></p><p>Bags to buy: <strong id="out1">-</strong></p><p id="msg"></p>
+</div>
+</section>
+<section class="card"><h2>How the maths works</h2><p>Total kg = birds x grams per bird per day x days / 1000. Bags = ceil(total / bag size).</p><p>The daily ration is your input because it varies with breed, age, and season. Use what your birds actually eat, measured over a week if you can.</p></section>
+<section class="card"><h2>Worked checks</h2><p>These six input sets were run through the same formula before this page was finished, from very small values to very large ones.</p>
+<div class="tscroll"><table><thead><tr><th>Inputs</th><th>Results</th></tr></thead><tbody>
+<tr><td>Birds: 0.12, Feed per bird per day: 1.2, Days to cover: 0.3, Bag size: 0.2</td><td>Feed needed (kg): 4.3200e-05; Bags to buy: 1</td></tr><tr><td>Birds: 6, Feed per bird per day: 60, Days to cover: 15, Bag size: 10</td><td>Feed needed (kg): 5.4; Bags to buy: 1</td></tr><tr><td>Birds: 12, Feed per bird per day: 120, Days to cover: 30, Bag size: 20</td><td>Feed needed (kg): 43.2; Bags to buy: 3</td></tr><tr><td>Birds: 24, Feed per bird per day: 240, Days to cover: 60, Bag size: 40</td><td>Feed needed (kg): 345.6; Bags to buy: 9</td></tr><tr><td>Birds: 120, Feed per bird per day: 1,200, Days to cover: 300, Bag size: 200</td><td>Feed needed (kg): 43,200; Bags to buy: 216</td></tr><tr><td>Birds: 1,200, Feed per bird per day: 12,000, Days to cover: 3,000, Bag size: 2,000</td><td>Feed needed (kg): 43,200,000; Bags to buy: 21,600</td></tr>
+</tbody></table></div></section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<footer class="wrap"><p><a href="./">Browse all free English tools</a></p>
+<p>Results are arithmetic from the numbers you enter. Check anything safety-related against the product instructions.</p></footer>
+<script>
+var IDS=["birds", "grams", "days", "bag"];
+var MAX={};
+function fmt(x){var r=Math.round(x*10000)/10000;return r.toLocaleString('en-US',{maximumFractionDigits:4});}
+function show(m){document.getElementById('msg').textContent=m;}
+function calc(v){var kg=v.birds*v.grams*v.days/1000; return [kg, Math.ceil(kg/v.bag)];}
+function run(){
+ var v={},i,el,val;
+ for(i=0;i<IDS.length;i++){el=document.getElementById(IDS[i]);val=parseFloat(el.value);
+  if(!Number.isFinite(val)||val<=0||val>1e12){show('Enter a number above zero in every field. Very large values above 1,000,000,000,000 are not accepted.');return;}
+  if(MAX[IDS[i]]&&val>MAX[IDS[i]]){show('One field is above its sensible maximum of '+MAX[IDS[i]]+'. Check that value.');return;}
+  v[IDS[i]]=val;}
+ 
+ var out=calc(v);
+ for(i=0;i<out.length;i++){if(!Number.isFinite(out[i])||Math.abs(out[i])>1e15){show('Those numbers give a result too large to show sensibly. Try smaller values.');return;}}
+ show('');
+ for(i=0;i<out.length;i++){document.getElementById('out'+i).textContent=fmt(out[i]);}
+}
+IDS.forEach(function(id){document.getElementById(id).addEventListener('input',run);});
+run();
+</script>
+</body>
+</html>
