@@ -88,6 +88,21 @@
   footer a{color:#7a6552;text-decoration:none;font-weight:600}
   footer a:hover{color:var(--brand)}
   @media(max-width:520px){.hero{padding:28px 20px 24px}.hero h1{font-size:26px}.wrap{padding:12px 14px 44px}a.card{padding:15px}}
+
+  /* Support · Pro templates 1-row banners + most-used cluster (warm cream/coral palette) */
+  .support{margin-top:16px;background:linear-gradient(135deg,#fff4d6 0%,#ffe7cc 100%);border:1px solid #ffcf9e;border-radius:18px;padding:14px 16px;box-shadow:0 14px 30px -26px rgba(255,140,66,.5)}
+  .support-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .support-head b{font-size:14px;letter-spacing:-.02em;color:#7a2e00}
+  .support-head span{font-size:12px;color:#8a6a4d;font-weight:600}
+  .support-links{display:flex;flex-wrap:wrap;gap:7px}
+  .sbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;color:#222222;background:#fffdf8;border:1px solid #ffd9a8;line-height:1.25}
+  .sbtn:hover{background:#fff;border-color:#ffb46b}
+  .sbtn em{font-style:normal;font-weight:800;color:#b23a1a;background:#fff0d6;border-radius:999px;padding:1px 6px;font-size:11px}
+  .sbtn.coral{background:linear-gradient(135deg,#ffd166,#ffa07a);border-color:#f4a259;box-shadow:0 8px 16px -12px rgba(217,72,15,.6)}
+  .sbtn.coral:hover{filter:brightness(1.03)}
+  .cluster{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .cluster a{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#5a4433;text-decoration:none}
+  .cluster a:hover{border-color:#ffc88f;color:#b23a1a;background:#fff7ed}
 </style>
 </head>
 <body>
@@ -118,6 +133,20 @@
     </div>
   </header>
 
+  <!-- Support · Pro templates: non-intrusive 1-row banner (BMAC · Gumroad) -->
+  <section class="support" aria-label="Support and pro templates">
+    <div class="support-head">
+      <b>☕ Support · 📦 Pro templates</b>
+      <span>Optional — every tool stays free</span>
+    </div>
+    <div class="support-links">
+      <a class="sbtn coral" href="https://buymeacoffee.com/livinglab" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/a4-calendar-habit-tracker" target="_blank" rel="noopener">📅 A4 Calendar &amp; Habit Tracker <em>$4</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset" target="_blank" rel="noopener">📚 Korea Holidays &amp; Minimum Wage Dataset <em>$7</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korean-ai-prompts-20" target="_blank" rel="noopener">🤖 Korean Workplace AI Prompt Pack <em>$3</em></a>
+    </div>
+  </section>
+
   <!-- AD-SLOT-A: AdSense ad slot (below header) -->
 
   <a class="blogbar" href="blog/">
@@ -125,6 +154,28 @@
     <span><b>Life Tools Blog — 64 practical articles</b><span class="s">Local-first privacy, accessible forms, time-zone bugs, Markdown publishing and shipping small static tools.</span></span>
     <span class="go">Read the blog →</span>
   </a>
+
+  <section class="sec" aria-label="Most-used tools">
+    <div class="sec-head"><h2>⭐ Most-used tools</h2><span>quick links</span></div>
+    <div class="cluster">
+      <a href="compound-interest-en.html">📈 Compound Interest &amp; APY</a>
+      <a href="mortgage-amortization-en.html">🏠 Mortgage &amp; Amortization</a>
+      <a href="401k-retirement-en.html">🏦 401(k) &amp; Roth IRA Growth</a>
+      <a href="freelance-hourly-rate-calc-en.html">💼 Freelance Hourly Rate</a>
+      <a href="invoice-simple-en.html">🧾 Printable Invoice</a>
+      <a href="amazon-fba-margin-en.html">📦 E-commerce Margin &amp; ROI</a>
+      <a href="tip-split-en.html">🍽 Tip &amp; Bill Splitter</a>
+      <a href="bmi-bmr-tdee-en.html">💪 BMI, BMR &amp; TDEE</a>
+      <a href="json-formatter-en.html">🧩 JSON Formatter &amp; Validator</a>
+      <a href="qr-code-gen-en.html">📱 QR Code Generator</a>
+      <a href="date-diff-workdays-en.html">📅 Business Days &amp; Date Diff</a>
+      <a href="age-exact-en.html">🎂 Exact Age &amp; Birthday Countdown</a>
+      <a href="korean-age-man-nai-calculator.html">🇰🇷 Korean Age (Man Nai)</a>
+      <a href="mortgage-extra-payment-calc.html">💸 Mortgage Extra Payment</a>
+      <a href="emergency-fund-target-planner.html">🛟 Emergency Fund Target</a>
+      <a href="savings-goal-monthly-deposit-calculator.html">🎯 Savings Goal Monthly Deposit</a>
+    </div>
+  </section>
 
   <section class="sec" data-sec>
     <div class="sec-head"><h2>💰 Money &amp; business</h2><span>83 tools</span></div>
@@ -5147,6 +5198,20 @@
       <summary>Do the tools work on a phone?</summary>
       <p>Yes. Every page uses a responsive layout tested at a 390 px wide viewport, so inputs, tables and results fit a small screen without sideways scrolling.</p>
     </details>
+  </section>
+
+  <!-- Support · Pro templates: bottom non-intrusive 1-row banner -->
+  <section class="support" aria-label="Support and pro templates">
+    <div class="support-head">
+      <b>☕ Support · 📦 Pro templates</b>
+      <span>Buy Me a Coffee · Gumroad ($3–$7)</span>
+    </div>
+    <div class="support-links">
+      <a class="sbtn coral" href="https://buymeacoffee.com/livinglab" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/a4-calendar-habit-tracker" target="_blank" rel="noopener">📅 A4 Calendar &amp; Habit Tracker <em>$4</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset" target="_blank" rel="noopener">📚 Korea Holidays &amp; Minimum Wage Dataset <em>$7</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korean-ai-prompts-20" target="_blank" rel="noopener">🤖 Korean Workplace AI Prompt Pack <em>$3</em></a>
+    </div>
   </section>
 
   <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->

@@ -79,6 +79,21 @@
     .sns{grid-template-columns:repeat(2,1fr)}
   }
   @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+  /* Support · Pro templates 1단 배너 + 인기 도구 클러스터 (화사한 크림/코랄 팔레트) */
+  .support{margin-top:14px;background:linear-gradient(135deg,#fff4d6 0%,#ffe7cc 100%);border:1px solid #ffcf9e;border-radius:18px;padding:14px 15px;box-shadow:0 14px 30px -26px rgba(255,140,66,.5)}
+  .support-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+  .support-head b{font-size:14px;letter-spacing:-.02em;color:#7a2e00}
+  .support-head span{font-size:11.5px;color:#8a6a4d;font-weight:600}
+  .support-links{display:flex;flex-wrap:wrap;gap:7px}
+  .sbtn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;color:#222222;background:#fffdf8;border:1px solid #ffd9a8;line-height:1.25}
+  .sbtn:hover{background:#fff;border-color:#ffb46b}
+  .sbtn em{font-style:normal;font-weight:800;color:#b23a1a;background:#fff0d6;border-radius:999px;padding:1px 6px;font-size:11px}
+  .sbtn.coral{background:linear-gradient(135deg,#ffd166,#ffa07a);border-color:#f4a259;box-shadow:0 8px 16px -12px rgba(217,72,15,.6)}
+  .sbtn.coral:hover{filter:brightness(1.03)}
+  .cluster{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .cluster a{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#5a4433;text-decoration:none}
+  .cluster a:hover{border-color:#ffc88f;color:#b23a1a;background:#fff7ed}
 </style>
 </head>
 <body>
@@ -94,6 +109,20 @@
       <span class="chip">설치 없음</span>
     </div>
   </header>
+
+  <!-- Support · Pro templates: 비침해 1단 배너 (BMAC · Gumroad) -->
+  <section class="support" aria-label="응원과 직접 만든 자료">
+    <div class="support-head">
+      <b>☕ 응원하기 · 📦 직접 만든 자료</b>
+      <span>후원은 선택 — 도구는 계속 무료입니다</span>
+    </div>
+    <div class="support-links">
+      <a class="sbtn coral" href="https://buymeacoffee.com/livinglab" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/a4-calendar-habit-tracker" target="_blank" rel="noopener">📅 A4 캘린더·습관 트래커 <em>$4</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset" target="_blank" rel="noopener">📚 공휴일·최저임금 데이터셋 <em>$7</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korean-ai-prompts-20" target="_blank" rel="noopener">🤖 한국어 AI 프롬프트 20종 <em>$3</em></a>
+    </div>
+  </section>
 
   <nav class="list" aria-label="주요 링크">
 
@@ -162,6 +191,27 @@
 
   </nav>
 
+  <h2 class="sec">인기 도구 바로가기</h2>
+  <div class="cluster" aria-label="인기 도구 바로가기">
+    <a href="daily-benefits.html">💰 오늘의 지원금 보드</a>
+    <a href="tax-type-test.html">🧾 연말정산 유형 테스트</a>
+    <a href="year-end-checklist.html">✅ 연말 체크리스트 20</a>
+    <a href="salary-net-2026.html">💼 연봉 실수령액</a>
+    <a href="min-wage-2027.html">⏱ 2027 최저임금</a>
+    <a href="a4-printable-calendar-tracker.html">📅 A4 캘린더·습관 트래커</a>
+    <a href="ai-prompts.html">🤖 AI 프롬프트 20종</a>
+    <a href="electricity-calculator.html">⚡ 전기요금 계산기</a>
+    <a href="2027-health-insurance-nps-calculator.html">🏥 건강보험료 모의계산</a>
+    <a href="mvno-plan-finder.html">📱 알뜰폰 절약</a>
+    <a href="card-deduction-split.html">💳 카드 소득공제</a>
+    <a href="dday.html">🗓 D-day 계산기</a>
+    <a href="datasets/kr-public-holidays-min-wage.html">📚 공휴일·최저임금 데이터</a>
+    <a href="game-2048.html">🎮 2048</a>
+    <a href="resume-template/">📄 1페이지 이력서 템플릿</a>
+    <a href="en/">🌐 English tools</a>
+    <a href="en/blog/">📝 English blog</a>
+  </div>
+
   <h2 class="sec">SNS 채널</h2>
   <div class="sns">
     <a href="https://www.instagram.com/livinglab_kr"><i aria-hidden="true">📷</i>인스타그램</a>
@@ -174,6 +224,20 @@
     무료 계산기는 모두 브라우저에서만 계산합니다. 입력한 값은 서버로 전송되지 않고 저장되지 않습니다.
     (<a href="https://funnydudeminseok8-a11y.github.io/privacy.html">개인정보처리방침</a> · <a href="https://funnydudeminseok8-a11y.github.io/quickcalc-privacy.html">계산기 개인정보 안내</a>)
   </p>
+
+  <!-- Support · Pro templates: 하단 비침해 1단 배너 -->
+  <section class="support" aria-label="응원과 직접 만든 자료">
+    <div class="support-head">
+      <b>☕ 응원하기 · 📦 직접 만든 자료</b>
+      <span>Buy Me a Coffee · Gumroad ($3~$7)</span>
+    </div>
+    <div class="support-links">
+      <a class="sbtn coral" href="https://buymeacoffee.com/livinglab" target="_blank" rel="noopener">☕ Buy Me a Coffee</a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/a4-calendar-habit-tracker" target="_blank" rel="noopener">📅 A4 캘린더·습관 트래커 <em>$4</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset" target="_blank" rel="noopener">📚 공휴일·최저임금 데이터셋 <em>$7</em></a>
+      <a class="sbtn" href="https://minseokster2.gumroad.com/l/korean-ai-prompts-20" target="_blank" rel="noopener">🤖 한국어 AI 프롬프트 20종 <em>$3</em></a>
+    </div>
+  </section>
 
   <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
   <script src="assets/monetize.js" defer></script>
