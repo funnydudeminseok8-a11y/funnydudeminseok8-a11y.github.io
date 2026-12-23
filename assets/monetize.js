@@ -220,7 +220,7 @@
             keys: ["candle", "wick", "crochet", "dye-bath", "glass-annealing", "hardcover", "lino",
               "pate-de-verre", "picture-frame", "screen-printing", "silver-clay", "upholstery", "vinyl-cut",
               "weaving", "bezel", "gemstone", "carat", "mainspring", "ring-size", "precious-metal",
-              "metal-polishing", "nettle", "fiber", "screen-exposure", "bias-binding", "epoxy"],
+              "metal-polishing", "nettle", "fiber", "bias-binding", "epoxy"],
             q: "craft and hobby supplies",
             text: { ko: "", en: "Craft & hobby supplies on Amazon" }
           },
@@ -230,7 +230,7 @@
             text: { ko: "", en: "Beauty & personal care on Amazon" }
           },
           {
-            keys: ["binocular", "astronomy", "bortle", "moon", "planet", "telescope", "aerial", "photo",
+            keys: ["binocular", "astronomy", "bortle", "moon", "planet", "telescope", "aerial", "photo", "screen-exposure",
               "camera", "projector", "exposure", "aperture", "hyperfocal", "crop-factor", "thin-lens", "f-number"],
             q: "telescopes, binoculars and camera gear",
             text: { ko: "", en: "Astronomy & photo gear on Amazon" }
