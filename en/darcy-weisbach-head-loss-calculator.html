@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darcy-Weisbach Head Loss Calculator</title>
+<meta name="description" content="Calculate pipe friction head loss and pressure drop from your friction factor. Free online calculator with instant results in your browser, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF9F0;color:#222}main{max-width:720px;margin:0 auto;padding:24px 16px}h1{color:#FF6B6B}.card{background:#FFD166;border:3px solid #FF8C42;border-radius:16px;padding:20px}label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:10px;border:2px solid #FFA07A;border-radius:8px;background:#FFF9F0;color:#222}button{margin-top:18px;background:#3CC9A7;color:#222;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}.result{margin-top:18px;background:#9B7EDE;color:#FFF9F0;border-radius:12px;padding:14px;min-height:24px}.formula{background:#FFA07A;border-radius:10px;padding:10px}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/darcy-weisbach-head-loss-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/darcy-weisbach-head-loss-calculator.html">
+<meta property="og:title" content="Darcy-Weisbach Head Loss Calculator">
+<meta property="og:description" content="Calculate pipe friction head loss and pressure drop from your friction factor. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Darcy-Weisbach Head Loss Calculator">
+<meta name="twitter:description" content="Calculate pipe friction head loss and pressure drop from your friction factor. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Darcy-Weisbach Head Loss Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/darcy-weisbach-head-loss-calculator.html",
+  "description": "Calculate pipe friction head loss and pressure drop from your friction factor. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Darcy-Weisbach Head Loss Calculator</h1>
+<p>Calculate pipe friction head loss and pressure drop from your friction factor.</p>
+<p class="formula"><strong>Formula:</strong> h = f (L/D) v^2/(2g); pressure drop = rho g h (g and rho are your inputs)</p>
+<section class="card">
+<label for="f">Friction factor f</label><input id="f" name="f" type="number" step="any" value="0.02">
+<label for="L">Pipe length L</label><input id="L" name="L" type="number" step="any" value="50">
+<label for="D">Pipe diameter D</label><input id="D" name="D" type="number" step="any" value="0.1">
+<label for="vel">Mean speed v</label><input id="vel" name="vel" type="number" step="any" value="2">
+<label for="g">Gravity g</label><input id="g" name="g" type="number" step="any" value="9.81">
+<label for="rho">Density rho</label><input id="rho" name="rho" type="number" step="any" value="998">
+<button type="button" id="go">Calculate</button>
+<div class="result" id="result" aria-live="polite">Enter values and choose Calculate.</div>
+</section>
+<p>All rates, constants and material values are entered by you; check units stay consistent before using a result.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function req(cond,msg){if(!cond)throw new Error(msg);}
+function fmt(x){if(!Number.isFinite(x))throw new Error('Result is outside the finite range for these inputs.');return Number(x.toPrecision(10)).toString();}
+function calc(v){for(const key in v){if(typeof v[key]!=='number'||!Number.isFinite(v[key]))throw new Error('Every field needs a finite number.');}req(v.f>=0&&v.vel>=0,'Friction factor and speed cannot be negative.');req(v.L>=0&&v.D>0&&v.g>0&&v.rho>0,'Diameter, gravity and density must be positive; length cannot be negative.');const h=v.f*(v.L/v.D)*v.vel**2/(2*v.g);return 'Head loss = '+fmt(h)+' length units; Pressure drop = '+fmt(v.rho*v.g*h)+' pressure units.';}
+try{document.getElementById('go').addEventListener('click',function(){const out=document.getElementById('result');try{out.textContent=calc({f:parseFloat(document.getElementById('f').value),L:parseFloat(document.getElementById('L').value),D:parseFloat(document.getElementById('D').value),vel:parseFloat(document.getElementById('vel').value),g:parseFloat(document.getElementById('g').value),rho:parseFloat(document.getElementById('rho').value)});}catch(e){out.textContent=e.message;}});}catch(e){}
+try{module.exports={calc};}catch(e){}
+</script>
+</body>
+</html>

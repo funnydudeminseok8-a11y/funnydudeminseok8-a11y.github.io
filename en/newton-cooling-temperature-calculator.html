@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton Cooling Temperature Calculator</title>
+<meta name="description" content="Predict temperature over time with Newton&#x27;s law of cooling or warming toward ambient. Free online calculator with instant results in your browser, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF9F0;color:#222}main{max-width:720px;margin:0 auto;padding:24px 16px}h1{color:#FF6B6B}.card{background:#FFD166;border:3px solid #FF8C42;border-radius:16px;padding:20px}label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:10px;border:2px solid #FFA07A;border-radius:8px;background:#FFF9F0;color:#222}button{margin-top:18px;background:#3CC9A7;color:#222;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}.result{margin-top:18px;background:#9B7EDE;color:#FFF9F0;border-radius:12px;padding:14px;min-height:24px}.formula{background:#FFA07A;border-radius:10px;padding:10px}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/newton-cooling-temperature-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/newton-cooling-temperature-calculator.html">
+<meta property="og:title" content="Newton Cooling Temperature Calculator">
+<meta property="og:description" content="Predict temperature over time with Newton&#x27;s law of cooling or warming toward ambient. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Newton Cooling Temperature Calculator">
+<meta name="twitter:description" content="Predict temperature over time with Newton&#x27;s law of cooling or warming toward ambient. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Newton Cooling Temperature Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/newton-cooling-temperature-calculator.html",
+  "description": "Predict temperature over time with Newton's law of cooling or warming toward ambient. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Newton Cooling Temperature Calculator</h1>
+<p>Predict temperature over time with Newton&#x27;s law of cooling or warming toward ambient.</p>
+<p class="formula"><strong>Formula:</strong> T(t) = T_ambient + (T0 - T_ambient) e^(-k t)</p>
+<section class="card">
+<label for="T0">Starting temperature</label><input id="T0" name="T0" type="number" step="any" value="90">
+<label for="Ta">Ambient temperature</label><input id="Ta" name="Ta" type="number" step="any" value="20">
+<label for="k">Rate constant k (per hour)</label><input id="k" name="k" type="number" step="any" value="0.3">
+<label for="t">Time t (hours)</label><input id="t" name="t" type="number" step="any" value="2">
+<button type="button" id="go">Calculate</button>
+<div class="result" id="result" aria-live="polite">Enter values and choose Calculate.</div>
+</section>
+<p>All rates, constants and material values are entered by you; check units stay consistent before using a result.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function req(cond,msg){if(!cond)throw new Error(msg);}
+function fmt(x){if(!Number.isFinite(x))throw new Error('Result is outside the finite range for these inputs.');return Number(x.toPrecision(10)).toString();}
+function calc(v){for(const key in v){if(typeof v[key]!=='number'||!Number.isFinite(v[key]))throw new Error('Every field needs a finite number.');}req(v.k>=0&&v.t>=0,'Rate constant and time cannot be negative.');const T=v.Ta+(v.T0-v.Ta)*Math.exp(-v.k*v.t);return 'Temperature after '+fmt(v.t)+' hours = '+fmt(T)+' degrees (same scale as inputs).';}
+try{document.getElementById('go').addEventListener('click',function(){const out=document.getElementById('result');try{out.textContent=calc({T0:parseFloat(document.getElementById('T0').value),Ta:parseFloat(document.getElementById('Ta').value),k:parseFloat(document.getElementById('k').value),t:parseFloat(document.getElementById('t').value)});}catch(e){out.textContent=e.message;}});}catch(e){}
+try{module.exports={calc};}catch(e){}
+</script>
+</body>
+</html>

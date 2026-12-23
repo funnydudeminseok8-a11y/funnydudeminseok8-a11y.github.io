@@ -101,7 +101,8 @@
               "vitamin", "body-fat", "body-weight",
               "caffeine", "drug", "iv-drip", "dose", "nutrition", "cooper", "vo2max", "treadmill",
               "cycling", "rowing", "concept2", "relay", "riegel", "wilks", "powerlifting", "cha2ds2",
-              "running", "stride", "mean-arterial", "widmark", "one-rep", "epley"],
+              "running", "stride", "mean-arterial", "widmark", "one-rep", "epley", "negative-split"
+            ],
             q: "fitness and health books",
             text: { ko: "", en: "Fitness & health picks on Amazon" }
           },
@@ -109,12 +110,13 @@
             keys: ["code", "css", "json", "json-ld", "regex", "api", "cidr", "subnet", "hash", "sha256",
               "jwt", "uuid", "url", "base64", "csv", "markdown", "semver", "cron", "timestamp", "px-rem",
               "breakpoint", "touch-target", "contrast", "wcag", "readability", "typing", "utm", "qr-code",
-              "http-status", "schema", "toml", "yaml", "git", "excel", "notion", "dpi", "aspect-ratio",
+              "http-status", "schema", "toml", "yaml", "git", "excel", "notion", "dpi", "aspect-ratio-and-crop",
               "bitrate", "pixel", "image", "tag-manager", "workflow", "productivity", "sql",
               "javascript", "python", "privacy", "client-side",
               "ipv6", "chmod", "graphql", "csp", "utf8", "crc32", "barcode", "slug", "file-transfer",
               "backup", "raid", "ram", "dithering", "type-scale", "font-size",
-              "cmyk", "hsl", "rgb", "luminance", "video", "slow-motion", "tcp", "egress"],
+              "cmyk", "hsl", "rgb", "luminance", "video", "slow-motion", "tcp", "egress", "cache-hit", "password-entropy", "mebibyte", "keyword-density"
+            ],
             q: "programming and productivity books",
             text: { ko: "", en: "Programming & productivity picks on Amazon" }
           },
@@ -125,7 +127,8 @@
               "nvis", "swr", "star-trail", "focus-stacking", "time-lapse", "welding", "cnc", "3d-print",
               "laser-engrave", "pcb", "solder", "esc", "hydraulic", "pulley", "torque", "bearing", "rope",
               "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio",
-              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor"],
+              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor", "capstan", "hammock", "orienteering", "river-crossing", "tipi", "radar", "slackline"
+            ],
             q: "outdoor hobby and maker gear",
             text: { ko: "", en: "Outdoor & maker gear on Amazon" }
           },
@@ -142,7 +145,8 @@
               "apy", "apr", "bond", "cd-ladder", "depreciation", "drip-shares", "inflation", "rule-of-72",
               "wacc", "savings-goal", "net-30", "early-payment", "retainer", "burn-down", "scope-change",
               "youtube", "rpm", "inventory", "freight", "volumetric", "warehouse", "container",
-              "delivery-stop", "food-cost", "down-payment", "price-per-square-foot", "security-deposit", "kelly", "markup", "stacked-discount", "two-coupon", "rent-share", "price-per-100g", "grocery"],
+              "delivery-stop", "food-cost", "down-payment", "price-per-square-foot", "security-deposit", "kelly", "markup", "stacked-discount", "two-coupon", "rent-share", "price-per-100g", "grocery", "annuity", "sharpe", "cagr", "compound-growth", "annualized-return", "ratio-split"
+            ],
             q: "personal finance and tax books",
             text: { ko: "", en: "Money & tax picks on Amazon" }
           },
@@ -161,7 +165,8 @@
               "charcuterie", "cheese", "brine", "dehydrator", "canning", "fermentation", "headspace",
               "aquaponics", "dwc", "hydroponic", "grow-light", "ppfd", "frost", "compost", "orchid",
               "succulent", "terrarium", "bonsai", "acorn", "foraged", "catering", "party", "brewing",
-              "firewood", "greenhouse", "pool", "rain-volume", "rainwater", "chicken-feed", "pool-volume"],
+              "firewood", "greenhouse", "pool", "rain-volume", "rainwater", "chicken-feed", "pool-volume", "water-heating", "bookshelf", "pergola", "wardrobe", "carpet", "window-film", "topsoil"
+            ],
             q: "home kitchen and garden essentials",
             text: { ko: "", en: "Home, kitchen & garden picks on Amazon" }
           },
@@ -179,7 +184,8 @@
               "rafter", "shingle", "roof", "router-bit", "snow-load", "stair", "riser", "sump-pump",
               "tankless", "trench", "shoring", "voltage", "wire-gauge", "ampacity", "well-pump",
               "pressure-tank", "btu", "evaporative-cooler", "air-compressor",
-              "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts", "capacitive", "inductive", "reactance", "capacitor", "parallel-resistors", "rc-cutoff", "rl-time", "lc-resonance", "rlc", "led-series", "dbm", "transformer", "three-phase", "heat-pump", "ladder", "paver", "skin-depth"],
+              "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts", "capacitive", "inductive", "reactance", "capacitor", "parallel-resistors", "rc-cutoff", "rl-time", "lc-resonance", "rlc", "led-series", "dbm", "transformer", "three-phase", "heat-pump", "ladder", "paver", "skin-depth", "archimedes", "circular-arch", "suspension-bridge", "waterwheel", "darcy-weisbach", "poiseuille", "wind-turbine", "geodesic", "slope-gradient"
+            ],
             q: "home improvement tools and hardware",
             text: { ko: "", en: "Home improvement picks on Amazon" }
           },
@@ -193,7 +199,7 @@
               "newtons", "freezing-point", "gravitational", "potential-energy", "ideal-gas",
               "kinetic-energy", "moles", "momentum", "ohms-law", "avogadro", "percent-yield",
               "chemistry", "hydrogen-ion", "power-watts", "solution-mass", "wave-speed", "joules",
-              "z-score", "celsius", "fahrenheit", "snow-water", "aerodynamic-drag", "antoine", "arithmetic-series", "geometric-series", "bohr", "bragg", "brewster", "chi-square", "compton", "coulomb", "cyclotron", "damping", "doppler", "escape-velocity", "faraday", "roche", "gibbs", "henderson", "heron", "hill-sphere", "hohmann", "hydrostatic", "kepler", "linear-regression", "mach", "magnetic", "magnitude", "moment-of-inertia", "nernst", "one-sample", "osmotic", "parallax", "probability-at-least", "quadratic-roots", "shannon", "stefan", "synodic", "tsiolkovsky", "van-der-waals", "vis-viva", "fourier", "heat-exchanger", "hazen", "manning", "thermal-expansion", "torricelli"],
+              "z-score", "celsius", "fahrenheit", "snow-water", "aerodynamic-drag", "antoine", "arithmetic-series", "geometric-series", "bohr", "bragg", "brewster", "chi-square", "compton", "coulomb", "cyclotron", "damping", "doppler", "escape-velocity", "faraday", "roche", "gibbs", "henderson", "heron", "hill-sphere", "hohmann", "hydrostatic", "kepler", "linear-regression", "mach", "magnetic", "magnitude", "moment-of-inertia", "nernst", "one-sample", "osmotic", "parallax", "probability-at-least", "quadratic-roots", "shannon", "stefan", "synodic", "tsiolkovsky", "van-der-waals", "vis-viva", "fourier", "heat-exchanger", "hazen", "manning", "thermal-expansion", "torricelli", "snells-law", "specific-heat", "euler-totient", "pcr", "calorimetry", "horizon", "ph-mixing", "sound-level", "rose-curve", "stirling", "arrhenius", "brahmagupta", "carnot", "conical-frustum", "ellipse-circumference", "newton-cooling", "otto-cycle", "picks-theorem", "simpsons-rule", "torus-volume", "cycloid", "parabolic-segment", "spherical-zone", "abbe", "debye", "larmor", "reuleaux", "buoyant", "centripetal", "sound-intensity", "graham", "eulerian", "point-to-line", "weighted-average", "combinations-with-repetition"],
             q: "science lab supplies and reference books",
             text: { ko: "", en: "Science & lab picks on Amazon" }
           },
@@ -231,12 +237,14 @@
           },
           {
             keys: ["flight", "layover", "crosswind", "landing", "descent", "altimeter", "weight-and-balance",
-              "density-altitude", "climb-rate", "headwind"],
+              "density-altitude", "climb-rate", "headwind", "aircraft-wing"
+            ],
             q: "aviation pilot gear and flight supplies",
             text: { ko: "", en: "Aviation & flight gear on Amazon" }
           },
           {
-            keys: ["moving", "route-stop", "travel", "luggage", "trip-speed", "utc", "timezone", "haversine", "great-circle"],
+            keys: ["moving", "route-stop", "travel", "luggage", "trip-speed", "utc", "timezone", "haversine", "great-circle", "hotel", "train-journey"
+            ],
             q: "travel accessories and moving supplies",
             text: { ko: "", en: "Travel & moving gear on Amazon" }
           },
@@ -245,7 +253,8 @@
               "spaced-repetition", "date-diff", "deadline", "working-hours", "notice-period",
               "recurring-event", "meeting-room", "room-capacity", "shift-coverage", "on-call",
               "manuscript", "screenplay", "read-aloud", "audiobook", "age-exact",
-              "reading-time", "study-weeks", "study"],
+              "reading-time", "study-weeks", "study", "wilson-score", "spearman", "standard-error", "meeting-cost", "flashcard"
+            ],
             q: "study supplies and office stationery",
             text: { ko: "", en: "Study & office supplies on Amazon" }
           },

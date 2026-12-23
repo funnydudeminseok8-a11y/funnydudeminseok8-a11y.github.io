@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poiseuille Flow Rate Calculator</title>
+<meta name="description" content="Poiseuille Flow Rate Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}header{background:#FFD166;border:3px solid #FF6B6B;border-radius:14px;padding:18px}
+h1{margin:0;font-size:1.7rem;overflow-wrap:break-word}.card{background:#FFF9F0;border:2px solid #FFA07A;border-radius:14px;padding:18px;margin-top:16px}
+.formula{background:#FFD166;border-left:6px solid #9B7EDE;padding:10px 12px;overflow-wrap:break-word}
+label{display:block;font-weight:bold;margin-top:14px}input{width:100%;padding:10px;margin-top:4px;border:2px solid #FFA07A;border-radius:8px;background:#FFF9F0;color:#222222;font-size:1rem}
+button{margin-top:16px;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:10px;padding:11px 20px;font-size:1rem;cursor:pointer}
+#result{margin-top:16px;border:3px solid #3CC9A7;border-radius:10px;padding:12px;overflow-wrap:break-word;min-height:1.5em}
+.note{border-left:6px solid #3CC9A7;padding-left:12px}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/poiseuille-flow-rate-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/poiseuille-flow-rate-calculator.html">
+<meta property="og:title" content="Poiseuille Flow Rate Calculator">
+<meta property="og:description" content="Poiseuille Flow Rate Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Poiseuille Flow Rate Calculator">
+<meta name="twitter:description" content="Poiseuille Flow Rate Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Poiseuille Flow Rate Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/poiseuille-flow-rate-calculator.html",
+  "description": "Poiseuille Flow Rate Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Poiseuille Flow Rate Calculator</h1></header>
+<section class="card">
+<p>For smooth laminar flow in a round tube, the volume flow rate grows with the fourth power of the radius. A tube twice as wide carries sixteen times the flow at the same pressure drop.</p>
+<p class="formula"><strong>Formula:</strong> Flow = pi x radius^4 x pressure drop / (8 x viscosity x length)</p>
+<label for="radius">Tube radius (m)</label>
+<input id="radius" name="radius" type="number" step="any" value="0.01">
+<label for="pressure">Pressure drop (Pa)</label>
+<input id="pressure" name="pressure" type="number" step="any" value="500">
+<label for="viscosity">Viscosity (Pa s)</label>
+<input id="viscosity" name="viscosity" type="number" step="any" value="0.001">
+<label for="length">Tube length (m)</label>
+<input id="length" name="length" type="number" step="any" value="2">
+<button type="button" id="calc">Calculate</button>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>Worked example</h2>
+<p>With Tube radius (m) = 0.01, Pressure drop (Pa) = 500, Viscosity (Pa s) = 0.001, Tube length (m) = 2, the result is 0.0009817477042 cubic meters per second.</p>
+<h2>Edge cases</h2>
+<p class="note">This holds for laminar flow of a Newtonian fluid in a straight round tube. Turbulent flow or a non round channel needs a different model.</p>
+<p>Every field must hold a positive number within the allowed range. If a value falls outside the range where the formula applies, the tool shows a short message instead of a number.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function compute(radius,pressure,viscosity,length){if(!Number.isFinite(radius)||radius<=0||radius>1e12) throw new Error('Enter a positive number within the allowed range for every field.');if(!Number.isFinite(pressure)||pressure<=0||pressure>1e12) throw new Error('Enter a positive number within the allowed range for every field.');if(!Number.isFinite(viscosity)||viscosity<=0||viscosity>1e12) throw new Error('Enter a positive number within the allowed range for every field.');if(!Number.isFinite(length)||length<=0||length>1e12) throw new Error('Enter a positive number within the allowed range for every field.');return Math.PI*Math.pow(radius,4)*pressure/(8*viscosity*length);}
+function run(){
+  var out=document.getElementById('result');
+  try{
+    var value=compute(parseFloat(document.getElementById('radius').value),parseFloat(document.getElementById('pressure').value),parseFloat(document.getElementById('viscosity').value),parseFloat(document.getElementById('length').value));
+    if(!Number.isFinite(value)) throw new Error('That input gives a result outside the displayable range. Try smaller values.');
+    out.textContent='Result: '+Number(value.toPrecision(10)).toString()+' cubic meters per second';
+  }catch(err){ out.textContent=err.message; }
+}
+document.getElementById('calc').addEventListener('click',run);
+document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',run);});
+run();
+</script>
+</body>
+</html>

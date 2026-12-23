@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shannon Entropy for Three Outcomes</title>
+<meta name="description" content="Shannon entropy for three outcomes from two probabilities: even odds carry the most surprise, and as one outcome takes over the entropy falls toward zero.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/shannon-entropy-three-outcomes.html">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:24px 18px 48px}h1{font-size:1.9rem;line-height:1.2;margin:.4em 0}
+.card{background:#FFF9F0;border:2px solid #FFD166;border-radius:16px;padding:20px;box-shadow:0 4px 0 #FFA07A}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:10px 12px;font-size:1rem;border:2px solid #FFA07A;border-radius:10px;background:#FFF9F0;color:#222222}
+button{margin-top:18px;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:999px;padding:11px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+button:hover{background:#FFD166}:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.result{margin-top:18px;background:#FFD166;border-radius:12px;padding:14px 16px;min-height:3em}
+.formula{background:#3CC9A7;border-radius:12px;padding:12px 16px;font-weight:600}
+.note{color:#222222}.err{color:#222222;font-weight:700}
+@media(max-width:480px){main{padding:16px 12px 36px}h1{font-size:1.5rem}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/shannon-entropy-three-outcomes.html">
+<meta property="og:title" content="Shannon Entropy for Three Outcomes">
+<meta property="og:description" content="Shannon entropy for three outcomes from two probabilities: even odds carry the most surprise, and as one outcome takes over the entropy falls toward zero.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shannon Entropy for Three Outcomes">
+<meta name="twitter:description" content="Shannon entropy for three outcomes from two probabilities: even odds carry the most surprise, and as one outcome takes over the entropy falls toward zero.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Shannon Entropy for Three Outcomes",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/shannon-entropy-three-outcomes.html",
+  "description": "Shannon entropy for three outcomes from two probabilities: even odds carry the most surprise, and as one outcome takes over the entropy falls toward zero.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Shannon Entropy for Three Outcomes</h1>
+<p>Even odds carry the most surprise. As one outcome takes over, the entropy falls toward zero.</p>
+<p class="formula">H = −Σ p log₂ p across the three outcomes.</p>
+<div class="card">
+<label for="p1">Probability of outcome 1</label>
+<input id="p1" name="p1" type="number" step="any" value="0.5" inputmode="decimal">
+<label for="p2">Probability of outcome 2</label>
+<input id="p2" name="p2" type="number" step="any" value="0.25" inputmode="decimal">
+<button type="button" id="go">Calculate</button>
+<div class="result" id="out" aria-live="polite">Your result will appear here.</div>
+</div>
+<p class="note">Everything runs on this page. Nothing you type is sent anywhere. Where a constant is needed, you enter it yourself, so check that it matches the units and setting you have in mind.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+/*CALC_START*/
+function calc(p1,p2){const p3=1-p1-p2;const term=p=>p===0?0:-p*Math.log2(p);return[p3,term(p1)+term(p2)+term(p3)];}
+/*CALC_END*/
+const OUTS=[["Probability left for outcome 3", ""], ["Entropy", "bits"]];
+function fmt(v){if(v===Infinity)return 'no finite value';if(v===-Infinity)return 'no finite value';if(!Number.isFinite(v))return 'not a finite number';return Number(v.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:10});}
+function run(){
+const out=document.getElementById('out');
+const p1=Number(document.getElementById('p1').value);
+const p2=Number(document.getElementById('p2').value);
+const vals=[p1,p2];
+if(vals.some(v=>!Number.isFinite(v))){out.innerHTML='<span class="err">Please fill every field with a finite number.</span>';return;}
+function guard(){{const v=p1;const name="Probability of outcome 1";if(!(v>=0&&v<=1))return 'Enter a probability from 0 to 1 for '+name+'.';}
+{const v=p2;const name="Probability of outcome 2";if(!(v>=0&&v<=1))return 'Enter a probability from 0 to 1 for '+name+'.';}
+if(p1+p2>1)return 'The first two probabilities cannot total more than 1.';
+return '';}
+const msg=guard();
+if(msg){out.innerHTML='<span class="err">'+msg+'</span>';return;}
+const r=calc(p1,p2);
+out.innerHTML=OUTS.map((o,i)=>'<div><strong>'+o[0]+':</strong> '+fmt(r[i])+(o[1]?' '+o[1]:'')+'</div>').join('');
+}
+document.getElementById('go').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword Density Calculator</title>
+<meta name="description" content="Check how often a keyword appears as a share of all words in a text. Free online calculator with instant results in your browser, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFF9F0;color:#3a2a1a;line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}h1{font-size:1.7rem;margin:8px 0}
+.card{background:#ffffff;border:2px solid #FFD166;border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(255,107,107,.15)}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:10px 12px;font-size:1rem;border:2px solid #3CC9A7;border-radius:10px;background:#FFF9F0;color:#3a2a1a}
+input:focus-visible,button:focus-visible{outline:3px solid #FF6B6B;outline-offset:2px}
+button{margin-top:18px;width:100%;padding:12px;font-size:1.05rem;font-weight:700;border:0;border-radius:10px;background:#FF6B6B;color:#ffffff;cursor:pointer}
+#result{margin-top:16px;padding:14px;border-radius:10px;background:#FFF3D6;border-left:6px solid #3CC9A7;min-height:1.5em;overflow-wrap:anywhere}
+.note{margin-top:18px}.tag{display:inline-block;background:#FFD166;border-radius:999px;padding:2px 12px;font-weight:700;font-size:.85rem}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/keyword-density-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/keyword-density-calculator.html">
+<meta property="og:title" content="Keyword Density Calculator">
+<meta property="og:description" content="Check how often a keyword appears as a share of all words in a text. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Keyword Density Calculator">
+<meta name="twitter:description" content="Check how often a keyword appears as a share of all words in a text. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Keyword Density Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/keyword-density-calculator.html",
+  "description": "Check how often a keyword appears as a share of all words in a text. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<span class="tag">Free calculator</span>
+<h1>Keyword Density Calculator</h1>
+<p>Check how often a keyword appears as a share of all words in a text.</p>
+<div class="card">
+<label for="total">Total words</label><input id="total" name="total" type="number" inputmode="decimal" value="1000">
+<label for="hits">Keyword appearances</label><input id="hits" name="hits" type="number" inputmode="decimal" value="15">
+<button type="button" id="go">Calculate</button>
+<div id="result" aria-live="polite">Your result will appear here.</div>
+</div>
+<p class="note"><strong>Formula:</strong> Density = keyword appearances / total words x 100.</p>
+<p class="note"><strong>Worked example:</strong> 15 appearances in 1,000 words give a density of 1.50%.</p>
+<p class="note">This tool runs in your browser. Nothing you type is sent anywhere.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+/*CALC*/
+function num(v,name){if(v===""||v===void 0)throw new Error(name+" needs a value.");const x=Number(v);if(!Number.isFinite(x))throw new Error(name+" needs a number.");return x;}
+function nonneg(x,name){if(x<0)throw new Error(name+" cannot be negative.");return x;}
+function positive(x,name){if(x<=0)throw new Error(name+" must be above zero.");return x;}
+function fmt(x,d){if(d===void 0)d=2;if(!Number.isFinite(x))throw new Error("That result is too large to show. Try smaller values.");return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});}
+function calc(v){const t=positive(num(v.total,'Total words'),'Total words'),h=nonneg(num(v.hits,'Keyword appearances'),'Keyword appearances');if(h>t)throw new Error('Keyword appearances cannot pass the total word count.');return 'Keyword density: '+fmt(h/t*100)+'% ('+fmt(h===0?0:t/h,1)+' words per appearance)';}
+/*END*/
+document.getElementById('go').addEventListener('click',function(){
+  var out=document.getElementById('result');
+  try{out.textContent=calc({total:document.getElementById('total').value,hits:document.getElementById('hits').value});}
+  catch(e){out.textContent=e.message;}
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Heating Energy Calculator</title><meta name="description" content="Estimate the energy to heat a tank of water by a set temperature rise. Free online calculator with instant results in your browser, no sign-up.">
+<style>body{font-family:system-ui,sans-serif;background:#FFF9F0;color:#3d2c1e;margin:0;padding:24px}main{max-width:640px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:24px}h1{color:#c2410c}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;border:1px solid #FFD166;border-radius:8px;box-sizing:border-box}button{background:#FF6B6B;color:#fff;border:0;padding:12px 20px;border-radius:8px;margin-top:18px;font-size:1rem;cursor:pointer}#out{background:#e6f7f1;border-left:6px solid #3CC9A7;padding:14px;margin-top:18px;border-radius:8px;min-height:1.4em}.formula{background:#FFF3D6;padding:10px;border-radius:8px}</style><link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/water-heating-energy.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/water-heating-energy.html">
+<meta property="og:title" content="Water Heating Energy Calculator">
+<meta property="og:description" content="Estimate the energy to heat a tank of water by a set temperature rise. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Water Heating Energy Calculator">
+<meta name="twitter:description" content="Estimate the energy to heat a tank of water by a set temperature rise. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Water Heating Energy Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/water-heating-energy.html",
+  "description": "Estimate the energy to heat a tank of water by a set temperature rise. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main>
+<h1>Water Heating Energy Calculator</h1>
+<p>Estimate the energy to heat a tank of water by a set temperature rise.</p>
+<p class="formula">Formula: kWh = litres x rise x 0.001163 / efficiency</p>
+<label for="i0">Water volume (litres)</label><input id="i0" type="number" step="any" value="150">
+<label for="i1">Temperature rise (C)</label><input id="i1" type="number" step="any" value="35">
+<label for="i2">Heater efficiency (%)</label><input id="i2" type="number" step="any" value="92">
+<button type="button" onclick="run()">Calculate</button>
+<div id="out" aria-live="polite">Enter your numbers and press Calculate.</div>
+<p>Standby losses add to this figure every hour the tank sits hot and unused.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function calc(a,b,c){ const kwh=a*b*0.001163/(c/100); return `About ${kwh.toFixed(2)} kWh of input energy for this heat-up.` }
+function run(){
+  const v=[0,1,2].map(i=>parseFloat(document.getElementById('i'+i).value));
+  const out=document.getElementById('out');
+  if(v.some(x=>!isFinite(x))||v.some(x=>x<=0)){out.textContent='Please enter positive numbers in every field.';return;}
+  try{const r=calc(v[0],v[1],v[2]); out.textContent=/NaN|Infinity|undefined/.test(r)?'Those inputs are out of range for this tool.':r;}
+  catch(e){out.textContent='Those inputs are out of range for this tool.';}
+}
+</script></body></html>

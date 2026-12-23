@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distance From a Point to a Line Calculator</title>
+<meta name="description" content="Find the shortest, perpendicular distance from a point to a line written in the form A x plus B y plus C equals zero. Free, instant, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:32px 20px 56px}
+.card{background:#FFFFFF;border:2px solid #FFD166;border-radius:18px;padding:28px;box-shadow:0 8px 24px rgba(255,107,107,.14)}
+h1{font-size:1.7rem;margin:0 0 10px}.accent{height:8px;border-radius:4px;background:linear-gradient(90deg,#FFD166,#FF6B6B,#FFA07A,#3CC9A7,#9B7EDE);margin-bottom:20px}
+.formula{background:#FFF3D6;border-left:6px solid #FF6B6B;padding:12px 16px;border-radius:8px;font-weight:600}
+label{display:block;font-weight:600;margin:16px 0 6px}input{width:100%;padding:11px 12px;border:2px solid #FFA07A;border-radius:10px;font-size:1rem;background:#FFF9F0;color:#222222}
+input:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+button{margin-top:22px;background:#FF6B6B;color:#FFFFFF;border:0;border-radius:12px;padding:13px 26px;font-size:1rem;font-weight:700;cursor:pointer}
+button:hover{background:#9B7EDE}.result{margin-top:22px;background:#E9FBF4;border:2px solid #3CC9A7;border-radius:12px;padding:16px;min-height:56px;font-size:1.05rem}
+.note{color:#555555;font-size:.95rem}footer{margin-top:24px;color:#777777;font-size:.85rem}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/point-to-line-distance.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/point-to-line-distance.html">
+<meta property="og:title" content="Distance From a Point to a Line Calculator">
+<meta property="og:description" content="Find the shortest, perpendicular distance from a point to a line written in the form A x plus B y plus C equals zero. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Distance From a Point to a Line Calculator">
+<meta name="twitter:description" content="Find the shortest, perpendicular distance from a point to a line written in the form A x plus B y plus C equals zero. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Distance From a Point to a Line Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/point-to-line-distance.html",
+  "description": "Find the shortest, perpendicular distance from a point to a line written in the form A x plus B y plus C equals zero. Free, instant, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<div class="card">
+<div class="accent" aria-hidden="true"></div>
+<h1>Distance From a Point to a Line Calculator</h1>
+<p>Find the shortest, perpendicular distance from a point to a line written in the form A x plus B y plus C equals zero.</p>
+<p class="formula">Formula: d = |A x0 + B y0 + C| / sqrt(A^2 + B^2)</p>
+<form id="calc-form">
+<label for="in0">Line coefficient A</label>
+<input id="in0" name="in0" type="number" step="any" value="3" required>
+<label for="in1">Line coefficient B</label>
+<input id="in1" name="in1" type="number" step="any" value="4" required>
+<label for="in2">Line constant C</label>
+<input id="in2" name="in2" type="number" step="any" value="-10" required>
+<label for="in3">Point x0</label>
+<input id="in3" name="in3" type="number" step="any" value="0" required>
+<label for="in4">Point y0</label>
+<input id="in4" name="in4" type="number" step="any" value="0" required>
+<button type="submit">Calculate</button>
+</form>
+<div class="result" id="result" aria-live="polite">Enter values and choose Calculate.</div>
+<p class="note">A result of zero means the point lies exactly on the line.</p>
+</div>
+<footer>Free single-purpose calculator. Results are computed locally in your browser; nothing is sent anywhere.</footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function fmt(x){ if(x===0) return '0'; var a=Math.abs(x); if(a>=1e12||a<1e-4) return x.toExponential(6); return String(parseFloat(x.toFixed(6))); }
+//CALC_START
+function calculate(v){ var A=v[0],B=v[1],C=v[2],x=v[3],y=v[4]; if(A===0&&B===0) throw new Error('A and B cannot both be zero; that is not a line.'); var d=Math.abs(A*x+B*y+C)/Math.sqrt(A*A+B*B); return {value:d,detail:'Perpendicular distance = '+fmt(d)+' units.'}; }
+//CALC_END
+document.getElementById('calc-form').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var out=document.getElementById('result');
+  var vals=[];
+  for(var i=0;i<5;i++){ var raw=document.getElementById('in'+i).value; var num=Number(raw); if(raw===''||!isFinite(num)){ out.textContent='Please enter a finite number in every field.'; return; } vals.push(num); }
+  try{ var r=calculate(vals); if(!isFinite(r.value)){ out.textContent='That combination does not give a finite result. Check the inputs.'; return; } out.textContent=r.detail; }
+  catch(e){ out.textContent=e.message; }
+});
+</script>
+</body>
+</html>

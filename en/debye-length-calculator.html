@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debye Length Calculator (Plasma Physics)</title>
+<meta name="description" content="Estimate the electrostatic screening length in a plasma or electrolyte from values you supply. Free, instant, no sign-up.">
+<style>:root{--bg:#FFF9F0;--ink:#222222;--accent:#FF6B6B;--sun:#FFD166;--coral:#FF6B6B;--mint:#3CC9A7;--lav:#9B7EDE}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 48px}h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.badge{display:inline-block;background:var(--sun);padding:2px 12px;border-radius:999px;font-family:Verdana,sans-serif;font-size:.8rem;font-weight:bold}
+.formula{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:14px 18px;font-size:1.15rem;overflow-x:auto}
+label{display:block;font-family:Verdana,sans-serif;font-size:.9rem;font-weight:bold;margin:16px 0 4px}
+input{width:100%;padding:11px 12px;font-size:1.05rem;border:2px solid var(--lav);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid var(--sun);outline-offset:1px}
+button{margin-top:22px;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:13px 30px;font-size:1.05rem;font-weight:bold;cursor:pointer;font-family:Verdana,sans-serif}
+button:focus{outline:3px solid var(--mint);outline-offset:2px}
+#result{margin-top:22px;background:#fff;border-left:8px solid var(--mint);border-radius:10px;padding:16px 18px;font-size:1.25rem;min-height:3.2em;overflow-wrap:anywhere}
+.note{font-size:.95rem}footer{margin-top:30px;font-size:.85rem;font-family:Verdana,sans-serif}
+@media(max-width:480px){h1{font-size:1.55rem}main{padding:20px 14px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/debye-length-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/debye-length-calculator.html">
+<meta property="og:title" content="Debye Length Calculator (Plasma Physics)">
+<meta property="og:description" content="Estimate the electrostatic screening length in a plasma or electrolyte from values you supply. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Debye Length Calculator (Plasma Physics)">
+<meta name="twitter:description" content="Estimate the electrostatic screening length in a plasma or electrolyte from values you supply. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Debye Length Calculator (Plasma Physics)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/debye-length-calculator.html",
+  "description": "Estimate the electrostatic screening length in a plasma or electrolyte from values you supply. Free, instant, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<span class="badge">Free calculator</span>
+<h1>Debye Length Calculator</h1>
+<p>Estimate the electrostatic screening length in a plasma or electrolyte from values you supply.</p>
+<p class="formula">λD = √(ε·kB·T / (n·q²))</p>
+<form id="calc-form">
+<label for="eps">Permittivity ε (F/m)</label>
+<input id="eps" name="eps" type="number" step="any" value="7.08e-10">
+<label for="kb">Boltzmann constant kB (you supply) (J/K)</label>
+<input id="kb" name="kb" type="number" step="any" value="1.380649e-23">
+<label for="t">Temperature T (K)</label>
+<input id="t" name="t" type="number" step="any" value="300">
+<label for="n">Number density n (1/m³)</label>
+<input id="n" name="n" type="number" step="any" value="1e+20">
+<label for="q">Charge magnitude q (C)</label>
+<input id="q" name="q" type="number" step="any" value="1.602176634e-19">
+<button type="submit">Calculate</button>
+</form>
+<div id="result" aria-live="polite">Enter values, then calculate.</div>
+<p class="note">Constants are prefilled only as editable starting values; change them to match your source.</p>
+<p class="note">Check units before trusting the number: every input above is labelled with the unit the formula expects, and constants marked "you supply" are yours to set from your own source.</p>
+<footer>Result unit: m. Estimates only; verify against your own references before design, lab, or safety decisions.</footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function calc(v){
+  var vals=[v.eps,v.kb,v.t,v.n,v.q];
+  for(var i=0;i<vals.length;i++){ if(typeof vals[i]!=="number"||!isFinite(vals[i])) throw new Error("Every field needs a finite number."); }
+  if(!(v.eps>0&&v.kb>0&&v.t>0&&v.n>0&&v.q!==0)) throw new Error("Those values are outside the range this formula can handle. Check signs and limits, then try again.");
+  var r=Math.sqrt(v.eps*v.kb*v.t/(v.n*v.q*v.q));
+  if(typeof r!=="number"||!isFinite(r)) throw new Error("That combination gives a result too large to show. Check the inputs, then try again.");
+  return r;
+}
+document.getElementById("calc-form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var out=document.getElementById("result");
+  try{
+    var r=calc({eps:parseFloat(document.getElementById('eps').value),kb:parseFloat(document.getElementById('kb').value),t:parseFloat(document.getElementById('t').value),n:parseFloat(document.getElementById('n').value),q:parseFloat(document.getElementById('q').value)});
+    out.textContent="Result: "+Number(r.toPrecision(10)).toString()+" m";
+  }catch(e){ out.textContent=e.message; }
+});
+</script>
+</body>
+</html>

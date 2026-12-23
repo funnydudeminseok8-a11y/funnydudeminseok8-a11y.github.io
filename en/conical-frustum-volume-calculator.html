@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conical Frustum Volume Calculator</title>
+<meta name="description" content="Calculate volume and slant height of a truncated cone from both end radii and height. Free online calculator with instant results in your browser, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF9F0;color:#222}main{max-width:720px;margin:0 auto;padding:24px 16px}h1{color:#FF6B6B}.card{background:#FFD166;border:3px solid #FF8C42;border-radius:16px;padding:20px}label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:10px;border:2px solid #FFA07A;border-radius:8px;background:#FFF9F0;color:#222}button{margin-top:18px;background:#3CC9A7;color:#222;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}.result{margin-top:18px;background:#9B7EDE;color:#FFF9F0;border-radius:12px;padding:14px;min-height:24px}.formula{background:#FFA07A;border-radius:10px;padding:10px}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/conical-frustum-volume-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/conical-frustum-volume-calculator.html">
+<meta property="og:title" content="Conical Frustum Volume Calculator">
+<meta property="og:description" content="Calculate volume and slant height of a truncated cone from both end radii and height. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Conical Frustum Volume Calculator">
+<meta name="twitter:description" content="Calculate volume and slant height of a truncated cone from both end radii and height. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Conical Frustum Volume Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/conical-frustum-volume-calculator.html",
+  "description": "Calculate volume and slant height of a truncated cone from both end radii and height. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Conical Frustum Volume Calculator</h1>
+<p>Calculate volume and slant height of a truncated cone from both end radii and height.</p>
+<p class="formula"><strong>Formula:</strong> V = pi h (R^2 + R r + r^2) / 3; slant = sqrt(h^2 + (R-r)^2)</p>
+<section class="card">
+<label for="R">Large radius R</label><input id="R" name="R" type="number" step="any" value="6">
+<label for="r">Small radius r</label><input id="r" name="r" type="number" step="any" value="3">
+<label for="h">Height h</label><input id="h" name="h" type="number" step="any" value="8">
+<button type="button" id="go">Calculate</button>
+<div class="result" id="result" aria-live="polite">Enter values and choose Calculate.</div>
+</section>
+<p>All rates, constants and material values are entered by you; check units stay consistent before using a result.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function req(cond,msg){if(!cond)throw new Error(msg);}
+function fmt(x){if(!Number.isFinite(x))throw new Error('Result is outside the finite range for these inputs.');return Number(x.toPrecision(10)).toString();}
+function calc(v){for(const key in v){if(typeof v[key]!=='number'||!Number.isFinite(v[key]))throw new Error('Every field needs a finite number.');}req(v.R>=0&&v.r>=0&&v.h>0,'Radii cannot be negative and height must be positive.');req(v.R+v.r>0,'At least one radius must be positive.');const V=Math.PI*v.h*(v.R**2+v.R*v.r+v.r**2)/3,s=Math.hypot(v.h,v.R-v.r);return 'Volume = '+fmt(V)+' cubic units; Slant height = '+fmt(s)+' units.';}
+try{document.getElementById('go').addEventListener('click',function(){const out=document.getElementById('result');try{out.textContent=calc({R:parseFloat(document.getElementById('R').value),r:parseFloat(document.getElementById('r').value),h:parseFloat(document.getElementById('h').value)});}catch(e){out.textContent=e.message;}});}catch(e){}
+try{module.exports={calc};}catch(e){}
+</script>
+</body>
+</html>

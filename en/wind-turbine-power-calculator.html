@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wind Turbine Power Calculator</title>
+<meta name="description" content="Electrical power estimate from swept area, wind speed, and power coefficient. Free online calculator with instant results in your browser, no sign-up.">
+<style>:root{--bg:#FFF9F0;--ink:#222222;--accent:#FF8C42;--sun:#FFD166;--coral:#FF6B6B;--mint:#3CC9A7;--lav:#9B7EDE}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 18px 48px}h1{font-size:2rem;line-height:1.15;margin:.2em 0 .4em}
+.badge{display:inline-block;background:var(--sun);padding:2px 12px;border-radius:999px;font-family:Verdana,sans-serif;font-size:.8rem;font-weight:bold}
+.formula{background:#fff;border:2px solid var(--accent);border-radius:14px;padding:14px 18px;font-size:1.15rem;overflow-x:auto}
+label{display:block;font-family:Verdana,sans-serif;font-size:.9rem;font-weight:bold;margin:16px 0 4px}
+input{width:100%;padding:11px 12px;font-size:1.05rem;border:2px solid var(--lav);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid var(--sun);outline-offset:1px}
+button{margin-top:22px;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:13px 30px;font-size:1.05rem;font-weight:bold;cursor:pointer;font-family:Verdana,sans-serif}
+button:focus{outline:3px solid var(--mint);outline-offset:2px}
+#result{margin-top:22px;background:#fff;border-left:8px solid var(--mint);border-radius:10px;padding:16px 18px;font-size:1.25rem;min-height:3.2em;overflow-wrap:anywhere}
+.note{font-size:.95rem}footer{margin-top:30px;font-size:.85rem;font-family:Verdana,sans-serif}
+@media(max-width:480px){h1{font-size:1.55rem}main{padding:20px 14px 40px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/wind-turbine-power-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/wind-turbine-power-calculator.html">
+<meta property="og:title" content="Wind Turbine Power Calculator">
+<meta property="og:description" content="Electrical power estimate from swept area, wind speed, and power coefficient. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wind Turbine Power Calculator">
+<meta name="twitter:description" content="Electrical power estimate from swept area, wind speed, and power coefficient. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wind Turbine Power Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/wind-turbine-power-calculator.html",
+  "description": "Electrical power estimate from swept area, wind speed, and power coefficient. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<span class="badge">Free calculator</span>
+<h1>Wind Turbine Power Calculator</h1>
+<p>Electrical power estimate from swept area, wind speed, and power coefficient.</p>
+<p class="formula">P = ½·ρ·A·v³·Cp</p>
+<form id="calc-form">
+<label for="rho">Air density ρ (kg/m³)</label>
+<input id="rho" name="rho" type="number" step="any" value="1.225">
+<label for="a">Swept area A (m²)</label>
+<input id="a" name="a" type="number" step="any" value="100">
+<label for="v">Wind speed v (m/s)</label>
+<input id="v" name="v" type="number" step="any" value="10">
+<label for="cp">Power coefficient Cp (dimensionless)</label>
+<input id="cp" name="cp" type="number" step="any" value="0.4">
+<button type="submit">Calculate</button>
+</form>
+<div id="result" aria-live="polite">Enter values, then calculate.</div>
+<p class="note">Cp is your turbine&#x27;s value at that wind speed, entered as a fraction.</p>
+<p class="note">Check units before trusting the number: every input above is labelled with the unit the formula expects, and constants marked "you supply" are yours to set from your own source.</p>
+<footer>Result unit: W. Estimates only; verify against your own references before design, lab, or safety decisions.</footer>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function calc(v){
+  var vals=[v.rho,v.a,v.v,v.cp];
+  for(var i=0;i<vals.length;i++){ if(typeof vals[i]!=="number"||!isFinite(vals[i])) throw new Error("Every field needs a finite number."); }
+  if(!(v.rho>0&&v.a>=0&&v.v>=0&&v.cp>=0&&v.cp<=1)) throw new Error("Those values are outside the range this formula can handle. Check signs and limits, then try again.");
+  var r=0.5*v.rho*v.a*Math.pow(v.v,3)*v.cp;
+  if(typeof r!=="number"||!isFinite(r)) throw new Error("That combination gives a result too large to show. Check the inputs, then try again.");
+  return r;
+}
+document.getElementById("calc-form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var out=document.getElementById("result");
+  try{
+    var r=calc({rho:parseFloat(document.getElementById('rho').value),a:parseFloat(document.getElementById('a').value),v:parseFloat(document.getElementById('v').value),cp:parseFloat(document.getElementById('cp').value)});
+    out.textContent="Result: "+Number(r.toPrecision(10)).toString()+" W";
+  }catch(e){ out.textContent=e.message; }
+});
+</script>
+</body>
+</html>

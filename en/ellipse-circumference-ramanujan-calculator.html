@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ellipse Circumference Calculator (Ramanujan)</title>
+<meta name="description" content="Estimate an ellipse perimeter with Ramanujan&#x27;s second approximation and get its exact area. Free, instant, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#FFF9F0;color:#222}main{max-width:720px;margin:0 auto;padding:24px 16px}h1{color:#FF6B6B}.card{background:#FFD166;border:3px solid #FF8C42;border-radius:16px;padding:20px}label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:10px;border:2px solid #FFA07A;border-radius:8px;background:#FFF9F0;color:#222}button{margin-top:18px;background:#3CC9A7;color:#222;border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer}.result{margin-top:18px;background:#9B7EDE;color:#FFF9F0;border-radius:12px;padding:14px;min-height:24px}.formula{background:#FFA07A;border-radius:10px;padding:10px}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/ellipse-circumference-ramanujan-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/ellipse-circumference-ramanujan-calculator.html">
+<meta property="og:title" content="Ellipse Circumference Calculator (Ramanujan)">
+<meta property="og:description" content="Estimate an ellipse perimeter with Ramanujan&#x27;s second approximation and get its exact area. Free, instant, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Ellipse Circumference Calculator (Ramanujan)">
+<meta name="twitter:description" content="Estimate an ellipse perimeter with Ramanujan&#x27;s second approximation and get its exact area. Free, instant, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ellipse Circumference Calculator (Ramanujan)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/ellipse-circumference-ramanujan-calculator.html",
+  "description": "Estimate an ellipse perimeter with Ramanujan's second approximation and get its exact area. Free, instant, no sign-up.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Ellipse Circumference Calculator (Ramanujan)</h1>
+<p>Estimate an ellipse perimeter with Ramanujan&#x27;s second approximation and get its exact area.</p>
+<p class="formula"><strong>Formula:</strong> C approx pi (a+b) (1 + 3h/(10+sqrt(4-3h))), h=((a-b)/(a+b))^2; A = pi a b</p>
+<section class="card">
+<label for="a">Semi-major axis a</label><input id="a" name="a" type="number" step="any" value="8">
+<label for="b">Semi-minor axis b</label><input id="b" name="b" type="number" step="any" value="5">
+<button type="button" id="go">Calculate</button>
+<div class="result" id="result" aria-live="polite">Enter values and choose Calculate.</div>
+</section>
+<p>All rates, constants and material values are entered by you; check units stay consistent before using a result.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function req(cond,msg){if(!cond)throw new Error(msg);}
+function fmt(x){if(!Number.isFinite(x))throw new Error('Result is outside the finite range for these inputs.');return Number(x.toPrecision(10)).toString();}
+function calc(v){for(const key in v){if(typeof v[key]!=='number'||!Number.isFinite(v[key]))throw new Error('Every field needs a finite number.');}req(v.a>0&&v.b>0,'Both semi-axes must be positive.');const h=((v.a-v.b)/(v.a+v.b))**2,C=Math.PI*(v.a+v.b)*(1+3*h/(10+Math.sqrt(4-3*h))),A=Math.PI*v.a*v.b;return 'Circumference (approx.) = '+fmt(C)+' units; Area = '+fmt(A)+' square units.';}
+try{document.getElementById('go').addEventListener('click',function(){const out=document.getElementById('result');try{out.textContent=calc({a:parseFloat(document.getElementById('a').value),b:parseFloat(document.getElementById('b').value)});}catch(e){out.textContent=e.message;}});}catch(e){}
+try{module.exports={calc};}catch(e){}
+</script>
+</body>
+</html>

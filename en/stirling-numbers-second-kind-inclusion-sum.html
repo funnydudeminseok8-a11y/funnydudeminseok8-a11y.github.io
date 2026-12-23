@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stirling Numbers of the Second Kind</title>
+<meta name="description" content="Stirling numbers of the second kind: count partitions, not assignments — swapping whole group labels does not create a new result.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/stirling-numbers-second-kind-inclusion-sum.html">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#FFF9F0;color:#222222;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:24px 18px 48px}h1{font-size:1.9rem;line-height:1.2;margin:.4em 0}
+.card{background:#FFF9F0;border:2px solid #FFD166;border-radius:16px;padding:20px;box-shadow:0 4px 0 #FFA07A}
+label{display:block;font-weight:600;margin:14px 0 4px}input{width:100%;padding:10px 12px;font-size:1rem;border:2px solid #FFA07A;border-radius:10px;background:#FFF9F0;color:#222222}
+button{margin-top:18px;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:999px;padding:11px 22px;font-size:1rem;font-weight:700;cursor:pointer}
+button:hover{background:#FFD166}:focus-visible{outline:3px solid #9B7EDE;outline-offset:2px}
+.result{margin-top:18px;background:#FFD166;border-radius:12px;padding:14px 16px;min-height:3em}
+.formula{background:#3CC9A7;border-radius:12px;padding:12px 16px;font-weight:600}
+.note{color:#222222}.err{color:#222222;font-weight:700}
+@media(max-width:480px){main{padding:16px 12px 36px}h1{font-size:1.5rem}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/stirling-numbers-second-kind-inclusion-sum.html">
+<meta property="og:title" content="Stirling Numbers of the Second Kind">
+<meta property="og:description" content="Stirling numbers of the second kind: count partitions, not assignments — swapping whole group labels does not create a new result.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stirling Numbers of the Second Kind">
+<meta name="twitter:description" content="Stirling numbers of the second kind: count partitions, not assignments — swapping whole group labels does not create a new result.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stirling Numbers of the Second Kind",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/stirling-numbers-second-kind-inclusion-sum.html",
+  "description": "Stirling numbers of the second kind: count partitions, not assignments — swapping whole group labels does not create a new result.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Stirling Numbers of the Second Kind</h1>
+<p>This counts partitions, not assignments: swapping whole group labels does not create a new result.</p>
+<p class="formula">S(n,k) = (1/k!) Σ (−1)^(k−j) C(k,j) jⁿ.</p>
+<div class="card">
+<label for="n">Items n</label>
+<input id="n" name="n" type="number" step="any" value="6" inputmode="decimal">
+<label for="k">Nonempty groups k</label>
+<input id="k" name="k" type="number" step="any" value="3" inputmode="decimal">
+<button type="button" id="go">Calculate</button>
+<div class="result" id="out" aria-live="polite">Your result will appear here.</div>
+</div>
+<p class="note">Everything runs on this page. Nothing you type is sent anywhere. Where a constant is needed, you enter it yourself, so check that it matches the units and setting you have in mind.</p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+/*CALC_START*/
+function calc(n,k){function fact(x){let f=1;for(let i=2;i<=x;i++)f*=i;return f;}function comb(nn,kk){return fact(nn)/(fact(kk)*fact(nn-kk));}let s=0;for(let j=0;j<=k;j++){s+=((k-j)%2?-1:1)*comb(k,j)*Math.pow(j,n);}return[s/fact(k)];}
+/*CALC_END*/
+const OUTS=[["Ways to split n labeled items into k nonempty unlabeled groups", ""]];
+function fmt(v){if(v===Infinity)return 'no finite value';if(v===-Infinity)return 'no finite value';if(!Number.isFinite(v))return 'not a finite number';return Number(v.toPrecision(12)).toLocaleString('en-US',{maximumFractionDigits:10});}
+function run(){
+const out=document.getElementById('out');
+const n=Number(document.getElementById('n').value);
+const k=Number(document.getElementById('k').value);
+const vals=[n,k];
+if(vals.some(v=>!Number.isFinite(v))){out.innerHTML='<span class="err">Please fill every field with a finite number.</span>';return;}
+function guard(){{const v=n;const name="Items n";if(!(Number.isInteger(v)&&v>=0))return 'Enter a whole number of zero or above for '+name+'.';}
+{const v=k;const name="Nonempty groups k";if(!(Number.isInteger(v)&&v>=0))return 'Enter a whole number of zero or above for '+name+'.';}
+if(k>n&&!(n===0&&k===0))return 'k cannot exceed n here.';if(n>30)return 'Keep n at 30 or below for this page.';
+return '';}
+const msg=guard();
+if(msg){out.innerHTML='<span class="err">'+msg+'</span>';return;}
+const r=calc(n,k);
+out.innerHTML=OUTS.map((o,i)=>'<div><strong>'+o[0]+':</strong> '+fmt(r[i])+(o[1]?' '+o[1]:'')+'</div>').join('');
+}
+document.getElementById('go').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>

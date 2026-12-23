@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpe Ratio Calculator (Risk-Adjusted Return)</title>
+<meta name="description" content="Sharpe Ratio Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.">
+<style>*{box-sizing:border-box}body{margin:0;background:#FFF9F0;color:#222222;font-family:Georgia,serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}header{background:#FFD166;border:3px solid #FF6B6B;border-radius:14px;padding:18px}
+h1{margin:0;font-size:1.7rem;overflow-wrap:break-word}.card{background:#FFF9F0;border:2px solid #FFA07A;border-radius:14px;padding:18px;margin-top:16px}
+.formula{background:#FFD166;border-left:6px solid #9B7EDE;padding:10px 12px;overflow-wrap:break-word}
+label{display:block;font-weight:bold;margin-top:14px}input{width:100%;padding:10px;margin-top:4px;border:2px solid #FFA07A;border-radius:8px;background:#FFF9F0;color:#222222;font-size:1rem}
+button{margin-top:16px;background:#FF6B6B;color:#222222;border:2px solid #222222;border-radius:10px;padding:11px 20px;font-size:1rem;cursor:pointer}
+#result{margin-top:16px;border:3px solid #3CC9A7;border-radius:10px;padding:12px;overflow-wrap:break-word;min-height:1.5em}
+.note{border-left:6px solid #3CC9A7;padding-left:12px}</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/sharpe-ratio-calculator.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/sharpe-ratio-calculator.html">
+<meta property="og:title" content="Sharpe Ratio Calculator (Risk-Adjusted Return)">
+<meta property="og:description" content="Sharpe Ratio Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Sharpe Ratio Calculator (Risk-Adjusted Return)">
+<meta name="twitter:description" content="Sharpe Ratio Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sharpe Ratio Calculator (Risk-Adjusted Return)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/sharpe-ratio-calculator.html",
+  "description": "Sharpe Ratio Calculator with formula, worked example, and edge case notes. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<header><h1>Sharpe Ratio Calculator</h1></header>
+<section class="card">
+<p>The Sharpe ratio measures return earned per unit of return variability. It lets you compare two portfolios with different risk levels on one scale, using the same period for every input.</p>
+<p class="formula"><strong>Formula:</strong> Sharpe ratio = (portfolio return - risk free return) / standard deviation</p>
+<label for="ret">Portfolio return (decimal)</label>
+<input id="ret" name="ret" type="number" step="any" value="0.12">
+<label for="riskfree">Risk free return (decimal)</label>
+<input id="riskfree" name="riskfree" type="number" step="any" value="0.04">
+<label for="volatility">Return standard deviation (decimal)</label>
+<input id="volatility" name="volatility" type="number" step="any" value="0.16">
+<button type="button" id="calc">Calculate</button>
+<div id="result" aria-live="polite"></div>
+</section>
+<section class="card">
+<h2>Worked example</h2>
+<p>With Portfolio return (decimal) = 0.12, Risk free return (decimal) = 0.04, Return standard deviation (decimal) = 0.16, the result is 0.5 dimensionless.</p>
+<h2>Edge cases</h2>
+<p class="note">Enter returns and volatility as decimals over the same period, so 12 percent is 0.12. A negative excess return gives a negative ratio, which this tool shows when the risk free return is higher.</p>
+<p>Every field must hold a positive number within the allowed range. If a value falls outside the range where the formula applies, the tool shows a short message instead of a number.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+function compute(ret,riskfree,volatility){if(!Number.isFinite(ret)||ret<=0||ret>1e12) throw new Error('Enter a positive number within the allowed range for every field.');if(!Number.isFinite(riskfree)||riskfree<=0||riskfree>1e12) throw new Error('Enter a positive number within the allowed range for every field.');if(!Number.isFinite(volatility)||volatility<=0||volatility>1e12) throw new Error('Enter a positive number within the allowed range for every field.');return (ret-riskfree)/volatility;}
+function run(){
+  var out=document.getElementById('result');
+  try{
+    var value=compute(parseFloat(document.getElementById('ret').value),parseFloat(document.getElementById('riskfree').value),parseFloat(document.getElementById('volatility').value));
+    if(!Number.isFinite(value)) throw new Error('That input gives a result outside the displayable range. Try smaller values.');
+    out.textContent='Result: '+Number(value.toPrecision(10)).toString()+' dimensionless';
+  }catch(err){ out.textContent=err.message; }
+}
+document.getElementById('calc').addEventListener('click',run);
+document.querySelectorAll('input').forEach(function(el){el.addEventListener('input',run);});
+run();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage Divider Calculator (Two Resistors)</title>
+<meta name="description" content="Find the output voltage across the second resistor in a two-resistor divider. Free online calculator with instant results in your browser, no sign-up.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(160deg,#FFF9F0 0%,#FFD166 58%,#FFA07A 100%);color:#222222;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 18px 44px}
+.card{background:#FFF9F0;border:3px solid #FFA07A;border-radius:18px;padding:26px 22px;box-shadow:8px 8px 0 #FFA07A}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px;overflow-wrap:break-word}
+p{margin:0 0 14px}
+.formula{background:#FFD166;border-left:8px solid #FFA07A;padding:12px 14px;border-radius:10px;font-weight:bold;overflow-wrap:break-word}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:18px 0}
+.field{min-width:0}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-width:0;padding:12px;border:2px solid #222222;border-radius:10px;background:#FFF9F0;color:#222222;font:inherit}
+button{background:#FFA07A;color:#222222;border:2px solid #222222;border-radius:999px;padding:12px 24px;font:inherit;font-weight:bold;cursor:pointer;transition:transform .15s ease}
+button:hover{transform:translateY(-1px)}
+:focus-visible{outline:4px solid #9B7EDE;outline-offset:3px}
+.result{margin-top:20px;background:#FFA07A;border:2px solid #222222;border-radius:14px;padding:16px;min-height:64px;overflow-wrap:break-word}
+.result strong{font-size:1.25rem}
+.note{margin-top:16px;font-size:.95rem}
+@media (max-width:520px){main{padding:16px 10px 32px}.card{padding:20px 14px}h1{font-size:1.55rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}button:hover{transform:none}}
+</style>
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/voltage-divider.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/voltage-divider.html">
+<meta property="og:title" content="Voltage Divider Calculator (Two Resistors)">
+<meta property="og:description" content="Find the output voltage across the second resistor in a two-resistor divider. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Voltage Divider Calculator (Two Resistors)">
+<meta name="twitter:description" content="Find the output voltage across the second resistor in a two-resistor divider. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Voltage Divider Calculator (Two Resistors)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/voltage-divider.html",
+  "description": "Find the output voltage across the second resistor in a two-resistor divider. Free online calculator with instant results in your browser, no sign-up.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<section class="card">
+<h1>Voltage Divider Calculator</h1>
+<p>Find the output voltage across the second resistor in a two-resistor divider.</p>
+<p class="formula">Formula: Vout = Vin x R2 / (R1 + R2)</p>
+<form id="calc-form" novalidate>
+<div class="grid">
+<div class="field"><label for="vin">Input voltage Vin</label><input id="vin" name="vin" type="number" step="any" inputmode="decimal" value="12"></div>
+<div class="field"><label for="r1">Resistor R1 (ohms)</label><input id="r1" name="r1" type="number" step="any" inputmode="decimal" value="1000"></div>
+<div class="field"><label for="r2">Resistor R2 (ohms)</label><input id="r2" name="r2" type="number" step="any" inputmode="decimal" value="2000"></div>
+</div>
+<button type="submit">Calculate</button>
+</form>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="note">Both resistances must be greater than zero and use the same unit.</p>
+</section>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+</main>
+<script>
+"use strict";
+const resultLabels=["Output voltage"];
+function err(message){return {error:message};}
+/*CALC-START*/
+function computeTool(v){
+if(!v.every(Number.isFinite))return err("Enter a number in every field.");
+if(v.some(function(x){return Math.abs(x)>1000000000000;}))return err("That input is too large. Try a smaller number.");
+if(v[1]<=0||v[2]<=0)return err('Both resistances must be greater than zero.');const values=[v[0]*v[2]/(v[1]+v[2])];
+if(!values.every(Number.isFinite))return err("The result is too large to show. Try smaller inputs.");
+return {values:values};
+}
+/*CALC-END*/
+function formatNumber(x){
+if(x===0)return "0";
+const a=Math.abs(x);
+if(a>=1000000000||a<0.000001)return x.toExponential(6);
+return String(Math.round(x*1000000)/1000000);
+}
+function run(){
+const raw=Array.from(document.querySelectorAll("input")).map(function(el){return el.value.trim();});
+const box=document.getElementById("result");
+if(raw.some(function(x){return x==="";})){box.textContent="Enter a number in every field.";return;}
+const out=computeTool(raw.map(Number));
+if(out.error){box.textContent=out.error;return;}
+box.innerHTML=out.values.map(function(value,i){return resultLabels[i]+": <strong>"+formatNumber(value)+"</strong>";}).join("<br>");
+}
+document.getElementById("calc-form").addEventListener("submit",function(event){event.preventDefault();run();});
+run();
+</script>
+</body>
+</html>
