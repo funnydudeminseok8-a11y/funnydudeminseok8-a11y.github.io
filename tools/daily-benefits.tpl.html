@@ -10,6 +10,8 @@
 <meta property="og:description" content="신청만 하면 받는 돈, 마감 놓치면 사라집니다. 지원금 10건·공모전 5건·무료 이벤트 9건을 마감 임박순으로.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/daily-benefits.html">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/daily-benefits.html">
 <meta name="theme-color" content="#0b1e3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
 <style>
@@ -129,7 +131,7 @@
   </div>
   <p class="board-note" id="boardNote">데이터 갱신 {{UPDATED}} · 마감일은 한국 시간 기준입니다.</p>
 
-  <div class="list" id="list">
+  <div class="list" id="list" role="status" aria-live="polite" aria-label="지원금·공모전 목록">
 {{CARDS}}
   </div>
 
@@ -157,6 +159,8 @@
     ℹ️ {{NOTICE}} 이 보드는 정보 제공을 목적으로 하며 신청 대행이나 자격 판정을 하지 않습니다. 응모·신청 결과와 경품 지급은 각 주최 기관의 안내를 따릅니다.
   </div>
 
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="assets/monetize.js" defer></script>
   <footer>
     <div class="site-foot">
       <a href="index.html">전체 도구</a>
