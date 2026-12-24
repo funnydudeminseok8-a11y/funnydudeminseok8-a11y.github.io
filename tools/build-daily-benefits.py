@@ -118,6 +118,8 @@ def main():
            .replace("{{UPDATED}}", updated)
            .replace("{{NOTICE}}", html.escape(data["notice"])))
 
+    # 템플릿의 noindex 는 템플릿 파일 자체용 — 실제 페이지에는 전파하지 않는다
+    out = out.replace('<meta name="robots" content="noindex">\n', "", 1)
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(out)
 
