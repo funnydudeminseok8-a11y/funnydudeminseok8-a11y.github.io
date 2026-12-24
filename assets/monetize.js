@@ -111,7 +111,7 @@
               "caffeine", "drug", "iv-drip", "dose", "nutrition", "cooper", "vo2max", "treadmill",
               "cycling", "rowing", "concept2", "relay", "riegel", "wilks", "powerlifting", "cha2ds2",
               "running", "stride", "mean-arterial", "widmark", "one-rep", "epley", "negative-split",
-              "medicare", "flu-season", "hemodialysis", "ultrafiltration", "pure-tone", "sprint-capacity", "glasgow", "meld", "michaelis-menten"],
+              "medicare", "flu-season", "hemodialysis", "ultrafiltration", "pure-tone", "sprint-capacity", "glasgow", "meld", "michaelis-menten", "indoor-co2"],
             q: "fitness and health books",
             text: { ko: "", en: "Fitness & health picks on Amazon" }
           },
@@ -125,7 +125,7 @@
               "ipv6", "chmod", "graphql", "csp", "utf8", "crc32", "barcode", "slug", "file-transfer",
               "backup", "raid", "ram", "dithering", "type-scale", "font-size",
               "cmyk", "hsl", "rgb", "luminance", "video", "slow-motion", "tcp", "egress", "cache-hit", "password-entropy", "mebibyte", "keyword-density",
-              "habit", "ai-slop", "bounce-rate", "browser-extensions", "content-security-policy", "unit-tests", "ean-13", "ics-calendar", "disclaimers", "evergreen", "keyboard-friendly", "kibibytes", "login-walls", "mobile-first", "content-pipelines", "php", "pomodoro", "postgresql", "prompt-templates", "red-teaming", "ai-workflows", "spreadsheet", "time-zone-math", "tls-certificates", "jwts", "unicode", "embedding-vector", "dataframe", "btree", "cloudwatch", "erlang", "influencer", "ugc-usage", "splice-connector", "stepper-steps"],
+              "habit", "ai-slop", "bounce-rate", "browser-extensions", "content-security-policy", "unit-tests", "ean-13", "ics-calendar", "disclaimers", "evergreen", "keyboard-friendly", "kibibytes", "login-walls", "mobile-first", "content-pipelines", "php", "pomodoro", "postgresql", "prompt-templates", "red-teaming", "ai-workflows", "spreadsheet", "time-zone-math", "tls-certificates", "jwts", "unicode", "embedding-vector", "dataframe", "btree", "cloudwatch", "erlang", "influencer", "ugc-usage", "splice-connector", "stepper-steps", "fiber-link", "poe-power"],
             q: "programming and productivity books",
             text: { ko: "", en: "Programming & productivity picks on Amazon" }
           },
@@ -136,7 +136,7 @@
               "nvis", "swr", "star-trail", "focus-stacking", "time-lapse", "welding", "cnc", "3d-print",
               "laser-engrave", "pcb", "solder", "esc", "hydraulic", "pulley", "torque", "bearing", "rope",
               "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio",
-              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor", "capstan", "hammock", "orienteering", "river-crossing", "tipi", "radar", "slackline", "skydiving", "kitesurfing", "surf-wave", "tent-volume", "snowmaking", "sling-tension", "emergency-water"
+              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor", "capstan", "hammock", "orienteering", "river-crossing", "tipi", "radar", "slackline", "skydiving", "kitesurfing", "surf-wave", "tent-volume", "snowmaking", "sling-tension", "emergency-water", "tcg-deck", "vfr-fuel", "slip-revenue"
             ],
             q: "outdoor hobby and maker gear",
             text: { ko: "", en: "Outdoor & maker gear on Amazon" }
