@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pure Tone Average Calculator</title>
+<meta name="description" content="Pure Tone Average Calculator: the three-frequency pure-tone average is the mean of the 500, 1000, and 2000 Hz thresholds entered.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/pure-tone-average-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#FFF9F0;color:#222222;font-family:Verdana,Geneva,sans-serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:10px 0 12px}
+.badge{display:inline-block;background:#3CC9A7;padding:4px 12px;border-radius:999px;font-weight:700;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:22px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:#FFFFFF;border:3px solid #FF6B6B;border-radius:18px;padding:20px}
+label{display:block;font-weight:700;margin:14px 0 5px}
+input{width:100%;padding:11px;border:2px solid #9B7EDE;border-radius:10px;font-size:17px;background:#FFF9F0;color:#222222}
+button{margin-top:20px;background:#FF6B6B;color:#FFFFFF;border:0;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #3CC9A7;outline-offset:2px}
+.result{font-size:30px;font-weight:800;color:#FF6B6B;overflow-wrap:anywhere}
+.note{background:#3CC9A7;border-radius:14px;padding:14px 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/pure-tone-average-calculator.html">
+<meta property="og:title" content="Pure Tone Average Calculator">
+<meta property="og:description" content="Pure Tone Average Calculator: the three-frequency pure-tone average is the mean of the 500, 1000, and 2000 Hz thresholds entered.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pure Tone Average Calculator">
+<meta name="twitter:description" content="Pure Tone Average Calculator: the three-frequency pure-tone average is the mean of the 500, 1000, and 2000 Hz thresholds entered.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pure Tone Average Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/pure-tone-average-calculator.html",
+  "description": "Pure Tone Average Calculator: the three-frequency pure-tone average is the mean of the 500, 1000, and 2000 Hz thresholds entered.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<span class="badge">Free calculator</span>
+<h1>Pure Tone Average Calculator</h1>
+<p>Pure Tone Average Calculator: enter your own figures and get dB HL average from the formula explained on the page. Every figure below is one you enter, so the result follows your numbers rather than a hidden table.</p>
+<div class="grid">
+<section class="card" aria-label="Inputs">
+<label for="t500">Threshold at 500 Hz (dB HL)</label><input id="t500" name="t500" type="number" step="any" value="35">
+<label for="t1000">Threshold at 1000 Hz (dB HL)</label><input id="t1000" name="t1000" type="number" step="any" value="40">
+<label for="t2000">Threshold at 2000 Hz (dB HL)</label><input id="t2000" name="t2000" type="number" step="any" value="50">
+<button id="calc" type="button">Calculate</button>
+</section>
+<section class="card" aria-label="Result">
+<h2>Result</h2>
+<p class="result" id="out" aria-live="polite">Press Calculate.</p>
+<p>Unit: dB HL average.</p>
+<h2>How it works</h2>
+<p>The three-frequency pure-tone average is the mean of the 500, 1000, and 2000 Hz thresholds entered.</p>
+</section>
+</div>
+<p class="note">Check the inputs against your own records, rules, label, or manual before acting on the result. This page does the arithmetic only and does not replace the source that governs your case.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function compute(v){return ((v.t500+v.t1000+v.t2000)/3);}
+document.getElementById('calc').addEventListener('click',function(){
+var v={},ok=true;
+v.t500=parseFloat(document.getElementById('t500').value); if(!isFinite(v.t500)) ok=false;
+v.t1000=parseFloat(document.getElementById('t1000').value); if(!isFinite(v.t1000)) ok=false;
+v.t2000=parseFloat(document.getElementById('t2000').value); if(!isFinite(v.t2000)) ok=false;
+var out=document.getElementById('out');
+if(!ok){out.textContent='Enter a number in every field.';return;}
+var r=compute(v);
+out.textContent=isFinite(r)?(Math.round(r*10000)/10000)+' dB HL average':'Those inputs do not produce a finite result. Check for zeros where a value is divided.';
+});
+</script>
+<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('calc')||document.getElementById('go');if(b)b.click();});</script>
+</body>
+</html>

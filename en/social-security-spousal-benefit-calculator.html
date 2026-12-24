@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Security Spousal Benefit Calculator</title><meta name="description" content="Estimates the spousal benefit from a percent of the worker&#x27;s primary insurance amount, reduced for early claiming, and takes the larger of that or your own.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/social-security-spousal-benefit-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}button{background:#FF6B6B;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/social-security-spousal-benefit-calculator.html">
+<meta property="og:title" content="Social Security Spousal Benefit Calculator">
+<meta property="og:description" content="Estimates the spousal benefit from a percent of the worker&#x27;s primary insurance amount, reduced for early claiming, and takes the larger of that or your own.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Social Security Spousal Benefit Calculator">
+<meta name="twitter:description" content="Estimates the spousal benefit from a percent of the worker&#x27;s primary insurance amount, reduced for early claiming, and takes the larger of that or your own.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Social Security Spousal Benefit Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/social-security-spousal-benefit-calculator.html",
+  "description": "Estimates the spousal benefit from a percent of the worker's primary insurance amount, reduced for early claiming, and takes the larger of that or your own.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Social Security Spousal Benefit Calculator</h1><p>Estimates the spousal amount as a percent of the worker’s primary insurance amount, reduced by the early-claiming reduction you enter, and takes the larger of that and your own retirement benefit. Real rules combine own and spousal amounts as a top-up and depend on both spouses’ claiming ages and eligibility, so enter the percents that apply to your case from current official guidance and verify with the agency.</p>
+<p>Formula: <code>total = max(own benefit, PIA x spousal percent x (1 - reduction percent))</code></p>
+<label for="pia">Worker primary insurance amount (USD)<input id="pia" type="number" step="any" value="2800"></label><label for="pct">Spousal percent of PIA you enter (%)<input id="pct" type="number" step="any" value="50"></label><label for="reduction">Early-claiming reduction you enter (%)<input id="reduction" type="number" step="any" value="20"></label><label for="own">Your own retirement benefit (USD)<input id="own" type="number" step="any" value="900"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: USD estimated total monthly benefit. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const spousal=Math.max(0,v.pia)*v.pct/100*(1-v.reduction/100);return Math.max(Math.max(0,v.own),spousal);}
+function run(){const v={};for(const id of ["pia","pct","reduction","own"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' USD estimated total monthly benefit':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

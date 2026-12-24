@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash Guide Number Distance Calculator</title><meta name="description" content="Guide number divided by f-number gives flash distance at ISO 100 and full power; higher ISO and lower power scale that distance by square roots.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/flash-guide-number-distance-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}button{background:#FF6B6B;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}#out2{font-size:18px;color:#9a3412;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/flash-guide-number-distance-calculator.html">
+<meta property="og:title" content="Flash Guide Number Distance Calculator">
+<meta property="og:description" content="Guide number divided by f-number gives flash distance at ISO 100 and full power; higher ISO and lower power scale that distance by square roots.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Flash Guide Number Distance Calculator">
+<meta name="twitter:description" content="Guide number divided by f-number gives flash distance at ISO 100 and full power; higher ISO and lower power scale that distance by square roots.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Flash Guide Number Distance Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/flash-guide-number-distance-calculator.html",
+  "description": "Guide number divided by f-number gives flash distance at ISO 100 and full power; higher ISO and lower power scale that distance by square roots.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Flash Guide Number Distance Calculator</h1><p>Guide number divided by f-number gives the distance at ISO 100 and full power; higher ISO and lower power scale that distance by square roots, because exposure follows inverse-square falloff. Use the guide number for your zoom head position and units, and remember bounce, modifiers, and high-speed sync all eat light that this direct-flash arithmetic does not model.</p>
+<p>Formula: <code>distance = guide number / f-number x sqrt(ISO / 100) x sqrt(power fraction)</code></p>
+<label for="gn">Guide number at ISO 100 (metres)<input id="gn" type="number" step="any" value="36"></label><label for="aperture">Aperture (f-number)<input id="aperture" type="number" step="any" value="8"></label><label for="iso">ISO<input id="iso" type="number" step="any" value="400"></label><label for="power">Flash power (percent of full)<input id="power" type="number" step="any" value="50"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: flash-to-subject distance (metres). Prefilled values are editable examples; check current official figures and guidance before relying on the result.</p>
+<script>
+function calc(v){return v.aperture>0?v.gn/v.aperture*Math.sqrt(Math.max(0,v.iso)/100)*Math.sqrt(Math.max(0,v.power)/100):0;}
+function run(){const v={};for(const id of ["gn","aperture","iso","power"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' flash-to-subject distance (metres)':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

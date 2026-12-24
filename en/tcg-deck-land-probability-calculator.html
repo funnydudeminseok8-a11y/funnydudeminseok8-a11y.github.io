@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCG Deck Land Count Probability Calculator</title><meta name="description" content="Uses the hypergeometric distribution for drawing without replacement to give the chance of drawing at least the number of lands you enter.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/tcg-deck-land-probability-calculator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FF6B6B;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FF6B6B;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FFD166;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/tcg-deck-land-probability-calculator.html">
+<meta property="og:title" content="TCG Deck Land Count Probability Calculator">
+<meta property="og:description" content="Uses the hypergeometric distribution for drawing without replacement to give the chance of drawing at least the number of lands you enter.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TCG Deck Land Count Probability Calculator">
+<meta name="twitter:description" content="Uses the hypergeometric distribution for drawing without replacement to give the chance of drawing at least the number of lands you enter.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TCG Deck Land Count Probability Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/tcg-deck-land-probability-calculator.html",
+  "description": "Uses the hypergeometric distribution for drawing without replacement to give the chance of drawing at least the number of lands you enter.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>TCG Deck Land Count Probability Calculator</h1><p>Uses the hypergeometric distribution, the exact maths for drawing without replacement, to give the chance of at least the number of lands you enter in the cards drawn. It assumes a shuffled deck where every hand is equally likely. Mulligans, card draw, and land-search effects change real games, and whether the land count itself suits your deck is a deck-building judgement this probability does not make.</p>
+<p>Formula: <code>chance % = sum over i from wanted to min(lands, drawn) of C(lands, i) x C(deck - lands, drawn - i) / C(deck, drawn) x 100</code></p>
+<label for="deck">Cards in deck you enter<input id="deck" type="number" step="any" value="60"></label><label for="lands">Lands in deck you enter<input id="lands" type="number" step="any" value="24"></label><label for="hand">Cards drawn you enter<input id="hand" type="number" step="any" value="7"></label><label for="atLeast">Lands wanted at least you enter<input id="atLeast" type="number" step="any" value="2"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: percent chance of at least that many lands. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){function C(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}const deck=Math.max(0,Math.floor(v.deck));const lands=Math.min(deck,Math.max(0,Math.floor(v.lands)));const hand=Math.min(deck,Math.max(0,Math.floor(v.hand)));const want=Math.max(0,Math.floor(v.atLeast));const total=C(deck,hand);if(total<=0)return 0;let good=0;for(let i=want;i<=Math.min(lands,hand);i++){good+=C(lands,i)*C(deck-lands,hand-i);}return good/total*100;}
+function run(){const v={};for(const id of ["deck","lands","hand","atLeast"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' percent chance of at least that many lands':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

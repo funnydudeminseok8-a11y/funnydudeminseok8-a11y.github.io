@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFR Fuel Reserve Calculator</title><meta name="description" content="Adds trip fuel at your burn rate, reserve fuel for the reserve minutes you enter, and a taxi and climb allowance.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/vfr-fuel-reserve-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}button{background:#FF6B6B;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}#out2{font-size:18px;color:#9a3412;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/vfr-fuel-reserve-calculator.html">
+<meta property="og:title" content="VFR Fuel Reserve Calculator">
+<meta property="og:description" content="Adds trip fuel at your burn rate, reserve fuel for the reserve minutes you enter, and a taxi and climb allowance.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VFR Fuel Reserve Calculator">
+<meta name="twitter:description" content="Adds trip fuel at your burn rate, reserve fuel for the reserve minutes you enter, and a taxi and climb allowance.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "VFR Fuel Reserve Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/vfr-fuel-reserve-calculator.html",
+  "description": "Adds trip fuel at your burn rate, reserve fuel for the reserve minutes you enter, and a taxi and climb allowance.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>VFR Fuel Reserve Calculator</h1><p>Adds trip fuel at your burn rate, reserve fuel for the reserve minutes you enter, and a taxi and climb allowance. The prefilled reserve minutes are an editable example, not a confirmed rule: required VFR reserves differ between day and night and by jurisdiction, and this page cannot know your aircraft’s unusable fuel or leaning. Enter the reserve your current regulations and personal minimums require, and verify burn against your aircraft’s handbook.</p>
+<p>Formula: <code>departure fuel = burn x (trip hours + reserve minutes / 60) + taxi allowance</code></p>
+<label for="burn">Fuel burn (gallons per hour)<input id="burn" type="number" step="any" value="9"></label><label for="trip">Planned flight time (hours)<input id="trip" type="number" step="any" value="2.5"></label><label for="reserveMin">Reserve time in minutes (editable example)<input id="reserveMin" type="number" step="any" value="30"></label><label for="taxi">Taxi, run-up, and climb allowance (gallons)<input id="taxi" type="number" step="any" value="1.5"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p id="out2" aria-live="polite"></p><p>Result unit: gallons of fuel to have on board at departure. Prefilled values are editable examples; check current official figures and guidance before relying on the result.</p>
+<script>
+function calc(v){return Math.max(0,v.burn)*(Math.max(0,v.trip)+Math.max(0,v.reserveMin)/60)+Math.max(0,v.taxi);}
+function run(){const v={};for(const id of ["burn","trip","reserveMin","taxi"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' gallons of fuel to have on board at departure':'Check your inputs';function calc2(v){return Math.max(0,v.burn)*Math.max(0,v.reserveMin)/60;}const r2=calc2(v);document.getElementById('out2').textContent=isFinite(r2)?'Reserve fuel alone: '+r2.toLocaleString('en-US',{maximumFractionDigits:4})+' gallons':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

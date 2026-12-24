@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataFrame Memory Estimator</title><meta name="description" content="Estimates in-memory size as rows times the per-row footprint of numeric columns plus average string bytes. Free online calculator, no sign-up.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/dataframe-memory-estimator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FF6B6B;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FF6B6B;border-radius:8px;font-size:16px}button{background:#FFD166;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/dataframe-memory-estimator.html">
+<meta property="og:title" content="DataFrame Memory Estimator">
+<meta property="og:description" content="Estimates in-memory size as rows times the per-row footprint of numeric columns plus average string bytes. Free online calculator, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DataFrame Memory Estimator">
+<meta name="twitter:description" content="Estimates in-memory size as rows times the per-row footprint of numeric columns plus average string bytes. Free online calculator, no sign-up.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DataFrame Memory Estimator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/dataframe-memory-estimator.html",
+  "description": "Estimates in-memory size as rows times the per-row footprint of numeric columns plus average string bytes. Free online calculator, no sign-up.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>DataFrame Memory Estimator</h1><p>Estimates in-memory size as rows times the per-row footprint of numeric columns plus average string bytes. It excludes per-object overhead, index storage, and copies made during operations, which can multiply real usage, especially for object-dtype string columns; categorical encoding or narrower dtypes change the result a lot.</p>
+<p>Formula: <code>MiB = rows x (numeric columns x bytes each + string columns x average bytes) / 1,048,576</code></p>
+<label for="rows">Rows<input id="rows" type="number" step="any" value="2000000"></label><label for="numCols">Numeric columns<input id="numCols" type="number" step="any" value="12"></label><label for="bytesNum">Bytes per numeric value<input id="bytesNum" type="number" step="any" value="8"></label><label for="strCols">String columns<input id="strCols" type="number" step="any" value="4"></label><label for="avgStr">Average string length (bytes)<input id="avgStr" type="number" step="any" value="24"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: estimated memory in MiB. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){return Math.max(0,v.rows)*(Math.max(0,v.numCols)*Math.max(0,v.bytesNum)+Math.max(0,v.strCols)*Math.max(0,v.avgStr))/1048576;}
+function run(){const v={};for(const id of ["rows","numCols","bytesNum","strCols","avgStr"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' estimated memory in MiB':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

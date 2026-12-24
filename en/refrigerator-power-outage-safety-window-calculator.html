@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrigerator Power-Outage Safety Window Calculator</title><meta name="description" content="Estimates time left before the fridge reaches the temperature threshold you enter, assuming steady warming at the rate you supply.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/refrigerator-power-outage-safety-window-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}button{background:#FF6B6B;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/refrigerator-power-outage-safety-window-calculator.html">
+<meta property="og:title" content="Refrigerator Power-Outage Safety Window Calculator">
+<meta property="og:description" content="Estimates time left before the fridge reaches the temperature threshold you enter, assuming steady warming at the rate you supply.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Refrigerator Power-Outage Safety Window Calculator">
+<meta name="twitter:description" content="Estimates time left before the fridge reaches the temperature threshold you enter, assuming steady warming at the rate you supply.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Refrigerator Power-Outage Safety Window Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/refrigerator-power-outage-safety-window-calculator.html",
+  "description": "Estimates time left before the fridge reaches the temperature threshold you enter, assuming steady warming at the rate you supply.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Refrigerator Power-Outage Safety Window Calculator</h1><p>Estimates time left before the fridge reaches the temperature threshold you enter, assuming steady warming at the rate you supply. Real warming depends on insulation, room temperature, and door openings, and official time-and-temperature food-safety limits were not verified here, so the threshold and warming rate are editable examples: use a fridge thermometer and the current guidance from your food-safety authority, and when in doubt throw food out.</p>
+<p>Formula: <code>hours left = max(0, (threshold - start temperature) / warming rate - hours elapsed)</code></p>
+<label for="elapsed">Hours since the power went out<input id="elapsed" type="number" step="any" value="2"></label><label for="startTemp">Fridge temperature when power failed (degrees C)<input id="startTemp" type="number" step="any" value="4"></label><label for="warmRate">Warming rate you assume or measured (degrees C per hour)<input id="warmRate" type="number" step="any" value="0.8"></label><label for="threshold">Temperature threshold from the food-safety guidance you follow (degrees C)<input id="threshold" type="number" step="any" value="7"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: estimated hours until your entered temperature threshold. Inputs are editable examples; check current official figures and your own product documents before acting on the result.</p>
+<script>
+function calc(v){if(v.warmRate<=0)return 0;const total=(v.threshold-v.startTemp)/v.warmRate;return Math.max(0,total-Math.max(0,v.elapsed));}
+function run(){const v={};for(const id of ["elapsed","startTemp","warmRate","threshold"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' estimated hours until your entered temperature threshold':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

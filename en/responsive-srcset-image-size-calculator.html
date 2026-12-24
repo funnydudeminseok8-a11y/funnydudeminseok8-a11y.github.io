@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Srcset Image Size Calculator</title><meta name="description" content="Estimates the file size of a resized srcset image candidate from its effective width (candidate width times pixel ratio, capped at original) and quality.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/responsive-srcset-image-size-calculator.html">
+<style>body{font-family:'Trebuchet MS',sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFA07A;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFA07A;border-radius:8px;font-size:16px}button{background:#9B7EDE;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/responsive-srcset-image-size-calculator.html">
+<meta property="og:title" content="Responsive Srcset Image Size Calculator">
+<meta property="og:description" content="Estimates the file size of a resized srcset image candidate from its effective width (candidate width times pixel ratio, capped at original) and quality.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Responsive Srcset Image Size Calculator">
+<meta name="twitter:description" content="Estimates the file size of a resized srcset image candidate from its effective width (candidate width times pixel ratio, capped at original) and quality.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Responsive Srcset Image Size Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/responsive-srcset-image-size-calculator.html",
+  "description": "Estimates the file size of a resized srcset image candidate from its effective width (candidate width times pixel ratio, capped at original) and quality.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Responsive Srcset Image Size Calculator</h1><p>Estimates the file size of a resized srcset candidate by scaling the original size with image area: the effective width is the candidate width times the device pixel ratio, capped at the original width, and size scales with the square of the width ratio at the quality factor you enter. Real encoders vary with image content and format, so treat this as a planning estimate and measure the actual exported files.</p>
+<p>Formula: <code>estimated KB = original KB x (effective width / original width)^2 x quality factor</code></p>
+<label for="origW">Original image width (px)<input id="origW" type="number" step="any" value="2400"></label><label for="origKB">Original image size (KB)<input id="origKB" type="number" step="any" value="900"></label><label for="targetW">Srcset candidate width (px)<input id="targetW" type="number" step="any" value="800"></label><label for="dpr">Device pixel ratio to cover<input id="dpr" type="number" step="any" value="2"></label><label for="quality">Quality factor vs original (%)<input id="quality" type="number" step="any" value="85"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: estimated image size in KB. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const eff=Math.min(Math.max(v.targetW,0)*Math.max(v.dpr,0),Math.max(v.origW,0));if(v.origW<=0)return 0;return Math.max(0,v.origKB)*Math.pow(eff/v.origW,2)*v.quality/100;}
+function run(){const v={};for(const id of ["origW","origKB","targetW","dpr","quality"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' estimated image size in KB':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

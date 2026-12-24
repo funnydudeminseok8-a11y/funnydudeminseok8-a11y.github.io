@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotating Period Cycle Calculator</title><meta name="description" content="Rotating period cycle: counts forward slot by slot, adding each earlier day&#x27;s slots and one per earlier slot, wrapping around the total periods you enter.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/rotating-period-cycle-calculator.html">
+<style>body{font-family:'Trebuchet MS',sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFA07A;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFA07A;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#9B7EDE;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/rotating-period-cycle-calculator.html">
+<meta property="og:title" content="Rotating Period Cycle Calculator">
+<meta property="og:description" content="Rotating period cycle: counts forward slot by slot, adding each earlier day&#x27;s slots and one per earlier slot, wrapping around the total periods you enter.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rotating Period Cycle Calculator">
+<meta name="twitter:description" content="Rotating period cycle: counts forward slot by slot, adding each earlier day&#x27;s slots and one per earlier slot, wrapping around the total periods you enter.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rotating Period Cycle Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/rotating-period-cycle-calculator.html",
+  "description": "Rotating period cycle: counts forward slot by slot, adding each earlier day's slots and one per earlier slot, wrapping around the total periods you enter.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Rotating Period Cycle Calculator</h1><p>Counts forward through the rotation slot by slot: each earlier day adds its slots, each earlier slot that day adds one, and the count wraps around the total number of periods you enter. The result is the period number that lands in the day and slot you asked about. It assumes the rotation never pauses for assemblies, holidays, or special schedules, so compare it with the published bell schedule for your school.</p>
+<p>Formula: <code>period = ((day - 1) x slots per day + (slot - 1)) mod total periods + 1</code></p>
+<label for="totalPeriods">Periods in the rotation you enter<input id="totalPeriods" type="number" step="any" value="8"></label><label for="slotsPerDay">Period slots per day you enter<input id="slotsPerDay" type="number" step="any" value="6"></label><label for="dayNumber">School day number you enter<input id="dayNumber" type="number" step="any" value="3"></label><label for="slotNumber">Slot number that day you enter<input id="slotNumber" type="number" step="any" value="2"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: period number in that slot. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const total=Math.floor(v.totalPeriods);if(total<=0)return 0;const index=(Math.max(1,Math.floor(v.dayNumber))-1)*Math.max(1,Math.floor(v.slotsPerDay))+(Math.max(1,Math.floor(v.slotNumber))-1);return ((index%total)+total)%total+1;}
+function run(){const v={};for(const id of ["totalPeriods","slotsPerDay","dayNumber","slotNumber"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' period number in that slot':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

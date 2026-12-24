@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paddock Size Calculator</title><meta name="description" content="Sizes one paddock so the herd’s intake over its stay matches the usable forage on that ground, using your forage and utilisation figures.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/paddock-size-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#3CC9A7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/paddock-size-calculator.html">
+<meta property="og:title" content="Paddock Size Calculator">
+<meta property="og:description" content="Sizes one paddock so the herd’s intake over its stay matches the usable forage on that ground, using your forage and utilisation figures.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Paddock Size Calculator">
+<meta name="twitter:description" content="Sizes one paddock so the herd’s intake over its stay matches the usable forage on that ground, using your forage and utilisation figures.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Paddock Size Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/paddock-size-calculator.html",
+  "description": "Sizes one paddock so the herd’s intake over its stay matches the usable forage on that ground, using your forage and utilisation figures.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Paddock Size Calculator</h1><p>Sizes one paddock so the herd’s intake over its stay matches the usable forage on that ground, using your forage and utilisation figures. Uneven grazing, trampling, water placement, and regrowth rate all change how a rotation performs, and paddocks grazed too short recover slowly. Verify forage mass by clipping or a grazing stick, and check utilisation targets against current local guidance.</p>
+<p>Formula: <code>acres = herd animal units x intake x days / (forage per acre x utilisation)</code></p>
+<label for="herd">Herd size (animal units)<input id="herd" type="number" step="any" value="40"></label><label for="intake">Intake per animal unit you enter (lb per day)<input id="intake" type="number" step="any" value="26"></label><label for="days">Days grazing each paddock<input id="days" type="number" step="any" value="4"></label><label for="forage">Forage available you enter (lb dry matter per acre)<input id="forage" type="number" step="any" value="1800"></label><label for="util">Share of forage animals may use (%)<input id="util" type="number" step="any" value="60"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: acres needed per paddock. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const usable=Math.max(0,v.forage)*v.util/100;if(usable<=0)return 0;return Math.max(0,v.herd)*Math.max(0,v.intake)*Math.max(0,v.days)/usable;}
+function run(){const v={};for(const id of ["herd","intake","days","forage","util"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' acres needed per paddock':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

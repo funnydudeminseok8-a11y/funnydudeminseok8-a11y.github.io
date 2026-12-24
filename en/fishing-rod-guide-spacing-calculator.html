@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing Rod Guide Spacing Calculator</title><meta name="description" content="Fishing rod guide spacing: subtracts butt-to-first-guide distance from usable blank length, then divides the rest by the gaps between guides.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fishing-rod-guide-spacing-calculator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #3CC9A7;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #3CC9A7;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FF8C42;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fishing-rod-guide-spacing-calculator.html">
+<meta property="og:title" content="Fishing Rod Guide Spacing Calculator">
+<meta property="og:description" content="Fishing rod guide spacing: subtracts butt-to-first-guide distance from usable blank length, then divides the rest by the gaps between guides.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fishing Rod Guide Spacing Calculator">
+<meta name="twitter:description" content="Fishing rod guide spacing: subtracts butt-to-first-guide distance from usable blank length, then divides the rest by the gaps between guides.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fishing Rod Guide Spacing Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fishing-rod-guide-spacing-calculator.html",
+  "description": "Fishing rod guide spacing: subtracts butt-to-first-guide distance from usable blank length, then divides the rest by the gaps between guides.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Fishing Rod Guide Spacing Calculator</h1><p>Subtracts the distance from the butt to the first guide from the usable blank length, then divides the rest by the gaps between guides to give an average spacing. Real guide layouts are not evenly spaced, since guides usually sit closer together near the tip, so treat the average as a starting point for a static load test. Tape the guides on, load the blank, and move them until the line follows the curve smoothly.</p>
+<p>Formula: <code>average spacing = (usable length - butt offset) / (guide count - 1)</code></p>
+<label for="usableLength">Usable blank length from butt to tip (cm)<input id="usableLength" type="number" step="any" value="180"></label><label for="buttOffset">Distance from butt to first guide (cm)<input id="buttOffset" type="number" step="any" value="30"></label><label for="guideCount">Number of guides<input id="guideCount" type="number" step="any" value="9"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: average guide spacing (cm). Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const gaps=Math.max(1,Math.floor(v.guideCount)-1);return Math.max(0,v.usableLength-Math.max(0,v.buttOffset))/gaps;}
+function run(){const v={};for(const id of ["usableLength","buttOffset","guideCount"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' average guide spacing (cm)':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

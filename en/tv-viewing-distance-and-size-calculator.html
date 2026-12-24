@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Viewing Distance Calculator</title><meta name="description" content="Works out seating distance for your target horizontal viewing angle: screen width from diagonal and aspect ratio, distance from half that width and the angle.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/tv-viewing-distance-and-size-calculator.html">
+<style>body{font-family:'Trebuchet MS',sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFA07A;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFA07A;border-radius:8px;font-size:16px}button{background:#9B7EDE;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/tv-viewing-distance-and-size-calculator.html">
+<meta property="og:title" content="TV Viewing Distance Calculator">
+<meta property="og:description" content="Works out seating distance for your target horizontal viewing angle: screen width from diagonal and aspect ratio, distance from half that width and the angle.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TV Viewing Distance Calculator">
+<meta name="twitter:description" content="Works out seating distance for your target horizontal viewing angle: screen width from diagonal and aspect ratio, distance from half that width and the angle.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TV Viewing Distance Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/tv-viewing-distance-and-size-calculator.html",
+  "description": "Works out seating distance for your target horizontal viewing angle: screen width from diagonal and aspect ratio, distance from half that width and the angle.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>TV Viewing Distance Calculator</h1><p>Works out the seating distance that fills your target horizontal viewing angle: screen width comes from the diagonal and aspect ratio, and distance is half the width divided by the tangent of half the angle. Wider angles feel more immersive but can reveal pixel structure on lower-resolution screens, and room layout and eye comfort matter as much as the geometry.</p>
+<p>Formula: <code>distance = screen width / (2 x tan(angle / 2)), converted to feet</code></p>
+<label for="diagonal">Screen diagonal (inches)<input id="diagonal" type="number" step="any" value="65"></label><label for="angle">Target horizontal viewing angle (degrees)<input id="angle" type="number" step="any" value="36"></label><label for="aspectW">Aspect ratio width<input id="aspectW" type="number" step="any" value="16"></label><label for="aspectH">Aspect ratio height<input id="aspectH" type="number" step="any" value="9"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: recommended viewing distance in feet. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const w=v.diagonal*v.aspectW/Math.sqrt(v.aspectW*v.aspectW+v.aspectH*v.aspectH);const half=v.angle/2*Math.PI/180;if(half<=0||half>=Math.PI/2)return 0;return w/(2*Math.tan(half))/12;}
+function run(){const v={};for(const id of ["diagonal","angle","aspectW","aspectH"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' recommended viewing distance in feet':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

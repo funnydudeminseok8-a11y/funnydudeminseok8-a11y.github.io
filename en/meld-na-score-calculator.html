@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MELD-Na Score Calculator</title><meta name="description" content="MELD-Na: applies the logarithmic MELD formula to bilirubin, INR and creatinine with caps and floors, then adjusts for sodium clamped to 125-137.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/meld-na-score-calculator.html">
+<style>body{font-family:'Trebuchet MS',sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFA07A;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFA07A;border-radius:8px;font-size:16px}button{background:#9B7EDE;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}#out2{font-size:18px;color:#9a3412;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/meld-na-score-calculator.html">
+<meta property="og:title" content="MELD-Na Score Calculator">
+<meta property="og:description" content="MELD-Na: applies the logarithmic MELD formula to bilirubin, INR and creatinine with caps and floors, then adjusts for sodium clamped to 125-137.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MELD-Na Score Calculator">
+<meta name="twitter:description" content="MELD-Na: applies the logarithmic MELD formula to bilirubin, INR and creatinine with caps and floors, then adjusts for sodium clamped to 125-137.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MELD-Na Score Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/meld-na-score-calculator.html",
+  "description": "MELD-Na: applies the logarithmic MELD formula to bilirubin, INR and creatinine with caps and floors, then adjusts for sodium clamped to 125-137.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>MELD-Na Score Calculator</h1><p>Applies the logarithmic MELD formula to the bilirubin, INR, and creatinine you enter, with laboratory values floored at 1, creatinine capped at 4 (and set to 4 if you flag dialysis), then adjusts for sodium clamped between 125 and 137 and caps the result at 40. Allocation policies, rounding, and which score version is in force change over time and by country, and units must match those labelled. This is an arithmetic aid only: it does not diagnose, prognosticate for an individual, or recommend listing or treatment decisions.</p>
+<p>Formula: <code>MELD = 3.78 ln(bilirubin) + 11.2 ln(INR) + 9.57 ln(creatinine) + 6.43; MELD-Na adjusts MELD for clamped sodium</code></p>
+<label for="bili">Total bilirubin (mg/dL)<input id="bili" type="number" step="any" value="2.0"></label><label for="inr">INR<input id="inr" type="number" step="any" value="1.4"></label><label for="creat">Creatinine (mg/dL)<input id="creat" type="number" step="any" value="1.2"></label><label for="sodium">Serum sodium (mmol/L)<input id="sodium" type="number" step="any" value="132"></label><label for="dialysis">On dialysis recently? 1 = yes, 0 = no<input id="dialysis" type="number" step="any" value="0"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: MELD-Na score from the labs you enter. Prefilled values are editable examples; check current official figures and guidance before relying on the result.</p>
+<script>
+function calc(v){const b=Math.max(1,v.bili);const i=Math.max(1,v.inr);let c=Math.min(4,Math.max(1,v.creat));if(v.dialysis>=1)c=4;const meld=3.78*Math.log(b)+11.2*Math.log(i)+9.57*Math.log(c)+6.43;const na=Math.min(137,Math.max(125,v.sodium));const meldNa=meld+1.32*(137-na)-0.033*meld*(137-na);return Math.min(40,Math.max(6,meldNa));}
+function run(){const v={};for(const id of ["bili","inr","creat","sodium","dialysis"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' MELD-Na score from the labs you enter':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCG Opening Hand Odds Calculator</title><meta name="description" content="Gives the chance that an opening hand contains at least one copy of a card, based on deck size, copies played, and hand size you enter.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/tcg-opening-hand-odds-calculator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #3CC9A7;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #3CC9A7;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FF8C42;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/tcg-opening-hand-odds-calculator.html">
+<meta property="og:title" content="TCG Opening Hand Odds Calculator">
+<meta property="og:description" content="Gives the chance that an opening hand contains at least one copy of a card, based on deck size, copies played, and hand size you enter.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TCG Opening Hand Odds Calculator">
+<meta name="twitter:description" content="Gives the chance that an opening hand contains at least one copy of a card, based on deck size, copies played, and hand size you enter.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "TCG Opening Hand Odds Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/tcg-opening-hand-odds-calculator.html",
+  "description": "Gives the chance that an opening hand contains at least one copy of a card, based on deck size, copies played, and hand size you enter.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>TCG Opening Hand Odds Calculator</h1><p>Gives the chance that an opening hand contains at least one copy of a card, based on deck size, copies played, and hand size you enter. The maths counts hands with no copies and subtracts them from all possible hands, which is exact for a shuffled deck. Mulligan rules, companion or opening-hand effects, and tutors change the real figure, so treat this as the baseline before any of those apply.</p>
+<p>Formula: <code>chance % = (1 - C(deck - copies, hand) / C(deck, hand)) x 100</code></p>
+<label for="deck">Cards in deck you enter<input id="deck" type="number" step="any" value="60"></label><label for="copies">Copies of the card you enter<input id="copies" type="number" step="any" value="4"></label><label for="hand">Cards in opening hand you enter<input id="hand" type="number" step="any" value="7"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: percent chance of at least one copy. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){function C(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}const deck=Math.max(0,Math.floor(v.deck));const copies=Math.min(deck,Math.max(0,Math.floor(v.copies)));const hand=Math.min(deck,Math.max(0,Math.floor(v.hand)));const total=C(deck,hand);if(total<=0||copies<=0)return 0;return (1-C(deck-copies,hand)/total)*100;}
+function run(){const v={};for(const id of ["deck","copies","hand"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' percent chance of at least one copy':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

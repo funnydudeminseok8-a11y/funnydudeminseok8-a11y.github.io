@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudWatch Log Ingestion Cost Calculator</title><meta name="description" content="Adds ingestion cost to stored-log cost using unit prices you copy from your own cloud bill. Free online calculator with instant results in your browser.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cloudwatch-log-ingestion-cost-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}button{background:#3CC9A7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cloudwatch-log-ingestion-cost-calculator.html">
+<meta property="og:title" content="CloudWatch Log Ingestion Cost Calculator">
+<meta property="og:description" content="Adds ingestion cost to stored-log cost using unit prices you copy from your own cloud bill. Free online calculator with instant results in your browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CloudWatch Log Ingestion Cost Calculator">
+<meta name="twitter:description" content="Adds ingestion cost to stored-log cost using unit prices you copy from your own cloud bill. Free online calculator with instant results in your browser.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CloudWatch Log Ingestion Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cloudwatch-log-ingestion-cost-calculator.html",
+  "description": "Adds ingestion cost to stored-log cost using unit prices you copy from your own cloud bill. Free online calculator with instant results in your browser.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>CloudWatch Log Ingestion Cost Calculator</h1><p>Adds ingestion cost to stored-log cost using unit prices you copy from your own cloud bill. No provider prices were verified here, so both rates are editable examples; retention settings drive the stored volume, and metric filters, alarms, and queries are billed separately and not included.</p>
+<p>Formula: <code>monthly cost = ingested GB x ingestion price + stored GB x storage price</code></p>
+<label for="ingested">Logs ingested per month (GB)<input id="ingested" type="number" step="any" value="800"></label><label for="ingestPrice">Ingestion price from your cloud bill (USD per GB)<input id="ingestPrice" type="number" step="any" value="0.5"></label><label for="stored">Average logs stored (GB)<input id="stored" type="number" step="any" value="1200"></label><label for="storagePrice">Storage price from your cloud bill (USD per GB-month)<input id="storagePrice" type="number" step="any" value="0.03"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: estimated monthly log cost (USD). Inputs are editable examples; check current official figures and your own product documents before acting on the result.</p>
+<script>
+function calc(v){return Math.max(0,v.ingested)*Math.max(0,v.ingestPrice)+Math.max(0,v.stored)*Math.max(0,v.storagePrice);}
+function run(){const v={};for(const id of ["ingested","ingestPrice","stored","storagePrice"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' estimated monthly log cost (USD)':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

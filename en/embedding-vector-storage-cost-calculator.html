@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embedding Vector Storage Cost Calculator</title><meta name="description" content="Multiplies vectors by dimensions and bytes per value to get raw size, adds index overhead, then prices it per GB-month over your storage period.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/embedding-vector-storage-cost-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#3CC9A7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/embedding-vector-storage-cost-calculator.html">
+<meta property="og:title" content="Embedding Vector Storage Cost Calculator">
+<meta property="og:description" content="Multiplies vectors by dimensions and bytes per value to get raw size, adds index overhead, then prices it per GB-month over your storage period.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Embedding Vector Storage Cost Calculator">
+<meta name="twitter:description" content="Multiplies vectors by dimensions and bytes per value to get raw size, adds index overhead, then prices it per GB-month over your storage period.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Embedding Vector Storage Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/embedding-vector-storage-cost-calculator.html",
+  "description": "Multiplies vectors by dimensions and bytes per value to get raw size, adds index overhead, then prices it per GB-month over your storage period.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Embedding Vector Storage Cost Calculator</h1><p>Multiplies vectors by dimensions and bytes per value to get raw size, adds index overhead, then prices it per GB-month over your storage period. Bytes per value drops if you store half precision or quantized vectors, and index overhead depends on the index type and its settings. Enter the price from your current provider bill, since request, compute, and backup costs are not included here.</p>
+<p>Formula: <code>cost = vectors x dimensions x bytes x (1 + overhead) / 1e9 x price x months</code></p>
+<label for="vectors">Embedding vectors stored<input id="vectors" type="number" step="any" value="5000000"></label><label for="dims">Dimensions per vector<input id="dims" type="number" step="any" value="1536"></label><label for="bytes">Bytes per dimension value<input id="bytes" type="number" step="any" value="4"></label><label for="overhead">Index overhead allowance (%)<input id="overhead" type="number" step="any" value="30"></label><label for="price">Storage price (USD per GB-month)<input id="price" type="number" step="any" value="0.1"></label><label for="months">Months stored<input id="months" type="number" step="any" value="12"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: USD storage cost over the period. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const gb=Math.max(0,v.vectors)*Math.max(0,v.dims)*Math.max(0,v.bytes)*(1+v.overhead/100)/1000000000;return gb*Math.max(0,v.price)*Math.max(0,v.months);}
+function run(){const v={};for(const id of ["vectors","dims","bytes","overhead","price","months"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' USD storage cost over the period':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

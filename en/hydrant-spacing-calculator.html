@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydrant Spacing Calculator</title><meta name="description" content="Divides the frontage length by the maximum spacing you enter, rounds up to whole spacing intervals, and subtracts hydrants already present.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/hydrant-spacing-calculator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FF6B6B;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FF6B6B;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FFD166;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/hydrant-spacing-calculator.html">
+<meta property="og:title" content="Hydrant Spacing Calculator">
+<meta property="og:description" content="Divides the frontage length by the maximum spacing you enter, rounds up to whole spacing intervals, and subtracts hydrants already present.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hydrant Spacing Calculator">
+<meta name="twitter:description" content="Divides the frontage length by the maximum spacing you enter, rounds up to whole spacing intervals, and subtracts hydrants already present.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hydrant Spacing Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/hydrant-spacing-calculator.html",
+  "description": "Divides the frontage length by the maximum spacing you enter, rounds up to whole spacing intervals, and subtracts hydrants already present.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Hydrant Spacing Calculator</h1><p>Divides the frontage length by the maximum spacing you enter, rounds up to whole spacing intervals, and subtracts hydrants already present. Placement also depends on access roads, hose lay, dead ends, water supply, and the fire authority’s requirements, so a count from length alone cannot approve a layout. This is arithmetic on your inputs, not a code compliance determination; verify spacing with the local fire authority.</p>
+<p>Formula: <code>additional = max(0, ceil(frontage / spacing you enter) - existing hydrants)</code></p>
+<label for="frontage">Street frontage or access length (feet)<input id="frontage" type="number" step="any" value="1200"></label><label for="spacing">Maximum spacing you enter (feet)<input id="spacing" type="number" step="any" value="400"></label><label for="existing">Existing hydrants on this length<input id="existing" type="number" step="any" value="1"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: additional hydrants from your spacing input. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){if(v.spacing<=0)return 0;return Math.max(0,Math.ceil(Math.max(0,v.frontage)/v.spacing)-Math.max(0,v.existing));}
+function run(){const v={};for(const id of ["frontage","spacing","existing"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' additional hydrants from your spacing input':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coefficient of Relationship Calculator</title><meta name="description" content="Adds one half raised to the total generations through each shared ancestor, counting generations from each person up to that ancestor.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/coefficient-of-relationship-calculator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FF6B6B;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FF6B6B;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FFD166;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/coefficient-of-relationship-calculator.html">
+<meta property="og:title" content="Coefficient of Relationship Calculator">
+<meta property="og:description" content="Adds one half raised to the total generations through each shared ancestor, counting generations from each person up to that ancestor.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Coefficient of Relationship Calculator">
+<meta name="twitter:description" content="Adds one half raised to the total generations through each shared ancestor, counting generations from each person up to that ancestor.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Coefficient of Relationship Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/coefficient-of-relationship-calculator.html",
+  "description": "Adds one half raised to the total generations through each shared ancestor, counting generations from each person up to that ancestor.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Coefficient of Relationship Calculator</h1><p>Adds one half raised to the total generations through each shared ancestor, counting generations from each person up to that ancestor. Full siblings share two parents one generation away on each side, giving one half. The calculation assumes the pedigree you entered is complete, shared ancestors are not themselves inbred, and there are no extra relationship paths. Missing ancestors or pedigree loops change the true coefficient, so check family records carefully.</p>
+<p>Formula: <code>r = shared ancestors x (1/2)^(generations side 1 + generations side 2)</code></p>
+<label for="ancestors">Shared ancestors counted<input id="ancestors" type="number" step="any" value="2"></label><label for="gen1">Generations from person 1 to each shared ancestor<input id="gen1" type="number" step="any" value="2"></label><label for="gen2">Generations from person 2 to each shared ancestor<input id="gen2" type="number" step="any" value="2"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: coefficient of relationship (decimal). Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){return Math.max(0,v.ancestors)*Math.pow(0.5,Math.max(0,v.gen1)+Math.max(0,v.gen2));}
+function run(){const v={};for(const id of ["ancestors","gen1","gen2"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' coefficient of relationship (decimal)':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

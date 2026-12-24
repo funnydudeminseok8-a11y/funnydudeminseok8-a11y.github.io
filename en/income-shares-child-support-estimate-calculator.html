@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income Shares Child Support Estimate Calculator</title><meta name="description" content="Income-shares child support: splits the basic obligation by each parent&#x27;s income share, then adjusts for childcare, health insurance and parenting time.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/income-shares-child-support-estimate-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FF6B6B;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/income-shares-child-support-estimate-calculator.html">
+<meta property="og:title" content="Income Shares Child Support Estimate Calculator">
+<meta property="og:description" content="Income-shares child support: splits the basic obligation by each parent&#x27;s income share, then adjusts for childcare, health insurance and parenting time.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Income Shares Child Support Estimate Calculator">
+<meta name="twitter:description" content="Income-shares child support: splits the basic obligation by each parent&#x27;s income share, then adjusts for childcare, health insurance and parenting time.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Income Shares Child Support Estimate Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/income-shares-child-support-estimate-calculator.html",
+  "description": "Income-shares child support: splits the basic obligation by each parent's income share, then adjusts for childcare, health insurance and parenting time.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Income Shares Child Support Estimate Calculator</h1><p>Income-shares models split a basic support obligation between parents in proportion to their incomes, then adjust for items such as childcare, health insurance, and parenting time. The obligation amount, income definitions, and credits come from your state’s current guideline schedule and worksheet, which this page does not reproduce or confirm. Enter figures from the official worksheet for your case and verify the result with a family-law attorney before relying on it.</p>
+<p>Formula: <code>your share = max(0, basic obligation x your income / combined income + add-ons - credits)</code></p>
+<label for="obligation">Basic support obligation from your state schedule (USD)<input id="obligation" type="number" step="any" value="1450"></label><label for="parent">Your monthly income for the calculation (USD)<input id="parent" type="number" step="any" value="5200"></label><label for="other">Other parent monthly income (USD)<input id="other" type="number" step="any" value="4100"></label><label for="adjustments">Monthly add-ons you enter, such as childcare or insurance (USD)<input id="adjustments" type="number" step="any" value="180"></label><label for="credit">Parenting-time or other credit you enter (USD)<input id="credit" type="number" step="any" value="120"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: USD estimated monthly support share. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const combined=Math.max(0,v.parent)+Math.max(0,v.other);if(combined<=0)return 0;const share=Math.max(0,v.parent)/combined;return Math.max(0,Math.max(0,v.obligation)*share+Math.max(0,v.adjustments)-Math.max(0,v.credit));}
+function run(){const v={};for(const id of ["obligation","parent","other","adjustments","credit"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' USD estimated monthly support share':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

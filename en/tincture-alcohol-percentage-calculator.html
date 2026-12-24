@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tincture Alcohol Percentage Calculator</title><meta name="description" content="Tincture Alcohol Percentage Calculator: alcohol from the spirit is spread over the total volume, ignoring contraction on mixing.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/tincture-alcohol-percentage-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px}main{max-width:680px;margin:auto;background:#fff;border-top:8px solid #3CC9A7;padding:28px;border-radius:16px;box-sizing:border-box}h1{font-size:30px;line-height:1.2}label{display:block;margin:16px 0 6px;font-weight:bold}input{width:100%;padding:12px;box-sizing:border-box;border:2px solid #3CC9A7;border-radius:8px;font-size:17px}button{margin-top:22px;background:#3CC9A7;color:#fff;border:0;padding:13px 22px;border-radius:999px;font-size:17px;cursor:pointer}button:focus,input:focus{outline:3px solid #FFD166;outline-offset:2px}#result{font-size:24px;font-weight:bold;margin-top:22px}.note{background:#FFF9F0;padding:14px;border-radius:10px;line-height:1.55}@media(max-width:480px){body{padding:10px}main{padding:18px}h1{font-size:25px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/tincture-alcohol-percentage-calculator.html">
+<meta property="og:title" content="Tincture Alcohol Percentage Calculator">
+<meta property="og:description" content="Tincture Alcohol Percentage Calculator: alcohol from the spirit is spread over the total volume, ignoring contraction on mixing.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tincture Alcohol Percentage Calculator">
+<meta name="twitter:description" content="Tincture Alcohol Percentage Calculator: alcohol from the spirit is spread over the total volume, ignoring contraction on mixing.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Tincture Alcohol Percentage Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/tincture-alcohol-percentage-calculator.html",
+  "description": "Tincture Alcohol Percentage Calculator: alcohol from the spirit is spread over the total volume, ignoring contraction on mixing.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Tincture Alcohol Percentage Calculator</h1><p>Calculate tincture alcohol percentage calculator from your own inputs, with the working formula shown on the page.</p>
+<label for="spirit">Spirit volume (ml)</label><input id="spirit" type="number" step="any" value="300">
+<label for="strength">Spirit strength (% alcohol)</label><input id="strength" type="number" step="any" value="40">
+<label for="water">Water added (ml)</label><input id="water" type="number" step="any" value="100">
+<button type="button" id="go">Calculate</button>
+<p id="result" aria-live="polite"></p>
+<p class="note"><strong>How it works.</strong> Alcohol from the spirit is spread over the total volume, ignoring contraction on mixing.</p>
+<p class="note"><strong>Before you rely on it.</strong> Rates, yields and safety margins vary by site and supplier, so treat the result as a planning estimate. Enter figures from your own records or equipment documents; this page does not look them up for you.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main><script>
+function calc(v){let t=v.spirit+v.water; if(t<=0) return null; return v.spirit*v.strength/t;}
+document.getElementById('go').addEventListener('click',function(){
+ var v={}; v.spirit=parseFloat(document.getElementById('spirit').value); v.strength=parseFloat(document.getElementById('strength').value); v.water=parseFloat(document.getElementById('water').value);
+ var r; try{r=calc(v);}catch(e){r=null;}
+ document.getElementById('result').textContent=(r===null||!isFinite(r))?'Check the inputs: this combination has no usable result.':'Final alcohol percentage: '+r.toLocaleString('en-US',{maximumFractionDigits:4})+' %';
+});
+</script><script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('calc')||document.getElementById('go');if(b)b.click();});</script>
+</body></html>

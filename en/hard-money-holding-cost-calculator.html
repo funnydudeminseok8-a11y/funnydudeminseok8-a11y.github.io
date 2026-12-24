@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard Money Holding Cost Calculator</title><meta name="description" content="Hard money holding cost: estimate short-term loan cost from purchase-price loan share, upfront points, interest over months held and monthly carrying costs.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/hard-money-holding-cost-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#3CC9A7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/hard-money-holding-cost-calculator.html">
+<meta property="og:title" content="Hard Money Holding Cost Calculator">
+<meta property="og:description" content="Hard money holding cost: estimate short-term loan cost from purchase-price loan share, upfront points, interest over months held and monthly carrying costs.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hard Money Holding Cost Calculator">
+<meta name="twitter:description" content="Hard money holding cost: estimate short-term loan cost from purchase-price loan share, upfront points, interest over months held and monthly carrying costs.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hard Money Holding Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/hard-money-holding-cost-calculator.html",
+  "description": "Hard money holding cost: estimate short-term loan cost from purchase-price loan share, upfront points, interest over months held and monthly carrying costs.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Hard Money Holding Cost Calculator</h1><p>Estimates the cost of a short-term loan from the loan share of the purchase price, points paid up front, simple interest over the months held, and your other monthly holding costs such as insurance, taxes, and utilities. Loan terms vary widely and some loans charge interest on repair funds too, so enter the figures from your own term sheet and check how interest is actually billed.</p>
+<p>Formula: <code>cost = loan x points + loan x rate x months / 12 + monthly costs x months</code></p>
+<label for="purchase">Purchase price (USD)<input id="purchase" type="number" step="any" value="190000"></label><label for="loanPct">Loan as percent of purchase (%)<input id="loanPct" type="number" step="any" value="80"></label><label for="points">Lender points charged (%)<input id="points" type="number" step="any" value="2"></label><label for="rate">Annual interest rate (%)<input id="rate" type="number" step="any" value="11"></label><label for="months">Months held<input id="months" type="number" step="any" value="6"></label><label for="monthly">Other monthly holding costs (USD)<input id="monthly" type="number" step="any" value="900"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: USD total loan and holding cost. Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const loan=Math.max(0,v.purchase)*v.loanPct/100;return loan*v.points/100+loan*v.rate/100*Math.max(0,v.months)/12+Math.max(0,v.monthly)*Math.max(0,v.months);}
+function run(){const v={};for(const id of ["purchase","loanPct","points","rate","months","monthly"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' USD total loan and holding cost':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

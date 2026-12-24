@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demand Charge Savings Calculator</title><meta name="description" content="Compare the billed apparent power before and after power factor correction and price the difference at the demand rate you enter from your tariff.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/demand-charge-savings-calculator.html">
+<style>body{font-family:'Trebuchet MS',sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#92400e;font-size:28px;line-height:1.25}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FFD166;color:#222;border:0;border-radius:8px;padding:12px 20px;font-size:16px;font-weight:bold;cursor:pointer}#out{font-size:24px;color:#92400e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/demand-charge-savings-calculator.html">
+<meta property="og:title" content="Demand Charge Savings Calculator">
+<meta property="og:description" content="Compare the billed apparent power before and after power factor correction and price the difference at the demand rate you enter from your tariff.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Demand Charge Savings Calculator">
+<meta name="twitter:description" content="Compare the billed apparent power before and after power factor correction and price the difference at the demand rate you enter from your tariff.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Demand Charge Savings Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/demand-charge-savings-calculator.html",
+  "description": "Compare the billed apparent power before and after power factor correction and price the difference at the demand rate you enter from your tariff.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Demand Charge Savings Calculator</h1><p>Compare the billed apparent power before and after power factor correction and price the difference at the demand rate you enter from your tariff. Check whether your tariff bills on kVA, kW, or a power factor penalty before trusting the saving.</p>
+<p>Formula: <code>monthly saving = (kW/pf now - kW/pf target) x demand rate</code></p>
+<label for="kw">Real power (kW)<input id="kw" type="number" step="any" value="100"></label><label for="pfNow">Power factor now (0 to 1)<input id="pfNow" type="number" step="any" value="0.8"></label><label for="pfTarget">Target power factor (0 to 1)<input id="pfTarget" type="number" step="any" value="0.95"></label><label for="rate">Demand rate (currency per kVA-month, your tariff)<input id="rate" type="number" step="any" value="12"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: currency per month. The prefilled values are editable examples, not confirmed standards. Check any figure that depends on current rules, prices, product data, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const a=Math.min(1,Math.max(0.01,v.pfNow)),b=Math.min(1,Math.max(0.01,v.pfTarget));return Math.max(0,(Math.max(0,v.kw)/a-Math.max(0,v.kw)/b)*Math.max(0,v.rate));}
+function run(){const v={};for(const id of ["kw", "pfNow", "pfTarget", "rate"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' currency per month':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

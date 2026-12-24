@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing Rod Epoxy Finish Calculator</title><meta name="description" content="Fishing rod epoxy finish: treats each wrap as a thin tube, using circumference, wrap length, coat thickness and coat count, plus waste allowance.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fishing-rod-epoxy-finish-calculator.html">
+<style>body{font-family:Georgia,serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #FFD166;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #FFD166;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#3CC9A7;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fishing-rod-epoxy-finish-calculator.html">
+<meta property="og:title" content="Fishing Rod Epoxy Finish Calculator">
+<meta property="og:description" content="Fishing rod epoxy finish: treats each wrap as a thin tube, using circumference, wrap length, coat thickness and coat count, plus waste allowance.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Fishing Rod Epoxy Finish Calculator">
+<meta name="twitter:description" content="Fishing rod epoxy finish: treats each wrap as a thin tube, using circumference, wrap length, coat thickness and coat count, plus waste allowance.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fishing Rod Epoxy Finish Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fishing-rod-epoxy-finish-calculator.html",
+  "description": "Fishing rod epoxy finish: treats each wrap as a thin tube, using circumference, wrap length, coat thickness and coat count, plus waste allowance.",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Fishing Rod Epoxy Finish Calculator</h1><p>Treats each wrap as a thin tube of finish around the blank, using circumference, wrap length, coat thickness, and number of coats, then adds the waste allowance you enter for what stays in the mixing cup and brush. Mix a little more than the bare figure, because running short mid coat leaves a visible seam. Follow the resin maker’s mix ratio and working time, since finish that starts to thicken will not level properly.</p>
+<p>Formula: <code>epoxy volume = pi x diameter x wrap length x coat thickness x coats x wraps / 1000, plus waste you enter</code></p>
+<label for="wrapCount">Number of thread wraps to coat<input id="wrapCount" type="number" step="any" value="9"></label><label for="wrapLength">Average wrap length (mm)<input id="wrapLength" type="number" step="any" value="12"></label><label for="blankDiameter">Average blank diameter at the wraps (mm)<input id="blankDiameter" type="number" step="any" value="8"></label><label for="coats">Number of coats<input id="coats" type="number" step="any" value="2"></label><label for="coatThickness">Thickness per coat you enter (mm)<input id="coatThickness" type="number" step="any" value="0.15"></label><label for="wastePercent">Extra for waste you enter (%)<input id="wastePercent" type="number" step="any" value="30"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: mixed epoxy finish needed (mL). Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const vol=Math.PI*Math.max(0,v.blankDiameter)*Math.max(0,v.wrapLength)*Math.max(0,v.coatThickness)*Math.max(0,v.coats)*Math.max(0,v.wrapCount)/1000;return vol*(1+Math.max(0,v.wastePercent)/100);}
+function run(){const v={};for(const id of ["wrapCount","wrapLength","blankDiameter","coats","coatThickness","wastePercent"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' mixed epoxy finish needed (mL)':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>

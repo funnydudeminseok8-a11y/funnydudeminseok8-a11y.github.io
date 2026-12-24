@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michaelis-Menten Velocity Calculator</title><meta name="description" content="Applies the Michaelis-Menten equation: Vmax times substrate concentration divided by Km plus substrate concentration, with matching units.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/michaelis-menten-velocity-calculator.html">
+<style>body{font-family:Verdana,sans-serif;background:#FFF9F0;color:#222;margin:0;padding:24px}main{max-width:720px;margin:auto;background:#fff;border:2px solid #3CC9A7;border-radius:16px;padding:28px}h1{color:#c2410c;font-size:28px}label{display:block;margin:14px 0;font-weight:bold}input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #3CC9A7;border-radius:8px;font-size:16px}input:focus,button:focus{outline:3px solid #222;outline-offset:2px}button{background:#FF8C42;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;cursor:pointer}#out{font-size:24px;color:#0f766e;font-weight:bold}code{background:#FFF3D6;padding:2px 6px;border-radius:4px}@media(max-width:480px){body{padding:10px}main{padding:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/michaelis-menten-velocity-calculator.html">
+<meta property="og:title" content="Michaelis-Menten Velocity Calculator">
+<meta property="og:description" content="Applies the Michaelis-Menten equation: Vmax times substrate concentration divided by Km plus substrate concentration, with matching units.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Michaelis-Menten Velocity Calculator">
+<meta name="twitter:description" content="Applies the Michaelis-Menten equation: Vmax times substrate concentration divided by Km plus substrate concentration, with matching units.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Michaelis-Menten Velocity Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/michaelis-menten-velocity-calculator.html",
+  "description": "Applies the Michaelis-Menten equation: Vmax times substrate concentration divided by Km plus substrate concentration, with matching units.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body><main><h1>Michaelis-Menten Velocity Calculator</h1><p>Applies the Michaelis-Menten equation, multiplying Vmax by substrate concentration and dividing by Km plus substrate concentration, with all three values entered in matching units. The model assumes steady state conditions, initial rate measurement, and substrate well above enzyme concentration, so check those conditions hold in your assay. Vmax and Km belong to your enzyme, buffer, temperature, and pH, and values from other conditions will not transfer cleanly.</p>
+<p>Formula: <code>velocity = Vmax x [S] / (Km + [S]), with Vmax, [S], and Km in matching units</code></p>
+<label for="vmax">Vmax you enter (micromolar per minute)<input id="vmax" type="number" step="any" value="120"></label><label for="substrate">Substrate concentration [S] (micromolar)<input id="substrate" type="number" step="any" value="250"></label><label for="km">Km you enter (micromolar)<input id="km" type="number" step="any" value="180"></label><button type="button" onclick="run()">Calculate</button>
+<p id="out" aria-live="polite"></p><p>Result unit: initial reaction velocity (micromolar per minute). Inputs are editable examples; verify figures that depend on current rules, prices, or site conditions before relying on the result.</p>
+<script>
+function calc(v){const denom=Math.max(0,v.km)+Math.max(0,v.substrate);if(denom<=0)return 0;return Math.max(0,v.vmax)*Math.max(0,v.substrate)/denom;}
+function run(){const v={};for(const id of ["vmax","substrate","km"]){v[id]=parseFloat(document.getElementById(id).value)||0;}const r=calc(v);document.getElementById('out').textContent=isFinite(r)?r.toLocaleString('en-US',{maximumFractionDigits:4})+' initial reaction velocity (micromolar per minute)':'Check your inputs';}
+run();
+</script><p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main></body></html>
