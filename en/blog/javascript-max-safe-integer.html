@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Counts Perfectly — Right Up to 9,007,199,254,740,991 | Life Tools Blog</title>
+<meta name="description" content="Every JavaScript number is a double, and doubles run out of integer precision at a specific, computable point. Past it, two different IDs can compare as equal.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/javascript-max-safe-integer.html">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/javascript-max-safe-integer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="JavaScript Counts Perfectly — Right Up to 9,007,199,254,740,991">
+<meta property="og:description" content="Every JavaScript number is a double, and doubles run out of integer precision at a specific, computable point. Past it, two different IDs can compare as equal.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/javascript-max-safe-integer.html">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:section" content="Web Development">
+<meta property="article:tag" content="Web Development">
+<meta property="article:tag" content="JavaScript">
+<meta property="article:tag" content="Numbers">
+<meta property="article:tag" content="BigInt">
+<meta property="article:tag" content="Precision">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFD166">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#222222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8;--radius:20px;
+    --brand:#ff6b6b;--brand2:#3cc9a7;--soft:#fff0d6;--sun:#ffd166;--peach:#ffa07a;--mint:#3cc9a7;--lav:#9b7ede;--orange:#ff8c42}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#222222;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff6b6b,#ffd166);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#7a6552;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#9a8773;font-weight:600}
+  .topnav a[aria-current="page"]{color:#d9480f}
+  .crumbs{font-size:13px;color:#9a8773;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#7a6552;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0c4 0%,#ffd166 48%,#ffa07a 100%);
+    color:#222222;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(255,140,66,.6)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);color:#5a4433}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900;color:#222222}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#5a4433;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#5a4433;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(190,120,50,.45)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#2b2622}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#222222}
+  .article-body a{color:#d9480f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#b83a08}
+  .article-body strong{color:#222222}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#fff4d6;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#3b2e22}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#2b2320;color:#ffeeda;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff1d6;padding:1px 5px;border-radius:6px}
+  .article-body pre code{background:none;padding:0}
+  .article-body table{width:100%;border-collapse:collapse;margin:0 0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .article-body th{background:#ffeecb;color:#222222}
+  .summary-box{margin:0 0 24px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe7d2);
+    border:1px solid #ffd9a8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;color:#3b2e22}
+  .summary-box p{margin:0 0 8px;padding:0}
+  .summary-box p:last-child{margin-bottom:0}
+  .sb-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#ff6b6b;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  .article-body p>em{color:#6f5f51}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#8a7767}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#fff7e9;border:1px solid #ffe2bd;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#ffc88f;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a08b76;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#222222}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#8a7767;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#d9480f;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#fff3d9,#e9fbf4);border:1px solid #ffe0b3;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#6f5f51}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#ef5a5a}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#7a6552;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "JavaScript Counts Perfectly — Right Up to 9,007,199,254,740,991",
+  "description": "Every JavaScript number is a double, and doubles run out of integer precision at a specific, computable point. Past it, two different IDs can compare as equal.",
+  "datePublished": "2026-12-24",
+  "dateModified": "2026-12-24",
+  "inLanguage": "en",
+  "articleSection": "Web Development",
+  "keywords": "Web Development, JavaScript, Numbers, BigInt, Precision",
+  "wordCount": 655,
+  "author": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://funnydudeminseok8-a11y.github.io/en/blog/javascript-max-safe-integer.html"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Life Tools Blog",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/blog/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Life Tools</a>
+    <span aria-hidden="true">›</span>
+    <a href="index.html">Blog</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">JavaScript Counts Perfectly — Right Up to 9,007,199,254,740,991</span>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">Dec 24, 2026</span>
+      <span class="pill">4 min read</span>
+    </div>
+    <h1>JavaScript Counts Perfectly — Right Up to 9,007,199,254,740,991</h1>
+    <p class="dek">Every JavaScript number is a double, and doubles run out of integer precision at a specific, computable point. Past it, two different IDs can compare as equal.</p>
+    <div class="htags"><span class="htag">Web Development</span><span class="htag">JavaScript</span><span class="htag">Numbers</span><span class="htag">BigInt</span><span class="htag">Precision</span></div>
+  </header>
+
+  <article class="paper">
+    <div class="article-body">
+<p>Ask a JavaScript developer what the largest safe integer is and many will guess something with 64 bits in it. The real answer is smaller and stranger: 9,007,199,254,740,991, exposed as <code>Number.MAX_SAFE_INTEGER</code>. MDN's reference page gives the value directly and explains where it comes from. JavaScript numbers use the double-precision floating point format, which has 52 bits to represent the mantissa; counting the implicit leading bit, that gives 53 bits of integer precision. So integers are represented exactly, and compare correctly, only between −(2^53 − 1) and 2^53 − 1. "Safe" is the operative word. Numbers larger than that still exist — <code>Number.MAX_VALUE</code> is roughly 1.7976931348623157 × 10^308 — but at that scale the gap between neighbouring representable values is far larger than 1, so individual integers blur together.</p>
+<p>The failure mode is quiet, which is what makes it dangerous. MDN's example adds 1 and 2 to the maximum safe integer and compares the results: <code>Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2</code> evaluates to <code>true</code>. Nothing throws. No warning appears in the console. The program simply holds the same stored value for two different mathematical results, because 2^53 itself is representable while 2^53 + 1 rounds back down to it. If that value is an order ID, a database key, or a timestamp in nanoseconds, two distinct records can end up looking like the same record, and the bug will reproduce only at a scale your tests never reached.</p>
+<p>This is not a theoretical corner. IDs generated by other systems — a 64-bit database sequence, a snowflake-style ID from another service — routinely exceed 2^53. The moment such an ID passes through JSON into JavaScript as a number, precision can be lost before your code sees it. The defensive habits are boring and effective: transport large identifiers as strings, validate incoming integers with <code>Number.isSafeInteger()</code> before doing arithmetic on them, and use <code>BigInt</code> when you genuinely need exact integer math beyond the safe range. Note that <code>Number.MAX_SAFE_INTEGER</code> is a static property, so you read it as <code>Number.MAX_SAFE_INTEGER</code>, never off an instance; MDN also lists it as non-writable, non-enumerable, and non-configurable, so you cannot patch it at runtime even if you wanted to.</p>
+<h3>Worked example: how long until a counter hits the ceiling?</h3>
+<p>First, verify the ceiling itself. 2^53 = 9,007,199,254,740,992, and subtracting 1 gives 9,007,199,254,740,991, matching MDN's figure digit for digit. Now suppose a service mints IDs from a simple counter, one million IDs per second, starting from zero — far faster than most systems, which makes it a good stress case. Time to reach the ceiling is 9,007,199,254,740,991 ÷ 1,000,000 = 9,007,199,254.74 seconds, roughly. Convert using a 365.25-day year: one year holds 365.25 × 24 × 60 × 60 = 31,557,600 seconds. So the counter lasts 9,007,199,254.74 ÷ 31,557,600 ≈ 285.4 years. That sounds comfortable, and for a home-grown counter it is.</p>
+<p>The picture changes when the number is not a counter but a timestamp. A millisecond timestamp is already in the trillions, and a nanosecond timestamp is a thousand times larger again, which eats the headroom at a completely different rate. Working backwards: counting nanoseconds from zero, the ceiling is reached after 9,007,199,254,740,991 nanoseconds, which is 9,007,199.25 seconds — about 104 days. A nanosecond counter burns through the safe range a thousand times faster than the million-per-second ID counter above, and roughly 285 years of headroom collapses to a single season. The lesson is not that JavaScript numbers are broken; it is that the safe range depends entirely on what the integer means. Counters of things are fine for centuries. Encoded times and foreign 64-bit IDs are where the ceiling actually bites, and those are exactly the values that arrive from outside your codebase, where you do not control the format. Check them at the boundary, keep them as strings or <code>BigInt</code>, and the ceiling stays a curiosity instead of an incident report.</p>
+<h2>Sources</h2>
+<ul><li>MDN Web Docs, "Number.MAX_SAFE_INTEGER - JavaScript" — <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER</a> — checked 2026-12-24 KST, applicable year 2026 (documentation current at check date).</li></ul>
+<blockquote><p><strong>Try it:</strong> the <a href="https://funnydudeminseok8-a11y.github.io/en/unix-timestamp-converter-en.html">Unix timestamp converter</a> converts seconds and milliseconds to ISO-8601 dates and back, offline.</p></blockquote>
+    </div>
+<nav class="pager" aria-label="More articles"><a class="pcard prev" href="nodejs-release-lines-december-2026.html"><span>← Previous article</span><b>Node.js in December 2026: Three LTS Lines, One Alpha, and a New Annual Cycle</b></a><a class="pcard next" href="kubernetes-requests-vs-limits.html"><span>Next article →</span><b>Kubernetes Requests Are a Scheduling Promise. Limits Are a Ceiling.</b></a></nav>
+    <p class="backrow">
+      <a href="index.html">← All articles</a>
+      <a href="../index.html">Browse 910 free browser tools →</a>
+    </p>
+  </article>
+
+  <section class="cta">
+    <div>
+      <h2>Every tool is free and runs in your browser</h2>
+      <p>No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+    </div>
+    <a class="btn" href="../index.html">Open the tool hub →</a>
+  </section>
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="../../assets/monetize.js" defer></script>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 910 free browser tools &amp; practical notes · updated 2026-12-24
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>
