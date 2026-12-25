@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Released November 19, 2026, PostgreSQL 19 adds REPACK (CONCURRENTLY) and the pg_plan_advice extension — and removes RADIUS authentication. Here is what to test first.</p>
+  <p><span class="sb-label">Worked example</span> PostgreSQL 19, released on November 19, 2026 by the PostgreSQL Global Development Group, is mostly about the unglamorous work of keeping a busy system healthy.</p>
+  <p><span class="sb-label">Watch out</span> No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+</div>
 <p>PostgreSQL 19, released on <strong>November 19, 2026</strong> by the PostgreSQL Global Development Group, is mostly about the unglamorous work of keeping a busy system healthy. If your team is sketching January 2027 infrastructure plans, it deserves a test cluster and a checklist, in that order.</p>
 <h2>The headline: REPACK without blocking the table</h2>
 <p>Tables that take many updates and deletes accumulate unused space — bloat — and bloat slows queries down. The traditional fixes, <code>VACUUM FULL</code> and <code>CLUSTER</code>, had a painful trade-off: they prevented access to the table until cleanup finished. PostgreSQL 19 introduces <code>REPACK</code>, which reclaims that space and can reorder a table's data to match an index. The important part is the concurrent form: <code>REPACK (CONCURRENTLY)</code> does the work <strong>without blocking reads or writes</strong>, according to the release announcement. <code>VACUUM FULL</code> and <code>CLUSTER</code> remain available for compatibility, but <code>REPACK</code> replaces them as the recommended path.</p>

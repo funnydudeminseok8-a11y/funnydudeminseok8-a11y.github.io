@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> If the answer is computable, it is testable. Test it.</p>
+  <p><span class="sb-label">Worked example</span> For a mortgage payment formula, that might be: $320,000 at 7.5% over 300 months should give $2,364.77 a month.</p>
+  <p><span class="sb-label">Watch out</span> It does not crash; it returns a number, and the number is wrong.</p>
+</div>
 <h2>"It's just a calculator"</h2>
 <p>That sentence is how bugs ship. A mortgage calculator, a tip splitter, a unit converter — each one is a handful of formulas, and each formula has edge cases. A zero interest rate divides by zero. A negative input produces a negative bill. A rounding rule leaves a cent unaccounted for. None of these are hard to catch. All of them are easy to miss if nobody checks.</p>
 <p>Deterministic math is the easiest code in the world to test: same inputs, same outputs, every time. There is no excuse for shipping it untested, and no test is too small to matter.</p>

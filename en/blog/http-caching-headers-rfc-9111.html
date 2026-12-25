@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Most cache bugs are header misunderstandings, and RFC 9111 settles each directive in plain language.</p>
+  <p><span class="sb-label">Worked example</span> Those rules live in RFC 9111, the HTTP Caching specification, and four directives cause most of the confusion: max-age, s-maxage, no-cache, and no-store.</p>
+  <p><span class="sb-label">Watch out</span> It does not mean "do not store." A response with no-cache may be stored, but the cache must validate it with the origin before reusing it.</p>
+</div>
 <p>When a page serves stale content, the cache is usually innocent. It stored what it was allowed to store, kept it as long as it was told to, and reused it under the rules it was given. Those rules live in RFC 9111, the HTTP Caching specification, and four directives cause most of the confusion: <code>max-age</code>, <code>s-maxage</code>, <code>no-cache</code>, and <code>no-store</code>.</p>
 <p>Start with the two kinds of cache, because the directives only make sense against them. A private cache serves one user — your browser is the standard example. A shared cache serves many users: a CDN edge node or a proxy. RFC 9111 defines both, and several directives speak to one kind while ignoring the other.</p>
 <p><code>max-age</code> is the basic freshness timer, expressed in seconds. <code>Cache-Control: max-age=300</code> says the response is fresh for 300 seconds — five minutes — and a cache may reuse it without checking with the origin during that window. The values are just seconds, so convert before you commit: 3,600 is an hour, 86,400 is a day, 604,800 is a week, and 31,536,000 is 365 days. Long values belong on assets whose URL changes when their content changes, such as fingerprinted script and stylesheet files. A year-long <code>max-age</code> on a URL whose content you later edit is a self-inflicted outage with a long fuse.</p>

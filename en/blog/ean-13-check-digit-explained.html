@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> The last digit of an EAN-13 is computed from the other twelve, so a scanner or a typist can catch a wrong digit.</p>
+  <p><span class="sb-label">Worked example</span> You will be able to compute the check digit of an EAN-13 barcode number by hand and verify a complete number in under a minute.</p>
+  <p><span class="sb-label">Watch out</span> The weight 3 is chosen so that a single-digit error in a weight-3 position changes the sum by 3, 6, 9, and so on up to 27, never by a multiple of 10 unless the digit change itself is a multiple of 10, which a single digit cannot do.</p>
+</div>
 <p>You will be able to compute the check digit of an EAN-13 barcode number by hand and verify a complete number in under a minute. The worked example uses synthetic digits, so no real product is involved.</p>
 <h2>Twelve digits of identity, one digit of arithmetic</h2>
 <p>An EAN-13, also called a GTIN-13 in GS1 terminology, is a 13-digit identifier for a trade item. The first twelve digits carry the identity, structured around a company prefix and an item reference assigned under GS1 rules. The thirteenth digit carries no identity at all. It is computed from the other twelve by a fixed formula, and its job is to expose errors when the number is scanned, typed, or copied between systems.</p>

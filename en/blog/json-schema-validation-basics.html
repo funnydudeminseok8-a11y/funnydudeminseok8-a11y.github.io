@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> type checks the shape, required checks presence, and additionalProperties decides what happens to fields you did not name.</p>
+  <p><span class="sb-label">Worked example</span> Draft 2020-12 is the current widely supported dialect, identified by the $schema keyword value https://json-schema.org/draft/2020-12/schema.</p>
+  <p><span class="sb-label">Watch out</span> It requires an email and an age, checks their types, and rejects fields it does not name:</p>
+</div>
 <p>You will be able to write a small JSON Schema that checks field types, requires the fields that must be present, and decides deliberately whether extra fields are allowed. You will also see where schema validation stops and application rules take over, which is the boundary that prevents both brittle schemas and silent data problems.</p>
 <h2>A schema is a set of assertions about an instance</h2>
 <p>JSON Schema describes the expected shape of a JSON document, called the instance. A schema is itself JSON, and validation asks whether the instance satisfies every assertion the schema makes. Draft 2020-12 is the current widely supported dialect, identified by the $schema keyword value https://json-schema.org/draft/2020-12/schema. Naming the dialect matters because keyword behavior changed across drafts, and a validator needs to know which rules you intended.</p>

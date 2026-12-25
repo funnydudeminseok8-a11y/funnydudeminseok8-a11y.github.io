@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Generation and verification are different jobs; doing them at the same time corrupts both.</p>
+  <p><span class="sb-label">Worked example</span> AI tools are good at generating: drafts, ideas, variations, first attempts.</p>
+  <p><span class="sb-label">Watch out</span> A claim that cannot be sourced gets removed or marked as unverified — it does not get to stay because it sounds plausible.</p>
+</div>
 <p>AI tools are good at generating: drafts, ideas, variations, first attempts. They are bad at verifying: checking a number, confirming a date, deciding whether a claim is true. The trouble starts when a workflow asks one step to do both jobs at once — generate the text and guarantee its accuracy in the same pass. The result is confident prose with unverified facts, and a human who cannot tell which parts to trust.</p>
 <p>The fix is structural, not a matter of writing a better prompt. Split the workflow in two: a generation step that is allowed to be creative and wrong, and a verification step that is allowed to be slow and sceptical. This article explains how that split works in practice.</p>
 <h2>Why one step cannot do both jobs</h2>

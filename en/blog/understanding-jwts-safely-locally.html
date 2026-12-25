@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> A JWT is three Base64 strings and a signature. You can decode it in your browser in seconds — and you should never paste it into a random website to do it.</p>
+  <p><span class="sb-label">Worked example</span> Somewhere in your workflow — debugging an API, wiring up authentication, chasing a 401 error — you will hold a JSON Web Token in your hands and need to know what is inside it.</p>
+  <p><span class="sb-label">Watch out</span> Never put sensitive data — passwords, secrets, personal information — in a JWT payload, because anyone who sees the token sees the payload.</p>
+</div>
 <p>Somewhere in your workflow — debugging an API, wiring up authentication, chasing a 401 error — you will hold a JSON Web Token in your hands and need to know what is inside it. The fastest way to find out is to paste it into a website. That is also the worst way.</p>
 <p>A JWT often contains real information: user IDs, email addresses, roles, permissions, and expiry times. Pasting it into a third-party site sends that data to a server you do not control, and a token is a credential — anyone holding it can impersonate the user until it expires.</p>
 <p>The good news: decoding a JWT requires nothing more than Base64 decoding, which your browser can do locally in a few lines of code. This article explains how JWTs work and how to inspect them safely.</p>

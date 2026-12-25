@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Store UTC, display local, and never do arithmetic on wall-clock time.</p>
+  <p><span class="sb-label">Worked example</span> A meeting saved as '9:00' in a local time zone means something different after a daylight-saving transition, and there is no way to recover the original intent from the stored value.</p>
+  <p><span class="sb-label">Watch out</span> On the day daylight saving starts or ends, it gives tomorrow at the wrong hour — or, worse, a time that does not exist or exists twice.</p>
+</div>
 <p>Every developer has a time-zone story. A meeting that moved by an hour after daylight saving started. A birthday that displayed on the wrong day. A log timestamp that made an incident look like it happened before it started. These bugs feel like bad luck, but they are not. They are the predictable result of treating time as a simple number when it is actually a political agreement that changes twice a year.</p>
 <p>Time-zone bugs share a family resemblance: they hide for months, then appear all at once, usually on a Sunday in March or October. The good news is that the whole family can be prevented with a handful of rules. This article collects the ones that matter.</p>
 <h2>Store UTC, display local — always</h2>

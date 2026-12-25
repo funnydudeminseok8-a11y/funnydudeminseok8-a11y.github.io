@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Three bytes become four printable characters, and anyone with the string can turn them back.</p>
+  <p><span class="sb-label">Worked example</span> You will be able to read a Base64 string for what it is: a reversible spelling of bytes in printable characters.</p>
+  <p><span class="sb-label">Watch out</span> Encryption needs a key, so that reversing the output depends on something an attacker does not have.</p>
+</div>
 <p>You will be able to read a Base64 string for what it is: a reversible spelling of bytes in printable characters. You will also see why putting a password, token, or private file through Base64 adds length while adding no secrecy at all.</p>
 <h2>A spelling change for bytes</h2>
 <p>Base64 exists because many systems were built to carry text safely, while files, images, keys, and other data arrive as arbitrary bytes. Some byte values are control characters, some break line rules, and some get altered by older mail or text handling. Encoding the bytes with a small, widely agreed alphabet lets the data travel through a text channel and come back unchanged at the other end.</p>

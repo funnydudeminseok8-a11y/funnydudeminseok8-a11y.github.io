@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Declare the ratio once and let the browser derive the missing dimension from the one you set.</p>
+  <p><span class="sb-label">Worked example</span> The CSS aspect-ratio property takes a ratio of width to height, written as two numbers separated by a slash, such as 16 / 9 for widescreen video or 1 / 1 for a square.</p>
+  <p><span class="sb-label">Watch out</span> The ratio guides automatic sizing; it does not override explicit sizes or constraints that conflict with it.</p>
+</div>
 <p>You will be able to size video embeds, image placeholders, and cards with a declared ratio instead of padding tricks, and you will know which other properties can overrule the ratio. The examples use pixel arithmetic you can check against your own layout.</p>
 <h2>What the property actually sets</h2>
 <p>The CSS aspect-ratio property takes a ratio of width to height, written as two numbers separated by a slash, such as 16 / 9 for widescreen video or 1 / 1 for a square. The W3C specification describes it carefully: "This property sets a preferred aspect ratio for the box, which will be used in the calculation of auto sizes and some other layout functions" <a href="https://www.w3.org/TR/css-sizing-4/">https://www.w3.org/TR/css-sizing-4/</a>. The word preferred carries weight. The ratio guides automatic sizing; it does not override explicit sizes or constraints that conflict with it.</p>

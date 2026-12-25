@@ -190,6 +190,11 @@
 
   <article class="paper">
     <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> A repo, a folder of task files, and a rule: lowest number first.</p>
+  <p><span class="sb-label">Worked example</span> Ranges can be split across workers (one takes 1–50, another 51–100) with no overlap and no contention.</p>
+  <p><span class="sb-label">Watch out</span> For a small production pipeline, that answer is overkill — and the bill arrives every month whether or not the agents did anything.</p>
+</div>
 <h2>The problem with agent orchestration</h2>
 <p>The moment you run more than one AI agent, you need a queue. Who does what, in which order, and how do you know it is done? The standard answer is infrastructure: a message broker, a task database, a dashboard, and a bill. For a small production pipeline, that answer is overkill — and the bill arrives every month whether or not the agents did anything.</p>
 <p>There is a simpler substrate sitting in plain sight: a GitHub repository. It already gives you versioned storage, an API, access control, and a complete audit trail. A queue built on it costs nothing beyond what you already pay for the repo.</p>
