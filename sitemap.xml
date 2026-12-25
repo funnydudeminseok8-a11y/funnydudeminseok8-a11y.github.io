@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://funnydudeminseok8-a11y.github.io/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://funnydudeminseok8-a11y.github.io/hub.html</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/hub.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/daily-benefits.html</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/dday.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/interest.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -54,7 +54,7 @@
   <url><loc>https://funnydudeminseok8-a11y.github.io/opportunities-feed.html</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/2027-health-insurance-nps-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/shortform-source-finder.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://funnydudeminseok8-a11y.github.io/en/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/california-minimum-wage-2027.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/usps-shipping-prices-january-2027.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1046,4 +1046,104 @@
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/rarefied-species-richness-calculator.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/model-rocket-parachute-descent-rate-calculator.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/operative-temperature-calculator.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/taphonomy-decomposition-interval-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dendrochronology-ring-width-index-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/glottochronology-divergence-date-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/radiometry-spectral-radiance-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/actinometry-photon-flux-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/hygrometry-frost-point-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/geodesy-geoid-undulation-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/bathymetry-depth-contour-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/hydrography-rating-curve-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/psychoacoustics-critical-band-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/petrology-cation-normalization-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/sedimentology-settling-velocity-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/pyrometry-blackbody-temperature-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/photometry-inverse-square-falloff-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/catoptrics-focal-point-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/palynology-pollen-concentration-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/osteometry-stature-estimate-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/craniometry-cranial-index-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/odontology-crown-index-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/onomastics-name-frequency-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dialectometry-levenshtein-distance-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/barometry-hypsometric-equation-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gravimetry-bouguer-anomaly-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/astrometry-plate-scale-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dioptrics-vertex-power-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/conchology-whorl-expansion-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dactyloscopy-ridge-density-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/stylometry-function-word-profile-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ephemeris-lunar-elongation-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/sphragistics-bulla-thickness-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ichnology-pace-angulation-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/herpetology-moult-frequency-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/paleomagnetism-inclination-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/radiocarbon-age-from-fraction-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/acarology-slide-mount-medium-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/psychophysics-d-prime-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cryptanalysis-index-of-coincidence-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/interferometry-baseline-resolution-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/chaos-lyapunov-exponent-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/sedimentology-grain-size-phi-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/pyrometry-emissivity-correction-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/astrometry-proper-motion-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dactyloscopy-tenprint-classification-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/chaos-box-counting-dimension-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/papier-mache-paste-flour-ratio-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cartonnage-linen-strip-ply-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/sprang-interlinking-row-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/mokume-gane-alloy-billet-stack-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/damascening-inlay-density-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/intarsia-fretsaw-kerf-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/copperplate-script-slant-guide-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/papermaking-deckle-edge-trim-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/marbling-carrageenan-size-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/tailoring-sleeve-ease-allowance-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/patternmaking-dart-width-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/papier-mache-drying-shrink-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cartonnage-mold-release-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/sprang-warp-crossing-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/mokume-gane-forge-reduction-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/damascening-silver-wire-thickness-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/copperplate-script-pointed-nib-flex-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/tailoring-armscye-pitch-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/papermaking-laid-line-spacing-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/blacksmith-upset-allowance-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/millwright-gear-circular-pitch-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/wheelwright-wheel-dishing-angle-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/railroad-curve-degree-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/hydraulic-jump-conjugate-depth-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/groundwater-darcy-flux-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/drilling-annular-velocity-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gear-contact-ratio-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cryogenics-boil-off-loss-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/wood-preservation-retention-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/blacksmith-scarf-weld-length-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/millwright-millstone-dressing-pass-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/wheelwright-felly-bend-arc-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/stonemasonry-voussoir-joint-angle-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/slating-shingle-exposure-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/tunneling-ground-settlement-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/asphalt-marshall-stability-ratio-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/slating-roof-slope-factor-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/oscillator-phase-noise-offset-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/filter-q-factor-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/capacitor-bleeder-resistor-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/inductor-air-core-inductance-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/adc-voltage-resolution-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/capacitor-esr-loss-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/flexography-plate-distortion-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/lithography-dot-gain-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/magnetic-tape-print-through-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/titration-equivalence-volume-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/polarimetry-specific-rotation-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/spectroscopy-spectral-resolution-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/nautical-astronomy-amplitude-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/farriery-hoof-capsule-slope-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/sericulture-silk-filament-denier-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/brewing-hop-bitterness-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/enology-sulfur-dioxide-dose-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/brewing-mash-efficiency-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/enology-tannin-addition-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

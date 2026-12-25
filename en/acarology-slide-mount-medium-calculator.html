@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acarology Slide Mount Medium Calculator</title>
+<meta name="description" content="Work out mounting medium for mite slides in millilitres from medium per slide, number of slides and the waste allowance you choose to add.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/acarology-slide-mount-medium-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:680px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22;font-size:1.15rem}
+.result strong{font-size:1.5rem}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto}
+p{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/acarology-slide-mount-medium-calculator.html">
+<meta property="og:title" content="Acarology Slide Mount Medium Calculator">
+<meta property="og:description" content="Work out mounting medium for mite slides in millilitres from medium per slide, number of slides and the waste allowance you choose to add.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Acarology Slide Mount Medium Calculator">
+<meta name="twitter:description" content="Work out mounting medium for mite slides in millilitres from medium per slide, number of slides and the waste allowance you choose to add.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Acarology Slide Mount Medium Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/acarology-slide-mount-medium-calculator.html",
+  "description": "Work out mounting medium for mite slides in millilitres from medium per slide, number of slides and the waste allowance you choose to add.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Acarology Slide Mount Medium Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Scale the drop volume you use per slide across the batch, with your own waste allowance.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations.</p>
+<div class="card">
+<div class="field"><label for="perSlideUl">Medium per slide (microlitres)</label><input id="perSlideUl" name="perSlideUl" type="number" step="any" min="0" value="35"></div>
+<div class="field"><label for="slides">Slides to mount</label><input id="slides" name="slides" type="number" step="any" min="0" value="24"></div>
+<div class="field"><label for="wastePct">Waste allowance (%)</label><input id="wastePct" name="wastePct" type="number" step="any" min="0" value="15"></div>
+<div class="result" aria-live="polite">Mounting medium (ml): <strong id="out">-</strong></div>
+</div>
+<h2>How it works</h2>
+<p class="formula">medium (ml) = per slide x slides x (1 + waste/100) / 1000</p>
+<p>The result comes only from the numbers you enter and the formula above. Check safety, licensing, medical or structural decisions against qualified sources before acting on it.</p>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function calc(){
+const perSlideUl = parseFloat(document.getElementById('perSlideUl').value);
+const slides = parseFloat(document.getElementById('slides').value);
+const wastePct = parseFloat(document.getElementById('wastePct').value);
+const out = document.getElementById('out');
+if (!isFinite(perSlideUl) || perSlideUl <= 0 || !isFinite(slides) || slides <= 0 || !isFinite(wastePct) || wastePct <= 0) { out.textContent = 'enter positive numbers'; return; }
+const result = (perSlideUl*slides*(1+wastePct/100)/1000);
+out.textContent = isFinite(result) ? result.toLocaleString('en-US', {maximumFractionDigits: 6}) : 'check your inputs';
+}
+document.querySelectorAll('input').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
