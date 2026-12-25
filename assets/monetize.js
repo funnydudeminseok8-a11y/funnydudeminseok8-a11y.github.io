@@ -373,6 +373,10 @@
           why: { ko: "대출 한도를 계산했다면 상환 계획을 세울 때 참고할 책을 살펴보세요." },
           amazon: { q: "mortgage books", text: { ko: "Amazon에서 주택담보대출 도서 찾기" } }
         },
+        "acquisition-tax-calculator": {
+          why: { ko: "취득세를 계산했다면 이사·입주 준비물과 부동산·세금 도서를 함께 살펴보세요." },
+          amazon: { q: "real estate investing books", text: { ko: "Amazon에서 부동산·세금 도서 찾기" } }
+        },
         "pension-makeup-calc": {
           why: { ko: "추납 후 노후 현금흐름을 점검할 때 참고할 은퇴 설계 도서." },
           amazon: { q: "retirement planning books", text: { ko: "Amazon에서 은퇴·연금 설계 도서 찾기" } }
