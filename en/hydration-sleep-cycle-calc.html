@@ -35,7 +35,6 @@ button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-
 </head><body><main>
 <h1>Sleep Cycle &amp; Wake-Up Time Calculator</h1><p>Plan wake-up times around roughly 90-minute sleep cycles.</p>
 <div class="card"><label for="bed">Bedtime HH:MM (24h)</label><input id="bed" type="text" value="23:00"><label for="fall">Minutes to fall asleep</label><input id="fall" type="number" value="15">
-<div id="preview" aria-label="Preview area">Preview appears here when this tool renders one.</div>
 <button id="run" type="button">Run</button><button id="copy" type="button" class="secondary">Copy result</button><button id="reset" type="button" class="secondary">Reset</button>
 <h2>Result</h2><pre id="out">Press Run.</pre></div>
 <div class="card"><h2>Boundary self-checks</h2><ul><li>23:00 + 15m + 5 cycles = 06:45</li><li>Times wrap past midnight</li><li>Bad time format rejected</li><li>Fall-asleep minutes added first</li><li>Average-cycle disclaimer</li></ul>

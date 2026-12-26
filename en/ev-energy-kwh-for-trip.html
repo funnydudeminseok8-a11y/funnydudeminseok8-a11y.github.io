@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV Energy for a Trip - Free Online Calculator</title>
-<meta name="description" content="Estimate electric energy used from distance and consumption per 100 km. Free online calculator with instant results in your browser, no sign-up.">
+<title>EV Charging Energy and Cost for a Trip Calculator</title>
+<meta name="description" content="Estimate wall-plug energy for an EV trip with a charging efficiency loss and electricity price. Enter distance, consumption and rate for kWh and cost.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',sans-serif;background:#FFF9F0;color:#222222}
 main{max-width:680px;margin:0 auto;padding:32px 20px 48px}
@@ -22,12 +22,12 @@ a{color:#222222}@media (max-width:480px){h1{font-size:1.6rem}main{padding:22px 1
 </style>
 <link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/ev-energy-kwh-for-trip.html">
 <meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/ev-energy-kwh-for-trip.html">
-<meta property="og:title" content="EV Energy for a Trip - Free Online Calculator">
-<meta property="og:description" content="Estimate electric energy used from distance and consumption per 100 km. Free online calculator with instant results in your browser, no sign-up.">
+<meta property="og:title" content="EV Charging Energy and Cost for a Trip Calculator">
+<meta property="og:description" content="Estimate wall-plug energy for an EV trip with a charging efficiency loss and electricity price. Enter distance, consumption and rate for kWh and cost.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="EV Energy for a Trip - Free Online Calculator">
-<meta name="twitter:description" content="Estimate electric energy used from distance and consumption per 100 km. Free online calculator with instant results in your browser, no sign-up.">
+<meta name="twitter:title" content="EV Charging Energy and Cost for a Trip Calculator">
+<meta name="twitter:description" content="Estimate wall-plug energy for an EV trip with a charging efficiency loss and electricity price. Enter distance, consumption and rate for kWh and cost.">
 <meta name="robots" content="index, follow">
 <meta property="og:site_name" content="Life Tools — free browser tools">
 <meta property="og:locale" content="en_US">
@@ -35,9 +35,9 @@ a{color:#222222}@media (max-width:480px){h1{font-size:1.6rem}main{padding:22px 1
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "EV Energy for a Trip",
+  "name": "EV Charging Energy and Cost for a Trip",
   "url": "https://funnydudeminseok8-a11y.github.io/en/ev-energy-kwh-for-trip.html",
-  "description": "Estimate electric energy used from distance and consumption per 100 km. Free online calculator with instant results in your browser, no sign-up.",
+  "description": "Estimate wall-plug energy for an EV trip with a charging efficiency loss and electricity price. Enter distance, consumption and rate for kWh and cost.",
   "applicationCategory": "TravelApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
@@ -53,29 +53,31 @@ a{color:#222222}@media (max-width:480px){h1{font-size:1.6rem}main{padding:22px 1
 </head>
 <body>
 <main>
-<h1>EV Energy for a Trip</h1>
-<p>Estimate electric energy used from distance and consumption per 100 km.</p>
+<h1>EV Charging Energy and Cost for a Trip</h1>
+<p>Estimate the wall-plug energy an EV trip needs and what the electricity costs, from distance, consumption, charging efficiency and electricity price.</p>
 <div class="card">
-<label for="d">Distance (km)</label><input id="d" type="number" step="any" value="300"><label for="c">Consumption (kWh/100 km)</label><input id="c" type="number" step="any" value="16">
+<label for="d">Distance (km)</label><input id="d" type="number" step="any" value="300"><label for="c">Consumption (kWh/100 km)</label><input id="c" type="number" step="any" value="16"><label for="e">Charging efficiency (%)</label><input id="e" type="number" step="any" value="88"><label for="p">Electricity price ($/kWh)</label><input id="p" type="number" step="any" value="0.15">
 <button type="button" id="go">Calculate</button>
 <div id="result" aria-live="polite"></div>
 </div>
-<p class="formula"><strong>Formula:</strong> distance x consumption / 100</p>
-<p>Enter your numbers, press Calculate, and read the result in kWh. Check that each input uses the unit shown in its label before you rely on the answer.</p>
+<p class="formula"><strong>Formula:</strong> wall-plug energy (kWh) = distance x consumption / 100 / (efficiency / 100); cost = energy x price</p>
+<p>Enter your numbers, press Calculate, and read the wall-plug energy in kWh and the electricity cost in dollars. Charging efficiency is the share of wall-plug power that reaches the battery (for example 88%). Check that each input uses the unit shown in its label before you rely on the answer.</p>
 <p>Reference: <a href="https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle">US EPA vehicle emissions</a>. Constants, where used, follow the values stated in the formula.</p>
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
 <script src="../assets/monetize.js" defer></script>
 <p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
 </main>
 <script>
-function calc(d,c){return d*c/100;}
+function calc(d,c,e,p){if(!(d>0)||!(c>0)||!(e>0)||!(e<=100)||!(p>=0))return NaN;return d*c/100/(e/100)*p;}
 function fmt(x){if(!isFinite(x))return null;if(x!==0&&(Math.abs(x)>=1e12||Math.abs(x)<1e-6))return x.toExponential(6);return String(Math.round(x*1e10)/1e10);}
+function fmt2(x){if(!isFinite(x))return null;return Number(x).toLocaleString('en-US',{maximumFractionDigits:2});}
 document.getElementById("go").addEventListener("click",function(){
-var d=parseFloat(document.getElementById("d").value);var c=parseFloat(document.getElementById("c").value);
+var d=parseFloat(document.getElementById("d").value);var c=parseFloat(document.getElementById("c").value);var e=parseFloat(document.getElementById("e").value);var p=parseFloat(document.getElementById("p").value);
 var out;
-try{out=calc(d,c);}catch(e){out=null;}
-var s=fmt(out);
-document.getElementById("result").textContent=s===null?"Please enter valid numbers in every field.":s+" kWh";
+try{out=calc(d,c,e,p);}catch(err){out=null;}
+var s=fmt2(out);
+var w=fmt2(d*c/100/(e/100));
+document.getElementById("result").textContent=(s===null||w===null)?"Enter positive numbers: distance and consumption above 0, efficiency above 0 up to 100, and price 0 or more.":w+" kWh from the wall · $"+s+" electricity";
 });
 </script>
 </body>

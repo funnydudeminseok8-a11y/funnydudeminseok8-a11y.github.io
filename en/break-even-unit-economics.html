@@ -35,11 +35,11 @@ button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-
 </head><body><main>
 <h1>Unit Economics &amp; Break-Even Point Calculator</h1><p>Compute contribution margin and break-even units for a product.</p>
 <div class="card"><label for="price">Price per unit</label><input id="price" type="number" value="49"><label for="variable">Variable cost per unit</label><input id="variable" type="number" value="19"><label for="fixed">Fixed costs (period)</label><input id="fixed" type="number" value="12000">
-<div id="preview" aria-label="Preview area">Preview appears here when this tool renders one.</div>
 <button id="run" type="button">Run</button><button id="copy" type="button" class="secondary">Copy result</button><button id="reset" type="button" class="secondary">Reset</button>
-<h2>Result</h2><pre id="out">Press Run.</pre></div>
+<h2>Result</h2><pre id="out" aria-live="polite">Press Run.</pre></div>
 <div class="card"><h2>Boundary self-checks</h2><ul><li>Price &lt;= variable cost flagged, no negative units</li><li>Units rounded up (ceil)</li><li>Zero fixed costs = 0 units</li><li>Margin % of price shown</li><li>Negative inputs rejected</li></ul>
 <p class="small">Privacy: everything runs locally in your browser. No data is uploaded. Accuracy note: results are a reference aid; verify important decisions against primary sources.</p></div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
 <script src="../assets/monetize.js" defer></script>
 </main><script>

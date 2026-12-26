@@ -56,7 +56,7 @@ footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
 <label>Extra payment per month ($)<input id="extra" type="number" value="200" min="0"></label>
 <label>Start extra payments in month<input id="startM" type="number" value="1" min="1"></label>
 </div><p style="margin-top:14px"><button type="button" onclick="calc33()">Calculate</button></p></section>
-<section class="card"><h2>Result</h2>
+<section class="card" aria-live="polite"><h2>Result</h2>
 <div class="stat"><span>Loan amount</span><b id="rLoan">—</b></div>
 <div class="stat"><span>Monthly payment (principal + interest)</span><b class="big" id="rPay">—</b></div>
 <div class="stat"><span>Total interest — no extra payments</span><b id="rInt0">—</b></div>
@@ -93,6 +93,7 @@ for(let y=0;y<yrs;y++){rows+='<tr><td>'+y+'</td><td>'+fmt$((base.pts[y]??0))+'</
 $('tbl33').innerHTML=rows+'</table>';}
 calc33();
 </script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
 <script src="../assets/monetize.js" defer></script>
 </body></html>

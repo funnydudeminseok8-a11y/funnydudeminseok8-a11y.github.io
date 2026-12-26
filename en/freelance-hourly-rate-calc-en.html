@@ -50,7 +50,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 .progress>div{height:100%;background:var(--accent)}
 @media(max-width:390px){header h1{font-size:1.35rem}.card{padding:14px}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Target Hourly Rate Calculator — Free Tool", "url": "https://funnydudeminseok8-a11y.github.io/en/freelance-hourly-rate-calc-en.html", "description": "Work out the hourly rate you need to hit your income goal after billable hours, overhead, time off and tax. Free, offline.", "applicationCategory": "UtilitiesApplication"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Freelance Target Hourly Rate Calculator — Free Tool", "url": "https://funnydudeminseok8-a11y.github.io/en/freelance-hourly-rate-calc-en.html", "description": "Work out the hourly rate you need to hit your income goal after billable hours, overhead, time off and tax. Free, offline.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
 <button id="themeBtn" class="ghost" type="button" onclick="toggleTheme()">Dark / Light</button>
@@ -70,7 +70,7 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font
 <div><label for="util">Utilisation note</label><input id="util" type="text" value="25 of 40 hours billable" disabled></div>
 </div>
 <button type="button" onclick="calculate()">Calculate</button></section>
-<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
+<section class="card" aria-label="Results"><h2>Results</h2><div id="results" class="result" aria-live="polite"><p class="muted">Enter values and press Calculate — or try a preset below.</p></div>
 <div class="preset-row" id="presets"></div>
 <div style="margin-top:10px"><button type="button" class="ghost small" onclick="copyResults()">Copy results</button>
 <button type="button" class="ghost small" onclick="resetTool()">Reset</button></div></section>

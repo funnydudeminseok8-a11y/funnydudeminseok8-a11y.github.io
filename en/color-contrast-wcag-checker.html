@@ -35,7 +35,6 @@ button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-
 </head><body><main>
 <h1>WCAG AA/AAA Color Contrast Checker</h1><p>Check foreground/background contrast against WCAG AA and AAA thresholds.</p>
 <div class="card"><label for="fg">Foreground hex</label><input id="fg" type="text" value="#1a1a1a"><label for="bg">Background hex</label><input id="bg" type="text" value="#ffffff">
-<div id="preview" aria-label="Preview area">Preview appears here when this tool renders one.</div>
 <button id="run" type="button">Run</button><button id="copy" type="button" class="secondary">Copy result</button><button id="reset" type="button" class="secondary">Reset</button>
 <h2>Result</h2><pre id="out">Press Run.</pre></div>
 <div class="card"><h2>Boundary self-checks</h2><ul><li>Black on white = 21:1</li><li>Same color = 1:1, all FAIL</li><li>Short hex #fff rejected with guidance</li><li>Thresholds: AA 4.5/3, AAA 7/4.5</li><li>Order of fg/bg does not change ratio</li></ul>

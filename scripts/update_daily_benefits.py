@@ -76,6 +76,8 @@ def sync_html(data: dict, html_glob: str = "daily-benefits.html") -> str:
         return "no-block"
     stamp = data["updatedAt"].replace("T", " ")[:16]
     s2 = re.sub(r"최종 업데이트 \d{4}-\d{2}-\d{2}( \d{2}:\d{2})?", "최종 업데이트 " + stamp, s2)
+    s2 = re.sub(r'(<p class="board-note" id="boardNote">)데이터 갱신 \d{4}-\d{2}-\d{2} \d{2}:\d{2}',
+                lambda m: m.group(1) + "데이터 갱신 " + stamp, s2, count=1)
     if s2 != s:
         open(html_glob, "w", encoding="utf-8").write(s2)
         return "synced"

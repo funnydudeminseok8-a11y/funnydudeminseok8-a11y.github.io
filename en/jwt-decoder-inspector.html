@@ -35,7 +35,6 @@ button.secondary{background:#e8edf3;color:#17202a}pre{white-space:pre-wrap;word-
 </head><body><main>
 <h1>Client-Side JWT Header &amp; Payload Inspector</h1><p>Decode a JWT header and payload locally. Signature is NOT verified — never trust decoded claims alone.</p>
 <div class="card"><label for="token">JWT (header.payload.signature)</label><textarea id="token">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiRGVtbyIsImV4cCI6MTkwMDAwMDAwMH0.signature</textarea>
-<div id="preview" aria-label="Preview area">Preview appears here when this tool renders one.</div>
 <button id="run" type="button">Run</button><button id="copy" type="button" class="secondary">Copy result</button><button id="reset" type="button" class="secondary">Reset</button>
 <h2>Result</h2><pre id="out">Press Run.</pre></div>
 <div class="card"><h2>Boundary self-checks</h2><ul><li>2-part token rejected</li><li>Invalid base64url shows error, not crash</li><li>Missing exp handled</li><li>Expired exp flagged by local clock</li><li>Signature explicitly marked unverified</li></ul>

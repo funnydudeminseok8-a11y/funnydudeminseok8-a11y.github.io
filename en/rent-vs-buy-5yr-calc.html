@@ -60,7 +60,7 @@ footer{margin-top:28px;font-size:.85rem;color:var(--muted)}
 <label>Alternative investment return (%)<input id="altRet" type="number" value="5" min="0" max="20" step="0.5"></label>
 </div><p class="small">Opportunity cost: the down payment and closing costs could otherwise earn the alternative return. Selling costs at year 5 are assumed at 6% of home value.</p>
 <p style="margin-top:14px"><button type="button" onclick="calc34()">Compare</button></p></section>
-<section class="card"><h2>5-year result</h2>
+<section class="card" aria-live="polite"><h2>5-year result</h2>
 <div class="stat"><span>Total cost of renting</span><b id="rRent">—</b></div>
 <div class="stat"><span>Total cost of buying</span><b id="rBuy">—</b></div>
 <div class="stat"><span>Home value after 5 years</span><b id="rValue">—</b></div>
@@ -100,6 +100,7 @@ for(let y=0;y<5;y++)rows+='<tr><td>'+(y+1)+'</td><td>'+fmt$(rentCum[y])+'</td><t
 $('tbl34').innerHTML=rows+'</table>';}
 calc34();
 </script>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#1458c8">← More free English tools</a> · <a href="../" style="color:#1458c8">Korean tools</a></p>
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
 <script src="../assets/monetize.js" defer></script>
 </body></html>
