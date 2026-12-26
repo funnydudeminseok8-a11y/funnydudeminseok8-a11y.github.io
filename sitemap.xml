@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://funnydudeminseok8-a11y.github.io/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://funnydudeminseok8-a11y.github.io/hub.html</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/hub.html</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/daily-benefits.html</loc><lastmod>2026-12-05</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/dday.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/interest.html</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -55,7 +55,7 @@
   <url><loc>https://funnydudeminseok8-a11y.github.io/opportunities-feed.html</loc><lastmod>2026-12-11</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/2027-health-insurance-nps-calculator.html</loc><lastmod>2026-12-20</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/shortform-source-finder.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://funnydudeminseok8-a11y.github.io/en/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/kubernetes-version-skew-policy-138.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/blog/postgresql-14-end-of-life-versioning-policy.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -1258,4 +1258,104 @@
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/wood-preservation-treating-cycle-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/brewing-sparge-volume-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://funnydudeminseok8-a11y.github.io/en/enology-fermentation-rate-calculator.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/additional-medicare-wage-tax-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/additional-medicare-self-employment-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/additional-medicare-withholding-shortfall-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/collateral-liquidation-price-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/collateral-maintenance-margin-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/collateral-leverage-ratio-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dodd-frank-clawback-lookback-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dodd-frank-incentive-recoupment-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/dodd-frank-restatement-period-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/endowment-smoothing-rule-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/endowment-payout-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/endowment-inflation-adjusted-payout-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/grat-annuity-payment-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/grat-7520-rate-present-value-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/grat-remainder-value-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/medicaid-countable-assets-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/medicaid-penalty-period-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/medicaid-lookback-months-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/409a-call-option-value-estimator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/409a-discount-for-lack-of-marketability-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/409a-preferred-series-allocation-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/camt-afsi-threshold-excess-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/camt-book-income-adjustment-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/camt-credit-usable-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ofac-fuzzy-match-score-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ofac-ownership-aggregation-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ofac-blocked-property-value-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/canonical-duplicate-cluster-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/canonical-crawl-signal-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/canonical-consolidation-coverage-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/lakehouse-table-compaction-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/lakehouse-snapshot-expiry-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/lakehouse-file-pruning-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/redis-maxmemory-headroom-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/redis-memory-fragmentation-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/redis-keyspace-average-key-size-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/autoscaling-scale-out-delay-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/autoscaling-scale-in-window-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/autoscaling-buffer-capacity-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/database-provisioned-iops-baseline-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/database-burst-credit-duration-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/database-iops-throttling-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/llm-prefill-latency-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/llm-decode-speed-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/llm-first-token-delay-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/compensation-band-spread-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/compensation-band-overlap-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/fringe-benefit-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/labor-burden-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/indirect-cost-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/hotel-gop-margin-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/hotel-departmental-expense-ratio-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/hotel-gop-flow-through-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/salary-midpoint-compa-ratio-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/pay-range-penetration-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/salary-quartile-position-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/fcl-container-volume-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/fcl-freight-surcharge-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/container-demurrage-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ad-server-impression-discrepancy-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/ad-server-revenue-discrepancy-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/viewable-impression-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/geo-experiment-treated-region-lift-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/geo-experiment-control-match-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/geo-experiment-iroas-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/search-term-negative-keyword-savings-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/search-term-match-type-share-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/search-term-waste-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/capitation-pmpm-revenue-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/capitation-utilization-cost-pmpm-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/capitation-risk-margin-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/patient-deductible-remaining-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/patient-max-out-of-pocket-remaining-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/copay-card-accumulator-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/telehealth-originating-site-fee-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/telehealth-modifier-visit-share-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/telehealth-parity-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/steel-beam-unbraced-length-ratio-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/steel-beam-moment-gradient-factor-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/steel-beam-moment-capacity-utilization-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gear-module-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gear-teeth-count-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gear-shaft-center-spacing-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gdt-bonus-tolerance-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/gdt-position-tolerance-total-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/aia-g702-pay-application-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/pay-application-retention-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/construction-percent-complete-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/substantial-completion-retainage-release-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/retainage-interest-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/interconnection-hosting-capacity-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/interconnection-upgrade-cost-share-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/interconnection-study-deposit-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/weibull-shape-parameter-estimator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/weibull-b10-life-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/weibull-hazard-rate-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/cohens-kappa-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/title-iv-earned-aid-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/title-iv-unearned-percent-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://funnydudeminseok8-a11y.github.io/en/title-iv-withdrawal-return-calculator.html</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
