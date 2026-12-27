@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stablecoin Attestation Haircut Coverage Calculator</title>
+<meta name="description" content="Apply a valuation haircut to non-restricted reserves and measure adjusted reserves, coverage against token liabilities and any shortfall you face.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/stablecoin-attestation-haircut-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/stablecoin-attestation-haircut-calculator.html">
+<meta property="og:title" content="Stablecoin Attestation Haircut Coverage Calculator">
+<meta property="og:description" content="Apply a valuation haircut to non-restricted reserves and measure adjusted reserves, coverage against token liabilities and any shortfall you face.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stablecoin Attestation Haircut Coverage Calculator">
+<meta name="twitter:description" content="Apply a valuation haircut to non-restricted reserves and measure adjusted reserves, coverage against token liabilities and any shortfall you face.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stablecoin Attestation Haircut Coverage Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/stablecoin-attestation-haircut-calculator.html",
+  "description": "Apply a valuation haircut to non-restricted reserves and measure adjusted reserves, coverage against token liabilities and any shortfall you face.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Stablecoin Attestation Haircut Coverage Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Apply a valuation haircut to non-restricted reserves and measure adjusted reserves, coverage against token liabilities and any shortfall you face.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="reserve_assets">Total reserve assets (USD)</label><input id="reserve_assets" name="reserve_assets" type="number" step="any" value="103000000"></div>
+<div class="field"><label for="token_liabilities">Token liabilities (USD)</label><input id="token_liabilities" name="token_liabilities" type="number" step="any" value="100000000"></div>
+<div class="field"><label for="restricted_assets">Restricted or encumbered assets (USD)</label><input id="restricted_assets" name="restricted_assets" type="number" step="any" value="2000000"></div>
+<div class="field"><label for="haircut_pct">Valuation haircut (pct)</label><input id="haircut_pct" name="haircut_pct" type="number" step="any" value="2"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Adjusted reserves</span><strong id="out_adjusted_reserves">-</strong></div>
+<div class="outrow"><span>Adjusted coverage</span><strong id="out_adjusted_coverage">-</strong></div>
+<div class="outrow"><span>Shortfall</span><strong id="out_shortfall">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">unrestricted = max(0, reserve_assets - restricted_assets); adjusted_reserves = unrestricted * (1 - haircut_pct/100); adjusted_coverage = adjusted_reserves / token_liabilities * 100; shortfall = max(0, token_liabilities - adjusted_reserves)  |  reserve_assets = 103000000; token_liabilities = 100000000; restricted_assets = 2000000; haircut_pct = 2</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.federalreserve.gov">https://www.federalreserve.gov</a> — stablecoin issuance and reserve guidance references (no statutory formula; treat all defaults as editable examples) (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.occ.gov">https://www.occ.gov</a> — Office of the Comptroller of the Currency digital asset and stablecoin guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const reserve_assets = parseFloat(document.getElementById('reserve_assets').value);
+const token_liabilities = parseFloat(document.getElementById('token_liabilities').value);
+const restricted_assets = parseFloat(document.getElementById('restricted_assets').value);
+const haircut_pct = parseFloat(document.getElementById('haircut_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(reserve_assets) || !isFinite(token_liabilities) || !isFinite(restricted_assets) || !isFinite(haircut_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const unrestricted = Math.max(0, (reserve_assets - restricted_assets));
+const adjusted_reserves = (unrestricted * (1 - (haircut_pct / 100)));
+const adjusted_coverage = ((adjusted_reserves / token_liabilities) * 100);
+const shortfall = Math.max(0, (token_liabilities - adjusted_reserves));
+const numericOutputs = [adjusted_reserves, adjusted_coverage, shortfall];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_adjusted_reserves').textContent = fmtUsd(adjusted_reserves * 1);
+document.getElementById('out_adjusted_coverage').textContent = fmtPct(adjusted_coverage * 1);
+document.getElementById('out_shortfall').textContent = fmtUsd(shortfall * 1);
+document.getElementById('worked').textContent =
+  "unrestricted = max(0, reserve_assets - restricted_assets); adjusted_reserves = unrestricted * (1 - haircut_pct/100); adjusted_coverage = adjusted_reserves / token_liabilities * 100; shortfall = max(0, token_liabilities - adjusted_reserves)" + '  |  ' +
+  ["reserve_assets = " + reserve_assets, "token_liabilities = " + token_liabilities, "restricted_assets = " + restricted_assets, "haircut_pct = " + haircut_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

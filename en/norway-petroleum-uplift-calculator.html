@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norway Petroleum Uplift Allowance Calculator</title>
+<meta name="description" content="Calculate the annual uplift deduction on qualifying investment cost, total uplift over the period you enter and the tax shield value at the tax rate.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/norway-petroleum-uplift-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/norway-petroleum-uplift-calculator.html">
+<meta property="og:title" content="Norway Petroleum Uplift Allowance Calculator">
+<meta property="og:description" content="Calculate the annual uplift deduction on qualifying investment cost, total uplift over the period you enter and the tax shield value at the tax rate.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Norway Petroleum Uplift Allowance Calculator">
+<meta name="twitter:description" content="Calculate the annual uplift deduction on qualifying investment cost, total uplift over the period you enter and the tax shield value at the tax rate.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Norway Petroleum Uplift Allowance Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/norway-petroleum-uplift-calculator.html",
+  "description": "Calculate the annual uplift deduction on qualifying investment cost, total uplift over the period you enter and the tax shield value at the tax rate.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Norway Petroleum Uplift Allowance Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Calculate the annual uplift deduction on qualifying investment cost, total uplift over the period you enter and the tax shield value at the tax rate.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="investment_cost">Qualifying investment cost (NOK)</label><input id="investment_cost" name="investment_cost" type="number" step="any" value="5000000000"></div>
+<div class="field"><label for="uplift_rate_pct">Annual uplift rate (pct)</label><input id="uplift_rate_pct" name="uplift_rate_pct" type="number" step="any" value="5.8"></div>
+<div class="field"><label for="uplift_years">Uplift period (years)</label><input id="uplift_years" name="uplift_years" type="number" step="any" value="4"></div>
+<div class="field"><label for="tax_rate_pct">Tax rate applied to deduction (pct)</label><input id="tax_rate_pct" name="tax_rate_pct" type="number" step="any" value="78"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Annual uplift deduction</span><strong id="out_annual_uplift">-</strong></div>
+<div class="outrow"><span>Total uplift</span><strong id="out_total_uplift">-</strong></div>
+<div class="outrow"><span>Tax shield value</span><strong id="out_tax_shield">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">annual_uplift = investment_cost * uplift_rate_pct/100; total_uplift = annual_uplift * uplift_years; tax_shield = total_uplift * tax_rate_pct/100  |  investment_cost = 5000000000; uplift_rate_pct = 5.8; uplift_years = 4; tax_rate_pct = 78</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.skatteetaten.no/en/">https://www.skatteetaten.no/en/</a> — Norwegian petroleum tax: 22% general corporate tax plus special petroleum tax, uplift allowance, six-year linear depreciation (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.regjeringen.no/en/">https://www.regjeringen.no/en/</a> — Norwegian petroleum taxation rules and temporary amendments (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const investment_cost = parseFloat(document.getElementById('investment_cost').value);
+const uplift_rate_pct = parseFloat(document.getElementById('uplift_rate_pct').value);
+const uplift_years = parseFloat(document.getElementById('uplift_years').value);
+const tax_rate_pct = parseFloat(document.getElementById('tax_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(investment_cost) || !isFinite(uplift_rate_pct) || !isFinite(uplift_years) || !isFinite(tax_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_uplift = ((investment_cost * uplift_rate_pct) / 100);
+const total_uplift = (annual_uplift * uplift_years);
+const tax_shield = ((total_uplift * tax_rate_pct) / 100);
+const numericOutputs = [annual_uplift, total_uplift, tax_shield];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_annual_uplift').textContent = fmtUsd(annual_uplift * 1);
+document.getElementById('out_total_uplift').textContent = fmtUsd(total_uplift * 1);
+document.getElementById('out_tax_shield').textContent = fmtUsd(tax_shield * 1);
+document.getElementById('worked').textContent =
+  "annual_uplift = investment_cost * uplift_rate_pct/100; total_uplift = annual_uplift * uplift_years; tax_shield = total_uplift * tax_rate_pct/100" + '  |  ' +
+  ["investment_cost = " + investment_cost, "uplift_rate_pct = " + uplift_rate_pct, "uplift_years = " + uplift_years, "tax_rate_pct = " + tax_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewerbesteuer Municipal Multiplier Tax Calculator</title>
+<meta name="description" content="Multiply the trade tax base by the 3.5% Steuermesszahl and the municipal Hebesatz to get the Steuermessbetrag, Gewerbesteuer due and effective rate.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gewerbesteuer-multiplier-tax-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gewerbesteuer-multiplier-tax-calculator.html">
+<meta property="og:title" content="Gewerbesteuer Municipal Multiplier Tax Calculator">
+<meta property="og:description" content="Multiply the trade tax base by the 3.5% Steuermesszahl and the municipal Hebesatz to get the Steuermessbetrag, Gewerbesteuer due and effective rate.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Gewerbesteuer Municipal Multiplier Tax Calculator">
+<meta name="twitter:description" content="Multiply the trade tax base by the 3.5% Steuermesszahl and the municipal Hebesatz to get the Steuermessbetrag, Gewerbesteuer due and effective rate.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Gewerbesteuer Municipal Multiplier Tax Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gewerbesteuer-multiplier-tax-calculator.html",
+  "description": "Multiply the trade tax base by the 3.5% Steuermesszahl and the municipal Hebesatz to get the Steuermessbetrag, Gewerbesteuer due and effective rate.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Gewerbesteuer Municipal Multiplier Tax Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Multiply the trade tax base by the 3.5% Steuermesszahl and the municipal Hebesatz to get the Steuermessbetrag, Gewerbesteuer due and effective rate.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="base_amount">Trade tax base amount (EUR)</label><input id="base_amount" name="base_amount" type="number" step="any" value="500000"></div>
+<div class="field"><label for="steuermesszahl_pct">Uniform Steuermesszahl (pct)</label><input id="steuermesszahl_pct" name="steuermesszahl_pct" type="number" step="any" value="3.5"></div>
+<div class="field"><label for="hebesatz_pct">Municipal Hebesatz (pct)</label><input id="hebesatz_pct" name="hebesatz_pct" type="number" step="any" value="450"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Steuermessbetrag</span><strong id="out_measure_amount">-</strong></div>
+<div class="outrow"><span>Gewerbesteuer due</span><strong id="out_trade_tax">-</strong></div>
+<div class="outrow"><span>Effective rate on base</span><strong id="out_effective_rate">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">measure_amount = base_amount * steuermesszahl_pct/100; trade_tax = measure_amount * hebesatz_pct/100  |  base_amount = 500000; steuermesszahl_pct = 3.5; hebesatz_pct = 450</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.bundesfinanzministerium.de">https://www.bundesfinanzministerium.de</a> — Gewerbesteuer: Freibetrag EUR 24,500, Steuermesszahl 3.5%, Hebesatz of the municipality, section 35 EStG crediting (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.gesetze-im-internet.de">https://www.gesetze-im-internet.de</a> — Gewerbesteuergesetz (GewStG) and Einkommensteuergesetz section 35 (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const base_amount = parseFloat(document.getElementById('base_amount').value);
+const steuermesszahl_pct = parseFloat(document.getElementById('steuermesszahl_pct').value);
+const hebesatz_pct = parseFloat(document.getElementById('hebesatz_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(base_amount) || !isFinite(steuermesszahl_pct) || !isFinite(hebesatz_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const measure_amount = ((base_amount * steuermesszahl_pct) / 100);
+const trade_tax = ((measure_amount * hebesatz_pct) / 100);
+const effective_rate = ((trade_tax / base_amount) * 100);
+const numericOutputs = [measure_amount, trade_tax, effective_rate];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_measure_amount').textContent = fmtUsd(measure_amount * 1);
+document.getElementById('out_trade_tax').textContent = fmtUsd(trade_tax * 1);
+document.getElementById('out_effective_rate').textContent = fmtPct(effective_rate * 1);
+document.getElementById('worked').textContent =
+  "measure_amount = base_amount * steuermesszahl_pct/100; trade_tax = measure_amount * hebesatz_pct/100" + '  |  ' +
+  ["base_amount = " + base_amount, "steuermesszahl_pct = " + steuermesszahl_pct, "hebesatz_pct = " + hebesatz_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

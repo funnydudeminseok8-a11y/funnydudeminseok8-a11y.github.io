@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GASB 68 Pension Expense and Change in NPL Calculator</title>
+<meta name="description" content="Build employer pension expense from service cost, interest, projected earnings and deferred recognition, then show the change in net pension liability.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gasb68-pension-expense-amortization-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gasb68-pension-expense-amortization-calculator.html">
+<meta property="og:title" content="GASB 68 Pension Expense and Change in NPL Calculator">
+<meta property="og:description" content="Build employer pension expense from service cost, interest, projected earnings and deferred recognition, then show the change in net pension liability.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GASB 68 Pension Expense and Change in NPL Calculator">
+<meta name="twitter:description" content="Build employer pension expense from service cost, interest, projected earnings and deferred recognition, then show the change in net pension liability.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GASB 68 Pension Expense and Change in NPL Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gasb68-pension-expense-amortization-calculator.html",
+  "description": "Build employer pension expense from service cost, interest, projected earnings and deferred recognition, then show the change in net pension liability.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GASB 68 Pension Expense and Change in NPL Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Build employer pension expense from service cost, interest, projected earnings and deferred recognition, then show the change in net pension liability.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="service_cost">Service cost (USD)</label><input id="service_cost" name="service_cost" type="number" step="any" value="6000000"></div>
+<div class="field"><label for="interest_on_liability">Interest on total pension liability (USD)</label><input id="interest_on_liability" name="interest_on_liability" type="number" step="any" value="4800000"></div>
+<div class="field"><label for="projected_earnings">Projected earnings on plan investments (USD)</label><input id="projected_earnings" name="projected_earnings" type="number" step="any" value="3500000"></div>
+<div class="field"><label for="deferred_recognition">Recognition of deferred amounts (USD)</label><input id="deferred_recognition" name="deferred_recognition" type="number" step="any" value="800000"></div>
+<div class="field"><label for="employer_contributions">Employer contributions (USD)</label><input id="employer_contributions" name="employer_contributions" type="number" step="any" value="5000000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Employer pension expense</span><strong id="out_pension_expense">-</strong></div>
+<div class="outrow"><span>Change in net pension liability</span><strong id="out_change_in_npl">-</strong></div>
+<div class="outrow"><span>Expense to service cost multiple</span><strong id="out_expense_ratio">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">pension_expense = service_cost + interest_on_liability - projected_earnings + deferred_recognition; change_in_npl = pension_expense - employer_contributions; expense_ratio = pension_expense / service_cost  |  service_cost = 6000000; interest_on_liability = 4800000; projected_earnings = 3500000; deferred_recognition = 800000; employer_contributions = 5000000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB Statement No. 68 accounting and financial reporting for pensions: net pension liability, deferred outflows/inflows of resources, pension expense (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB 68 implementation guidance for measurement date and amortization periods (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const service_cost = parseFloat(document.getElementById('service_cost').value);
+const interest_on_liability = parseFloat(document.getElementById('interest_on_liability').value);
+const projected_earnings = parseFloat(document.getElementById('projected_earnings').value);
+const deferred_recognition = parseFloat(document.getElementById('deferred_recognition').value);
+const employer_contributions = parseFloat(document.getElementById('employer_contributions').value);
+const msg = document.getElementById('msg');
+if (!isFinite(service_cost) || !isFinite(interest_on_liability) || !isFinite(projected_earnings) || !isFinite(deferred_recognition) || !isFinite(employer_contributions)) { msg.textContent = 'Enter a number in every field.'; return; }
+const pension_expense = (((service_cost + interest_on_liability) - projected_earnings) + deferred_recognition);
+const change_in_npl = (pension_expense - employer_contributions);
+const expense_ratio = (pension_expense / service_cost);
+const numericOutputs = [pension_expense, change_in_npl, expense_ratio];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_pension_expense').textContent = fmtUsd(pension_expense * 1);
+document.getElementById('out_change_in_npl').textContent = fmtUsd(change_in_npl * 1);
+document.getElementById('out_expense_ratio').textContent = fmtNum2(expense_ratio * 1);
+document.getElementById('worked').textContent =
+  "pension_expense = service_cost + interest_on_liability - projected_earnings + deferred_recognition; change_in_npl = pension_expense - employer_contributions; expense_ratio = pension_expense / service_cost" + '  |  ' +
+  ["service_cost = " + service_cost, "interest_on_liability = " + interest_on_liability, "projected_earnings = " + projected_earnings, "deferred_recognition = " + deferred_recognition, "employer_contributions = " + employer_contributions].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

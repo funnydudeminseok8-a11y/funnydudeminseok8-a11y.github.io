@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia FBT Gross-Up Factor Calculator</title>
+<meta name="description" content="Pick the Type 1 or Type 2 gross-up factor based on whether the employer can claim GST credits, and show the GST credit component of the factor.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fbt-gross-up-factor-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fbt-gross-up-factor-calculator.html">
+<meta property="og:title" content="Australia FBT Gross-Up Factor Calculator">
+<meta property="og:description" content="Pick the Type 1 or Type 2 gross-up factor based on whether the employer can claim GST credits, and show the GST credit component of the factor.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Australia FBT Gross-Up Factor Calculator">
+<meta name="twitter:description" content="Pick the Type 1 or Type 2 gross-up factor based on whether the employer can claim GST credits, and show the GST credit component of the factor.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Australia FBT Gross-Up Factor Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fbt-gross-up-factor-calculator.html",
+  "description": "Pick the Type 1 or Type 2 gross-up factor based on whether the employer can claim GST credits, and show the GST credit component of the factor.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Australia FBT Gross-Up Factor Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Pick the Type 1 or Type 2 gross-up factor based on whether the employer can claim GST credits, and show the GST credit component of the factor.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="gst_creditable">GST credit available</label><select id="gst_creditable" name="gst_creditable"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="field"><label for="type1_factor">Type 1 gross-up factor (x)</label><input id="type1_factor" name="type1_factor" type="number" step="any" value="2.4065"></div>
+<div class="field"><label for="type2_factor">Type 2 gross-up factor (x)</label><input id="type2_factor" name="type2_factor" type="number" step="any" value="1.8868"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Gross-up factor</span><strong id="out_factor">-</strong></div>
+<div class="outrow"><span>GST credit component</span><strong id="out_gst_credit_value">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">factor = type1_factor if gst_creditable == &#x27;yes&#x27; else type2_factor; gst_credit_value = (factor - 1) if gst_creditable == &#x27;yes&#x27; else 0  |  gst_creditable = yes; type1_factor = 2.4065; type2_factor = 1.8868</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.ato.gov.au">https://www.ato.gov.au</a> — Fringe benefits tax: Type 1 and Type 2 gross-up factors, statutory formula method, FBT rate (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.legislation.gov.au">https://www.legislation.gov.au</a> — Fringe Benefits Tax Assessment Act 1986 (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const gst_creditable = document.getElementById('gst_creditable').value;
+const type1_factor = parseFloat(document.getElementById('type1_factor').value);
+const type2_factor = parseFloat(document.getElementById('type2_factor').value);
+const msg = document.getElementById('msg');
+if (!isFinite(type1_factor) || !isFinite(type2_factor)) { msg.textContent = 'Enter a number in every field.'; return; }
+const factor = ((gst_creditable === "yes") ? type1_factor : type2_factor);
+const gst_credit_value = ((gst_creditable === "yes") ? (factor - 1) : 0);
+const numericOutputs = [factor, gst_credit_value];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_factor').textContent = fmtNum2(factor * 1);
+document.getElementById('out_gst_credit_value').textContent = fmtNum2(gst_credit_value * 1);
+document.getElementById('worked').textContent =
+  "factor = type1_factor if gst_creditable == 'yes' else type2_factor; gst_credit_value = (factor - 1) if gst_creditable == 'yes' else 0" + '  |  ' +
+  ["gst_creditable = " + gst_creditable, "type1_factor = " + type1_factor, "type2_factor = " + type2_factor].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

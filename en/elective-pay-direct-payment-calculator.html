@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elective Pay Direct Payment Calculator (IRC 6417)</title>
+<meta name="description" content="Determine the IRC 6417 elective pay direct payment an applicable entity receives, the unpaid credit remainder and whether the entity qualifies.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/elective-pay-direct-payment-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/elective-pay-direct-payment-calculator.html">
+<meta property="og:title" content="Elective Pay Direct Payment Calculator (IRC 6417)">
+<meta property="og:description" content="Determine the IRC 6417 elective pay direct payment an applicable entity receives, the unpaid credit remainder and whether the entity qualifies.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Elective Pay Direct Payment Calculator (IRC 6417)">
+<meta name="twitter:description" content="Determine the IRC 6417 elective pay direct payment an applicable entity receives, the unpaid credit remainder and whether the entity qualifies.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Elective Pay Direct Payment Calculator (IRC 6417)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/elective-pay-direct-payment-calculator.html",
+  "description": "Determine the IRC 6417 elective pay direct payment an applicable entity receives, the unpaid credit remainder and whether the entity qualifies.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Elective Pay Direct Payment Calculator (IRC 6417)</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Determine the IRC 6417 elective pay direct payment an applicable entity receives, the unpaid credit remainder and whether the entity qualifies.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="credit_amount">Allowed tax credit (USD)</label><input id="credit_amount" name="credit_amount" type="number" step="any" value="250000"></div>
+<div class="field"><label for="applicable_entity">Applicable entity electing elective pay</label><select id="applicable_entity" name="applicable_entity"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="field"><label for="tax_liability">Tax liability for the year (USD)</label><input id="tax_liability" name="tax_liability" type="number" step="any" value="40000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Direct payment</span><strong id="out_direct_payment">-</strong></div>
+<div class="outrow"><span>Unpaid credit</span><strong id="out_shortfall">-</strong></div>
+<div class="outrow"><span>Elective pay eligible</span><strong id="out_eligible">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">eligible = applicable_entity == &#x27;yes&#x27;; direct_payment = credit_amount if eligible else min(credit_amount, max(0, tax_liability)); shortfall = credit_amount - direct_payment  |  credit_amount = 250000; applicable_entity = yes; tax_liability = 40000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — Elective pay (direct pay) under IRC 6417: applicable entities, bonus credit rates, pre-filing registration (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://home.treasury.gov">https://home.treasury.gov</a> — Treasury guidance on elective pay and transferability of clean energy credits (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const credit_amount = parseFloat(document.getElementById('credit_amount').value);
+const applicable_entity = document.getElementById('applicable_entity').value;
+const tax_liability = parseFloat(document.getElementById('tax_liability').value);
+const msg = document.getElementById('msg');
+if (!isFinite(credit_amount) || !isFinite(tax_liability)) { msg.textContent = 'Enter a number in every field.'; return; }
+const eligible = (applicable_entity === "yes");
+const direct_payment = (eligible ? credit_amount : Math.min(credit_amount, Math.max(0, tax_liability)));
+const shortfall = (credit_amount - direct_payment);
+const numericOutputs = [direct_payment, shortfall];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_direct_payment').textContent = fmtUsd(direct_payment * 1);
+document.getElementById('out_shortfall').textContent = fmtUsd(shortfall * 1);
+document.getElementById('out_eligible').textContent = (typeof eligible === 'boolean' ? (eligible ? "Yes" : "No") : String(eligible));
+document.getElementById('worked').textContent =
+  "eligible = applicable_entity == 'yes'; direct_payment = credit_amount if eligible else min(credit_amount, max(0, tax_liability)); shortfall = credit_amount - direct_payment" + '  |  ' +
+  ["credit_amount = " + credit_amount, "applicable_entity = " + applicable_entity, "tax_liability = " + tax_liability].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCC Equipment Authorization Fee and Testing Cost Calculator</title>
+<meta name="description" content="Total FCC application fees across model variants plus accredited lab testing and labeling costs, and report the total authorization cost and cost per model.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fcc-equipment-authorization-fee-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fcc-equipment-authorization-fee-calculator.html">
+<meta property="og:title" content="FCC Equipment Authorization Fee and Testing Cost Calculator">
+<meta property="og:description" content="Total FCC application fees across model variants plus accredited lab testing and labeling costs, and report the total authorization cost and cost per model.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FCC Equipment Authorization Fee and Testing Cost Calculator">
+<meta name="twitter:description" content="Total FCC application fees across model variants plus accredited lab testing and labeling costs, and report the total authorization cost and cost per model.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FCC Equipment Authorization Fee and Testing Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fcc-equipment-authorization-fee-calculator.html",
+  "description": "Total FCC application fees across model variants plus accredited lab testing and labeling costs, and report the total authorization cost and cost per model.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>FCC Equipment Authorization Fee and Testing Cost Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Total FCC application fees across model variants plus accredited lab testing and labeling costs, and report the total authorization cost and cost per model.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="models">Number of model variants (models)</label><input id="models" name="models" type="number" step="any" value="2"></div>
+<div class="field"><label for="fcc_fee_per_model">FCC application fee per model (USD)</label><input id="fcc_fee_per_model" name="fcc_fee_per_model" type="number" step="any" value="1500"></div>
+<div class="field"><label for="lab_testing_cost">Accredited lab testing cost (USD)</label><input id="lab_testing_cost" name="lab_testing_cost" type="number" step="any" value="5000"></div>
+<div class="field"><label for="labeling_cost">Labeling and documentation cost (USD)</label><input id="labeling_cost" name="labeling_cost" type="number" step="any" value="800"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Total FCC application fees</span><strong id="out_fcc_fees">-</strong></div>
+<div class="outrow"><span>Total authorization cost</span><strong id="out_total_cost">-</strong></div>
+<div class="outrow"><span>Cost per model</span><strong id="out_per_model">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">fcc_fees = models * fcc_fee_per_model; total_cost = fcc_fees + lab_testing_cost + labeling_cost; per_model = total_cost / models  |  models = 2; fcc_fee_per_model = 1500; lab_testing_cost = 5000; labeling_cost = 800</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.fcc.gov">https://www.fcc.gov</a> — FCC equipment authorization procedures (certification, SDoC), RF exposure MPE limits in 47 CFR 1.1310, application fee schedule (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.ecfr.gov">https://www.ecfr.gov</a> — 47 CFR Part 2 and 1.1310 RF exposure limits (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const models = parseFloat(document.getElementById('models').value);
+const fcc_fee_per_model = parseFloat(document.getElementById('fcc_fee_per_model').value);
+const lab_testing_cost = parseFloat(document.getElementById('lab_testing_cost').value);
+const labeling_cost = parseFloat(document.getElementById('labeling_cost').value);
+const msg = document.getElementById('msg');
+if (!isFinite(models) || !isFinite(fcc_fee_per_model) || !isFinite(lab_testing_cost) || !isFinite(labeling_cost)) { msg.textContent = 'Enter a number in every field.'; return; }
+const fcc_fees = (models * fcc_fee_per_model);
+const total_cost = ((fcc_fees + lab_testing_cost) + labeling_cost);
+const per_model = (total_cost / models);
+const numericOutputs = [fcc_fees, total_cost, per_model];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_fcc_fees').textContent = fmtUsd(fcc_fees * 1);
+document.getElementById('out_total_cost').textContent = fmtUsd(total_cost * 1);
+document.getElementById('out_per_model').textContent = fmtUsd(per_model * 1);
+document.getElementById('worked').textContent =
+  "fcc_fees = models * fcc_fee_per_model; total_cost = fcc_fees + lab_testing_cost + labeling_cost; per_model = total_cost / models" + '  |  ' +
+  ["models = " + models, "fcc_fee_per_model = " + fcc_fee_per_model, "lab_testing_cost = " + lab_testing_cost, "labeling_cost = " + labeling_cost].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

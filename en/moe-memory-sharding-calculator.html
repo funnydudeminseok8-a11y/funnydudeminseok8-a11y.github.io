@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoE Parameter Memory and Sharding Calculator</title>
+<meta name="description" content="Convert total parameters and bytes per parameter into weight memory, then check whether tensor-parallel shards plus overhead fit on the GPU memory you enter.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/moe-memory-sharding-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/moe-memory-sharding-calculator.html">
+<meta property="og:title" content="MoE Parameter Memory and Sharding Calculator">
+<meta property="og:description" content="Convert total parameters and bytes per parameter into weight memory, then check whether tensor-parallel shards plus overhead fit on the GPU memory you enter.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MoE Parameter Memory and Sharding Calculator">
+<meta name="twitter:description" content="Convert total parameters and bytes per parameter into weight memory, then check whether tensor-parallel shards plus overhead fit on the GPU memory you enter.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MoE Parameter Memory and Sharding Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/moe-memory-sharding-calculator.html",
+  "description": "Convert total parameters and bytes per parameter into weight memory, then check whether tensor-parallel shards plus overhead fit on the GPU memory you enter.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>MoE Parameter Memory and Sharding Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Convert total parameters and bytes per parameter into weight memory, then check whether tensor-parallel shards plus overhead fit on the GPU memory you enter.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="total_params_b">Total parameters (billions)</label><input id="total_params_b" name="total_params_b" type="number" step="any" value="400"></div>
+<div class="field"><label for="bytes_per_param">Bytes per parameter (bytes)</label><input id="bytes_per_param" name="bytes_per_param" type="number" step="any" value="2"></div>
+<div class="field"><label for="gpu_memory_gb">GPU memory (GB)</label><input id="gpu_memory_gb" name="gpu_memory_gb" type="number" step="any" value="80"></div>
+<div class="field"><label for="shards">Shards (tensor parallel) (shards)</label><input id="shards" name="shards" type="number" step="any" value="8"></div>
+<div class="field"><label for="overhead_pct">Runtime overhead headroom (pct)</label><input id="overhead_pct" name="overhead_pct" type="number" step="any" value="15"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Parameter memory</span><strong id="out_memory_gb">-</strong></div>
+<div class="outrow"><span>Memory per GPU with overhead</span><strong id="out_per_gpu_gb">-</strong></div>
+<div class="outrow"><span>Fits on GPU</span><strong id="out_fits">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">memory_gb = total_params_b * 1e9 * bytes_per_param / 1e9; per_gpu_gb = memory_gb / shards * (1 + overhead_pct/100); fits = per_gpu_gb &lt;= gpu_memory_gb  |  total_params_b = 400; bytes_per_param = 2; gpu_memory_gb = 80; shards = 8; overhead_pct = 15</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://arxiv.org">https://arxiv.org</a> — mixture-of-experts scaling literature (sparsely gated MoE) for parameter and FLOPs conventions (technical references, not statutory) (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://huggingface.co/docs">https://huggingface.co/docs</a> — model parameter counting and memory requirements documentation (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const total_params_b = parseFloat(document.getElementById('total_params_b').value);
+const bytes_per_param = parseFloat(document.getElementById('bytes_per_param').value);
+const gpu_memory_gb = parseFloat(document.getElementById('gpu_memory_gb').value);
+const shards = parseFloat(document.getElementById('shards').value);
+const overhead_pct = parseFloat(document.getElementById('overhead_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(total_params_b) || !isFinite(bytes_per_param) || !isFinite(gpu_memory_gb) || !isFinite(shards) || !isFinite(overhead_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const memory_gb = (((total_params_b * 1000000000.0) * bytes_per_param) / 1000000000.0);
+const per_gpu_gb = ((memory_gb / shards) * (1 + (overhead_pct / 100)));
+const fits = (per_gpu_gb <= gpu_memory_gb);
+const numericOutputs = [memory_gb, per_gpu_gb];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_memory_gb').textContent = fmtNum2(memory_gb * 1);
+document.getElementById('out_per_gpu_gb').textContent = fmtNum2(per_gpu_gb * 1);
+document.getElementById('out_fits').textContent = (typeof fits === 'boolean' ? (fits ? "Yes" : "No") : String(fits));
+document.getElementById('worked').textContent =
+  "memory_gb = total_params_b * 1e9 * bytes_per_param / 1e9; per_gpu_gb = memory_gb / shards * (1 + overhead_pct/100); fits = per_gpu_gb <= gpu_memory_gb" + '  |  ' +
+  ["total_params_b = " + total_params_b, "bytes_per_param = " + bytes_per_param, "gpu_memory_gb = " + gpu_memory_gb, "shards = " + shards, "overhead_pct = " + overhead_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

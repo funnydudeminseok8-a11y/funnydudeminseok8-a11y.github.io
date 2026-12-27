@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISDA SIMM Curvature Margin and Total Margin Calculator</title>
+<meta name="description" content="Compute ISDA SIMM curvature margin from gamma sensitivity, then sum delta, vega and curvature margins into total initial margin and curvature share.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/simm-curvature-total-margin-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/simm-curvature-total-margin-calculator.html">
+<meta property="og:title" content="ISDA SIMM Curvature Margin and Total Margin Calculator">
+<meta property="og:description" content="Compute ISDA SIMM curvature margin from gamma sensitivity, then sum delta, vega and curvature margins into total initial margin and curvature share.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ISDA SIMM Curvature Margin and Total Margin Calculator">
+<meta name="twitter:description" content="Compute ISDA SIMM curvature margin from gamma sensitivity, then sum delta, vega and curvature margins into total initial margin and curvature share.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ISDA SIMM Curvature Margin and Total Margin Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/simm-curvature-total-margin-calculator.html",
+  "description": "Compute ISDA SIMM curvature margin from gamma sensitivity, then sum delta, vega and curvature margins into total initial margin and curvature share.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>ISDA SIMM Curvature Margin and Total Margin Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute ISDA SIMM curvature margin from gamma sensitivity, then sum delta, vega and curvature margins into total initial margin and curvature share.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="gamma_sensitivity">Curvature (gamma) sensitivity (USD)</label><input id="gamma_sensitivity" name="gamma_sensitivity" type="number" step="any" value="800000"></div>
+<div class="field"><label for="curvature_weight_pct">Curvature risk weight (pct)</label><input id="curvature_weight_pct" name="curvature_weight_pct" type="number" step="any" value="2.6"></div>
+<div class="field"><label for="curvature_multiplier">Curvature multiplier (x)</label><input id="curvature_multiplier" name="curvature_multiplier" type="number" step="any" value="1.2"></div>
+<div class="field"><label for="delta_margin">Delta margin (USD)</label><input id="delta_margin" name="delta_margin" type="number" step="any" value="2160000"></div>
+<div class="field"><label for="vega_margin">Vega margin (USD)</label><input id="vega_margin" name="vega_margin" type="number" step="any" value="110250"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Curvature margin</span><strong id="out_curvature_margin">-</strong></div>
+<div class="outrow"><span>Total SIMM initial margin</span><strong id="out_total_simm">-</strong></div>
+<div class="outrow"><span>Curvature share of total</span><strong id="out_curvature_share">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">curvature_margin = abs(gamma_sensitivity) * curvature_weight_pct/100 * curvature_multiplier; total_simm = delta_margin + vega_margin + curvature_margin; curvature_share = curvature_margin / total_simm * 100  |  gamma_sensitivity = 800000; curvature_weight_pct = 2.6; curvature_multiplier = 1.2; delta_margin = 2160000; vega_margin = 110250</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.isda.org">https://www.isda.org</a> — ISDA SIMM methodology: delta, vega and curvature margin formulas, risk weights and concentration thresholds (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.bis.org/bcbs/">https://www.bis.org/bcbs/</a> — BCBS-IOSCO margin requirements for non-centrally cleared derivatives (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const gamma_sensitivity = parseFloat(document.getElementById('gamma_sensitivity').value);
+const curvature_weight_pct = parseFloat(document.getElementById('curvature_weight_pct').value);
+const curvature_multiplier = parseFloat(document.getElementById('curvature_multiplier').value);
+const delta_margin = parseFloat(document.getElementById('delta_margin').value);
+const vega_margin = parseFloat(document.getElementById('vega_margin').value);
+const msg = document.getElementById('msg');
+if (!isFinite(gamma_sensitivity) || !isFinite(curvature_weight_pct) || !isFinite(curvature_multiplier) || !isFinite(delta_margin) || !isFinite(vega_margin)) { msg.textContent = 'Enter a number in every field.'; return; }
+const curvature_margin = (((Math.abs(gamma_sensitivity) * curvature_weight_pct) / 100) * curvature_multiplier);
+const total_simm = ((delta_margin + vega_margin) + curvature_margin);
+const curvature_share = ((curvature_margin / total_simm) * 100);
+const numericOutputs = [curvature_margin, total_simm, curvature_share];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_curvature_margin').textContent = fmtUsd(curvature_margin * 1);
+document.getElementById('out_total_simm').textContent = fmtUsd(total_simm * 1);
+document.getElementById('out_curvature_share').textContent = fmtPct(curvature_share * 1);
+document.getElementById('worked').textContent =
+  "curvature_margin = abs(gamma_sensitivity) * curvature_weight_pct/100 * curvature_multiplier; total_simm = delta_margin + vega_margin + curvature_margin; curvature_share = curvature_margin / total_simm * 100" + '  |  ' +
+  ["gamma_sensitivity = " + gamma_sensitivity, "curvature_weight_pct = " + curvature_weight_pct, "curvature_multiplier = " + curvature_multiplier, "delta_margin = " + delta_margin, "vega_margin = " + vega_margin].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

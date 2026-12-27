@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCC RF Exposure Power Density and MPE Ratio Calculator</title>
+<meta name="description" content="Estimate RF power density at a separation distance from conducted power and antenna gain, and compare it with the FCC general-population MPE limit.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fcc-rf-exposure-power-density-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fcc-rf-exposure-power-density-calculator.html">
+<meta property="og:title" content="FCC RF Exposure Power Density and MPE Ratio Calculator">
+<meta property="og:description" content="Estimate RF power density at a separation distance from conducted power and antenna gain, and compare it with the FCC general-population MPE limit.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FCC RF Exposure Power Density and MPE Ratio Calculator">
+<meta name="twitter:description" content="Estimate RF power density at a separation distance from conducted power and antenna gain, and compare it with the FCC general-population MPE limit.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FCC RF Exposure Power Density and MPE Ratio Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fcc-rf-exposure-power-density-calculator.html",
+  "description": "Estimate RF power density at a separation distance from conducted power and antenna gain, and compare it with the FCC general-population MPE limit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>FCC RF Exposure Power Density and MPE Ratio Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Estimate RF power density at a separation distance from conducted power and antenna gain, and compare it with the FCC general-population MPE limit.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="power_dbm">Transmitter conducted power (dBm)</label><input id="power_dbm" name="power_dbm" type="number" step="any" value="27"></div>
+<div class="field"><label for="gain_dbi">Antenna gain (dBi)</label><input id="gain_dbi" name="gain_dbi" type="number" step="any" value="2"></div>
+<div class="field"><label for="distance_cm">Separation distance (cm)</label><input id="distance_cm" name="distance_cm" type="number" step="any" value="20"></div>
+<div class="field"><label for="frequency_mhz">Frequency (MHz)</label><input id="frequency_mhz" name="frequency_mhz" type="number" step="any" value="2400"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Power density</span><strong id="out_power_density">-</strong></div>
+<div class="outrow"><span>MPE limit</span><strong id="out_mpe_limit">-</strong></div>
+<div class="outrow"><span>Fraction of MPE limit</span><strong id="out_ratio">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">eirp_mw = pow(10, (power_dbm + gain_dbi)/10); power_density = eirp_mw / (4*pi*distance_cm^2); mpe_limit = frequency_mhz/1500 if frequency_mhz &lt;= 1500 else 1.0; ratio = power_density / mpe_limit  |  power_dbm = 27; gain_dbi = 2; distance_cm = 20; frequency_mhz = 2400</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.fcc.gov">https://www.fcc.gov</a> — FCC equipment authorization procedures (certification, SDoC), RF exposure MPE limits in 47 CFR 1.1310, application fee schedule (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.ecfr.gov">https://www.ecfr.gov</a> — 47 CFR Part 2 and 1.1310 RF exposure limits (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const power_dbm = parseFloat(document.getElementById('power_dbm').value);
+const gain_dbi = parseFloat(document.getElementById('gain_dbi').value);
+const distance_cm = parseFloat(document.getElementById('distance_cm').value);
+const frequency_mhz = parseFloat(document.getElementById('frequency_mhz').value);
+const msg = document.getElementById('msg');
+if (!isFinite(power_dbm) || !isFinite(gain_dbi) || !isFinite(distance_cm) || !isFinite(frequency_mhz)) { msg.textContent = 'Enter a number in every field.'; return; }
+const eirp_mw = Math.pow(10, ((power_dbm + gain_dbi) / 10));
+const power_density = (eirp_mw / ((4 * Math.PI) * (distance_cm ** 2)));
+const mpe_limit = ((frequency_mhz <= 1500) ? (frequency_mhz / 1500) : 1.0);
+const ratio = (power_density / mpe_limit);
+const numericOutputs = [power_density, mpe_limit, ratio];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_power_density').textContent = fmtNum2(power_density * 1);
+document.getElementById('out_mpe_limit').textContent = fmtNum2(mpe_limit * 1);
+document.getElementById('out_ratio').textContent = fmtNum2(ratio * 1);
+document.getElementById('worked').textContent =
+  "eirp_mw = pow(10, (power_dbm + gain_dbi)/10); power_density = eirp_mw / (4*pi*distance_cm^2); mpe_limit = frequency_mhz/1500 if frequency_mhz <= 1500 else 1.0; ratio = power_density / mpe_limit" + '  |  ' +
+  ["power_dbm = " + power_dbm, "gain_dbi = " + gain_dbi, "distance_cm = " + distance_cm, "frequency_mhz = " + frequency_mhz].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Norway Petroleum Linear Depreciation Schedule Calculator</title>
+<meta name="description" content="Straight-line depreciate offshore capex at the annual rate you enter, showing annual depreciation, accumulated amount, remaining basis and tax shield.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/norway-petroleum-depreciation-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/norway-petroleum-depreciation-calculator.html">
+<meta property="og:title" content="Norway Petroleum Linear Depreciation Schedule Calculator">
+<meta property="og:description" content="Straight-line depreciate offshore capex at the annual rate you enter, showing annual depreciation, accumulated amount, remaining basis and tax shield.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Norway Petroleum Linear Depreciation Schedule Calculator">
+<meta name="twitter:description" content="Straight-line depreciate offshore capex at the annual rate you enter, showing annual depreciation, accumulated amount, remaining basis and tax shield.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Norway Petroleum Linear Depreciation Schedule Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/norway-petroleum-depreciation-calculator.html",
+  "description": "Straight-line depreciate offshore capex at the annual rate you enter, showing annual depreciation, accumulated amount, remaining basis and tax shield.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Norway Petroleum Linear Depreciation Schedule Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Straight-line depreciate offshore capex at the annual rate you enter, showing annual depreciation, accumulated amount, remaining basis and tax shield.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="capex">Offshore capital expenditure (NOK)</label><input id="capex" name="capex" type="number" step="any" value="3000000000"></div>
+<div class="field"><label for="annual_rate_pct">Annual depreciation rate (pct)</label><input id="annual_rate_pct" name="annual_rate_pct" type="number" step="any" value="16.67"></div>
+<div class="field"><label for="years_used">Years in service (years)</label><input id="years_used" name="years_used" type="number" step="any" value="3"></div>
+<div class="field"><label for="tax_rate_pct">Tax rate (pct)</label><input id="tax_rate_pct" name="tax_rate_pct" type="number" step="any" value="78"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Annual depreciation</span><strong id="out_annual_dep">-</strong></div>
+<div class="outrow"><span>Accumulated depreciation</span><strong id="out_accumulated">-</strong></div>
+<div class="outrow"><span>Remaining tax basis</span><strong id="out_remaining">-</strong></div>
+<div class="outrow"><span>Annual tax shield</span><strong id="out_annual_tax_shield">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">annual_dep = capex * annual_rate_pct/100; accumulated = min(capex, annual_dep * years_used); remaining = capex - accumulated; annual_tax_shield = annual_dep * tax_rate_pct/100  |  capex = 3000000000; annual_rate_pct = 16.67; years_used = 3; tax_rate_pct = 78</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.skatteetaten.no/en/">https://www.skatteetaten.no/en/</a> — Norwegian petroleum tax: 22% general corporate tax plus special petroleum tax, uplift allowance, six-year linear depreciation (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.regjeringen.no/en/">https://www.regjeringen.no/en/</a> — Norwegian petroleum taxation rules and temporary amendments (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const capex = parseFloat(document.getElementById('capex').value);
+const annual_rate_pct = parseFloat(document.getElementById('annual_rate_pct').value);
+const years_used = parseFloat(document.getElementById('years_used').value);
+const tax_rate_pct = parseFloat(document.getElementById('tax_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(capex) || !isFinite(annual_rate_pct) || !isFinite(years_used) || !isFinite(tax_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_dep = ((capex * annual_rate_pct) / 100);
+const accumulated = Math.min(capex, (annual_dep * years_used));
+const remaining = (capex - accumulated);
+const annual_tax_shield = ((annual_dep * tax_rate_pct) / 100);
+const numericOutputs = [annual_dep, accumulated, remaining, annual_tax_shield];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_annual_dep').textContent = fmtUsd(annual_dep * 1);
+document.getElementById('out_accumulated').textContent = fmtUsd(accumulated * 1);
+document.getElementById('out_remaining').textContent = fmtUsd(remaining * 1);
+document.getElementById('out_annual_tax_shield').textContent = fmtUsd(annual_tax_shield * 1);
+document.getElementById('worked').textContent =
+  "annual_dep = capex * annual_rate_pct/100; accumulated = min(capex, annual_dep * years_used); remaining = capex - accumulated; annual_tax_shield = annual_dep * tax_rate_pct/100" + '  |  ' +
+  ["capex = " + capex, "annual_rate_pct = " + annual_rate_pct, "years_used = " + years_used, "tax_rate_pct = " + tax_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

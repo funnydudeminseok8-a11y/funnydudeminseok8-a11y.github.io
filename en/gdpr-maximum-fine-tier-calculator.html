@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPR Maximum Fine Tier Calculator</title>
+<meta name="description" content="Compute the GDPR fine ceiling from worldwide turnover for the 2% or 4% tier, taking the higher of the turnover percentage and the fixed cap.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gdpr-maximum-fine-tier-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gdpr-maximum-fine-tier-calculator.html">
+<meta property="og:title" content="GDPR Maximum Fine Tier Calculator">
+<meta property="og:description" content="Compute the GDPR fine ceiling from worldwide turnover for the 2% or 4% tier, taking the higher of the turnover percentage and the fixed cap.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GDPR Maximum Fine Tier Calculator">
+<meta name="twitter:description" content="Compute the GDPR fine ceiling from worldwide turnover for the 2% or 4% tier, taking the higher of the turnover percentage and the fixed cap.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GDPR Maximum Fine Tier Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gdpr-maximum-fine-tier-calculator.html",
+  "description": "Compute the GDPR fine ceiling from worldwide turnover for the 2% or 4% tier, taking the higher of the turnover percentage and the fixed cap.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GDPR Maximum Fine Tier Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute the GDPR fine ceiling from worldwide turnover for the 2% or 4% tier, taking the higher of the turnover percentage and the fixed cap.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="global_turnover">Total worldwide annual turnover (EUR)</label><input id="global_turnover" name="global_turnover" type="number" step="any" value="50000000"></div>
+<div class="field"><label for="tier">Infringement tier</label><select id="tier" name="tier"><option value="2pct">2pct</option><option value="4pct" selected>4pct</option></select></div>
+<div class="field"><label for="fixed_floor_2pct">Fixed cap for 2% tier (EUR)</label><input id="fixed_floor_2pct" name="fixed_floor_2pct" type="number" step="any" value="10000000"></div>
+<div class="field"><label for="fixed_floor_4pct">Fixed cap for 4% tier (EUR)</label><input id="fixed_floor_4pct" name="fixed_floor_4pct" type="number" step="any" value="20000000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Turnover-based amount</span><strong id="out_turnover_amount">-</strong></div>
+<div class="outrow"><span>Maximum GDPR fine</span><strong id="out_max_fine">-</strong></div>
+<div class="outrow"><span>Binding ceiling</span><strong id="out_binding">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">turnover_pct = 2 if tier == &#x27;2pct&#x27; else 4; turnover_amount = global_turnover * turnover_pct/100; fixed_floor = fixed_floor_2pct if tier == &#x27;2pct&#x27; else fixed_floor_4pct; max_fine = max(turnover_amount, fixed_floor)  |  global_turnover = 50000000; tier = 4pct; fixed_floor_2pct = 10000000; fixed_floor_4pct = 20000000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.edpb.europa.eu">https://www.edpb.europa.eu</a> — GDPR Article 83 administrative fines: EUR 10 million or 2% and EUR 20 million or 4% of total worldwide annual turnover (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://gdpr-info.eu/art-83-gdpr/">https://gdpr-info.eu/art-83-gdpr/</a> — Article 83 text on general conditions for imposing administrative fines (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const global_turnover = parseFloat(document.getElementById('global_turnover').value);
+const tier = document.getElementById('tier').value;
+const fixed_floor_2pct = parseFloat(document.getElementById('fixed_floor_2pct').value);
+const fixed_floor_4pct = parseFloat(document.getElementById('fixed_floor_4pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(global_turnover) || !isFinite(fixed_floor_2pct) || !isFinite(fixed_floor_4pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const turnover_pct = ((tier === "2pct") ? 2 : 4);
+const turnover_amount = ((global_turnover * turnover_pct) / 100);
+const fixed_floor = ((tier === "2pct") ? fixed_floor_2pct : fixed_floor_4pct);
+const max_fine = Math.max(turnover_amount, fixed_floor);
+const binding = ((turnover_amount >= fixed_floor) ? "Turnover percentage" : "Fixed cap");
+const numericOutputs = [turnover_amount, max_fine];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_turnover_amount').textContent = fmtUsd(turnover_amount * 1);
+document.getElementById('out_max_fine').textContent = fmtUsd(max_fine * 1);
+document.getElementById('out_binding').textContent = String(binding);
+document.getElementById('worked').textContent =
+  "turnover_pct = 2 if tier == '2pct' else 4; turnover_amount = global_turnover * turnover_pct/100; fixed_floor = fixed_floor_2pct if tier == '2pct' else fixed_floor_4pct; max_fine = max(turnover_amount, fixed_floor)" + '  |  ' +
+  ["global_turnover = " + global_turnover, "tier = " + tier, "fixed_floor_2pct = " + fixed_floor_2pct, "fixed_floor_4pct = " + fixed_floor_4pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

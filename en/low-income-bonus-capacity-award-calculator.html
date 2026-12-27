@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low-Income Communities Capacity Limitation Award Calculator</title>
+<meta name="description" content="Award requested capacity from a program category cap after amounts already allocated, and report the award, waitlist and remaining category capacity.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/low-income-bonus-capacity-award-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/low-income-bonus-capacity-award-calculator.html">
+<meta property="og:title" content="Low-Income Communities Capacity Limitation Award Calculator">
+<meta property="og:description" content="Award requested capacity from a program category cap after amounts already allocated, and report the award, waitlist and remaining category capacity.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Low-Income Communities Capacity Limitation Award Calculator">
+<meta name="twitter:description" content="Award requested capacity from a program category cap after amounts already allocated, and report the award, waitlist and remaining category capacity.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Low-Income Communities Capacity Limitation Award Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/low-income-bonus-capacity-award-calculator.html",
+  "description": "Award requested capacity from a program category cap after amounts already allocated, and report the award, waitlist and remaining category capacity.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Low-Income Communities Capacity Limitation Award Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Award requested capacity from a program category cap after amounts already allocated, and report the award, waitlist and remaining category capacity.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="program_capacity_mw">Category capacity limitation (MW)</label><input id="program_capacity_mw" name="program_capacity_mw" type="number" step="any" value="800"></div>
+<div class="field"><label for="already_allocated_mw">Capacity already allocated (MW)</label><input id="already_allocated_mw" name="already_allocated_mw" type="number" step="any" value="750"></div>
+<div class="field"><label for="requested_mw">Requested capacity (MW)</label><input id="requested_mw" name="requested_mw" type="number" step="any" value="60"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Capacity awarded</span><strong id="out_awarded">-</strong></div>
+<div class="outrow"><span>Capacity on waitlist</span><strong id="out_waitlist">-</strong></div>
+<div class="outrow"><span>Remaining category capacity</span><strong id="out_remaining_after">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">remaining = program_capacity_mw - already_allocated_mw; awarded = min(requested_mw, max(0, remaining)); waitlist = requested_mw - awarded; remaining_after = remaining - awarded  |  program_capacity_mw = 800; already_allocated_mw = 750; requested_mw = 60</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — Low-income communities bonus credit program: capacity limitation, 10 percentage point and 20 percentage point bonus rates, priority categories and application tiers (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.energy.gov">https://www.energy.gov</a> — DOE low-income communities bonus credit program annual capacity limitation and guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const program_capacity_mw = parseFloat(document.getElementById('program_capacity_mw').value);
+const already_allocated_mw = parseFloat(document.getElementById('already_allocated_mw').value);
+const requested_mw = parseFloat(document.getElementById('requested_mw').value);
+const msg = document.getElementById('msg');
+if (!isFinite(program_capacity_mw) || !isFinite(already_allocated_mw) || !isFinite(requested_mw)) { msg.textContent = 'Enter a number in every field.'; return; }
+const remaining = (program_capacity_mw - already_allocated_mw);
+const awarded = Math.min(requested_mw, Math.max(0, remaining));
+const waitlist = (requested_mw - awarded);
+const remaining_after = (remaining - awarded);
+const numericOutputs = [awarded, waitlist, remaining_after];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_awarded').textContent = fmtNum2(awarded * 1);
+document.getElementById('out_waitlist').textContent = fmtNum2(waitlist * 1);
+document.getElementById('out_remaining_after').textContent = fmtNum2(remaining_after * 1);
+document.getElementById('worked').textContent =
+  "remaining = program_capacity_mw - already_allocated_mw; awarded = min(requested_mw, max(0, remaining)); waitlist = requested_mw - awarded; remaining_after = remaining - awarded" + '  |  ' +
+  ["program_capacity_mw = " + program_capacity_mw, "already_allocated_mw = " + already_allocated_mw, "requested_mw = " + requested_mw].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

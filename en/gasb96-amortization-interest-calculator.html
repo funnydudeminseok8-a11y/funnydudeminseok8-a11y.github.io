@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GASB 96 First-Year Interest and Amortization Calculator</title>
+<meta name="description" content="Split the first-year subscription payment into GASB 96 interest expense and principal reduction, with the ending liability and ROU amortization.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gasb96-amortization-interest-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gasb96-amortization-interest-calculator.html">
+<meta property="og:title" content="GASB 96 First-Year Interest and Amortization Calculator">
+<meta property="og:description" content="Split the first-year subscription payment into GASB 96 interest expense and principal reduction, with the ending liability and ROU amortization.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GASB 96 First-Year Interest and Amortization Calculator">
+<meta name="twitter:description" content="Split the first-year subscription payment into GASB 96 interest expense and principal reduction, with the ending liability and ROU amortization.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GASB 96 First-Year Interest and Amortization Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gasb96-amortization-interest-calculator.html",
+  "description": "Split the first-year subscription payment into GASB 96 interest expense and principal reduction, with the ending liability and ROU amortization.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GASB 96 First-Year Interest and Amortization Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Split the first-year subscription payment into GASB 96 interest expense and principal reduction, with the ending liability and ROU amortization.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="liability_pv">Initial subscription liability (USD)</label><input id="liability_pv" name="liability_pv" type="number" step="any" value="100000"></div>
+<div class="field"><label for="rou_asset">Right-of-use asset (USD)</label><input id="rou_asset" name="rou_asset" type="number" step="any" value="104000"></div>
+<div class="field"><label for="interest_rate_pct">Interest rate (pct)</label><input id="interest_rate_pct" name="interest_rate_pct" type="number" step="any" value="4.5"></div>
+<div class="field"><label for="annual_payment">Annual payment (USD)</label><input id="annual_payment" name="annual_payment" type="number" step="any" value="12000"></div>
+<div class="field"><label for="term_years">Term (years)</label><input id="term_years" name="term_years" type="number" step="any" value="3"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>First-year interest expense</span><strong id="out_interest">-</strong></div>
+<div class="outrow"><span>First-year principal reduction</span><strong id="out_principal">-</strong></div>
+<div class="outrow"><span>Ending liability</span><strong id="out_ending_liability">-</strong></div>
+<div class="outrow"><span>Straight-line ROU amortization</span><strong id="out_rou_amortization">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">interest = liability_pv * interest_rate_pct/100; principal = annual_payment - interest; ending_liability = liability_pv - principal; rou_amortization = rou_asset / term_years  |  liability_pv = 100000; rou_asset = 104000; interest_rate_pct = 4.5; annual_payment = 12000; term_years = 3</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB Statement No. 96 subscription-based information technology arrangements: liability measurement, ROU asset, amortization (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB implementation guidance for SBITA discount rate and short-term exception (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const liability_pv = parseFloat(document.getElementById('liability_pv').value);
+const rou_asset = parseFloat(document.getElementById('rou_asset').value);
+const interest_rate_pct = parseFloat(document.getElementById('interest_rate_pct').value);
+const annual_payment = parseFloat(document.getElementById('annual_payment').value);
+const term_years = parseFloat(document.getElementById('term_years').value);
+const msg = document.getElementById('msg');
+if (!isFinite(liability_pv) || !isFinite(rou_asset) || !isFinite(interest_rate_pct) || !isFinite(annual_payment) || !isFinite(term_years)) { msg.textContent = 'Enter a number in every field.'; return; }
+const interest = ((liability_pv * interest_rate_pct) / 100);
+const principal = (annual_payment - interest);
+const ending_liability = (liability_pv - principal);
+const rou_amortization = (rou_asset / term_years);
+const numericOutputs = [interest, principal, ending_liability, rou_amortization];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_interest').textContent = fmtUsd(interest * 1);
+document.getElementById('out_principal').textContent = fmtUsd(principal * 1);
+document.getElementById('out_ending_liability').textContent = fmtUsd(ending_liability * 1);
+document.getElementById('out_rou_amortization').textContent = fmtUsd(rou_amortization * 1);
+document.getElementById('worked').textContent =
+  "interest = liability_pv * interest_rate_pct/100; principal = annual_payment - interest; ending_liability = liability_pv - principal; rou_amortization = rou_asset / term_years" + '  |  ' +
+  ["liability_pv = " + liability_pv, "rou_asset = " + rou_asset, "interest_rate_pct = " + interest_rate_pct, "annual_payment = " + annual_payment, "term_years = " + term_years].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

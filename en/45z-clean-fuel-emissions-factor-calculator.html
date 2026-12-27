@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45Z Clean Fuel Emissions Factor Calculator</title>
+<meta name="description" content="Multiply annual fuel volume by energy density and carbon intensity to get annual emissions and the reduction percentage versus the baseline intensity.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/45z-clean-fuel-emissions-factor-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/45z-clean-fuel-emissions-factor-calculator.html">
+<meta property="og:title" content="45Z Clean Fuel Emissions Factor Calculator">
+<meta property="og:description" content="Multiply annual fuel volume by energy density and carbon intensity to get annual emissions and the reduction percentage versus the baseline intensity.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="45Z Clean Fuel Emissions Factor Calculator">
+<meta name="twitter:description" content="Multiply annual fuel volume by energy density and carbon intensity to get annual emissions and the reduction percentage versus the baseline intensity.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "45Z Clean Fuel Emissions Factor Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/45z-clean-fuel-emissions-factor-calculator.html",
+  "description": "Multiply annual fuel volume by energy density and carbon intensity to get annual emissions and the reduction percentage versus the baseline intensity.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>45Z Clean Fuel Emissions Factor Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Multiply annual fuel volume by energy density and carbon intensity to get annual emissions and the reduction percentage versus the baseline intensity.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="gallons">Annual fuel volume (gallons)</label><input id="gallons" name="gallons" type="number" step="any" value="1000000"></div>
+<div class="field"><label for="energy_density">Energy density (MJ/gallon)</label><input id="energy_density" name="energy_density" type="number" step="any" value="120"></div>
+<div class="field"><label for="fuel_ci">Fuel carbon intensity (g CO2e/MJ)</label><input id="fuel_ci" name="fuel_ci" type="number" step="any" value="20"></div>
+<div class="field"><label for="baseline_ci">Baseline carbon intensity (g CO2e/MJ)</label><input id="baseline_ci" name="baseline_ci" type="number" step="any" value="50"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Annual emissions</span><strong id="out_annual_emissions_t">-</strong></div>
+<div class="outrow"><span>Emissions reduction</span><strong id="out_reduction_pct">-</strong></div>
+<div class="outrow"><span>Annual energy</span><strong id="out_annual_mj">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">annual_mj = gallons * energy_density; annual_emissions_t = annual_mj * fuel_ci / 1e6; reduction_pct = (baseline_ci - fuel_ci) / baseline_ci * 100  |  gallons = 1000000; energy_density = 120; fuel_ci = 20; baseline_ci = 50</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRC 45Z clean fuel production credit: emissions-rate based applicable amount, 0.50 kg CO2e per mmBtu dollar-per-ton conversion, prevailing wage 5x (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/45Z">https://www.law.cornell.edu/uscode/text/26/45Z</a> — statutory formula for the emissions factor and applicable amount (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const gallons = parseFloat(document.getElementById('gallons').value);
+const energy_density = parseFloat(document.getElementById('energy_density').value);
+const fuel_ci = parseFloat(document.getElementById('fuel_ci').value);
+const baseline_ci = parseFloat(document.getElementById('baseline_ci').value);
+const msg = document.getElementById('msg');
+if (!isFinite(gallons) || !isFinite(energy_density) || !isFinite(fuel_ci) || !isFinite(baseline_ci)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_mj = (gallons * energy_density);
+const annual_emissions_t = ((annual_mj * fuel_ci) / 1000000.0);
+const reduction_pct = (((baseline_ci - fuel_ci) / baseline_ci) * 100);
+const numericOutputs = [annual_emissions_t, reduction_pct, annual_mj];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_annual_emissions_t').textContent = fmtTons(annual_emissions_t * 1);
+document.getElementById('out_reduction_pct').textContent = fmtPct(reduction_pct * 1);
+document.getElementById('out_annual_mj').textContent = fmtNum(annual_mj * 1);
+document.getElementById('worked').textContent =
+  "annual_mj = gallons * energy_density; annual_emissions_t = annual_mj * fuel_ci / 1e6; reduction_pct = (baseline_ci - fuel_ci) / baseline_ci * 100" + '  |  ' +
+  ["gallons = " + gallons, "energy_density = " + energy_density, "fuel_ci = " + fuel_ci, "baseline_ci = " + baseline_ci].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

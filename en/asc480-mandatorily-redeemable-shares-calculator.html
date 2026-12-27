@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASC 480 Mandatorily Redeemable Shares Liability Calculator</title>
+<meta name="description" content="Measure the redemption liability for shares that must be redeemed on a fixed date, plus total and annual accretion from the issuance price you enter.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/asc480-mandatorily-redeemable-shares-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/asc480-mandatorily-redeemable-shares-calculator.html">
+<meta property="og:title" content="ASC 480 Mandatorily Redeemable Shares Liability Calculator">
+<meta property="og:description" content="Measure the redemption liability for shares that must be redeemed on a fixed date, plus total and annual accretion from the issuance price you enter.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ASC 480 Mandatorily Redeemable Shares Liability Calculator">
+<meta name="twitter:description" content="Measure the redemption liability for shares that must be redeemed on a fixed date, plus total and annual accretion from the issuance price you enter.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ASC 480 Mandatorily Redeemable Shares Liability Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/asc480-mandatorily-redeemable-shares-calculator.html",
+  "description": "Measure the redemption liability for shares that must be redeemed on a fixed date, plus total and annual accretion from the issuance price you enter.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>ASC 480 Mandatorily Redeemable Shares Liability Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Measure the redemption liability for shares that must be redeemed on a fixed date, plus total and annual accretion from the issuance price you enter.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="shares">Redeemable shares (shares)</label><input id="shares" name="shares" type="number" step="any" value="100000"></div>
+<div class="field"><label for="redemption_price">Redemption price per share (USD)</label><input id="redemption_price" name="redemption_price" type="number" step="any" value="12.5"></div>
+<div class="field"><label for="issuance_price">Issuance price per share (USD)</label><input id="issuance_price" name="issuance_price" type="number" step="any" value="10"></div>
+<div class="field"><label for="years_to_redemption">Years to mandatory redemption (years)</label><input id="years_to_redemption" name="years_to_redemption" type="number" step="any" value="5"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Redeemable liability</span><strong id="out_liability">-</strong></div>
+<div class="outrow"><span>Total accretion to redemption</span><strong id="out_total_accretion">-</strong></div>
+<div class="outrow"><span>Annual accretion</span><strong id="out_annual_accretion">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">liability = shares * redemption_price; total_accretion = shares * (redemption_price - issuance_price); annual_accretion = total_accretion / years_to_redemption  |  shares = 100000; redemption_price = 12.5; issuance_price = 10; years_to_redemption = 5</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.fasb.org">https://www.fasb.org</a> — ASC 480-10 mandatorily redeemable financial instruments, obligations to repurchase shares, and classification guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const shares = parseFloat(document.getElementById('shares').value);
+const redemption_price = parseFloat(document.getElementById('redemption_price').value);
+const issuance_price = parseFloat(document.getElementById('issuance_price').value);
+const years_to_redemption = parseFloat(document.getElementById('years_to_redemption').value);
+const msg = document.getElementById('msg');
+if (!isFinite(shares) || !isFinite(redemption_price) || !isFinite(issuance_price) || !isFinite(years_to_redemption)) { msg.textContent = 'Enter a number in every field.'; return; }
+const liability = (shares * redemption_price);
+const total_accretion = (shares * (redemption_price - issuance_price));
+const annual_accretion = (total_accretion / years_to_redemption);
+const numericOutputs = [liability, total_accretion, annual_accretion];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_liability').textContent = fmtUsd(liability * 1);
+document.getElementById('out_total_accretion').textContent = fmtUsd(total_accretion * 1);
+document.getElementById('out_annual_accretion').textContent = fmtUsd(annual_accretion * 1);
+document.getElementById('worked').textContent =
+  "liability = shares * redemption_price; total_accretion = shares * (redemption_price - issuance_price); annual_accretion = total_accretion / years_to_redemption" + '  |  ' +
+  ["shares = " + shares, "redemption_price = " + redemption_price, "issuance_price = " + issuance_price, "years_to_redemption = " + years_to_redemption].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

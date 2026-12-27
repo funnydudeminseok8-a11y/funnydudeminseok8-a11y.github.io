@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1446(f) Withholding Exemption Screening Calculator</title>
+<meta name="description" content="Screen a transferor for U.S.-person and effectively-connected-income exemptions from Section 1446(f) withholding, showing the basis and withholding required.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/section-1446f-exemption-screening-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/section-1446f-exemption-screening-calculator.html">
+<meta property="og:title" content="Section 1446(f) Withholding Exemption Screening Calculator">
+<meta property="og:description" content="Screen a transferor for U.S.-person and effectively-connected-income exemptions from Section 1446(f) withholding, showing the basis and withholding required.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Section 1446(f) Withholding Exemption Screening Calculator">
+<meta name="twitter:description" content="Screen a transferor for U.S.-person and effectively-connected-income exemptions from Section 1446(f) withholding, showing the basis and withholding required.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Section 1446(f) Withholding Exemption Screening Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/section-1446f-exemption-screening-calculator.html",
+  "description": "Screen a transferor for U.S.-person and effectively-connected-income exemptions from Section 1446(f) withholding, showing the basis and withholding required.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Section 1446(f) Withholding Exemption Screening Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Screen a transferor for U.S.-person and effectively-connected-income exemptions from Section 1446(f) withholding, showing the basis and withholding required.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="is_us_person">Transferor is a U.S. person</label><select id="is_us_person" name="is_us_person"><option value="yes">yes</option><option value="no" selected>no</option></select></div>
+<div class="field"><label for="eci_certified">Effectively connected income certification</label><select id="eci_certified" name="eci_certified"><option value="yes">yes</option><option value="no" selected>no</option></select></div>
+<div class="field"><label for="gain">Realized gain (USD)</label><input id="gain" name="gain" type="number" step="any" value="3000000"></div>
+<div class="field"><label for="withholding_rate_pct">Withholding rate (pct)</label><input id="withholding_rate_pct" name="withholding_rate_pct" type="number" step="any" value="10"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Withholding exemption</span><strong id="out_exempt">-</strong></div>
+<div class="outrow"><span>Withholding required</span><strong id="out_withholding">-</strong></div>
+<div class="outrow"><span>Exemption basis</span><strong id="out_exemption_type">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">exempt = is_us_person == &#x27;yes&#x27; or eci_certified == &#x27;yes&#x27;; withholding = 0 if exempt else gain * withholding_rate_pct/100; exemption_type = &#x27;U.S. person&#x27; if is_us_person == &#x27;yes&#x27; else &#x27;ECI certification&#x27; if eci_certified == &#x27;yes&#x27; else &#x27;None&#x27;  |  is_us_person = no; eci_certified = no; gain = 3000000; withholding_rate_pct = 10</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRC 1446(f) withholding on disposition of partnership interests: 10% withholding on amount realized less basis, certificates, publicly traded partnership exceptions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/1446">https://www.law.cornell.edu/uscode/text/26/1446</a> — IRC 1446(f) statutory text and Treasury regulations (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const is_us_person = document.getElementById('is_us_person').value;
+const eci_certified = document.getElementById('eci_certified').value;
+const gain = parseFloat(document.getElementById('gain').value);
+const withholding_rate_pct = parseFloat(document.getElementById('withholding_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(gain) || !isFinite(withholding_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const exempt = ((is_us_person === "yes") || (eci_certified === "yes"));
+const withholding = (exempt ? 0 : ((gain * withholding_rate_pct) / 100));
+const exemption_type = ((is_us_person === "yes") ? "U.S. person" : ((eci_certified === "yes") ? "ECI certification" : "None"));
+const numericOutputs = [withholding];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_exempt').textContent = (typeof exempt === 'boolean' ? (exempt ? "Yes" : "No") : String(exempt));
+document.getElementById('out_withholding').textContent = fmtUsd(withholding * 1);
+document.getElementById('out_exemption_type').textContent = String(exemption_type);
+document.getElementById('worked').textContent =
+  "exempt = is_us_person == 'yes' or eci_certified == 'yes'; withholding = 0 if exempt else gain * withholding_rate_pct/100; exemption_type = 'U.S. person' if is_us_person == 'yes' else 'ECI certification' if eci_certified == 'yes' else 'None'" + '  |  ' +
+  ["is_us_person = " + is_us_person, "eci_certified = " + eci_certified, "gain = " + gain, "withholding_rate_pct = " + withholding_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

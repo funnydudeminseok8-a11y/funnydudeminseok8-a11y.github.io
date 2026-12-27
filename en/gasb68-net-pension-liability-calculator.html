@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GASB 68 Net Pension Liability Calculator</title>
+<meta name="description" content="Subtract fiduciary net position from total pension liability to get the GASB 68 net pension liability, funded ratio and unfunded share.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gasb68-net-pension-liability-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gasb68-net-pension-liability-calculator.html">
+<meta property="og:title" content="GASB 68 Net Pension Liability Calculator">
+<meta property="og:description" content="Subtract fiduciary net position from total pension liability to get the GASB 68 net pension liability, funded ratio and unfunded share.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GASB 68 Net Pension Liability Calculator">
+<meta name="twitter:description" content="Subtract fiduciary net position from total pension liability to get the GASB 68 net pension liability, funded ratio and unfunded share.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GASB 68 Net Pension Liability Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gasb68-net-pension-liability-calculator.html",
+  "description": "Subtract fiduciary net position from total pension liability to get the GASB 68 net pension liability, funded ratio and unfunded share.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GASB 68 Net Pension Liability Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Subtract fiduciary net position from total pension liability to get the GASB 68 net pension liability, funded ratio and unfunded share.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="total_pension_liability">Total pension liability (USD)</label><input id="total_pension_liability" name="total_pension_liability" type="number" step="any" value="120000000"></div>
+<div class="field"><label for="fiduciary_net_position">Plan fiduciary net position (USD)</label><input id="fiduciary_net_position" name="fiduciary_net_position" type="number" step="any" value="95000000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Net pension liability</span><strong id="out_net_pension_liability">-</strong></div>
+<div class="outrow"><span>Plan funded ratio</span><strong id="out_funded_ratio">-</strong></div>
+<div class="outrow"><span>Unfunded share</span><strong id="out_npl_share">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">net_pension_liability = total_pension_liability - fiduciary_net_position; funded_ratio = fiduciary_net_position / total_pension_liability * 100; npl_share = net_pension_liability / total_pension_liability * 100  |  total_pension_liability = 120000000; fiduciary_net_position = 95000000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB Statement No. 68 accounting and financial reporting for pensions: net pension liability, deferred outflows/inflows of resources, pension expense (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB 68 implementation guidance for measurement date and amortization periods (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const total_pension_liability = parseFloat(document.getElementById('total_pension_liability').value);
+const fiduciary_net_position = parseFloat(document.getElementById('fiduciary_net_position').value);
+const msg = document.getElementById('msg');
+if (!isFinite(total_pension_liability) || !isFinite(fiduciary_net_position)) { msg.textContent = 'Enter a number in every field.'; return; }
+const net_pension_liability = (total_pension_liability - fiduciary_net_position);
+const funded_ratio = ((fiduciary_net_position / total_pension_liability) * 100);
+const npl_share = ((net_pension_liability / total_pension_liability) * 100);
+const numericOutputs = [net_pension_liability, funded_ratio, npl_share];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_net_pension_liability').textContent = fmtUsd(net_pension_liability * 1);
+document.getElementById('out_funded_ratio').textContent = fmtPct(funded_ratio * 1);
+document.getElementById('out_npl_share').textContent = fmtPct(npl_share * 1);
+document.getElementById('worked').textContent =
+  "net_pension_liability = total_pension_liability - fiduciary_net_position; funded_ratio = fiduciary_net_position / total_pension_liability * 100; npl_share = net_pension_liability / total_pension_liability * 100" + '  |  ' +
+  ["total_pension_liability = " + total_pension_liability, "fiduciary_net_position = " + fiduciary_net_position].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

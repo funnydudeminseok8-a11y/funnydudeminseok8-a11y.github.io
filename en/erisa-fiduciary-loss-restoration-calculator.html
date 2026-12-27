@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERISA Fiduciary Loss Restoration Calculator</title>
+<meta name="description" content="Restore a plan loss with lost earnings over the years you enter, subtract any earnings already restored and report the net amount owed to the plan.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/erisa-fiduciary-loss-restoration-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/erisa-fiduciary-loss-restoration-calculator.html">
+<meta property="og:title" content="ERISA Fiduciary Loss Restoration Calculator">
+<meta property="og:description" content="Restore a plan loss with lost earnings over the years you enter, subtract any earnings already restored and report the net amount owed to the plan.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ERISA Fiduciary Loss Restoration Calculator">
+<meta name="twitter:description" content="Restore a plan loss with lost earnings over the years you enter, subtract any earnings already restored and report the net amount owed to the plan.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ERISA Fiduciary Loss Restoration Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/erisa-fiduciary-loss-restoration-calculator.html",
+  "description": "Restore a plan loss with lost earnings over the years you enter, subtract any earnings already restored and report the net amount owed to the plan.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>ERISA Fiduciary Loss Restoration Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Restore a plan loss with lost earnings over the years you enter, subtract any earnings already restored and report the net amount owed to the plan.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="plan_loss">Plan loss (USD)</label><input id="plan_loss" name="plan_loss" type="number" step="any" value="200000"></div>
+<div class="field"><label for="interest_rate_pct">Restoration interest rate (pct)</label><input id="interest_rate_pct" name="interest_rate_pct" type="number" step="any" value="6"></div>
+<div class="field"><label for="years">Years of lost earnings (years)</label><input id="years" name="years" type="number" step="any" value="2"></div>
+<div class="field"><label for="corrected_earnings">Earnings already restored (USD)</label><input id="corrected_earnings" name="corrected_earnings" type="number" step="any" value="15000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Loss plus lost earnings</span><strong id="out_gross_restoration">-</strong></div>
+<div class="outrow"><span>Net amount to restore</span><strong id="out_net_restoration">-</strong></div>
+<div class="outrow"><span>Lost earnings component</span><strong id="out_interest_component">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">gross_restoration = plan_loss * pow(1 + interest_rate_pct/100, years); net_restoration = max(0, gross_restoration + 0 - corrected_earnings)  |  plan_loss = 200000; interest_rate_pct = 6; years = 2; corrected_earnings = 15000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.dol.gov/agencies/ebsa">https://www.dol.gov/agencies/ebsa</a> — ERISA section 502(l) civil penalty, IRC 4975 prohibited transaction excise tax, ERISA section 412 fidelity bond amount (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/29/1112">https://www.law.cornell.edu/uscode/text/29/1112</a> — ERISA section 412 fidelity bond statutory text (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const plan_loss = parseFloat(document.getElementById('plan_loss').value);
+const interest_rate_pct = parseFloat(document.getElementById('interest_rate_pct').value);
+const years = parseFloat(document.getElementById('years').value);
+const corrected_earnings = parseFloat(document.getElementById('corrected_earnings').value);
+const msg = document.getElementById('msg');
+if (!isFinite(plan_loss) || !isFinite(interest_rate_pct) || !isFinite(years) || !isFinite(corrected_earnings)) { msg.textContent = 'Enter a number in every field.'; return; }
+const gross_restoration = (plan_loss * Math.pow((1 + (interest_rate_pct / 100)), years));
+const net_restoration = Math.max(0, ((gross_restoration + 0) - corrected_earnings));
+const interest_component = (gross_restoration - plan_loss);
+const numericOutputs = [gross_restoration, net_restoration, interest_component];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_gross_restoration').textContent = fmtUsd(gross_restoration * 1);
+document.getElementById('out_net_restoration').textContent = fmtUsd(net_restoration * 1);
+document.getElementById('out_interest_component').textContent = fmtUsd(interest_component * 1);
+document.getElementById('worked').textContent =
+  "gross_restoration = plan_loss * pow(1 + interest_rate_pct/100, years); net_restoration = max(0, gross_restoration + 0 - corrected_earnings)" + '  |  ' +
+  ["plan_loss = " + plan_loss, "interest_rate_pct = " + interest_rate_pct, "years = " + years, "corrected_earnings = " + corrected_earnings].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

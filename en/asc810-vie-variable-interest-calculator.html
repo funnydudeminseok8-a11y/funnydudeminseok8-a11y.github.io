@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASC 810 VIE Variable Interest Calculator</title>
+<meta name="description" content="Aggregate loans, guarantees and fee arrangements into an entity&#x27;s variable interests, add the equity investment and report the fee share of total exposure.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/asc810-vie-variable-interest-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/asc810-vie-variable-interest-calculator.html">
+<meta property="og:title" content="ASC 810 VIE Variable Interest Calculator">
+<meta property="og:description" content="Aggregate loans, guarantees and fee arrangements into an entity&#x27;s variable interests, add the equity investment and report the fee share of total exposure.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ASC 810 VIE Variable Interest Calculator">
+<meta name="twitter:description" content="Aggregate loans, guarantees and fee arrangements into an entity&#x27;s variable interests, add the equity investment and report the fee share of total exposure.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ASC 810 VIE Variable Interest Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/asc810-vie-variable-interest-calculator.html",
+  "description": "Aggregate loans, guarantees and fee arrangements into an entity's variable interests, add the equity investment and report the fee share of total exposure.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>ASC 810 VIE Variable Interest Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Aggregate loans, guarantees and fee arrangements into an entity's variable interests, add the equity investment and report the fee share of total exposure.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="loans">Loans and notes receivable (USD)</label><input id="loans" name="loans" type="number" step="any" value="1200000"></div>
+<div class="field"><label for="guarantees">Guarantees (USD)</label><input id="guarantees" name="guarantees" type="number" step="any" value="500000"></div>
+<div class="field"><label for="fee_arrangements">Fee arrangements (USD)</label><input id="fee_arrangements" name="fee_arrangements" type="number" step="any" value="150000"></div>
+<div class="field"><label for="equity_investment">Direct equity investment (USD)</label><input id="equity_investment" name="equity_investment" type="number" step="any" value="300000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Aggregate variable interests</span><strong id="out_variable_interests">-</strong></div>
+<div class="outrow"><span>Total exposure</span><strong id="out_total_exposure">-</strong></div>
+<div class="outrow"><span>Fee share of exposure</span><strong id="out_fee_share">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">variable_interests = loans + guarantees + fee_arrangements; total_exposure = variable_interests + equity_investment; fee_share = fee_arrangements / total_exposure * 100  |  loans = 1200000; guarantees = 500000; fee_arrangements = 150000; equity_investment = 300000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.fasb.org">https://www.fasb.org</a> — ASC 810-10 variable interest entity model: primary beneficiary, power to direct, obligation to absorb losses, variable interests (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const loans = parseFloat(document.getElementById('loans').value);
+const guarantees = parseFloat(document.getElementById('guarantees').value);
+const fee_arrangements = parseFloat(document.getElementById('fee_arrangements').value);
+const equity_investment = parseFloat(document.getElementById('equity_investment').value);
+const msg = document.getElementById('msg');
+if (!isFinite(loans) || !isFinite(guarantees) || !isFinite(fee_arrangements) || !isFinite(equity_investment)) { msg.textContent = 'Enter a number in every field.'; return; }
+const variable_interests = ((loans + guarantees) + fee_arrangements);
+const total_exposure = (variable_interests + equity_investment);
+const fee_share = ((fee_arrangements / total_exposure) * 100);
+const numericOutputs = [variable_interests, total_exposure, fee_share];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_variable_interests').textContent = fmtUsd(variable_interests * 1);
+document.getElementById('out_total_exposure').textContent = fmtUsd(total_exposure * 1);
+document.getElementById('out_fee_share').textContent = fmtPct(fee_share * 1);
+document.getElementById('worked').textContent =
+  "variable_interests = loans + guarantees + fee_arrangements; total_exposure = variable_interests + equity_investment; fee_share = fee_arrangements / total_exposure * 100" + '  |  ' +
+  ["loans = " + loans, "guarantees = " + guarantees, "fee_arrangements = " + fee_arrangements, "equity_investment = " + equity_investment].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

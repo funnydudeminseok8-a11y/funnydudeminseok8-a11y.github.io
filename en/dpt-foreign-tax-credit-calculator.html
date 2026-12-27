@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPT Foreign Tax Credit Relief Calculator</title>
+<meta name="description" content="Cap foreign tax credit relief against the diverted profits tax charge at the relief percentage you enter, and return creditable tax and net DPT payable.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/dpt-foreign-tax-credit-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/dpt-foreign-tax-credit-calculator.html">
+<meta property="og:title" content="DPT Foreign Tax Credit Relief Calculator">
+<meta property="og:description" content="Cap foreign tax credit relief against the diverted profits tax charge at the relief percentage you enter, and return creditable tax and net DPT payable.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DPT Foreign Tax Credit Relief Calculator">
+<meta name="twitter:description" content="Cap foreign tax credit relief against the diverted profits tax charge at the relief percentage you enter, and return creditable tax and net DPT payable.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DPT Foreign Tax Credit Relief Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/dpt-foreign-tax-credit-calculator.html",
+  "description": "Cap foreign tax credit relief against the diverted profits tax charge at the relief percentage you enter, and return creditable tax and net DPT payable.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>DPT Foreign Tax Credit Relief Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Cap foreign tax credit relief against the diverted profits tax charge at the relief percentage you enter, and return creditable tax and net DPT payable.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="dpt_charge">DPT charge (GBP)</label><input id="dpt_charge" name="dpt_charge" type="number" step="any" value="250000"></div>
+<div class="field"><label for="foreign_tax_paid">Foreign tax paid on the same profits (GBP)</label><input id="foreign_tax_paid" name="foreign_tax_paid" type="number" step="any" value="120000"></div>
+<div class="field"><label for="relief_cap_pct">Relief cap (pct)</label><input id="relief_cap_pct" name="relief_cap_pct" type="number" step="any" value="100"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Creditable foreign tax</span><strong id="out_creditable">-</strong></div>
+<div class="outrow"><span>Net DPT payable</span><strong id="out_net_payable">-</strong></div>
+<div class="outrow"><span>Relief ratio</span><strong id="out_relief_ratio">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">creditable = min(dpt_charge, foreign_tax_paid * relief_cap_pct/100); net_payable = dpt_charge - creditable  |  dpt_charge = 250000; foreign_tax_paid = 120000; relief_cap_pct = 100</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/government/organisations/hm-revenue-customs">https://www.gov.uk/government/organisations/hm-revenue-customs</a> — Diverted profits tax guidance: effective tax mismatch outcome, 25% mismatch fraction, DPT rate, preliminary notice and response windows (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.legislation.gov.uk">https://www.legislation.gov.uk</a> — Finance Act 2015 Part 3 diverted profits tax provisions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const dpt_charge = parseFloat(document.getElementById('dpt_charge').value);
+const foreign_tax_paid = parseFloat(document.getElementById('foreign_tax_paid').value);
+const relief_cap_pct = parseFloat(document.getElementById('relief_cap_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(dpt_charge) || !isFinite(foreign_tax_paid) || !isFinite(relief_cap_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const creditable = Math.min(dpt_charge, ((foreign_tax_paid * relief_cap_pct) / 100));
+const net_payable = (dpt_charge - creditable);
+const relief_ratio = ((creditable / dpt_charge) * 100);
+const numericOutputs = [creditable, net_payable, relief_ratio];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_creditable').textContent = fmtUsd(creditable * 1);
+document.getElementById('out_net_payable').textContent = fmtUsd(net_payable * 1);
+document.getElementById('out_relief_ratio').textContent = fmtPct(relief_ratio * 1);
+document.getElementById('worked').textContent =
+  "creditable = min(dpt_charge, foreign_tax_paid * relief_cap_pct/100); net_payable = dpt_charge - creditable" + '  |  ' +
+  ["dpt_charge = " + dpt_charge, "foreign_tax_paid = " + foreign_tax_paid, "relief_cap_pct = " + relief_cap_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

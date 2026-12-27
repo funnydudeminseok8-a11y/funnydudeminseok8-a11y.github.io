@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPR Fine Gravity Adjustment Calculator</title>
+<meta name="description" content="Start from the statutory maximum fine, apply the starting point and aggravating or mitigating percentages, and cap the adjusted fine at the ceiling.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gdpr-fine-gravity-adjustment-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gdpr-fine-gravity-adjustment-calculator.html">
+<meta property="og:title" content="GDPR Fine Gravity Adjustment Calculator">
+<meta property="og:description" content="Start from the statutory maximum fine, apply the starting point and aggravating or mitigating percentages, and cap the adjusted fine at the ceiling.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GDPR Fine Gravity Adjustment Calculator">
+<meta name="twitter:description" content="Start from the statutory maximum fine, apply the starting point and aggravating or mitigating percentages, and cap the adjusted fine at the ceiling.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GDPR Fine Gravity Adjustment Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gdpr-fine-gravity-adjustment-calculator.html",
+  "description": "Start from the statutory maximum fine, apply the starting point and aggravating or mitigating percentages, and cap the adjusted fine at the ceiling.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GDPR Fine Gravity Adjustment Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Start from the statutory maximum fine, apply the starting point and aggravating or mitigating percentages, and cap the adjusted fine at the ceiling.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="statutory_max">Statutory maximum fine (EUR)</label><input id="statutory_max" name="statutory_max" type="number" step="any" value="20000000"></div>
+<div class="field"><label for="starting_point_pct">Starting point share of maximum (pct)</label><input id="starting_point_pct" name="starting_point_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="aggravating_pct">Aggravating adjustment (pct)</label><input id="aggravating_pct" name="aggravating_pct" type="number" step="any" value="20"></div>
+<div class="field"><label for="mitigating_pct">Mitigating adjustment (pct)</label><input id="mitigating_pct" name="mitigating_pct" type="number" step="any" value="10"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Starting amount</span><strong id="out_starting_amount">-</strong></div>
+<div class="outrow"><span>Adjusted fine</span><strong id="out_adjusted">-</strong></div>
+<div class="outrow"><span>Capped final fine</span><strong id="out_final_fine">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">starting_amount = statutory_max * starting_point_pct/100; adjusted = starting_amount * (1 + aggravating_pct/100 - mitigating_pct/100); final_fine = min(statutory_max, max(0, adjusted))  |  statutory_max = 20000000; starting_point_pct = 50; aggravating_pct = 20; mitigating_pct = 10</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.edpb.europa.eu">https://www.edpb.europa.eu</a> — GDPR Article 83 administrative fines: EUR 10 million or 2% and EUR 20 million or 4% of total worldwide annual turnover (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://gdpr-info.eu/art-83-gdpr/">https://gdpr-info.eu/art-83-gdpr/</a> — Article 83 text on general conditions for imposing administrative fines (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const statutory_max = parseFloat(document.getElementById('statutory_max').value);
+const starting_point_pct = parseFloat(document.getElementById('starting_point_pct').value);
+const aggravating_pct = parseFloat(document.getElementById('aggravating_pct').value);
+const mitigating_pct = parseFloat(document.getElementById('mitigating_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(statutory_max) || !isFinite(starting_point_pct) || !isFinite(aggravating_pct) || !isFinite(mitigating_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const starting_amount = ((statutory_max * starting_point_pct) / 100);
+const adjusted = (starting_amount * ((1 + (aggravating_pct / 100)) - (mitigating_pct / 100)));
+const final_fine = Math.min(statutory_max, Math.max(0, adjusted));
+const numericOutputs = [starting_amount, adjusted, final_fine];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_starting_amount').textContent = fmtUsd(starting_amount * 1);
+document.getElementById('out_adjusted').textContent = fmtUsd(adjusted * 1);
+document.getElementById('out_final_fine').textContent = fmtUsd(final_fine * 1);
+document.getElementById('worked').textContent =
+  "starting_amount = statutory_max * starting_point_pct/100; adjusted = starting_amount * (1 + aggravating_pct/100 - mitigating_pct/100); final_fine = min(statutory_max, max(0, adjusted))" + '  |  ' +
+  ["statutory_max = " + statutory_max, "starting_point_pct = " + starting_point_pct, "aggravating_pct = " + aggravating_pct, "mitigating_pct = " + mitigating_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

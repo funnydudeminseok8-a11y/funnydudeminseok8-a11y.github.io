@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45V Hydrogen Per-Kilogram Payment Calculator</title>
+<meta name="description" content="Turn the 45V applicable percentage, base credit rate, wage multiplier and eligible hydrogen output into the credit per kilogram and annual payment.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/45v-hydrogen-per-kilogram-payment-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/45v-hydrogen-per-kilogram-payment-calculator.html">
+<meta property="og:title" content="45V Hydrogen Per-Kilogram Payment Calculator">
+<meta property="og:description" content="Turn the 45V applicable percentage, base credit rate, wage multiplier and eligible hydrogen output into the credit per kilogram and annual payment.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="45V Hydrogen Per-Kilogram Payment Calculator">
+<meta name="twitter:description" content="Turn the 45V applicable percentage, base credit rate, wage multiplier and eligible hydrogen output into the credit per kilogram and annual payment.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "45V Hydrogen Per-Kilogram Payment Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/45v-hydrogen-per-kilogram-payment-calculator.html",
+  "description": "Turn the 45V applicable percentage, base credit rate, wage multiplier and eligible hydrogen output into the credit per kilogram and annual payment.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>45V Hydrogen Per-Kilogram Payment Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Turn the 45V applicable percentage, base credit rate, wage multiplier and eligible hydrogen output into the credit per kilogram and annual payment.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="base_rate">Base credit rate (USD/kg)</label><input id="base_rate" name="base_rate" type="number" step="any" value="0.6"></div>
+<div class="field"><label for="tier_pct">Applicable percentage (pct)</label><input id="tier_pct" name="tier_pct" type="number" step="any" value="33.4"></div>
+<div class="field"><label for="prevailing_wage">Prevailing wage and apprenticeship met</label><select id="prevailing_wage" name="prevailing_wage"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="field"><label for="mul">Wage multiplier (x)</label><input id="mul" name="mul" type="number" step="any" value="5"></div>
+<div class="field"><label for="eligible_kg">Eligible hydrogen produced (kg)</label><input id="eligible_kg" name="eligible_kg" type="number" step="any" value="1000000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Credit per kilogram</span><strong id="out_per_kg">-</strong></div>
+<div class="outrow"><span>Annual credit payment</span><strong id="out_payment">-</strong></div>
+<div class="outrow"><span>Applied multiplier</span><strong id="out_multiplier">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">multiplier = mul if prevailing_wage == &#x27;yes&#x27; else 1; per_kg = base_rate * tier_pct/100 * multiplier; payment = per_kg * eligible_kg  |  base_rate = 0.6; tier_pct = 33.4; prevailing_wage = yes; mul = 5; eligible_kg = 1000000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRC 45V clean hydrogen production credit: emissions-rate tiers (kg CO2e/kg H2), base rate, prevailing-wage/apprenticeship 5x multiplier, begin-construction window (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/45V">https://www.law.cornell.edu/uscode/text/26/45V</a> — statutory text of 45V applicable percentage table and wage requirements (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const base_rate = parseFloat(document.getElementById('base_rate').value);
+const tier_pct = parseFloat(document.getElementById('tier_pct').value);
+const prevailing_wage = document.getElementById('prevailing_wage').value;
+const mul = parseFloat(document.getElementById('mul').value);
+const eligible_kg = parseFloat(document.getElementById('eligible_kg').value);
+const msg = document.getElementById('msg');
+if (!isFinite(base_rate) || !isFinite(tier_pct) || !isFinite(mul) || !isFinite(eligible_kg)) { msg.textContent = 'Enter a number in every field.'; return; }
+const multiplier = ((prevailing_wage === "yes") ? mul : 1);
+const per_kg = (((base_rate * tier_pct) / 100) * multiplier);
+const payment = (per_kg * eligible_kg);
+const numericOutputs = [per_kg, payment, multiplier];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_per_kg').textContent = fmtUsd(per_kg * 1);
+document.getElementById('out_payment').textContent = fmtUsd(payment * 1);
+document.getElementById('out_multiplier').textContent = fmtNum(multiplier * 1);
+document.getElementById('worked').textContent =
+  "multiplier = mul if prevailing_wage == 'yes' else 1; per_kg = base_rate * tier_pct/100 * multiplier; payment = per_kg * eligible_kg" + '  |  ' +
+  ["base_rate = " + base_rate, "tier_pct = " + tier_pct, "prevailing_wage = " + prevailing_wage, "mul = " + mul, "eligible_kg = " + eligible_kg].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

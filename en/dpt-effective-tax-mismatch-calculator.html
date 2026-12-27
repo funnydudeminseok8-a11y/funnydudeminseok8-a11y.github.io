@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diverted Profits Tax Effective Mismatch Calculator</title>
+<meta name="description" content="Convert a tax mismatch amount into taxable diverted profits and the diverted profits tax charge using the mismatch fraction, period fraction and DPT rate.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/dpt-effective-tax-mismatch-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/dpt-effective-tax-mismatch-calculator.html">
+<meta property="og:title" content="Diverted Profits Tax Effective Mismatch Calculator">
+<meta property="og:description" content="Convert a tax mismatch amount into taxable diverted profits and the diverted profits tax charge using the mismatch fraction, period fraction and DPT rate.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Diverted Profits Tax Effective Mismatch Calculator">
+<meta name="twitter:description" content="Convert a tax mismatch amount into taxable diverted profits and the diverted profits tax charge using the mismatch fraction, period fraction and DPT rate.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Diverted Profits Tax Effective Mismatch Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/dpt-effective-tax-mismatch-calculator.html",
+  "description": "Convert a tax mismatch amount into taxable diverted profits and the diverted profits tax charge using the mismatch fraction, period fraction and DPT rate.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Diverted Profits Tax Effective Mismatch Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Convert a tax mismatch amount into taxable diverted profits and the diverted profits tax charge using the mismatch fraction, period fraction and DPT rate.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="mismatch_amount">Effective tax mismatch amount (GBP)</label><input id="mismatch_amount" name="mismatch_amount" type="number" step="any" value="1000000"></div>
+<div class="field"><label for="mismatch_fraction_pct">Mismatch fraction (pct)</label><input id="mismatch_fraction_pct" name="mismatch_fraction_pct" type="number" step="any" value="25"></div>
+<div class="field"><label for="dpt_rate_pct">DPT rate (pct)</label><input id="dpt_rate_pct" name="dpt_rate_pct" type="number" step="any" value="25"></div>
+<div class="field"><label for="period_fraction">Accounting period fraction (pct)</label><input id="period_fraction" name="period_fraction" type="number" step="any" value="100"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Taxable diverted profits</span><strong id="out_taxable_diverted_profits">-</strong></div>
+<div class="outrow"><span>DPT charge</span><strong id="out_dpt_charge">-</strong></div>
+<div class="outrow"><span>Effective rate on mismatch</span><strong id="out_effective_mismatch_rate">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">taxable_diverted_profits = mismatch_amount * mismatch_fraction_pct/100 * period_fraction/100; dpt_charge = taxable_diverted_profits * dpt_rate_pct/100  |  mismatch_amount = 1000000; mismatch_fraction_pct = 25; dpt_rate_pct = 25; period_fraction = 100</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/government/organisations/hm-revenue-customs">https://www.gov.uk/government/organisations/hm-revenue-customs</a> — Diverted profits tax guidance: effective tax mismatch outcome, 25% mismatch fraction, DPT rate, preliminary notice and response windows (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.legislation.gov.uk">https://www.legislation.gov.uk</a> — Finance Act 2015 Part 3 diverted profits tax provisions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const mismatch_amount = parseFloat(document.getElementById('mismatch_amount').value);
+const mismatch_fraction_pct = parseFloat(document.getElementById('mismatch_fraction_pct').value);
+const dpt_rate_pct = parseFloat(document.getElementById('dpt_rate_pct').value);
+const period_fraction = parseFloat(document.getElementById('period_fraction').value);
+const msg = document.getElementById('msg');
+if (!isFinite(mismatch_amount) || !isFinite(mismatch_fraction_pct) || !isFinite(dpt_rate_pct) || !isFinite(period_fraction)) { msg.textContent = 'Enter a number in every field.'; return; }
+const taxable_diverted_profits = ((((mismatch_amount * mismatch_fraction_pct) / 100) * period_fraction) / 100);
+const dpt_charge = ((taxable_diverted_profits * dpt_rate_pct) / 100);
+const effective_mismatch_rate = ((dpt_charge / mismatch_amount) * 100);
+const numericOutputs = [taxable_diverted_profits, dpt_charge, effective_mismatch_rate];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_taxable_diverted_profits').textContent = fmtUsd(taxable_diverted_profits * 1);
+document.getElementById('out_dpt_charge').textContent = fmtUsd(dpt_charge * 1);
+document.getElementById('out_effective_mismatch_rate').textContent = fmtPct(effective_mismatch_rate * 1);
+document.getElementById('worked').textContent =
+  "taxable_diverted_profits = mismatch_amount * mismatch_fraction_pct/100 * period_fraction/100; dpt_charge = taxable_diverted_profits * dpt_rate_pct/100" + '  |  ' +
+  ["mismatch_amount = " + mismatch_amount, "mismatch_fraction_pct = " + mismatch_fraction_pct, "dpt_rate_pct = " + dpt_rate_pct, "period_fraction = " + period_fraction].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSFR Required Stable Funding Calculator</title>
+<meta name="description" content="Apply Basel III RSF weights to cash, loans and liquid securities to total required stable funding, with the weighted RSF ratio and total assets.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/nsfr-required-stable-funding-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/nsfr-required-stable-funding-calculator.html">
+<meta property="og:title" content="NSFR Required Stable Funding Calculator">
+<meta property="og:description" content="Apply Basel III RSF weights to cash, loans and liquid securities to total required stable funding, with the weighted RSF ratio and total assets.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NSFR Required Stable Funding Calculator">
+<meta name="twitter:description" content="Apply Basel III RSF weights to cash, loans and liquid securities to total required stable funding, with the weighted RSF ratio and total assets.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "NSFR Required Stable Funding Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/nsfr-required-stable-funding-calculator.html",
+  "description": "Apply Basel III RSF weights to cash, loans and liquid securities to total required stable funding, with the weighted RSF ratio and total assets.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>NSFR Required Stable Funding Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Apply Basel III RSF weights to cash, loans and liquid securities to total required stable funding, with the weighted RSF ratio and total assets.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="cash">Cash and central bank reserves (USD)</label><input id="cash" name="cash" type="number" step="any" value="5000000"></div>
+<div class="field"><label for="long_term_loans">Loans over one year (USD)</label><input id="long_term_loans" name="long_term_loans" type="number" step="any" value="60000000"></div>
+<div class="field"><label for="short_term_loans">Loans under one year (USD)</label><input id="short_term_loans" name="short_term_loans" type="number" step="any" value="20000000"></div>
+<div class="field"><label for="liquid_securities">High-quality liquid securities (USD)</label><input id="liquid_securities" name="liquid_securities" type="number" step="any" value="10000000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Required stable funding</span><strong id="out_rsf">-</strong></div>
+<div class="outrow"><span>Weighted RSF ratio</span><strong id="out_rsf_ratio">-</strong></div>
+<div class="outrow"><span>Total assets</span><strong id="out_total_assets">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">rsf = cash*0.0 + long_term_loans*0.85 + short_term_loans*0.50 + liquid_securities*0.15; rsf_ratio = rsf / (cash + long_term_loans + short_term_loans + liquid_securities) * 100  |  cash = 5000000; long_term_loans = 60000000; short_term_loans = 20000000; liquid_securities = 10000000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.bis.org/bcbs/">https://www.bis.org/bcbs/</a> — Basel III net stable funding ratio: ASF factors, RSF factors and 100% minimum ratio (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.federalreserve.gov">https://www.federalreserve.gov</a> — US NSFR final rule (Regulation WW) ASF and RSF factor tables (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){const p=Math.pow(10,d);const x=v*p;const f=Math.floor(x);const diff=x-f;
+let r;if(diff>0.5){r=f+1;}else if(diff<0.5){r=f;}else{r=(Math.abs(f)%2===0?f:f+1);}return r/p;}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const cash = parseFloat(document.getElementById('cash').value);
+const long_term_loans = parseFloat(document.getElementById('long_term_loans').value);
+const short_term_loans = parseFloat(document.getElementById('short_term_loans').value);
+const liquid_securities = parseFloat(document.getElementById('liquid_securities').value);
+const msg = document.getElementById('msg');
+if (!isFinite(cash) || !isFinite(long_term_loans) || !isFinite(short_term_loans) || !isFinite(liquid_securities)) { msg.textContent = 'Enter a number in every field.'; return; }
+const rsf = ((((cash * 0.0) + (long_term_loans * 0.85)) + (short_term_loans * 0.5)) + (liquid_securities * 0.15));
+const rsf_ratio = ((rsf / (((cash + long_term_loans) + short_term_loans) + liquid_securities)) * 100);
+const total_assets = (((cash + long_term_loans) + short_term_loans) + liquid_securities);
+const numericOutputs = [rsf, rsf_ratio, total_assets];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_rsf').textContent = fmtUsd(rsf * 1);
+document.getElementById('out_rsf_ratio').textContent = fmtPct(rsf_ratio * 1);
+document.getElementById('out_total_assets').textContent = fmtUsd(total_assets * 1);
+document.getElementById('worked').textContent =
+  "rsf = cash*0.0 + long_term_loans*0.85 + short_term_loans*0.50 + liquid_securities*0.15; rsf_ratio = rsf / (cash + long_term_loans + short_term_loans + liquid_securities) * 100" + '  |  ' +
+  ["cash = " + cash, "long_term_loans = " + long_term_loans, "short_term_loans = " + short_term_loans, "liquid_securities = " + liquid_securities].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

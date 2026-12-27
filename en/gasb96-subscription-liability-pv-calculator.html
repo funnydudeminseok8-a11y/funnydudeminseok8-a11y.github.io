@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GASB 96 Subscription Liability Present Value Calculator</title>
+<meta name="description" content="Discount fixed subscription payments at the rate you enter, with an annuity-due option, to get the GASB 96 initial liability and imputed interest.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gasb96-subscription-liability-pv-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gasb96-subscription-liability-pv-calculator.html">
+<meta property="og:title" content="GASB 96 Subscription Liability Present Value Calculator">
+<meta property="og:description" content="Discount fixed subscription payments at the rate you enter, with an annuity-due option, to get the GASB 96 initial liability and imputed interest.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GASB 96 Subscription Liability Present Value Calculator">
+<meta name="twitter:description" content="Discount fixed subscription payments at the rate you enter, with an annuity-due option, to get the GASB 96 initial liability and imputed interest.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GASB 96 Subscription Liability Present Value Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gasb96-subscription-liability-pv-calculator.html",
+  "description": "Discount fixed subscription payments at the rate you enter, with an annuity-due option, to get the GASB 96 initial liability and imputed interest.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GASB 96 Subscription Liability Present Value Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Discount fixed subscription payments at the rate you enter, with an annuity-due option, to get the GASB 96 initial liability and imputed interest.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="annual_payment">Annual subscription payment (USD)</label><input id="annual_payment" name="annual_payment" type="number" step="any" value="12000"></div>
+<div class="field"><label for="discount_rate_pct">Discount rate (pct)</label><input id="discount_rate_pct" name="discount_rate_pct" type="number" step="any" value="4.5"></div>
+<div class="field"><label for="term_years">Subscription term (years)</label><input id="term_years" name="term_years" type="number" step="any" value="3"></div>
+<div class="field"><label for="payment_timing">Payment timing</label><select id="payment_timing" name="payment_timing"><option value="beginning" selected>beginning</option><option value="end">end</option></select></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Initial subscription liability</span><strong id="out_liability_pv">-</strong></div>
+<div class="outrow"><span>Total payments</span><strong id="out_total_payments">-</strong></div>
+<div class="outrow"><span>Imputed interest</span><strong id="out_interest">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">r = discount_rate_pct/100; pv = sum_{t=1..term} annual_payment/(1+r)^t; if payment_timing == &#x27;beginning&#x27; then pv = pv*(1+r); total_payments = annual_payment*term; interest = total_payments - pv  |  annual_payment = 12000; discount_rate_pct = 4.5; term_years = 3; payment_timing = beginning</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB Statement No. 96 subscription-based information technology arrangements: liability measurement, ROU asset, amortization (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB implementation guidance for SBITA discount rate and short-term exception (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const annual_payment = parseFloat(document.getElementById('annual_payment').value);
+const discount_rate_pct = parseFloat(document.getElementById('discount_rate_pct').value);
+const term_years = parseFloat(document.getElementById('term_years').value);
+const payment_timing = document.getElementById('payment_timing').value;
+const msg = document.getElementById('msg');
+if (!isFinite(annual_payment) || !isFinite(discount_rate_pct) || !isFinite(term_years)) { msg.textContent = 'Enter a number in every field.'; return; }
+const r = discount_rate_pct / 100;
+let pv = 0;
+for (let t = 1; t <= term_years; t++) { pv += annual_payment / Math.pow(1 + r, t); }
+if (payment_timing === 'beginning') { pv = pv * (1 + r); }
+const total_payments = annual_payment * term_years;
+const interest = total_payments - pv;
+const liability_pv = pv;
+const numericOutputs = [liability_pv, total_payments, interest];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_liability_pv').textContent = fmtUsd(liability_pv * 1);
+document.getElementById('out_total_payments').textContent = fmtUsd(total_payments * 1);
+document.getElementById('out_interest').textContent = fmtUsd(interest * 1);
+document.getElementById('worked').textContent =
+  "r = discount_rate_pct/100; pv = sum_{t=1..term} annual_payment/(1+r)^t; if payment_timing == 'beginning' then pv = pv*(1+r); total_payments = annual_payment*term; interest = total_payments - pv" + '  |  ' +
+  ["annual_payment = " + annual_payment, "discount_rate_pct = " + discount_rate_pct, "term_years = " + term_years, "payment_timing = " + payment_timing].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

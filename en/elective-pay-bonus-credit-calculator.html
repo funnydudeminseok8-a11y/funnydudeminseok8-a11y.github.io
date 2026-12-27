@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elective Pay Bonus Credit Stack Calculator</title>
+<meta name="description" content="Stack a bonus credit rate onto the base tax credit, then show the total credit with bonuses, the bonus value and the elective pay amount.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/elective-pay-bonus-credit-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/elective-pay-bonus-credit-calculator.html">
+<meta property="og:title" content="Elective Pay Bonus Credit Stack Calculator">
+<meta property="og:description" content="Stack a bonus credit rate onto the base tax credit, then show the total credit with bonuses, the bonus value and the elective pay amount.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Elective Pay Bonus Credit Stack Calculator">
+<meta name="twitter:description" content="Stack a bonus credit rate onto the base tax credit, then show the total credit with bonuses, the bonus value and the elective pay amount.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Elective Pay Bonus Credit Stack Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/elective-pay-bonus-credit-calculator.html",
+  "description": "Stack a bonus credit rate onto the base tax credit, then show the total credit with bonuses, the bonus value and the elective pay amount.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Elective Pay Bonus Credit Stack Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Stack a bonus credit rate onto the base tax credit, then show the total credit with bonuses, the bonus value and the elective pay amount.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="base_credit">Base tax credit (USD)</label><input id="base_credit" name="base_credit" type="number" step="any" value="200000"></div>
+<div class="field"><label for="bonus_pct_total">Total bonus credit rate (pct)</label><input id="bonus_pct_total" name="bonus_pct_total" type="number" step="any" value="20"></div>
+<div class="field"><label for="applicable_entity">Applicable entity</label><select id="applicable_entity" name="applicable_entity"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Total credit with bonuses</span><strong id="out_total_credit">-</strong></div>
+<div class="outrow"><span>Elective pay amount</span><strong id="out_direct_payment">-</strong></div>
+<div class="outrow"><span>Bonus credit value</span><strong id="out_bonus_value">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">total_credit = base_credit * (1 + bonus_pct_total/100); direct_payment = total_credit if applicable_entity == &#x27;yes&#x27; else 0; bonus_value = total_credit - base_credit  |  base_credit = 200000; bonus_pct_total = 20; applicable_entity = yes</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — Elective pay (direct pay) under IRC 6417: applicable entities, bonus credit rates, pre-filing registration (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://home.treasury.gov">https://home.treasury.gov</a> — Treasury guidance on elective pay and transferability of clean energy credits (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const base_credit = parseFloat(document.getElementById('base_credit').value);
+const bonus_pct_total = parseFloat(document.getElementById('bonus_pct_total').value);
+const applicable_entity = document.getElementById('applicable_entity').value;
+const msg = document.getElementById('msg');
+if (!isFinite(base_credit) || !isFinite(bonus_pct_total)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_credit = (base_credit * (1 + (bonus_pct_total / 100)));
+const direct_payment = ((applicable_entity === "yes") ? total_credit : 0);
+const bonus_value = (total_credit - base_credit);
+const numericOutputs = [total_credit, direct_payment, bonus_value];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_total_credit').textContent = fmtUsd(total_credit * 1);
+document.getElementById('out_direct_payment').textContent = fmtUsd(direct_payment * 1);
+document.getElementById('out_bonus_value').textContent = fmtUsd(bonus_value * 1);
+document.getElementById('worked').textContent =
+  "total_credit = base_credit * (1 + bonus_pct_total/100); direct_payment = total_credit if applicable_entity == 'yes' else 0; bonus_value = total_credit - base_credit" + '  |  ' +
+  ["base_credit = " + base_credit, "bonus_pct_total = " + bonus_pct_total, "applicable_entity = " + applicable_entity].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GASB 96 Right-of-Use Asset Calculator</title>
+<meta name="description" content="Build the initial GASB 96 right-of-use asset from the subscription liability, prepayments, initial direct costs and incentives received.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gasb96-right-of-use-asset-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gasb96-right-of-use-asset-calculator.html">
+<meta property="og:title" content="GASB 96 Right-of-Use Asset Calculator">
+<meta property="og:description" content="Build the initial GASB 96 right-of-use asset from the subscription liability, prepayments, initial direct costs and incentives received.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GASB 96 Right-of-Use Asset Calculator">
+<meta name="twitter:description" content="Build the initial GASB 96 right-of-use asset from the subscription liability, prepayments, initial direct costs and incentives received.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GASB 96 Right-of-Use Asset Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gasb96-right-of-use-asset-calculator.html",
+  "description": "Build the initial GASB 96 right-of-use asset from the subscription liability, prepayments, initial direct costs and incentives received.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GASB 96 Right-of-Use Asset Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Build the initial GASB 96 right-of-use asset from the subscription liability, prepayments, initial direct costs and incentives received.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="liability_pv">Initial subscription liability (USD)</label><input id="liability_pv" name="liability_pv" type="number" step="any" value="34311"></div>
+<div class="field"><label for="prepayments">Prepayments at commencement (USD)</label><input id="prepayments" name="prepayments" type="number" step="any" value="2000"></div>
+<div class="field"><label for="initial_direct_cost">Initial direct costs (USD)</label><input id="initial_direct_cost" name="initial_direct_cost" type="number" step="any" value="5000"></div>
+<div class="field"><label for="incentives">Subscription incentives received (USD)</label><input id="incentives" name="incentives" type="number" step="any" value="1000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Initial right-of-use asset</span><strong id="out_rou_asset">-</strong></div>
+<div class="outrow"><span>Completion additions</span><strong id="out_additions">-</strong></div>
+<div class="outrow"><span>Additions share of ROU asset</span><strong id="out_additions_ratio">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">rou_asset = liability_pv + prepayments + initial_direct_cost - incentives; additions_ratio = (prepayments + initial_direct_cost - incentives) / rou_asset * 100  |  liability_pv = 34311; prepayments = 2000; initial_direct_cost = 5000; incentives = 1000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB Statement No. 96 subscription-based information technology arrangements: liability measurement, ROU asset, amortization (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.gasb.org">https://www.gasb.org</a> — GASB implementation guidance for SBITA discount rate and short-term exception (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const liability_pv = parseFloat(document.getElementById('liability_pv').value);
+const prepayments = parseFloat(document.getElementById('prepayments').value);
+const initial_direct_cost = parseFloat(document.getElementById('initial_direct_cost').value);
+const incentives = parseFloat(document.getElementById('incentives').value);
+const msg = document.getElementById('msg');
+if (!isFinite(liability_pv) || !isFinite(prepayments) || !isFinite(initial_direct_cost) || !isFinite(incentives)) { msg.textContent = 'Enter a number in every field.'; return; }
+const rou_asset = (((liability_pv + prepayments) + initial_direct_cost) - incentives);
+const additions_ratio = ((((prepayments + initial_direct_cost) - incentives) / rou_asset) * 100);
+const additions = ((prepayments + initial_direct_cost) - incentives);
+const numericOutputs = [rou_asset, additions, additions_ratio];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_rou_asset').textContent = fmtUsd(rou_asset * 1);
+document.getElementById('out_additions').textContent = fmtUsd(additions * 1);
+document.getElementById('out_additions_ratio').textContent = fmtPct(additions_ratio * 1);
+document.getElementById('worked').textContent =
+  "rou_asset = liability_pv + prepayments + initial_direct_cost - incentives; additions_ratio = (prepayments + initial_direct_cost - incentives) / rou_asset * 100" + '  |  ' +
+  ["liability_pv = " + liability_pv, "prepayments = " + prepayments, "initial_direct_cost = " + initial_direct_cost, "incentives = " + incentives].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

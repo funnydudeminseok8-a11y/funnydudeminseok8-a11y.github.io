@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distillation Reboiler Duty and Steam Consumption Calculator</title>
+<meta name="description" content="Compute internal vapour rate, reboiler duty and steam consumption from distillate rate, reflux ratio, vapour latent heat and steam latent heat.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/distillation-reboiler-duty-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/distillation-reboiler-duty-calculator.html">
+<meta property="og:title" content="Distillation Reboiler Duty and Steam Consumption Calculator">
+<meta property="og:description" content="Compute internal vapour rate, reboiler duty and steam consumption from distillate rate, reflux ratio, vapour latent heat and steam latent heat.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Distillation Reboiler Duty and Steam Consumption Calculator">
+<meta name="twitter:description" content="Compute internal vapour rate, reboiler duty and steam consumption from distillate rate, reflux ratio, vapour latent heat and steam latent heat.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Distillation Reboiler Duty and Steam Consumption Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/distillation-reboiler-duty-calculator.html",
+  "description": "Compute internal vapour rate, reboiler duty and steam consumption from distillate rate, reflux ratio, vapour latent heat and steam latent heat.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Distillation Reboiler Duty and Steam Consumption Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute internal vapour rate, reboiler duty and steam consumption from distillate rate, reflux ratio, vapour latent heat and steam latent heat.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="distillate_kgh">Distillate rate (kg/h)</label><input id="distillate_kgh" name="distillate_kgh" type="number" step="any" value="2500"></div>
+<div class="field"><label for="reflux_ratio">Reflux ratio (x)</label><input id="reflux_ratio" name="reflux_ratio" type="number" step="any" value="2.0"></div>
+<div class="field"><label for="latent_heat_kjkg">Latent heat of vapour (kJ/kg)</label><input id="latent_heat_kjkg" name="latent_heat_kjkg" type="number" step="any" value="350"></div>
+<div class="field"><label for="steam_latent_kjkg">Steam latent heat (kJ/kg)</label><input id="steam_latent_kjkg" name="steam_latent_kjkg" type="number" step="any" value="2200"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Internal vapour rate</span><strong id="out_vapour">-</strong></div>
+<div class="outrow"><span>Reboiler duty</span><strong id="out_duty_kw">-</strong></div>
+<div class="outrow"><span>Steam consumption</span><strong id="out_steam_kgh">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">vapour = distillate_kgh * (reflux_ratio + 1); duty_kw = vapour * latent_heat_kjkg / 3600; steam_kgh = duty_kw * 3600 / steam_latent_kjkg  |  distillate_kgh = 2500; reflux_ratio = 2.0; latent_heat_kjkg = 350; steam_latent_kjkg = 2200</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.nist.gov">https://www.nist.gov</a> — reference thermophysical property data used for example latent heat and relative volatility values (editable examples, no statutory default) (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.energy.gov">https://www.energy.gov</a> — industrial distillation energy efficiency references (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const distillate_kgh = parseFloat(document.getElementById('distillate_kgh').value);
+const reflux_ratio = parseFloat(document.getElementById('reflux_ratio').value);
+const latent_heat_kjkg = parseFloat(document.getElementById('latent_heat_kjkg').value);
+const steam_latent_kjkg = parseFloat(document.getElementById('steam_latent_kjkg').value);
+const msg = document.getElementById('msg');
+if (!isFinite(distillate_kgh) || !isFinite(reflux_ratio) || !isFinite(latent_heat_kjkg) || !isFinite(steam_latent_kjkg)) { msg.textContent = 'Enter a number in every field.'; return; }
+const vapour = (distillate_kgh * (reflux_ratio + 1));
+const duty_kw = ((vapour * latent_heat_kjkg) / 3600);
+const steam_kgh = ((duty_kw * 3600) / steam_latent_kjkg);
+const numericOutputs = [vapour, duty_kw, steam_kgh];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_vapour').textContent = fmtKgh(vapour * 1);
+document.getElementById('out_duty_kw').textContent = fmtNum(duty_kw * 1);
+document.getElementById('out_steam_kgh').textContent = fmtKgh(steam_kgh * 1);
+document.getElementById('worked').textContent =
+  "vapour = distillate_kgh * (reflux_ratio + 1); duty_kw = vapour * latent_heat_kjkg / 3600; steam_kgh = duty_kw * 3600 / steam_latent_kjkg" + '  |  ' +
+  ["distillate_kgh = " + distillate_kgh, "reflux_ratio = " + reflux_ratio, "latent_heat_kjkg = " + latent_heat_kjkg, "steam_latent_kjkg = " + steam_latent_kjkg].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

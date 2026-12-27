@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commercial Clean Vehicle Lease Credit Calculator (45W)</title>
+<meta name="description" content="Estimate the commercial clean vehicle credit for a leased vehicle, showing whether the lease bypasses the MSRP cap and the credit before the cap test.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/clean-vehicle-leasing-loophole-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/clean-vehicle-leasing-loophole-calculator.html">
+<meta property="og:title" content="Commercial Clean Vehicle Lease Credit Calculator (45W)">
+<meta property="og:description" content="Estimate the commercial clean vehicle credit for a leased vehicle, showing whether the lease bypasses the MSRP cap and the credit before the cap test.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Commercial Clean Vehicle Lease Credit Calculator (45W)">
+<meta name="twitter:description" content="Estimate the commercial clean vehicle credit for a leased vehicle, showing whether the lease bypasses the MSRP cap and the credit before the cap test.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Commercial Clean Vehicle Lease Credit Calculator (45W)",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/clean-vehicle-leasing-loophole-calculator.html",
+  "description": "Estimate the commercial clean vehicle credit for a leased vehicle, showing whether the lease bypasses the MSRP cap and the credit before the cap test.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Commercial Clean Vehicle Lease Credit Calculator (45W)</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Estimate the commercial clean vehicle credit for a leased vehicle, showing whether the lease bypasses the MSRP cap and the credit before the cap test.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="vehicle_basis">Vehicle basis (USD)</label><input id="vehicle_basis" name="vehicle_basis" type="number" step="any" value="60000"></div>
+<div class="field"><label for="is_leased">Acquired for lease</label><select id="is_leased" name="is_leased"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="field"><label for="msrp">Vehicle MSRP (USD)</label><input id="msrp" name="msrp" type="number" step="any" value="60000"></div>
+<div class="field"><label for="msrp_cap">Retail MSRP cap (USD)</label><input id="msrp_cap" name="msrp_cap" type="number" step="any" value="55000"></div>
+<div class="field"><label for="commercial_pct">Commercial credit percentage (pct)</label><input id="commercial_pct" name="commercial_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="max_credit">Maximum credit per vehicle (USD)</label><input id="max_credit" name="max_credit" type="number" step="any" value="7500"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>MSRP cap bypassed by lease</span><strong id="out_cap_test">-</strong></div>
+<div class="outrow"><span>Commercial clean vehicle credit</span><strong id="out_credit">-</strong></div>
+<div class="outrow"><span>Credit before cap test</span><strong id="out_gross">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">cap_test = is_leased == &#x27;yes&#x27; or msrp &lt;= msrp_cap; gross = min(max_credit, vehicle_basis * commercial_pct/100); credit = gross if cap_test else 0  |  vehicle_basis = 60000; is_leased = yes; msrp = 60000; msrp_cap = 55000; commercial_pct = 30; max_credit = 7500</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRC 30D clean vehicle credit: MSRP caps by vehicle type, critical mineral and battery component requirements, and IRC 45W commercial clean vehicle credit (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.energy.gov">https://www.energy.gov</a> — DOE clean vehicle and fuel economy reference data used for examples (editable example values) (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function fmtUsd(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtPct(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';}
+function fmtNum(v){return Math.round(v).toLocaleString('en-US');}
+function fmtNum2(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtKg(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' kg';}
+function fmtTons(v){return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' t';}
+function fmtYears(v){return Math.round(v).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+
+function calc(){
+const vehicle_basis = parseFloat(document.getElementById('vehicle_basis').value);
+const is_leased = document.getElementById('is_leased').value;
+const msrp = parseFloat(document.getElementById('msrp').value);
+const msrp_cap = parseFloat(document.getElementById('msrp_cap').value);
+const commercial_pct = parseFloat(document.getElementById('commercial_pct').value);
+const max_credit = parseFloat(document.getElementById('max_credit').value);
+const msg = document.getElementById('msg');
+if (!isFinite(vehicle_basis) || !isFinite(msrp) || !isFinite(msrp_cap) || !isFinite(commercial_pct) || !isFinite(max_credit)) { msg.textContent = 'Enter a number in every field.'; return; }
+const cap_test = ((is_leased === "yes") || (msrp <= msrp_cap));
+const gross = Math.min(max_credit, ((vehicle_basis * commercial_pct) / 100));
+const credit = (cap_test ? gross : 0);
+const numericOutputs = [credit, gross];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_cap_test').textContent = (typeof cap_test === 'boolean' ? (cap_test ? "Yes" : "No") : String(cap_test));
+document.getElementById('out_credit').textContent = fmtUsd(credit * 1);
+document.getElementById('out_gross').textContent = fmtUsd(gross * 1);
+document.getElementById('worked').textContent =
+  "cap_test = is_leased == 'yes' or msrp <= msrp_cap; gross = min(max_credit, vehicle_basis * commercial_pct/100); credit = gross if cap_test else 0" + '  |  ' +
+  ["vehicle_basis = " + vehicle_basis, "is_leased = " + is_leased, "msrp = " + msrp, "msrp_cap = " + msrp_cap, "commercial_pct = " + commercial_pct, "max_credit = " + max_credit].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
