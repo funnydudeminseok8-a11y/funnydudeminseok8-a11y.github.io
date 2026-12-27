@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAC Payback Period: Formula and Worked Example</title>
+<meta name="description" content="CAC payback is customer acquisition cost divided by monthly gross profit per customer, not by revenue alone. The margin choice changes the answer.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/cac-payback-period.html">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/cac-payback-period.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="CAC Payback Period: Formula and Worked Example">
+<meta property="og:description" content="CAC payback is customer acquisition cost divided by monthly gross profit per customer, not by revenue alone. The margin choice changes the answer.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/cac-payback-period.html">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta property="article:section" content="SaaS Metrics">
+<meta property="article:tag" content="SaaS Metrics">
+<meta property="article:tag" content="Unit Economics">
+<meta property="article:tag" content="CAC Payback">
+<meta property="article:tag" content="Personal Finance">
+<meta property="article:tag" content="Startups">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFD166">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#222222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8;--radius:20px;
+    --brand:#ff6b6b;--brand2:#3cc9a7;--soft:#fff0d6;--sun:#ffd166;--peach:#ffa07a;--mint:#3cc9a7;--lav:#9b7ede;--orange:#ff8c42}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#222222;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff6b6b,#ffd166);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#7a6552;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#9a8773;font-weight:600}
+  .topnav a[aria-current="page"]{color:#d9480f}
+  .crumbs{font-size:13px;color:#9a8773;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#7a6552;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0c4 0%,#ffd166 48%,#ffa07a 100%);
+    color:#222222;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(255,140,66,.6)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);color:#5a4433}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900;color:#222222}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#5a4433;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#5a4433;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(190,120,50,.45)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#2b2622}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#222222}
+  .article-body a{color:#d9480f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#b83a08}
+  .article-body strong{color:#222222}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#fff4d6;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#3b2e22}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#2b2320;color:#ffeeda;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff1d6;padding:1px 5px;border-radius:6px}
+  .article-body pre code{background:none;padding:0}
+  .article-body table{width:100%;border-collapse:collapse;margin:0 0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .article-body th{background:#ffeecb;color:#222222}
+  .summary-box{margin:0 0 24px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe7d2);
+    border:1px solid #ffd9a8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;color:#3b2e22}
+  .summary-box p{margin:0 0 8px;padding:0}
+  .summary-box p:last-child{margin-bottom:0}
+  .sb-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#ff6b6b;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  .article-body p>em{color:#6f5f51}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#8a7767}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#fff7e9;border:1px solid #ffe2bd;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#ffc88f;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a08b76;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#222222}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#8a7767;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#d9480f;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#fff3d9,#e9fbf4);border:1px solid #ffe0b3;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#6f5f51}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#ef5a5a}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#7a6552;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "CAC Payback Period: Formula and Worked Example",
+  "description": "CAC payback is customer acquisition cost divided by monthly gross profit per customer, not by revenue alone. The margin choice changes the answer.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "en",
+  "articleSection": "SaaS Metrics",
+  "keywords": "SaaS Metrics, Unit Economics, CAC Payback, Personal Finance, Startups",
+  "wordCount": 1128,
+  "author": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://funnydudeminseok8-a11y.github.io/en/blog/cac-payback-period.html"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Life Tools Blog",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/blog/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Life Tools</a>
+    <span aria-hidden="true">›</span>
+    <a href="index.html">Blog</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">CAC Payback Period: Formula and Worked Example</span>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">Dec 27, 2026</span>
+      <span class="pill">6 min read</span>
+    </div>
+    <h1>CAC Payback Period: Formula and Worked Example</h1>
+    <p class="dek">CAC payback is customer acquisition cost divided by monthly gross profit per customer, not by revenue alone. The margin choice changes the answer.</p>
+    <div class="htags"><span class="htag">SaaS Metrics</span><span class="htag">Unit Economics</span><span class="htag">CAC Payback</span><span class="htag">Personal Finance</span><span class="htag">Startups</span></div>
+  </header>
+
+  <article class="paper">
+    <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> CAC payback is customer acquisition cost divided by monthly gross profit per customer, not by revenue alone. The margin choice changes the answer.</p>
+  <p><span class="sb-label">Worked example</span> Payback is $1,200 / $150 = 8 months.</p>
+  <p><span class="sb-label">Watch out</span> There is no official accounting standard that defines CAC or CAC payback.</p>
+</div>
+<p>You spent money to win a customer. How many months until that customer pays it back? The CAC payback period answers that in one number, but the answer changes a lot depending on whether you count revenue or gross profit. Get that choice wrong and a healthy business can look reckless, or the reverse.</p>
+<h2>The formula, stated plainly</h2>
+<p>CAC payback period in months equals CAC divided by monthly recurring revenue per customer multiplied by gross margin. In symbols: payback = CAC / (monthly revenue per customer × gross margin). CAC itself is total sales and marketing spend for a period divided by the number of new customers won in that period, using whatever cost definition your business states clearly and applies consistently.</p>
+<p>There is no official accounting standard that defines CAC or CAC payback. These are operating metrics that companies define for themselves, which is why two businesses can report different payback periods from similar spending. The underlying accounting is different: revenue recognition follows standards such as FASB Topic 606, whose core principle is that "an entity should recognize revenue to depict the transfer of promised goods or services to customers in an amount that reflects the consideration to which the entity expects to be entitled in exchange for those goods or services." Your payback calculation uses contract revenue and margin, but it is not GAAP revenue, and it should not be presented as if it were.</p>
+<p>If you compare your numbers with public companies, SEC EDGAR is where their filings live. The SEC says its advanced search "gives you access to the full text of electronic filings since 2001." Sales and marketing expense appears in those filings, but a filing rarely gives you a ready-made CAC, because new customer counts and cost allocations are defined by each company.</p>
+<h2>Why the gross margin adjustment matters</h2>
+<p>Revenue is not money available to repay acquisition cost. Hosting, support, payment processing, and other cost of revenue items come out first. Dividing CAC by revenue alone assumes every revenue dollar can repay CAC, which overstates how fast you recover the spend.</p>
+<p>Consider a hypothetical example. Suppose CAC is $1,200 per customer, the customer pays $200 per month, and gross margin is a hypothetical 75 percent. Monthly gross profit is $200 × 0.75 = $150. Payback is $1,200 / $150 = 8 months. Without the margin adjustment, the same inputs give $1,200 / $200 = 6 months, which looks better but quietly pretends delivery is free.</p>
+<p>Now change only the margin. At a hypothetical 50 percent gross margin, monthly gross profit is $100 and payback stretches to 12 months. Same price, same CAC, very different cash story. This is why payback comparisons across businesses with different delivery costs mislead unless margin is included.</p>
+<table><tr><th>Hypothetical input</th><th>Value</th></tr><tr><td>CAC per new customer</td><td>$1,200</td></tr><tr><td>Monthly revenue per customer</td><td>$200</td></tr><tr><td>Gross margin</td><td>75 percent</td></tr><tr><td>Monthly gross profit</td><td>$150</td></tr><tr><td>Payback with margin adjustment</td><td>8 months</td></tr><tr><td>Payback ignoring margin</td><td>6 months</td></tr></table>
+<h2>What counts in CAC</h2>
+<p>The numerator deserves as much care as the denominator. A narrow CAC might include only ad spend and commissions. A fuller CAC includes sales and marketing salaries, tools, content production, events, and the share of management time spent on acquisition. Neither is automatically right, but switching definitions between periods makes the trend meaningless.</p>
+<h2>The 12 month rule of thumb, handled honestly</h2>
+<p>You will often hear that CAC payback under 12 months is good. Treat that as a common rule of thumb, not a verified benchmark. No primary official source checked for this article sets a 12 month threshold, and the right target depends on cash reserves, contract length, churn, and how expensive your capital is. A business with annual prepayment and low churn can tolerate a longer payback than a business paid monthly with high churn, because the cash arrives earlier and stays longer.</p>
+<p>Use the rule of thumb as a prompt for questions, not a verdict. If payback is longer than your average customer lifetime, you lose money on the average customer no matter what the benchmark says. If payback is short but churn is high, check whether customers stay long enough after payback to produce real profit. Payback tells you when acquisition cost is recovered if the customer stays and margin holds. It does not promise either.</p>
+<h2>Presenting payback without misleading anyone</h2>
+<p>When public companies disclose non-GAAP financial measures, SEC Regulation G requires "a presentation of the most directly comparable GAAP financial measure and a reconciliation of the disclosed non-GAAP financial measure to the most directly comparable GAAP financial measure." A private business is not filing with the SEC, but the habit is worth copying: show the inputs, show the definition, and reconcile to the accounting numbers you do have, such as sales and marketing expense and recognized revenue.</p>
+<p>Keep starting revenue, expansion, and churn separate, as in <a href="saas-metrics-mrr-arr-net-dollar-retention.html">SaaS metrics: MRR, ARR, and net dollar retention</a>, and value owner marketing time honestly, as in <a href="freelance-pricing-effective-hourly-rate.html">freelance pricing and effective hourly rate</a>.</p>
+<p>A clean payback report states the period, total acquisition spend, new customers, CAC, starting monthly revenue per customer, gross margin and what it includes, and the resulting months. Anyone reading it should be able to recompute the number. If they cannot, the number is marketing, not measurement.</p>
+<h2>FAQ</h2>
+<h2>Should CAC payback use revenue or gross profit?</h2>
+<p>Use gross profit. Revenue overstates the cash available to repay acquisition cost because delivery costs must be paid first. If you also show a revenue-only version, label it clearly.</p>
+<h2>What is a good CAC payback period?</h2>
+<p>There is no official threshold. Under 12 months is a common rule of thumb, but judge it against your cash position, contract terms, churn, and customer lifetime rather than treating it as a pass or fail line.</p>
+<h2>Does annual prepayment change payback?</h2>
+<p>It changes cash timing, not the gross profit math. A customer who prepays a year returns cash sooner, which helps cash flow, but revenue is still recognized over the service period under the revenue standard quoted above.</p>
+<h2>Sources</h2>
+<ul><li>Financial Accounting Standards Board, Accounting Standards Update 2014-09, "Revenue from Contracts with Customers (Topic 606)" (May 2014) — core principle quote. <a href="https://asc.fasb.org/layoutComponents/getPdf?fileName=GUID-922C9F73-BD0D-42C8-805D-1105C5CF9692.pdf&amp;isSitesBucket=false">https://asc.fasb.org/layoutComponents/getPdf?fileName=GUID-922C9F73-BD0D-42C8-805D-1105C5CF9692.pdf&amp;isSitesBucket=false</a> — checked 2026-12-27 KST.</li><li>U.S. Securities and Exchange Commission, "Final Rule: Conditions for Use of Non-GAAP Financial Measures" (Release No. 33-8176; Regulation G) — reconciliation quote. <a href="https://www.sec.gov/files/rules/final/33-8176.htm">https://www.sec.gov/files/rules/final/33-8176.htm</a> — checked 2026-12-27 KST.</li><li>U.S. Securities and Exchange Commission, EDGAR Full Text Search. <a href="https://www.sec.gov/edgar/search/">https://www.sec.gov/edgar/search/</a> — checked 2026-12-27 KST; applies to the search page as it stood on that date.</li></ul>
+<blockquote><p><strong>Try it:</strong> the <a href="https://funnydudeminseok8-a11y.github.io/en/saas-mrr-churn-ltv-calc.html">SaaS MRR, churn, LTV and payback calculator</a> works through CAC payback alongside MRR, churn, and LTV.</p></blockquote>
+    </div>
+<nav class="pager" aria-label="More articles"><a class="pcard prev" href="savings-plans-vs-reserved-instances.html"><span>← Previous article</span><b>Savings Plans vs Reserved Instances: Break-Even Math</b></a><a class="pcard next" href="dora-lead-time-for-changes.html"><span>Next article →</span><b>DORA Lead Time for Changes, Measured Honestly</b></a></nav>
+    <p class="backrow">
+      <a href="index.html">← All articles</a>
+      <a href="../index.html">Browse 1310 free browser tools →</a>
+    </p>
+  </article>
+
+  <section class="cta">
+    <div>
+      <h2>Every tool is free and runs in your browser</h2>
+      <p>No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+    </div>
+    <a class="btn" href="../index.html">Open the tool hub →</a>
+  </section>
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="../../assets/monetize.js" defer></script>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 1310 free browser tools &amp; practical notes · updated 2026-12-27
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>

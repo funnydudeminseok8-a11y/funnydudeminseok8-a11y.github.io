@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings Plans vs Reserved Instances: Break-Even Math</title>
+<meta name="description" content="Compute Savings Plans trade a lower ceiling for coverage across EC2, Fargate, and Lambda. Reserved Instances go deeper within a narrower scope.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/savings-plans-vs-reserved-instances.html">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/savings-plans-vs-reserved-instances.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Savings Plans vs Reserved Instances: Break-Even Math">
+<meta property="og:description" content="Compute Savings Plans trade a lower ceiling for coverage across EC2, Fargate, and Lambda. Reserved Instances go deeper within a narrower scope.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/savings-plans-vs-reserved-instances.html">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:modified_time" content="2026-12-27">
+<meta property="article:section" content="Cloud Cost">
+<meta property="article:tag" content="Cloud Cost">
+<meta property="article:tag" content="AWS">
+<meta property="article:tag" content="Savings Plans">
+<meta property="article:tag" content="FinOps">
+<meta property="article:tag" content="Reserved Instances">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFD166">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#222222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8;--radius:20px;
+    --brand:#ff6b6b;--brand2:#3cc9a7;--soft:#fff0d6;--sun:#ffd166;--peach:#ffa07a;--mint:#3cc9a7;--lav:#9b7ede;--orange:#ff8c42}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#222222;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff6b6b,#ffd166);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#7a6552;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#9a8773;font-weight:600}
+  .topnav a[aria-current="page"]{color:#d9480f}
+  .crumbs{font-size:13px;color:#9a8773;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#7a6552;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0c4 0%,#ffd166 48%,#ffa07a 100%);
+    color:#222222;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(255,140,66,.6)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);color:#5a4433}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900;color:#222222}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#5a4433;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#5a4433;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(190,120,50,.45)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#2b2622}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#222222}
+  .article-body a{color:#d9480f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#b83a08}
+  .article-body strong{color:#222222}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#fff4d6;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#3b2e22}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#2b2320;color:#ffeeda;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff1d6;padding:1px 5px;border-radius:6px}
+  .article-body pre code{background:none;padding:0}
+  .article-body table{width:100%;border-collapse:collapse;margin:0 0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .article-body th{background:#ffeecb;color:#222222}
+  .summary-box{margin:0 0 24px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe7d2);
+    border:1px solid #ffd9a8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;color:#3b2e22}
+  .summary-box p{margin:0 0 8px;padding:0}
+  .summary-box p:last-child{margin-bottom:0}
+  .sb-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#ff6b6b;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  .article-body p>em{color:#6f5f51}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#8a7767}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#fff7e9;border:1px solid #ffe2bd;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#ffc88f;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a08b76;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#222222}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#8a7767;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#d9480f;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#fff3d9,#e9fbf4);border:1px solid #ffe0b3;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#6f5f51}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#ef5a5a}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#7a6552;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Savings Plans vs Reserved Instances: Break-Even Math",
+  "description": "Compute Savings Plans trade a lower ceiling for coverage across EC2, Fargate, and Lambda. Reserved Instances go deeper within a narrower scope.",
+  "datePublished": "2026-12-27",
+  "dateModified": "2026-12-27",
+  "inLanguage": "en",
+  "articleSection": "Cloud Cost",
+  "keywords": "Cloud Cost, AWS, Savings Plans, FinOps, Reserved Instances",
+  "wordCount": 1146,
+  "author": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://funnydudeminseok8-a11y.github.io/en/blog/savings-plans-vs-reserved-instances.html"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Life Tools Blog",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/blog/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Life Tools</a>
+    <span aria-hidden="true">›</span>
+    <a href="index.html">Blog</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">Savings Plans vs Reserved Instances: Break-Even Math</span>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">Dec 27, 2026</span>
+      <span class="pill">6 min read</span>
+    </div>
+    <h1>Savings Plans vs Reserved Instances: Break-Even Math</h1>
+    <p class="dek">Compute Savings Plans trade a lower ceiling for coverage across EC2, Fargate, and Lambda. Reserved Instances go deeper within a narrower scope.</p>
+    <div class="htags"><span class="htag">Cloud Cost</span><span class="htag">AWS</span><span class="htag">Savings Plans</span><span class="htag">FinOps</span><span class="htag">Reserved Instances</span></div>
+  </header>
+
+  <article class="paper">
+    <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Compute Savings Plans trade a lower ceiling for coverage across EC2, Fargate, and Lambda. Reserved Instances go deeper within a narrower scope.</p>
+  <p><span class="sb-label">Worked example</span> Break-even is $900 matched.</p>
+  <p><span class="sb-label">Watch out</span> A commitment hurts when eligible usage falls below the amount committed.</p>
+</div>
+<p>A discount that follows your workload can beat a deeper discount tied to a setup you plan to leave. Start with how steady your usage is, then ask how much could move to another family, Region, or service during the term.</p>
+<h2>What you are committing to</h2>
+<p>Savings Plans commit you to a dollar amount of usage per hour. AWS describes lower prices "in exchange for a specific usage commitment (measured in $/hour) for a one- or three-year period." Compute Savings Plans apply across Amazon EC2, AWS Lambda, and AWS Fargate, and within EC2 regardless of family, size, Availability Zone, Region, operating system, or tenancy.</p>
+<p>EC2 Instance Savings Plans cover one instance family in one Region, with freedom to change size, operating system, and tenancy inside that family. Reserved Instances attach to attributes such as instance type, platform, tenancy, and optionally an Availability Zone. AWS Billing applies the discount when running usage matches those attributes.</p>
+<p>That matters mid-migration: EC2 usage moving to Fargate keeps Compute Savings Plans coverage, while a Reserved Instance needs matching EC2 usage. Steady base load suits a commitment; spiky work, as in <a href="nightly-content-pipelines-cloud-credits.html">nightly content pipelines and cloud credits</a>, usually does not.</p>
+<h2>Discount ceilings and scope</h2>
+<p>AWS publishes ceilings, and your quote depends on the usage, term, and payment option selected. Read "up to" as a category ceiling, not the rate for your account.</p>
+<table><tr><th>Option</th><th>Ceiling off On-Demand</th><th>Scope</th><th>Terms</th></tr><tr><td>Compute Savings Plans</td><td>Up to 66%</td><td>EC2 across families and Regions, plus Fargate and Lambda</td><td>1 or 3 years</td></tr><tr><td>EC2 Instance Savings Plans</td><td>Up to 72%</td><td>One EC2 family in one Region</td><td>1 or 3 years</td></tr><tr><td>Convertible Reserved Instances</td><td>Up to 66%</td><td>EC2, with manual exchanges</td><td>1 or 3 years</td></tr><tr><td>Standard Reserved Instances</td><td>Up to 72%</td><td>EC2 matching the reserved attributes</td><td>1 or 3 years</td></tr></table>
+<p>Flexibility costs about six points of ceiling, from 72% to 66%. Whether that pays depends on the chance usage leaves the narrower scope before the term ends.</p>
+<p>Both offer No Upfront, Partial Upfront, and All Upfront payment options, so compare the same term and payment option on each side.</p>
+<h2>Worked example: when flexibility wins</h2>
+<p>These figures are a hypothetical arithmetic example with round numbers. They are not AWS prices for any instance or Region.</p>
+<p>Suppose steady compute costs $1,000 a month On-Demand. A flexible plan prices it at $0.60 per $1.00 of On-Demand value, so covering the baseline costs $600 a month. A narrower option prices matched usage at $0.50 per $1.00, so the baseline costs $500 while the workload stays in scope.</p>
+<p>Now part of the workload moves to another family or to Fargate. Total compute still costs $1,000 On-Demand, and the flexible plan still covers it for $600. The narrow commitment still costs $500, and moved usage bills On-Demand.</p>
+<table><tr><th>Matched usage, On-Demand value</th><th>Narrow cost</th><th>Flexible cost</th><th>Lower</th></tr><tr><td>$1,000</td><td>$500 + $0 = $500</td><td>$600</td><td>Narrow</td></tr><tr><td>$900</td><td>$500 + $100 = $600</td><td>$600</td><td>Tie</td></tr><tr><td>$700</td><td>$500 + $300 = $800</td><td>$600</td><td>Flexible</td></tr><tr><td>$500</td><td>$500 + $500 = $1,000</td><td>$600</td><td>Flexible</td></tr></table>
+<p>Break-even is $900 matched. Narrow cost equals $500 plus unmatched On-Demand usage; setting that equal to $600 leaves $100 unmatched and $900 matched. The narrow option wins while at least 90% of the baseline stays in scope. Once more than 10% moves, flexibility pays.</p>
+<p>Repeat this with your quotes: replace $0.60 and $0.50 with your effective rates and solve for the matched share where totals cross. If migration could move more than that share, buy flexibility.</p>
+<h2>The other risk: usage falls</h2>
+<p>Movement and shrinkage differ. If usage drops to $700 within the same family, the narrow option costs $500 and the flexible commitment $600. Both beat $700 On-Demand. A commitment hurts when eligible usage falls below the amount committed.</p>
+<p>So check a utilization floor too. A $600 commitment needs $600 of On-Demand value in eligible usage monthly to match On-Demand, a 60% floor against a $1,000 baseline. The $500 narrow commitment has a 50% floor, provided usage matches its scope.</p>
+<p>Size to your lowest steady month. Usage above the commitment bills On-Demand, a smaller problem than unused commitment. Container sizing has the same floor logic; see <a href="kubernetes-requests-vs-limits.html">Kubernetes requests vs limits</a>.</p>
+<h2>Capacity and the decision rule</h2>
+<p>Savings Plans do not reserve capacity; AWS suggests On-Demand Capacity Reservations, with Savings Plans pricing applying to them. Zone-scoped Reserved Instances do reserve capacity. Weight that only if a launch depends on a specific type in a specific zone.</p>
+<p>Choose Compute Savings Plans when family, Region, operating system, or service may change. Choose EC2 Instance Savings Plans or Standard Reserved Instances when family and Region are settled and your quote shows the deeper discount. Convertible Reserved Instances add manual exchanges at the lower ceiling.</p>
+<p>Before signing, run both break-even checks against your quietest expected month. AWS notes Savings Plans cannot be cancelled during the term.</p>
+<h2>FAQ</h2>
+<h2>Do Savings Plans cover Lambda and Fargate?</h2>
+<p>Compute Savings Plans do, alongside EC2 usage across families, sizes, zones, Regions, operating systems, and tenancy. EC2 Instance Savings Plans cover EC2 in the selected family and Region.</p>
+<h2>Which option discounts more?</h2>
+<p>Standard Reserved Instances and EC2 Instance Savings Plans state up to 72% off On-Demand. Compute Savings Plans and Convertible Reserved Instances state up to 66%. Your quote can sit well below either ceiling.</p>
+<h2>Can both run together?</h2>
+<p>Yes. AWS says Reserved Instances work alongside Savings Plans. Savings Plans do not apply to usage already covered by Reserved Instances, so discounts do not stack on the same usage.</p>
+<h2>What if I commit too much?</h2>
+<p>The charge continues for the term, and usage beyond the commitment bills On-Demand. Undersizing is usually the cheaper mistake. Add commitment later as usage proves itself.</p>
+<h2>Sources</h2>
+<ul><li>Amazon Web Services, "Savings Plans" (save up to 72% with a flexible pricing model). <a href="https://aws.amazon.com/savingsplans/">https://aws.amazon.com/savingsplans/</a> — checked 2026-12-27 KST.</li><li>Amazon Web Services, "Amazon EC2 Reserved Instances" pricing page (up to 72% discount; Standard and Convertible RIs; capacity reservation in a specific Availability Zone). <a href="https://aws.amazon.com/ec2/pricing/reserved-instances/">https://aws.amazon.com/ec2/pricing/reserved-instances/</a> — checked 2026-12-27 KST.</li><li>Amazon Web Services, "Savings Plans FAQs" ($/hour commitment for a one- or three-year period; Compute Savings Plans up to 66%; EC2 Instance Savings Plans up to 72%; No, Partial and All Upfront; RIs work alongside Savings Plans; Savings Plans do not provide a capacity reservation). <a href="https://aws.amazon.com/savingsplans/faqs">https://aws.amazon.com/savingsplans/faqs</a> — checked 2026-12-27 KST.</li><li>Amazon Web Services, "Compute Savings Plans and Reserved Instances" (Savings Plans user guide) (Compute Savings Plans up to 66% similar to Convertible RIs; EC2 Instance Savings Plans up to 72% similar to Standard RIs; cannot be cancelled during the term; does not apply to usage covered by RIs; On-Demand Capacity Reservation). <a href="https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html">https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-ris.html</a> — checked 2026-12-27 KST.</li></ul>
+<blockquote><p><strong>Try it:</strong> the <a href="https://funnydudeminseok8-a11y.github.io/en/index.html">Life Tools English hub</a> lists 1,310 free browser tools, including percentage and cost calculators that open without a sign-up.</p></blockquote>
+    </div>
+<nav class="pager" aria-label="More articles"><a class="pcard prev" href="mcp-server-security-checklist.html"><span>← Previous article</span><b>MCP Server Security Checklist: Transports, Tools, OAuth</b></a><a class="pcard next" href="cac-payback-period.html"><span>Next article →</span><b>CAC Payback Period: Formula and Worked Example</b></a></nav>
+    <p class="backrow">
+      <a href="index.html">← All articles</a>
+      <a href="../index.html">Browse 1310 free browser tools →</a>
+    </p>
+  </article>
+
+  <section class="cta">
+    <div>
+      <h2>Every tool is free and runs in your browser</h2>
+      <p>No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+    </div>
+    <a class="btn" href="../index.html">Open the tool hub →</a>
+  </section>
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="../../assets/monetize.js" defer></script>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 1310 free browser tools &amp; practical notes · updated 2026-12-27
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>
