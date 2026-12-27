@@ -166,7 +166,7 @@
       <span class="hint">금액은 권면(액면) 금액</span>
     </div>
 
-    <label class="field">상품권 금액
+    <label class="field">상품권 금액 (권면 금액)
       <input id="amount" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="30000" aria-label="상품권 금액(원)">
     </label>
     <div class="chips" id="amountChips">
@@ -176,6 +176,11 @@
       <button class="chip" data-v="50000" type="button">50,000원</button>
       <button class="chip" data-v="100000" type="button">100,000원</button>
     </div>
+
+    <label class="field" style="margin-top:16px">미사용 잔액 <span style="font-weight:500;color:#a3938b">(일부 사용했다면 남은 금액 · 비워 두면 상품권 금액 전액)</span>
+      <input id="remaining" type="number" inputmode="numeric" min="0" max="10000000" step="1000" placeholder="예: 20000" aria-label="미사용 잔액(원)">
+    </label>
+    <p class="hint" style="margin:8px 0 0;font-size:12.5px;color:#6b5a52">환불률(5만원 이하 90%·5만원 초과 95%)은 <b>상품권 권면금액</b>으로 정하고, 환불액은 실제로 쓰지 않고 남은 <b>미사용 잔액</b>에 곱합니다(공정위 신유형 상품권 표준약관 제7조).</p>
 
     <div class="grid2" style="margin-top:16px">
       <label class="field"><span>구매일 <span style="font-weight:500;color:#a3938b">(충전형은 최종 충전일)</span></span>
@@ -229,6 +234,7 @@
       <tbody>
         <tr><td>유효기간<span class="t" id="expiryT"></span></td><td id="expiryFact">–</td></tr>
         <tr><td>환불 청구 기한<span class="t">구매일(충전일)부터 5년</span></td><td id="deadlineFact">–</td></tr>
+        <tr><td>미사용 잔액<span class="t" id="remainT">권면금액 중 쓰지 않은 금액</span></td><td id="remainFact">–</td></tr>
         <tr><td id="methodFactLabel">현금 환불</td><td id="methodFact">–</td></tr>
         <tr><td>적립금으로 받으면<span class="t">미사용 잔액의 100%</span></td><td id="pointFact">–</td></tr>
       </tbody>
@@ -278,6 +284,10 @@
       <p>현금 환불 기준으로 5만원 이하는 90%, 5만원 초과는 95%입니다. 적립금·포인트로 받으면 금액과 상관없이 100%입니다. 2025년 9월 개정 전에는 일률적으로 90%였습니다.</p>
     </details>
     <details>
+      <summary>일부 사용한 기프티콘은 얼마를 돌려받나요?</summary>
+      <p>유효기간이 지난 경우에도 아직 쓰지 않은 <b>미사용 잔액</b>을 기준으로 환불액을 계산합니다. 환불률은 상품권 권면금액이 5만원 이하이면 90%, 5만원을 초과하면 95%이고, 적립금·포인트로 받으면 잔액의 100%입니다. 예를 들어 5만원 상품권 중 3만원을 쓰고 2만원이 남았다면 현금 환불액은 2만원의 90%인 18,000원입니다.</p>
+    </details>
+    <details>
       <summary>선물 받은 기프티콘도 환불할 수 있나요?</summary>
       <p>네. 다른 사람이 돈을 주고 구매해 선물한 상품권이라도 받은 사람의 환불 권리는 사라지지 않습니다. 다만 환불에는 구매일 확인이 필요할 수 있어, 보낸 사람에게 구매 내역을 확인하는 것이 빠릅니다.</p>
     </details>
@@ -301,7 +311,7 @@
 
   <!-- AD SLOT 2: 애드센스 광고 자리 (본문 아래). 승인 후 광고 스크립트를 여기에 넣습니다. -->
   <p class="foot">
-    이 계산기는 2026년 12월 3일 기준 공정위 표준약관으로 만든 <b>참고용 도구</b>입니다. 할인 구매한 상품권은 실제 결제금액을 기준으로 환불액이 달라질 수 있습니다.<br>
+    이 계산기는 2026년 12월 3일 기준 공정위 표준약관으로 만든 <b>참고용 도구</b>입니다. 일부 사용한 상품권은 미사용 잔액을 입력하면 그 잔액 기준으로 계산합니다. 할인 구매한 상품권은 실제 결제금액을 기준으로 환불액이 달라질 수 있습니다.<br>
     연말에 사라지는 포인트·마일리지 정리는 <a href="https://funnydude.tistory.com/entry/year-end-point-mileage-guide">연말 소멸예정 포인트 글</a>에 정리해 두었습니다.
   </p>
   <p class="foot">
@@ -372,8 +382,21 @@
     return Math.floor(v);
   }
 
+  function getRemainingInput(){
+    var raw = String($("remaining").value).trim();
+    if (raw === "") return null;
+    var v = Number(raw.replace(/,/g, ""));
+    if (!Number.isFinite(v) || v < 0) v = 0;
+    if (v > 10000000) v = 10000000;
+    return Math.floor(v);
+  }
+
   function calc(){
     var amount = getAmount();
+    var remInput = getRemainingInput();
+    var remainingOver = remInput !== null && remInput > amount;
+    var remaining = remInput === null ? amount : Math.min(remInput, amount);
+    var partial = remaining < amount;
     var bought = parseDate($("bought").value);
     var expiry = parseDate($("expiry").value);
     var now = today;
@@ -386,14 +409,15 @@
     var daysToDeadline = deadline ? diffDays(now, deadline) : null;
 
     var rate = state.method === "point" ? 1 : (amount <= 50000 ? 0.9 : 0.95);
-    var refund = Math.floor(amount * rate);
-    var lost = amount - refund;
+    var refund = Math.floor(remaining * rate);
+    var lost = remaining - refund;
 
     // 무상 제공은 표준약관 적용 대상이 아님
     var freeWarn = state.acquired === "free";
     var badRange = !!(bought && expiry && expiry < bought);
 
-    return {amount:amount, badRange:badRange, bought:bought, expiry:expiry, deadline:deadline,
+    return {amount:amount, remaining:remaining, remainingOver:remainingOver, partial:partial,
+            badRange:badRange, bought:bought, expiry:expiry, deadline:deadline,
             expired:expired, daysLeft:daysLeft, daysPast:daysPast,
             within5:within5, daysToDeadline:daysToDeadline,
             rate:rate, refund:refund, lost:lost, freeWarn:freeWarn};
@@ -424,16 +448,16 @@
     }
 
     // 환불액 라벨
-    $("refundLabel").textContent = c.expired ? "지금 환불받을 수 있는 금액" : "만료되면 돌려받는 금액";
+    $("refundLabel").textContent = (c.expired ? "지금 환불받을 수 있는 금액" : "만료되면 돌려받는 금액") + (c.partial ? " (미사용 잔액 " + fmt(c.remaining) + "원 기준)" : "");
     $("refund").textContent = fmt(c.within5 ? c.refund : 0);
     $("rate").textContent = Math.round(c.rate*100) + "%";
-    $("lost").textContent = fmt(c.within5 ? c.lost : amount) + "원";
+    $("lost").textContent = fmt(c.within5 ? c.lost : c.remaining) + "원";
 
-    var keepPct = c.within5 && amount > 0 ? (c.refund/amount*100) : 0;
+    var keepPct = c.within5 && c.remaining > 0 ? (c.refund/c.remaining*100) : 0;
     $("keepBar").style.width = keepPct.toFixed(1) + "%";
     $("loseBar").style.width = (100-keepPct).toFixed(1) + "%";
     $("keepTxt").textContent = "돌려받음 " + fmt(c.within5 ? c.refund : 0) + "원";
-    $("loseTxt").textContent = "잃음 " + fmt(c.within5 ? c.lost : amount) + "원";
+    $("loseTxt").textContent = "잃음 " + fmt(c.within5 ? c.lost : c.remaining) + "원";
 
     // 사실 표
     if (c.expiry){
@@ -445,14 +469,16 @@
       $("deadlineFact").textContent = dateKo(c.deadline) + " (" + dday(c.daysToDeadline) + ")";
       $("deadlineFact").style.color = c.within5 ? "#1c1412" : "#b91c1c";
     }
+    $("remainFact").textContent = fmt(c.remaining) + "원" + (c.partial ? " (권면 " + fmt(c.amount) + "원 중 " + fmt(c.amount - c.remaining) + "원 사용)" : " (전액 미사용)");
+    $("remainT").textContent = c.partial ? "쓰지 않고 남은 금액" : "전액 미사용";
     $("methodFactLabel").textContent = state.method === "cash" ? "현금 환불" : "적립금 환불";
     $("methodFact").textContent = Math.round(c.rate*100) + "% · " + fmt(c.refund) + "원";
-    var pointVal = Math.floor(amount*1);
+    var pointVal = Math.floor(c.remaining*1);
     $("pointFact").textContent = fmt(pointVal) + "원";
     if (state.method === "point"){
       $("pointFact").style.color = "#047857";
       $("methodFactLabel").textContent = "현금으로 받으면";
-      $("methodFact").textContent = (amount <= 50000 ? "90%" : "95%") + " · " + fmt(Math.floor(amount*(amount<=50000?0.9:0.95))) + "원";
+      $("methodFact").textContent = (c.amount <= 50000 ? "90%" : "95%") + " · " + fmt(Math.floor(c.remaining*(c.amount<=50000?0.9:0.95))) + "원";
     } else {
       $("pointFact").style.color = "#047857";
     }
@@ -466,6 +492,16 @@
     } else {
     if (c.freeWarn){
       msgs.push("<b>무상 제공(이벤트·사은품) 상품권</b>은 표준약관의 환불·연장 대상이 아닐 수 있습니다. 위 금액은 유상 구매 기준 참고값입니다.");
+    }
+    if (c.remainingOver){
+      note.className = "note bad";
+      msgs.push("<b>미사용 잔액이 상품권 권면금액을 넘습니다.</b> 권면금액 " + fmt(c.amount) + "원 전액으로 계산했습니다.");
+    }
+    if (c.partial && c.amount > 0){
+      msgs.push("권면금액 <b>" + fmt(c.amount) + "원</b> 중 미사용 잔액 <b>" + fmt(c.remaining) + "원</b>을 기준으로 계산했습니다. 환불률 " + Math.round(c.rate*100) + "%는 권면금액 기준입니다.");
+    }
+    if (c.amount > 0 && c.remaining === 0){
+      msgs.push("미사용 잔액이 0원이라 환불액은 0원입니다.");
     }
     if (c.bought && !c.within5){
       note.className = "note bad";
@@ -498,6 +534,7 @@
   }
 
   $("amount").addEventListener("input", render);
+  $("remaining").addEventListener("input", render);
   $("bought").addEventListener("change", render);
   $("expiry").addEventListener("change", render);
 
