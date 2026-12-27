@@ -109,10 +109,11 @@ function calcGift(o){
  var skip={skipAdult:1,skipMinor:1}[o.rel]?true:false;
  var lim=LIM[o.rel];
  var taxable=o.amount+o.prior;
- var room=Math.max(0,lim-o.priorDeduct);
- var ded=Math.min(room,taxable);
- var mar=Math.min(Math.max(0,o.marriage),100000000,Math.max(0,taxable-ded));
- var tb=Math.max(0,taxable-ded-mar);
+ var priorUsed=Math.min(Math.max(0,o.priorDeduct),lim);
+ var room=Math.max(0,lim-priorUsed);
+ var ded=Math.min(room,Math.max(0,taxable-priorUsed));
+ var mar=Math.min(Math.max(0,o.marriage),100000000,Math.max(0,taxable-priorUsed-ded));
+ var tb=Math.max(0,taxable-priorUsed-ded-mar);
  var rt=giftRate(tb);
  var minExempt=(tb>0&&tb<500000);
  var tax=minExempt?0:Math.max(0,Math.floor(tb*rt[0]-rt[1]));
@@ -123,7 +124,7 @@ function calcGift(o){
  var credit=o.filed?Math.floor(total*0.03):0;
  var payable=Math.max(0,total-o.priorTax);
  var final=Math.max(0,payable-credit);
- return {skip:skip,pct:pct,limit:lim,taxable:taxable,room:room,ded:ded,mar:mar,tb:tb,rate:rt[0],prog:rt[1],minExempt:minExempt,tax:tax,sur:sur,credit:credit,payable:payable,final:final,remain:Math.max(0,lim-o.priorDeduct-ded)};
+ return {skip:skip,pct:pct,limit:lim,taxable:taxable,room:room,priorUsed:priorUsed,ded:ded,mar:mar,tb:tb,rate:rt[0],prog:rt[1],minExempt:minExempt,tax:tax,sur:sur,credit:credit,payable:payable,final:final,remain:Math.max(0,lim-priorUsed-ded)};
 }
 function calcDeadline(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return null;var y=Number(m[1]),mo=Number(m[2]);
  var d=new Date(Date.UTC(y,mo-1+4,0));var iso=d.toISOString().slice(0,10);var wd=d.getUTCDay();
@@ -146,8 +147,9 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
    warns.push('증여일을 넣지 않아 혼인·출산 공제 요건(2024-01-01 이후, 혼인일 전후 2년 또는 출생일부터 2년)을 확인할 수 없습니다. 요건을 직접 확인하세요.');
  }
  var r=calcGift({rel:rel,amount:amt,prior:isNaN(pr)?0:pr,priorDeduct:isNaN(pd)?0:pd,priorTax:isNaN(pt)?0:pt,marriage:marIn,filed:$('fl').checked,death:$('dc').checked});
+ if(!isNaN(pd)&&pd>r.limit){warns.push('10년 내 이미 공제받은 금액('+won(pd)+')이 이 관계의 공제 한도 '+won(r.limit)+'을 넘어 한도까지만 반영했습니다.');}
  $('r1').textContent=won(r.taxable);
- $('r2').textContent=won(r.ded)+' (한도 '+won(r.limit)+' · 공제 여력 '+won(r.room)+')';
+ $('r2').textContent=won(r.priorUsed+r.ded)+' (한도 '+won(r.limit)+(r.priorUsed>0?' · 지난 증여분 공제 '+won(r.priorUsed)+' + 이번 공제 '+won(r.ded):' · 공제 여력 '+won(r.room))+')';
  $('r3').textContent=won(r.mar);
  $('r4').textContent=won(r.tb);
  $('r5').textContent=r.minExempt?'— (과세최저한 적용)':Math.round(r.rate*100)+'%'+(r.prog?' (누진공제 '+won(r.prog)+')':'');
