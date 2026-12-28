@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Add basic filing, search, examination and excess claim fees for a patent application, apply the entity discount and show undiscounted and discounted totals.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_basic_filing_fee">Basic filing fee (USD)</label><input id="saas_micro_basic_filing_fee" name="saas_micro_basic_filing_fee" type="number" step="any" value="171.5"></div>
-<div class="field"><label for="saas_micro_search_fee">Utility search fee (USD)</label><input id="saas_micro_search_fee" name="saas_micro_search_fee" type="number" step="any" value="377.3"></div>
-<div class="field"><label for="saas_micro_examination_fee">Utility examination fee (USD)</label><input id="saas_micro_examination_fee" name="saas_micro_examination_fee" type="number" step="any" value="431.2"></div>
-<div class="field"><label for="saas_micro_excess_claims_count">Excess claims over 20</label><input id="saas_micro_excess_claims_count" name="saas_micro_excess_claims_count" type="number" step="any" value="4"></div>
-<div class="field"><label for="saas_micro_excess_claim_fee">Fee per excess claim (USD)</label><input id="saas_micro_excess_claim_fee" name="saas_micro_excess_claim_fee" type="number" step="any" value="98.0"></div>
-<div class="field"><label for="saas_micro_entity_discount_pct">Entity discount (%)</label><input id="saas_micro_entity_discount_pct" name="saas_micro_entity_discount_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="basic_filing_fee">Basic filing fee (USD)</label><input id="basic_filing_fee" name="basic_filing_fee" type="number" step="any" value="171.5"></div>
+<div class="field"><label for="search_fee">Utility search fee (USD)</label><input id="search_fee" name="search_fee" type="number" step="any" value="377.3"></div>
+<div class="field"><label for="examination_fee">Utility examination fee (USD)</label><input id="examination_fee" name="examination_fee" type="number" step="any" value="431.2"></div>
+<div class="field"><label for="excess_claims_count">Excess claims over 20</label><input id="excess_claims_count" name="excess_claims_count" type="number" step="any" value="4"></div>
+<div class="field"><label for="excess_claim_fee">Fee per excess claim (USD)</label><input id="excess_claim_fee" name="excess_claim_fee" type="number" step="any" value="98.0"></div>
+<div class="field"><label for="entity_discount_pct">Entity discount (%)</label><input id="entity_discount_pct" name="entity_discount_pct" type="number" step="any" value="60"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Undiscounted fee subtotal</span><strong id="out_subtotal">-</strong></div>
 <div class="outrow"><span>Discounted filing fees</span><strong id="out_discounted_total">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">subtotal = saas_micro_basic_filing_fee + saas_micro_search_fee + saas_micro_examination_fee + saas_micro_excess_claims_count * saas_micro_excess_claim_fee; discounted_total = subtotal * (1 - saas_micro_entity_discount_pct/100); discount_amount = subtotal - discounted_total  |  saas_micro_basic_filing_fee = 171.5; saas_micro_search_fee = 377.3; saas_micro_examination_fee = 431.2; saas_micro_excess_claims_count = 4; saas_micro_excess_claim_fee = 98.0; saas_micro_entity_discount_pct = 60</p>
+<p class="formula" id="worked">subtotal = basic_filing_fee + search_fee + examination_fee + excess_claims_count * excess_claim_fee; discounted_total = subtotal * (1 - entity_discount_pct/100); discount_amount = subtotal - discounted_total  |  basic_filing_fee = 171.5; search_fee = 377.3; examination_fee = 431.2; excess_claims_count = 4; excess_claim_fee = 98.0; entity_discount_pct = 60</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,16 +101,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_basic_filing_fee = parseFloat(document.getElementById('saas_micro_basic_filing_fee').value);
-const saas_micro_search_fee = parseFloat(document.getElementById('saas_micro_search_fee').value);
-const saas_micro_examination_fee = parseFloat(document.getElementById('saas_micro_examination_fee').value);
-const saas_micro_excess_claims_count = parseFloat(document.getElementById('saas_micro_excess_claims_count').value);
-const saas_micro_excess_claim_fee = parseFloat(document.getElementById('saas_micro_excess_claim_fee').value);
-const saas_micro_entity_discount_pct = parseFloat(document.getElementById('saas_micro_entity_discount_pct').value);
+const basic_filing_fee = parseFloat(document.getElementById('basic_filing_fee').value);
+const search_fee = parseFloat(document.getElementById('search_fee').value);
+const examination_fee = parseFloat(document.getElementById('examination_fee').value);
+const excess_claims_count = parseFloat(document.getElementById('excess_claims_count').value);
+const excess_claim_fee = parseFloat(document.getElementById('excess_claim_fee').value);
+const entity_discount_pct = parseFloat(document.getElementById('entity_discount_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_basic_filing_fee) || !isFinite(saas_micro_search_fee) || !isFinite(saas_micro_examination_fee) || !isFinite(saas_micro_excess_claims_count) || !isFinite(saas_micro_excess_claim_fee) || !isFinite(saas_micro_entity_discount_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const subtotal = (((saas_micro_basic_filing_fee + saas_micro_search_fee) + saas_micro_examination_fee) + (saas_micro_excess_claims_count * saas_micro_excess_claim_fee));
-const discounted_total = (subtotal * (1 - (saas_micro_entity_discount_pct / 100)));
+if (!isFinite(basic_filing_fee) || !isFinite(search_fee) || !isFinite(examination_fee) || !isFinite(excess_claims_count) || !isFinite(excess_claim_fee) || !isFinite(entity_discount_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const subtotal = (((basic_filing_fee + search_fee) + examination_fee) + (excess_claims_count * excess_claim_fee));
+const discounted_total = (subtotal * (1 - (entity_discount_pct / 100)));
 const discount_amount = (subtotal - discounted_total);
 const numericOutputs = [subtotal, discounted_total, discount_amount];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -122,8 +122,8 @@ document.getElementById('out_subtotal').textContent = fmtUsd(subtotal * 1);
 document.getElementById('out_discounted_total').textContent = fmtUsd(discounted_total * 1);
 document.getElementById('out_discount_amount').textContent = fmtUsd(discount_amount * 1);
 document.getElementById('worked').textContent =
-  "subtotal = saas_micro_basic_filing_fee + saas_micro_search_fee + saas_micro_examination_fee + saas_micro_excess_claims_count * saas_micro_excess_claim_fee; discounted_total = subtotal * (1 - saas_micro_entity_discount_pct/100); discount_amount = subtotal - discounted_total" + '  |  ' +
-  ["saas_micro_basic_filing_fee = " + saas_micro_basic_filing_fee, "saas_micro_search_fee = " + saas_micro_search_fee, "saas_micro_examination_fee = " + saas_micro_examination_fee, "saas_micro_excess_claims_count = " + saas_micro_excess_claims_count, "saas_micro_excess_claim_fee = " + saas_micro_excess_claim_fee, "saas_micro_entity_discount_pct = " + saas_micro_entity_discount_pct].join('; ');
+  "subtotal = basic_filing_fee + search_fee + examination_fee + excess_claims_count * excess_claim_fee; discounted_total = subtotal * (1 - entity_discount_pct/100); discount_amount = subtotal - discounted_total" + '  |  ' +
+  ["basic_filing_fee = " + basic_filing_fee, "search_fee = " + search_fee, "examination_fee = " + examination_fee, "excess_claims_count = " + excess_claims_count, "excess_claim_fee = " + excess_claim_fee, "entity_discount_pct = " + entity_discount_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

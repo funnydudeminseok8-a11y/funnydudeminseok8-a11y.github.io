@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the refundable additional child tax credit from earned income above $2,500, capped per child and by the allowed child tax credit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_allowed_credit">Allowed child tax credit (USD)</label><input id="single_low_allowed_credit" name="single_low_allowed_credit" type="number" step="any" value="1640"></div>
-<div class="field"><label for="single_low_earned_income">Earned income (USD)</label><input id="single_low_earned_income" name="single_low_earned_income" type="number" step="any" value="16800"></div>
-<div class="field"><label for="single_low_earned_threshold">Earned income threshold (USD)</label><input id="single_low_earned_threshold" name="single_low_earned_threshold" type="number" step="any" value="1000"></div>
-<div class="field"><label for="single_low_refundable_rate_pct">Refundable credit rate (%)</label><input id="single_low_refundable_rate_pct" name="single_low_refundable_rate_pct" type="number" step="any" value="15"></div>
-<div class="field"><label for="single_low_max_refundable_per_child">Maximum refundable credit per child (USD)</label><input id="single_low_max_refundable_per_child" name="single_low_max_refundable_per_child" type="number" step="any" value="680.0"></div>
-<div class="field"><label for="single_low_qualifying_children">Qualifying children</label><input id="single_low_qualifying_children" name="single_low_qualifying_children" type="number" step="any" value="2"></div>
+<div class="field"><label for="allowed_credit">Allowed child tax credit (USD)</label><input id="allowed_credit" name="allowed_credit" type="number" step="any" value="1640"></div>
+<div class="field"><label for="earned_income">Earned income (USD)</label><input id="earned_income" name="earned_income" type="number" step="any" value="16800"></div>
+<div class="field"><label for="earned_threshold">Earned income threshold (USD)</label><input id="earned_threshold" name="earned_threshold" type="number" step="any" value="1000"></div>
+<div class="field"><label for="refundable_rate_pct">Refundable credit rate (%)</label><input id="refundable_rate_pct" name="refundable_rate_pct" type="number" step="any" value="15"></div>
+<div class="field"><label for="max_refundable_per_child">Maximum refundable credit per child (USD)</label><input id="max_refundable_per_child" name="max_refundable_per_child" type="number" step="any" value="680.0"></div>
+<div class="field"><label for="qualifying_children">Qualifying children</label><input id="qualifying_children" name="qualifying_children" type="number" step="any" value="2"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Tentative refundable credit</span><strong id="out_tentative_refundable">-</strong></div>
 <div class="outrow"><span>Refundable additional child credit</span><strong id="out_refundable_actc">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">earned_above_threshold = max(0, single_low_earned_income - single_low_earned_threshold); tentative_refundable = earned_above_threshold * single_low_refundable_rate_pct/100; cap = single_low_max_refundable_per_child * single_low_qualifying_children; refundable_actc = min(tentative_refundable, cap, single_low_allowed_credit); nonrefundable_credit = single_low_allowed_credit - refundable_actc  |  single_low_allowed_credit = 1640; single_low_earned_income = 16800; single_low_earned_threshold = 1000; single_low_refundable_rate_pct = 15; single_low_max_refundable_per_child = 680.0; single_low_qualifying_children = 2</p>
+<p class="formula" id="worked">earned_above_threshold = max(0, earned_income - earned_threshold); tentative_refundable = earned_above_threshold * refundable_rate_pct/100; cap = max_refundable_per_child * qualifying_children; refundable_actc = min(tentative_refundable, cap, allowed_credit); nonrefundable_credit = allowed_credit - refundable_actc  |  allowed_credit = 1640; earned_income = 16800; earned_threshold = 1000; refundable_rate_pct = 15; max_refundable_per_child = 680.0; qualifying_children = 2</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_allowed_credit = parseFloat(document.getElementById('single_low_allowed_credit').value);
-const single_low_earned_income = parseFloat(document.getElementById('single_low_earned_income').value);
-const single_low_earned_threshold = parseFloat(document.getElementById('single_low_earned_threshold').value);
-const single_low_refundable_rate_pct = parseFloat(document.getElementById('single_low_refundable_rate_pct').value);
-const single_low_max_refundable_per_child = parseFloat(document.getElementById('single_low_max_refundable_per_child').value);
-const single_low_qualifying_children = parseFloat(document.getElementById('single_low_qualifying_children').value);
+const allowed_credit = parseFloat(document.getElementById('allowed_credit').value);
+const earned_income = parseFloat(document.getElementById('earned_income').value);
+const earned_threshold = parseFloat(document.getElementById('earned_threshold').value);
+const refundable_rate_pct = parseFloat(document.getElementById('refundable_rate_pct').value);
+const max_refundable_per_child = parseFloat(document.getElementById('max_refundable_per_child').value);
+const qualifying_children = parseFloat(document.getElementById('qualifying_children').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_allowed_credit) || !isFinite(single_low_earned_income) || !isFinite(single_low_earned_threshold) || !isFinite(single_low_refundable_rate_pct) || !isFinite(single_low_max_refundable_per_child) || !isFinite(single_low_qualifying_children)) { msg.textContent = 'Enter a number in every field.'; return; }
-const earned_above_threshold = Math.max(0, (single_low_earned_income - single_low_earned_threshold));
-const tentative_refundable = ((earned_above_threshold * single_low_refundable_rate_pct) / 100);
-const cap = (single_low_max_refundable_per_child * single_low_qualifying_children);
-const refundable_actc = Math.min(tentative_refundable, cap, single_low_allowed_credit);
-const nonrefundable_credit = (single_low_allowed_credit - refundable_actc);
+if (!isFinite(allowed_credit) || !isFinite(earned_income) || !isFinite(earned_threshold) || !isFinite(refundable_rate_pct) || !isFinite(max_refundable_per_child) || !isFinite(qualifying_children)) { msg.textContent = 'Enter a number in every field.'; return; }
+const earned_above_threshold = Math.max(0, (earned_income - earned_threshold));
+const tentative_refundable = ((earned_above_threshold * refundable_rate_pct) / 100);
+const cap = (max_refundable_per_child * qualifying_children);
+const refundable_actc = Math.min(tentative_refundable, cap, allowed_credit);
+const nonrefundable_credit = (allowed_credit - refundable_actc);
 const numericOutputs = [tentative_refundable, refundable_actc, nonrefundable_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_tentative_refundable').textContent = fmtUsd(tentati
 document.getElementById('out_refundable_actc').textContent = fmtUsd(refundable_actc * 1);
 document.getElementById('out_nonrefundable_credit').textContent = fmtUsd(nonrefundable_credit * 1);
 document.getElementById('worked').textContent =
-  "earned_above_threshold = max(0, single_low_earned_income - single_low_earned_threshold); tentative_refundable = earned_above_threshold * single_low_refundable_rate_pct/100; cap = single_low_max_refundable_per_child * single_low_qualifying_children; refundable_actc = min(tentative_refundable, cap, single_low_allowed_credit); nonrefundable_credit = single_low_allowed_credit - refundable_actc" + '  |  ' +
-  ["single_low_allowed_credit = " + single_low_allowed_credit, "single_low_earned_income = " + single_low_earned_income, "single_low_earned_threshold = " + single_low_earned_threshold, "single_low_refundable_rate_pct = " + single_low_refundable_rate_pct, "single_low_max_refundable_per_child = " + single_low_max_refundable_per_child, "single_low_qualifying_children = " + single_low_qualifying_children].join('; ');
+  "earned_above_threshold = max(0, earned_income - earned_threshold); tentative_refundable = earned_above_threshold * refundable_rate_pct/100; cap = max_refundable_per_child * qualifying_children; refundable_actc = min(tentative_refundable, cap, allowed_credit); nonrefundable_credit = allowed_credit - refundable_actc" + '  |  ' +
+  ["allowed_credit = " + allowed_credit, "earned_income = " + earned_income, "earned_threshold = " + earned_threshold, "refundable_rate_pct = " + refundable_rate_pct, "max_refundable_per_child = " + max_refundable_per_child, "qualifying_children = " + qualifying_children].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply wake and curtailment losses to gross wind turbine production and value net annual energy in MWh at your electricity price.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_rated_power_kw">Turbine rated power (kW)</label><input id="us_micro_rated_power_kw" name="us_micro_rated_power_kw" type="number" step="any" value="3000"></div>
-<div class="field"><label for="us_micro_capacity_factor_pct">Gross capacity factor (%)</label><input id="us_micro_capacity_factor_pct" name="us_micro_capacity_factor_pct" type="number" step="any" value="35"></div>
-<div class="field"><label for="us_micro_hours_per_year">Hours per year</label><input id="us_micro_hours_per_year" name="us_micro_hours_per_year" type="number" step="any" value="8760"></div>
-<div class="field"><label for="us_micro_wake_loss_pct">Wake losses (%)</label><input id="us_micro_wake_loss_pct" name="us_micro_wake_loss_pct" type="number" step="any" value="8"></div>
-<div class="field"><label for="us_micro_curtailment_pct">Grid curtailment (%)</label><input id="us_micro_curtailment_pct" name="us_micro_curtailment_pct" type="number" step="any" value="3"></div>
-<div class="field"><label for="us_micro_electricity_price_usd_mwh">Electricity price per MWh (USD)</label><input id="us_micro_electricity_price_usd_mwh" name="us_micro_electricity_price_usd_mwh" type="number" step="any" value="60"></div>
+<div class="field"><label for="rated_power_kw">Turbine rated power (kW)</label><input id="rated_power_kw" name="rated_power_kw" type="number" step="any" value="3000"></div>
+<div class="field"><label for="capacity_factor_pct">Gross capacity factor (%)</label><input id="capacity_factor_pct" name="capacity_factor_pct" type="number" step="any" value="35"></div>
+<div class="field"><label for="hours_per_year">Hours per year</label><input id="hours_per_year" name="hours_per_year" type="number" step="any" value="8760"></div>
+<div class="field"><label for="wake_loss_pct">Wake losses (%)</label><input id="wake_loss_pct" name="wake_loss_pct" type="number" step="any" value="8"></div>
+<div class="field"><label for="curtailment_pct">Grid curtailment (%)</label><input id="curtailment_pct" name="curtailment_pct" type="number" step="any" value="3"></div>
+<div class="field"><label for="electricity_price_usd_mwh">Electricity price per MWh (USD)</label><input id="electricity_price_usd_mwh" name="electricity_price_usd_mwh" type="number" step="any" value="60"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Gross annual energy (MWh)</span><strong id="out_gross_energy_mwh">-</strong></div>
 <div class="outrow"><span>Net annual energy (MWh)</span><strong id="out_net_energy_mwh">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">gross_energy_mwh = us_micro_rated_power_kw * us_micro_hours_per_year * us_micro_capacity_factor_pct/100 / 1000; net_energy_mwh = gross_energy_mwh * (1 - us_micro_wake_loss_pct/100) * (1 - us_micro_curtailment_pct/100); annual_revenue = net_energy_mwh * us_micro_electricity_price_usd_mwh; net_capacity_factor_pct = net_energy_mwh / max(1, us_micro_rated_power_kw * us_micro_hours_per_year / 1000) * 100  |  us_micro_rated_power_kw = 3000; us_micro_capacity_factor_pct = 35; us_micro_hours_per_year = 8760; us_micro_wake_loss_pct = 8; us_micro_curtailment_pct = 3; us_micro_electricity_price_usd_mwh = 60</p>
+<p class="formula" id="worked">gross_energy_mwh = rated_power_kw * hours_per_year * capacity_factor_pct/100 / 1000; net_energy_mwh = gross_energy_mwh * (1 - wake_loss_pct/100) * (1 - curtailment_pct/100); annual_revenue = net_energy_mwh * electricity_price_usd_mwh; net_capacity_factor_pct = net_energy_mwh / max(1, rated_power_kw * hours_per_year / 1000) * 100  |  rated_power_kw = 3000; capacity_factor_pct = 35; hours_per_year = 8760; wake_loss_pct = 8; curtailment_pct = 3; electricity_price_usd_mwh = 60</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_rated_power_kw = parseFloat(document.getElementById('us_micro_rated_power_kw').value);
-const us_micro_capacity_factor_pct = parseFloat(document.getElementById('us_micro_capacity_factor_pct').value);
-const us_micro_hours_per_year = parseFloat(document.getElementById('us_micro_hours_per_year').value);
-const us_micro_wake_loss_pct = parseFloat(document.getElementById('us_micro_wake_loss_pct').value);
-const us_micro_curtailment_pct = parseFloat(document.getElementById('us_micro_curtailment_pct').value);
-const us_micro_electricity_price_usd_mwh = parseFloat(document.getElementById('us_micro_electricity_price_usd_mwh').value);
+const rated_power_kw = parseFloat(document.getElementById('rated_power_kw').value);
+const capacity_factor_pct = parseFloat(document.getElementById('capacity_factor_pct').value);
+const hours_per_year = parseFloat(document.getElementById('hours_per_year').value);
+const wake_loss_pct = parseFloat(document.getElementById('wake_loss_pct').value);
+const curtailment_pct = parseFloat(document.getElementById('curtailment_pct').value);
+const electricity_price_usd_mwh = parseFloat(document.getElementById('electricity_price_usd_mwh').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_rated_power_kw) || !isFinite(us_micro_capacity_factor_pct) || !isFinite(us_micro_hours_per_year) || !isFinite(us_micro_wake_loss_pct) || !isFinite(us_micro_curtailment_pct) || !isFinite(us_micro_electricity_price_usd_mwh)) { msg.textContent = 'Enter a number in every field.'; return; }
-const gross_energy_mwh = ((((us_micro_rated_power_kw * us_micro_hours_per_year) * us_micro_capacity_factor_pct) / 100) / 1000);
-const net_energy_mwh = ((gross_energy_mwh * (1 - (us_micro_wake_loss_pct / 100))) * (1 - (us_micro_curtailment_pct / 100)));
-const annual_revenue = (net_energy_mwh * us_micro_electricity_price_usd_mwh);
-const net_capacity_factor_pct = ((net_energy_mwh / Math.max(1, ((us_micro_rated_power_kw * us_micro_hours_per_year) / 1000))) * 100);
+if (!isFinite(rated_power_kw) || !isFinite(capacity_factor_pct) || !isFinite(hours_per_year) || !isFinite(wake_loss_pct) || !isFinite(curtailment_pct) || !isFinite(electricity_price_usd_mwh)) { msg.textContent = 'Enter a number in every field.'; return; }
+const gross_energy_mwh = ((((rated_power_kw * hours_per_year) * capacity_factor_pct) / 100) / 1000);
+const net_energy_mwh = ((gross_energy_mwh * (1 - (wake_loss_pct / 100))) * (1 - (curtailment_pct / 100)));
+const annual_revenue = (net_energy_mwh * electricity_price_usd_mwh);
+const net_capacity_factor_pct = ((net_energy_mwh / Math.max(1, ((rated_power_kw * hours_per_year) / 1000))) * 100);
 const numericOutputs = [gross_energy_mwh, net_energy_mwh, annual_revenue];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -123,8 +123,8 @@ document.getElementById('out_gross_energy_mwh').textContent = fmtNum(gross_energ
 document.getElementById('out_net_energy_mwh').textContent = fmtNum(net_energy_mwh * 1);
 document.getElementById('out_annual_revenue').textContent = fmtUsd(annual_revenue * 1);
 document.getElementById('worked').textContent =
-  "gross_energy_mwh = us_micro_rated_power_kw * us_micro_hours_per_year * us_micro_capacity_factor_pct/100 / 1000; net_energy_mwh = gross_energy_mwh * (1 - us_micro_wake_loss_pct/100) * (1 - us_micro_curtailment_pct/100); annual_revenue = net_energy_mwh * us_micro_electricity_price_usd_mwh; net_capacity_factor_pct = net_energy_mwh / max(1, us_micro_rated_power_kw * us_micro_hours_per_year / 1000) * 100" + '  |  ' +
-  ["us_micro_rated_power_kw = " + us_micro_rated_power_kw, "us_micro_capacity_factor_pct = " + us_micro_capacity_factor_pct, "us_micro_hours_per_year = " + us_micro_hours_per_year, "us_micro_wake_loss_pct = " + us_micro_wake_loss_pct, "us_micro_curtailment_pct = " + us_micro_curtailment_pct, "us_micro_electricity_price_usd_mwh = " + us_micro_electricity_price_usd_mwh].join('; ');
+  "gross_energy_mwh = rated_power_kw * hours_per_year * capacity_factor_pct/100 / 1000; net_energy_mwh = gross_energy_mwh * (1 - wake_loss_pct/100) * (1 - curtailment_pct/100); annual_revenue = net_energy_mwh * electricity_price_usd_mwh; net_capacity_factor_pct = net_energy_mwh / max(1, rated_power_kw * hours_per_year / 1000) * 100" + '  |  ' +
+  ["rated_power_kw = " + rated_power_kw, "capacity_factor_pct = " + capacity_factor_pct, "hours_per_year = " + hours_per_year, "wake_loss_pct = " + wake_loss_pct, "curtailment_pct = " + curtailment_pct, "electricity_price_usd_mwh = " + electricity_price_usd_mwh].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,9 +58,9 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the Series I savings bond composite rate formula to fixed rate and semiannual inflation, and see the six-month factor and effective annual yield.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_fixed_rate_pct">Fixed rate (%)</label><input id="single_low_fixed_rate_pct" name="single_low_fixed_rate_pct" type="number" step="any" value="1.1"></div>
-<div class="field"><label for="single_low_semiannual_inflation_pct">Semiannual inflation rate (%)</label><input id="single_low_semiannual_inflation_pct" name="single_low_semiannual_inflation_pct" type="number" step="any" value="1.45"></div>
-<div class="field"><label for="single_low_periods_per_year">Compounding periods per year</label><input id="single_low_periods_per_year" name="single_low_periods_per_year" type="number" step="any" value="2"></div>
+<div class="field"><label for="fixed_rate_pct">Fixed rate (%)</label><input id="fixed_rate_pct" name="fixed_rate_pct" type="number" step="any" value="1.1"></div>
+<div class="field"><label for="semiannual_inflation_pct">Semiannual inflation rate (%)</label><input id="semiannual_inflation_pct" name="semiannual_inflation_pct" type="number" step="any" value="1.45"></div>
+<div class="field"><label for="periods_per_year">Compounding periods per year</label><input id="periods_per_year" name="periods_per_year" type="number" step="any" value="2"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Composite rate</span><strong id="out_composite_rate">-</strong></div>
 <div class="outrow"><span>Six-month interest factor</span><strong id="out_six_month_interest_factor">-</strong></div>
@@ -69,7 +69,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">composite_rate = single_low_fixed_rate_pct + 2 * single_low_semiannual_inflation_pct + (single_low_fixed_rate_pct * single_low_semiannual_inflation_pct)/100; six_month_interest_factor = composite_rate / 200; effective_annual_yield_pct = ((1 + composite_rate/200) ** single_low_periods_per_year - 1) * 100  |  single_low_fixed_rate_pct = 1.1; single_low_semiannual_inflation_pct = 1.45; single_low_periods_per_year = 2</p>
+<p class="formula" id="worked">composite_rate = fixed_rate_pct + 2 * semiannual_inflation_pct + (fixed_rate_pct * semiannual_inflation_pct)/100; six_month_interest_factor = composite_rate / 200; effective_annual_yield_pct = ((1 + composite_rate/200) ** periods_per_year - 1) * 100  |  fixed_rate_pct = 1.1; semiannual_inflation_pct = 1.45; periods_per_year = 2</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -98,14 +98,14 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_fixed_rate_pct = parseFloat(document.getElementById('single_low_fixed_rate_pct').value);
-const single_low_semiannual_inflation_pct = parseFloat(document.getElementById('single_low_semiannual_inflation_pct').value);
-const single_low_periods_per_year = parseFloat(document.getElementById('single_low_periods_per_year').value);
+const fixed_rate_pct = parseFloat(document.getElementById('fixed_rate_pct').value);
+const semiannual_inflation_pct = parseFloat(document.getElementById('semiannual_inflation_pct').value);
+const periods_per_year = parseFloat(document.getElementById('periods_per_year').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_fixed_rate_pct) || !isFinite(single_low_semiannual_inflation_pct) || !isFinite(single_low_periods_per_year)) { msg.textContent = 'Enter a number in every field.'; return; }
-const composite_rate = ((single_low_fixed_rate_pct + (2 * single_low_semiannual_inflation_pct)) + ((single_low_fixed_rate_pct * single_low_semiannual_inflation_pct) / 100));
+if (!isFinite(fixed_rate_pct) || !isFinite(semiannual_inflation_pct) || !isFinite(periods_per_year)) { msg.textContent = 'Enter a number in every field.'; return; }
+const composite_rate = ((fixed_rate_pct + (2 * semiannual_inflation_pct)) + ((fixed_rate_pct * semiannual_inflation_pct) / 100));
 const six_month_interest_factor = (composite_rate / 200);
-const effective_annual_yield_pct = ((((1 + (composite_rate / 200)) ** single_low_periods_per_year) - 1) * 100);
+const effective_annual_yield_pct = ((((1 + (composite_rate / 200)) ** periods_per_year) - 1) * 100);
 const numericOutputs = [composite_rate, six_month_interest_factor, effective_annual_yield_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -116,8 +116,8 @@ document.getElementById('out_composite_rate').textContent = fmtPct(composite_rat
 document.getElementById('out_six_month_interest_factor').textContent = fmtNum2(six_month_interest_factor * 1);
 document.getElementById('out_effective_annual_yield_pct').textContent = fmtPct(effective_annual_yield_pct * 1);
 document.getElementById('worked').textContent =
-  "composite_rate = single_low_fixed_rate_pct + 2 * single_low_semiannual_inflation_pct + (single_low_fixed_rate_pct * single_low_semiannual_inflation_pct)/100; six_month_interest_factor = composite_rate / 200; effective_annual_yield_pct = ((1 + composite_rate/200) ** single_low_periods_per_year - 1) * 100" + '  |  ' +
-  ["single_low_fixed_rate_pct = " + single_low_fixed_rate_pct, "single_low_semiannual_inflation_pct = " + single_low_semiannual_inflation_pct, "single_low_periods_per_year = " + single_low_periods_per_year].join('; ');
+  "composite_rate = fixed_rate_pct + 2 * semiannual_inflation_pct + (fixed_rate_pct * semiannual_inflation_pct)/100; six_month_interest_factor = composite_rate / 200; effective_annual_yield_pct = ((1 + composite_rate/200) ** periods_per_year - 1) * 100" + '  |  ' +
+  ["fixed_rate_pct = " + fixed_rate_pct, "semiannual_inflation_pct = " + semiannual_inflation_pct, "periods_per_year = " + periods_per_year].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

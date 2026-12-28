@@ -58,15 +58,15 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Calculate attained IMO CII from fuel use, carbon factor and transport work, compare it with the reference CII and assign the A to E rating band.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_annual_fuel_consumption_tons">Annual fuel consumption (tons)</label><input id="us_micro_annual_fuel_consumption_tons" name="us_micro_annual_fuel_consumption_tons" type="number" step="any" value="12000"></div>
-<div class="field"><label for="us_micro_carbon_factor">Fuel carbon factor</label><input id="us_micro_carbon_factor" name="us_micro_carbon_factor" type="number" step="any" value="3.114"></div>
-<div class="field"><label for="us_micro_distance_nm">Annual distance sailed (nm)</label><input id="us_micro_distance_nm" name="us_micro_distance_nm" type="number" step="any" value="90000"></div>
-<div class="field"><label for="us_micro_dwt">Deadweight tonnage (DWT)</label><input id="us_micro_dwt" name="us_micro_dwt" type="number" step="any" value="50000"></div>
-<div class="field"><label for="us_micro_reference_cii">Reference CII</label><input id="us_micro_reference_cii" name="us_micro_reference_cii" type="number" step="any" value="12.5"></div>
-<div class="field"><label for="us_micro_a_max_ratio">A rating cutoff ratio</label><input id="us_micro_a_max_ratio" name="us_micro_a_max_ratio" type="number" step="any" value="0.89"></div>
-<div class="field"><label for="us_micro_b_max_ratio">B rating cutoff ratio</label><input id="us_micro_b_max_ratio" name="us_micro_b_max_ratio" type="number" step="any" value="0.99"></div>
-<div class="field"><label for="us_micro_c_max_ratio">C rating cutoff ratio</label><input id="us_micro_c_max_ratio" name="us_micro_c_max_ratio" type="number" step="any" value="1.11"></div>
-<div class="field"><label for="us_micro_d_max_ratio">D rating cutoff ratio</label><input id="us_micro_d_max_ratio" name="us_micro_d_max_ratio" type="number" step="any" value="1.23"></div>
+<div class="field"><label for="annual_fuel_consumption_tons">Annual fuel consumption (tons)</label><input id="annual_fuel_consumption_tons" name="annual_fuel_consumption_tons" type="number" step="any" value="12000"></div>
+<div class="field"><label for="carbon_factor">Fuel carbon factor</label><input id="carbon_factor" name="carbon_factor" type="number" step="any" value="3.114"></div>
+<div class="field"><label for="distance_nm">Annual distance sailed (nm)</label><input id="distance_nm" name="distance_nm" type="number" step="any" value="90000"></div>
+<div class="field"><label for="dwt">Deadweight tonnage (DWT)</label><input id="dwt" name="dwt" type="number" step="any" value="50000"></div>
+<div class="field"><label for="reference_cii">Reference CII</label><input id="reference_cii" name="reference_cii" type="number" step="any" value="12.5"></div>
+<div class="field"><label for="a_max_ratio">A rating cutoff ratio</label><input id="a_max_ratio" name="a_max_ratio" type="number" step="any" value="0.89"></div>
+<div class="field"><label for="b_max_ratio">B rating cutoff ratio</label><input id="b_max_ratio" name="b_max_ratio" type="number" step="any" value="0.99"></div>
+<div class="field"><label for="c_max_ratio">C rating cutoff ratio</label><input id="c_max_ratio" name="c_max_ratio" type="number" step="any" value="1.11"></div>
+<div class="field"><label for="d_max_ratio">D rating cutoff ratio</label><input id="d_max_ratio" name="d_max_ratio" type="number" step="any" value="1.23"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Attained CII (g CO2/t-nm)</span><strong id="out_attained_cii">-</strong></div>
 <div class="outrow"><span>Attained / reference CII</span><strong id="out_cii_ratio">-</strong></div>
@@ -75,7 +75,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">co2_emitted_tonnes = us_micro_annual_fuel_consumption_tons * us_micro_carbon_factor; attained_cii = co2_emitted_tonnes * 1000000 / max(1, us_micro_dwt * us_micro_distance_nm); cii_ratio = attained_cii / us_micro_reference_cii; rating = &quot;A&quot; if cii_ratio &lt;= us_micro_a_max_ratio else &quot;B&quot; if cii_ratio &lt;= us_micro_b_max_ratio else &quot;C&quot; if cii_ratio &lt;= us_micro_c_max_ratio else &quot;D&quot; if cii_ratio &lt;= us_micro_d_max_ratio else &quot;E&quot;  |  us_micro_annual_fuel_consumption_tons = 12000; us_micro_carbon_factor = 3.114; us_micro_distance_nm = 90000; us_micro_dwt = 50000; us_micro_reference_cii = 12.5; us_micro_a_max_ratio = 0.89; us_micro_b_max_ratio = 0.99; us_micro_c_max_ratio = 1.11; us_micro_d_max_ratio = 1.23</p>
+<p class="formula" id="worked">co2_emitted_tonnes = annual_fuel_consumption_tons * carbon_factor; attained_cii = co2_emitted_tonnes * 1000000 / max(1, dwt * distance_nm); cii_ratio = attained_cii / reference_cii; rating = &quot;A&quot; if cii_ratio &lt;= a_max_ratio else &quot;B&quot; if cii_ratio &lt;= b_max_ratio else &quot;C&quot; if cii_ratio &lt;= c_max_ratio else &quot;D&quot; if cii_ratio &lt;= d_max_ratio else &quot;E&quot;  |  annual_fuel_consumption_tons = 12000; carbon_factor = 3.114; distance_nm = 90000; dwt = 50000; reference_cii = 12.5; a_max_ratio = 0.89; b_max_ratio = 0.99; c_max_ratio = 1.11; d_max_ratio = 1.23</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -104,21 +104,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_annual_fuel_consumption_tons = parseFloat(document.getElementById('us_micro_annual_fuel_consumption_tons').value);
-const us_micro_carbon_factor = parseFloat(document.getElementById('us_micro_carbon_factor').value);
-const us_micro_distance_nm = parseFloat(document.getElementById('us_micro_distance_nm').value);
-const us_micro_dwt = parseFloat(document.getElementById('us_micro_dwt').value);
-const us_micro_reference_cii = parseFloat(document.getElementById('us_micro_reference_cii').value);
-const us_micro_a_max_ratio = parseFloat(document.getElementById('us_micro_a_max_ratio').value);
-const us_micro_b_max_ratio = parseFloat(document.getElementById('us_micro_b_max_ratio').value);
-const us_micro_c_max_ratio = parseFloat(document.getElementById('us_micro_c_max_ratio').value);
-const us_micro_d_max_ratio = parseFloat(document.getElementById('us_micro_d_max_ratio').value);
+const annual_fuel_consumption_tons = parseFloat(document.getElementById('annual_fuel_consumption_tons').value);
+const carbon_factor = parseFloat(document.getElementById('carbon_factor').value);
+const distance_nm = parseFloat(document.getElementById('distance_nm').value);
+const dwt = parseFloat(document.getElementById('dwt').value);
+const reference_cii = parseFloat(document.getElementById('reference_cii').value);
+const a_max_ratio = parseFloat(document.getElementById('a_max_ratio').value);
+const b_max_ratio = parseFloat(document.getElementById('b_max_ratio').value);
+const c_max_ratio = parseFloat(document.getElementById('c_max_ratio').value);
+const d_max_ratio = parseFloat(document.getElementById('d_max_ratio').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_annual_fuel_consumption_tons) || !isFinite(us_micro_carbon_factor) || !isFinite(us_micro_distance_nm) || !isFinite(us_micro_dwt) || !isFinite(us_micro_reference_cii) || !isFinite(us_micro_a_max_ratio) || !isFinite(us_micro_b_max_ratio) || !isFinite(us_micro_c_max_ratio) || !isFinite(us_micro_d_max_ratio)) { msg.textContent = 'Enter a number in every field.'; return; }
-const co2_emitted_tonnes = (us_micro_annual_fuel_consumption_tons * us_micro_carbon_factor);
-const attained_cii = ((co2_emitted_tonnes * 1000000) / Math.max(1, (us_micro_dwt * us_micro_distance_nm)));
-const cii_ratio = (attained_cii / us_micro_reference_cii);
-const rating = ((cii_ratio <= us_micro_a_max_ratio) ? "A" : ((cii_ratio <= us_micro_b_max_ratio) ? "B" : ((cii_ratio <= us_micro_c_max_ratio) ? "C" : ((cii_ratio <= us_micro_d_max_ratio) ? "D" : "E"))));
+if (!isFinite(annual_fuel_consumption_tons) || !isFinite(carbon_factor) || !isFinite(distance_nm) || !isFinite(dwt) || !isFinite(reference_cii) || !isFinite(a_max_ratio) || !isFinite(b_max_ratio) || !isFinite(c_max_ratio) || !isFinite(d_max_ratio)) { msg.textContent = 'Enter a number in every field.'; return; }
+const co2_emitted_tonnes = (annual_fuel_consumption_tons * carbon_factor);
+const attained_cii = ((co2_emitted_tonnes * 1000000) / Math.max(1, (dwt * distance_nm)));
+const cii_ratio = (attained_cii / reference_cii);
+const rating = ((cii_ratio <= a_max_ratio) ? "A" : ((cii_ratio <= b_max_ratio) ? "B" : ((cii_ratio <= c_max_ratio) ? "C" : ((cii_ratio <= d_max_ratio) ? "D" : "E"))));
 const numericOutputs = [attained_cii, cii_ratio];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -129,8 +129,8 @@ document.getElementById('out_attained_cii').textContent = fmtNum2(attained_cii *
 document.getElementById('out_cii_ratio').textContent = fmtNum2(cii_ratio * 1);
 document.getElementById('out_rating').textContent = String(rating);
 document.getElementById('worked').textContent =
-  "co2_emitted_tonnes = us_micro_annual_fuel_consumption_tons * us_micro_carbon_factor; attained_cii = co2_emitted_tonnes * 1000000 / max(1, us_micro_dwt * us_micro_distance_nm); cii_ratio = attained_cii / us_micro_reference_cii; rating = \"A\" if cii_ratio <= us_micro_a_max_ratio else \"B\" if cii_ratio <= us_micro_b_max_ratio else \"C\" if cii_ratio <= us_micro_c_max_ratio else \"D\" if cii_ratio <= us_micro_d_max_ratio else \"E\"" + '  |  ' +
-  ["us_micro_annual_fuel_consumption_tons = " + us_micro_annual_fuel_consumption_tons, "us_micro_carbon_factor = " + us_micro_carbon_factor, "us_micro_distance_nm = " + us_micro_distance_nm, "us_micro_dwt = " + us_micro_dwt, "us_micro_reference_cii = " + us_micro_reference_cii, "us_micro_a_max_ratio = " + us_micro_a_max_ratio, "us_micro_b_max_ratio = " + us_micro_b_max_ratio, "us_micro_c_max_ratio = " + us_micro_c_max_ratio, "us_micro_d_max_ratio = " + us_micro_d_max_ratio].join('; ');
+  "co2_emitted_tonnes = annual_fuel_consumption_tons * carbon_factor; attained_cii = co2_emitted_tonnes * 1000000 / max(1, dwt * distance_nm); cii_ratio = attained_cii / reference_cii; rating = \"A\" if cii_ratio <= a_max_ratio else \"B\" if cii_ratio <= b_max_ratio else \"C\" if cii_ratio <= c_max_ratio else \"D\" if cii_ratio <= d_max_ratio else \"E\"" + '  |  ' +
+  ["annual_fuel_consumption_tons = " + annual_fuel_consumption_tons, "carbon_factor = " + carbon_factor, "distance_nm = " + distance_nm, "dwt = " + dwt, "reference_cii = " + reference_cii, "a_max_ratio = " + a_max_ratio, "b_max_ratio = " + b_max_ratio, "c_max_ratio = " + c_max_ratio, "d_max_ratio = " + d_max_ratio].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate compressed air leak power in kW, annual leak energy in kWh and annual electricity cost from leak flow, specific power, load factor and run hours.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_leak_cfm">Total leak flow (CFM)</label><input id="us_micro_leak_cfm" name="us_micro_leak_cfm" type="number" step="any" value="20"></div>
-<div class="field"><label for="us_micro_compressor_kw_per_cfm">Specific power (kW/CFM)</label><input id="us_micro_compressor_kw_per_cfm" name="us_micro_compressor_kw_per_cfm" type="number" step="any" value="0.22"></div>
-<div class="field"><label for="us_micro_operating_hours">Operating hours per year</label><input id="us_micro_operating_hours" name="us_micro_operating_hours" type="number" step="any" value="6000"></div>
-<div class="field"><label for="us_micro_electricity_rate_usd_kwh">Electricity rate per kWh (USD)</label><input id="us_micro_electricity_rate_usd_kwh" name="us_micro_electricity_rate_usd_kwh" type="number" step="any" value="0.12"></div>
-<div class="field"><label for="us_micro_load_factor">Compressor load factor</label><input id="us_micro_load_factor" name="us_micro_load_factor" type="number" step="any" value="0.8"></div>
-<div class="field"><label for="us_micro_system_pressure_psi">System pressure (psig)</label><input id="us_micro_system_pressure_psi" name="us_micro_system_pressure_psi" type="number" step="any" value="100"></div>
+<div class="field"><label for="leak_cfm">Total leak flow (CFM)</label><input id="leak_cfm" name="leak_cfm" type="number" step="any" value="20"></div>
+<div class="field"><label for="compressor_kw_per_cfm">Specific power (kW/CFM)</label><input id="compressor_kw_per_cfm" name="compressor_kw_per_cfm" type="number" step="any" value="0.22"></div>
+<div class="field"><label for="operating_hours">Operating hours per year</label><input id="operating_hours" name="operating_hours" type="number" step="any" value="6000"></div>
+<div class="field"><label for="electricity_rate_usd_kwh">Electricity rate per kWh (USD)</label><input id="electricity_rate_usd_kwh" name="electricity_rate_usd_kwh" type="number" step="any" value="0.12"></div>
+<div class="field"><label for="load_factor">Compressor load factor</label><input id="load_factor" name="load_factor" type="number" step="any" value="0.8"></div>
+<div class="field"><label for="system_pressure_psi">System pressure (psig)</label><input id="system_pressure_psi" name="system_pressure_psi" type="number" step="any" value="100"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Leak power (kW)</span><strong id="out_leak_power_kw">-</strong></div>
 <div class="outrow"><span>Annual leak energy (kWh)</span><strong id="out_annual_energy_kwh">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">leak_power_kw = us_micro_leak_cfm * us_micro_compressor_kw_per_cfm * us_micro_load_factor; annual_energy_kwh = leak_power_kw * us_micro_operating_hours; annual_cost = annual_energy_kwh * us_micro_electricity_rate_usd_kwh; cost_per_cfm_usd = annual_cost / max(1, us_micro_leak_cfm); pressure_ratio = (us_micro_system_pressure_psi + 14.7) / 14.7  |  us_micro_leak_cfm = 20; us_micro_compressor_kw_per_cfm = 0.22; us_micro_operating_hours = 6000; us_micro_electricity_rate_usd_kwh = 0.12; us_micro_load_factor = 0.8; us_micro_system_pressure_psi = 100</p>
+<p class="formula" id="worked">leak_power_kw = leak_cfm * compressor_kw_per_cfm * load_factor; annual_energy_kwh = leak_power_kw * operating_hours; annual_cost = annual_energy_kwh * electricity_rate_usd_kwh; cost_per_cfm_usd = annual_cost / max(1, leak_cfm); pressure_ratio = (system_pressure_psi + 14.7) / 14.7  |  leak_cfm = 20; compressor_kw_per_cfm = 0.22; operating_hours = 6000; electricity_rate_usd_kwh = 0.12; load_factor = 0.8; system_pressure_psi = 100</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_leak_cfm = parseFloat(document.getElementById('us_micro_leak_cfm').value);
-const us_micro_compressor_kw_per_cfm = parseFloat(document.getElementById('us_micro_compressor_kw_per_cfm').value);
-const us_micro_operating_hours = parseFloat(document.getElementById('us_micro_operating_hours').value);
-const us_micro_electricity_rate_usd_kwh = parseFloat(document.getElementById('us_micro_electricity_rate_usd_kwh').value);
-const us_micro_load_factor = parseFloat(document.getElementById('us_micro_load_factor').value);
-const us_micro_system_pressure_psi = parseFloat(document.getElementById('us_micro_system_pressure_psi').value);
+const leak_cfm = parseFloat(document.getElementById('leak_cfm').value);
+const compressor_kw_per_cfm = parseFloat(document.getElementById('compressor_kw_per_cfm').value);
+const operating_hours = parseFloat(document.getElementById('operating_hours').value);
+const electricity_rate_usd_kwh = parseFloat(document.getElementById('electricity_rate_usd_kwh').value);
+const load_factor = parseFloat(document.getElementById('load_factor').value);
+const system_pressure_psi = parseFloat(document.getElementById('system_pressure_psi').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_leak_cfm) || !isFinite(us_micro_compressor_kw_per_cfm) || !isFinite(us_micro_operating_hours) || !isFinite(us_micro_electricity_rate_usd_kwh) || !isFinite(us_micro_load_factor) || !isFinite(us_micro_system_pressure_psi)) { msg.textContent = 'Enter a number in every field.'; return; }
-const leak_power_kw = ((us_micro_leak_cfm * us_micro_compressor_kw_per_cfm) * us_micro_load_factor);
-const annual_energy_kwh = (leak_power_kw * us_micro_operating_hours);
-const annual_cost = (annual_energy_kwh * us_micro_electricity_rate_usd_kwh);
-const cost_per_cfm_usd = (annual_cost / Math.max(1, us_micro_leak_cfm));
-const pressure_ratio = ((us_micro_system_pressure_psi + 14.7) / 14.7);
+if (!isFinite(leak_cfm) || !isFinite(compressor_kw_per_cfm) || !isFinite(operating_hours) || !isFinite(electricity_rate_usd_kwh) || !isFinite(load_factor) || !isFinite(system_pressure_psi)) { msg.textContent = 'Enter a number in every field.'; return; }
+const leak_power_kw = ((leak_cfm * compressor_kw_per_cfm) * load_factor);
+const annual_energy_kwh = (leak_power_kw * operating_hours);
+const annual_cost = (annual_energy_kwh * electricity_rate_usd_kwh);
+const cost_per_cfm_usd = (annual_cost / Math.max(1, leak_cfm));
+const pressure_ratio = ((system_pressure_psi + 14.7) / 14.7);
 const numericOutputs = [leak_power_kw, annual_energy_kwh, annual_cost, pressure_ratio];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_annual_energy_kwh').textContent = fmtNum(annual_ene
 document.getElementById('out_annual_cost').textContent = fmtUsd(annual_cost * 1);
 document.getElementById('out_pressure_ratio').textContent = fmtNum2(pressure_ratio * 1);
 document.getElementById('worked').textContent =
-  "leak_power_kw = us_micro_leak_cfm * us_micro_compressor_kw_per_cfm * us_micro_load_factor; annual_energy_kwh = leak_power_kw * us_micro_operating_hours; annual_cost = annual_energy_kwh * us_micro_electricity_rate_usd_kwh; cost_per_cfm_usd = annual_cost / max(1, us_micro_leak_cfm); pressure_ratio = (us_micro_system_pressure_psi + 14.7) / 14.7" + '  |  ' +
-  ["us_micro_leak_cfm = " + us_micro_leak_cfm, "us_micro_compressor_kw_per_cfm = " + us_micro_compressor_kw_per_cfm, "us_micro_operating_hours = " + us_micro_operating_hours, "us_micro_electricity_rate_usd_kwh = " + us_micro_electricity_rate_usd_kwh, "us_micro_load_factor = " + us_micro_load_factor, "us_micro_system_pressure_psi = " + us_micro_system_pressure_psi].join('; ');
+  "leak_power_kw = leak_cfm * compressor_kw_per_cfm * load_factor; annual_energy_kwh = leak_power_kw * operating_hours; annual_cost = annual_energy_kwh * electricity_rate_usd_kwh; cost_per_cfm_usd = annual_cost / max(1, leak_cfm); pressure_ratio = (system_pressure_psi + 14.7) / 14.7" + '  |  ' +
+  ["leak_cfm = " + leak_cfm, "compressor_kw_per_cfm = " + compressor_kw_per_cfm, "operating_hours = " + operating_hours, "electricity_rate_usd_kwh = " + electricity_rate_usd_kwh, "load_factor = " + load_factor, "system_pressure_psi = " + system_pressure_psi].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

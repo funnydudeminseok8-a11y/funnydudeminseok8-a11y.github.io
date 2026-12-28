@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare current and target data center PUE to quantify power saving in kW, annual energy and cost savings, and the cooling share of the savings.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_it_load_kw">Average IT load (kW)</label><input id="us_micro_it_load_kw" name="us_micro_it_load_kw" type="number" step="any" value="500"></div>
-<div class="field"><label for="us_micro_current_pue">Current PUE</label><input id="us_micro_current_pue" name="us_micro_current_pue" type="number" step="any" value="1.6"></div>
-<div class="field"><label for="us_micro_target_pue">Target PUE</label><input id="us_micro_target_pue" name="us_micro_target_pue" type="number" step="any" value="1.25"></div>
-<div class="field"><label for="us_micro_hours_per_year">Hours per year</label><input id="us_micro_hours_per_year" name="us_micro_hours_per_year" type="number" step="any" value="8760"></div>
-<div class="field"><label for="us_micro_electricity_rate_usd_kwh">Electricity rate per kWh (USD)</label><input id="us_micro_electricity_rate_usd_kwh" name="us_micro_electricity_rate_usd_kwh" type="number" step="any" value="0.12"></div>
-<div class="field"><label for="us_micro_chiller_share_pct">Share of savings from cooling (%)</label><input id="us_micro_chiller_share_pct" name="us_micro_chiller_share_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="it_load_kw">Average IT load (kW)</label><input id="it_load_kw" name="it_load_kw" type="number" step="any" value="500"></div>
+<div class="field"><label for="current_pue">Current PUE</label><input id="current_pue" name="current_pue" type="number" step="any" value="1.6"></div>
+<div class="field"><label for="target_pue">Target PUE</label><input id="target_pue" name="target_pue" type="number" step="any" value="1.25"></div>
+<div class="field"><label for="hours_per_year">Hours per year</label><input id="hours_per_year" name="hours_per_year" type="number" step="any" value="8760"></div>
+<div class="field"><label for="electricity_rate_usd_kwh">Electricity rate per kWh (USD)</label><input id="electricity_rate_usd_kwh" name="electricity_rate_usd_kwh" type="number" step="any" value="0.12"></div>
+<div class="field"><label for="chiller_share_pct">Share of savings from cooling (%)</label><input id="chiller_share_pct" name="chiller_share_pct" type="number" step="any" value="60"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Power saving (kW)</span><strong id="out_power_saving_kw">-</strong></div>
 <div class="outrow"><span>Annual energy saved (kWh)</span><strong id="out_annual_kwh_saved">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">current_facility_kw = us_micro_it_load_kw * us_micro_current_pue; target_facility_kw = us_micro_it_load_kw * us_micro_target_pue; power_saving_kw = current_facility_kw - target_facility_kw; annual_kwh_saved = power_saving_kw * us_micro_hours_per_year; annual_cost_saved = annual_kwh_saved * us_micro_electricity_rate_usd_kwh; cooling_kwh_saved = annual_kwh_saved * us_micro_chiller_share_pct/100  |  us_micro_it_load_kw = 500; us_micro_current_pue = 1.6; us_micro_target_pue = 1.25; us_micro_hours_per_year = 8760; us_micro_electricity_rate_usd_kwh = 0.12; us_micro_chiller_share_pct = 60</p>
+<p class="formula" id="worked">current_facility_kw = it_load_kw * current_pue; target_facility_kw = it_load_kw * target_pue; power_saving_kw = current_facility_kw - target_facility_kw; annual_kwh_saved = power_saving_kw * hours_per_year; annual_cost_saved = annual_kwh_saved * electricity_rate_usd_kwh; cooling_kwh_saved = annual_kwh_saved * chiller_share_pct/100  |  it_load_kw = 500; current_pue = 1.6; target_pue = 1.25; hours_per_year = 8760; electricity_rate_usd_kwh = 0.12; chiller_share_pct = 60</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,20 +102,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_it_load_kw = parseFloat(document.getElementById('us_micro_it_load_kw').value);
-const us_micro_current_pue = parseFloat(document.getElementById('us_micro_current_pue').value);
-const us_micro_target_pue = parseFloat(document.getElementById('us_micro_target_pue').value);
-const us_micro_hours_per_year = parseFloat(document.getElementById('us_micro_hours_per_year').value);
-const us_micro_electricity_rate_usd_kwh = parseFloat(document.getElementById('us_micro_electricity_rate_usd_kwh').value);
-const us_micro_chiller_share_pct = parseFloat(document.getElementById('us_micro_chiller_share_pct').value);
+const it_load_kw = parseFloat(document.getElementById('it_load_kw').value);
+const current_pue = parseFloat(document.getElementById('current_pue').value);
+const target_pue = parseFloat(document.getElementById('target_pue').value);
+const hours_per_year = parseFloat(document.getElementById('hours_per_year').value);
+const electricity_rate_usd_kwh = parseFloat(document.getElementById('electricity_rate_usd_kwh').value);
+const chiller_share_pct = parseFloat(document.getElementById('chiller_share_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_it_load_kw) || !isFinite(us_micro_current_pue) || !isFinite(us_micro_target_pue) || !isFinite(us_micro_hours_per_year) || !isFinite(us_micro_electricity_rate_usd_kwh) || !isFinite(us_micro_chiller_share_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const current_facility_kw = (us_micro_it_load_kw * us_micro_current_pue);
-const target_facility_kw = (us_micro_it_load_kw * us_micro_target_pue);
+if (!isFinite(it_load_kw) || !isFinite(current_pue) || !isFinite(target_pue) || !isFinite(hours_per_year) || !isFinite(electricity_rate_usd_kwh) || !isFinite(chiller_share_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const current_facility_kw = (it_load_kw * current_pue);
+const target_facility_kw = (it_load_kw * target_pue);
 const power_saving_kw = (current_facility_kw - target_facility_kw);
-const annual_kwh_saved = (power_saving_kw * us_micro_hours_per_year);
-const annual_cost_saved = (annual_kwh_saved * us_micro_electricity_rate_usd_kwh);
-const cooling_kwh_saved = ((annual_kwh_saved * us_micro_chiller_share_pct) / 100);
+const annual_kwh_saved = (power_saving_kw * hours_per_year);
+const annual_cost_saved = (annual_kwh_saved * electricity_rate_usd_kwh);
+const cooling_kwh_saved = ((annual_kwh_saved * chiller_share_pct) / 100);
 const numericOutputs = [power_saving_kw, annual_kwh_saved, annual_cost_saved, cooling_kwh_saved];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -127,8 +127,8 @@ document.getElementById('out_annual_kwh_saved').textContent = fmtNum(annual_kwh_
 document.getElementById('out_annual_cost_saved').textContent = fmtUsd(annual_cost_saved * 1);
 document.getElementById('out_cooling_kwh_saved').textContent = fmtNum(cooling_kwh_saved * 1);
 document.getElementById('worked').textContent =
-  "current_facility_kw = us_micro_it_load_kw * us_micro_current_pue; target_facility_kw = us_micro_it_load_kw * us_micro_target_pue; power_saving_kw = current_facility_kw - target_facility_kw; annual_kwh_saved = power_saving_kw * us_micro_hours_per_year; annual_cost_saved = annual_kwh_saved * us_micro_electricity_rate_usd_kwh; cooling_kwh_saved = annual_kwh_saved * us_micro_chiller_share_pct/100" + '  |  ' +
-  ["us_micro_it_load_kw = " + us_micro_it_load_kw, "us_micro_current_pue = " + us_micro_current_pue, "us_micro_target_pue = " + us_micro_target_pue, "us_micro_hours_per_year = " + us_micro_hours_per_year, "us_micro_electricity_rate_usd_kwh = " + us_micro_electricity_rate_usd_kwh, "us_micro_chiller_share_pct = " + us_micro_chiller_share_pct].join('; ');
+  "current_facility_kw = it_load_kw * current_pue; target_facility_kw = it_load_kw * target_pue; power_saving_kw = current_facility_kw - target_facility_kw; annual_kwh_saved = power_saving_kw * hours_per_year; annual_cost_saved = annual_kwh_saved * electricity_rate_usd_kwh; cooling_kwh_saved = annual_kwh_saved * chiller_share_pct/100" + '  |  ' +
+  ["it_load_kw = " + it_load_kw, "current_pue = " + current_pue, "target_pue = " + target_pue, "hours_per_year = " + hours_per_year, "electricity_rate_usd_kwh = " + electricity_rate_usd_kwh, "chiller_share_pct = " + chiller_share_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

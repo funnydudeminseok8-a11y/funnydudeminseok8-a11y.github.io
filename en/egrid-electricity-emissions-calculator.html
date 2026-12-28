@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare location-based and market-based electricity emissions with delivery losses, renewable purchases and offsets, and see the reduction achieved.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_annual_mwh">Annual electricity use (MWh)</label><input id="us_micro_annual_mwh" name="us_micro_annual_mwh" type="number" step="any" value="8000"></div>
-<div class="field"><label for="us_micro_grid_emission_factor_kg_mwh">Location-based grid factor (kg/MWh)</label><input id="us_micro_grid_emission_factor_kg_mwh" name="us_micro_grid_emission_factor_kg_mwh" type="number" step="any" value="386"></div>
-<div class="field"><label for="us_micro_market_based_factor_kg_mwh">Market-based factor (kg/MWh)</label><input id="us_micro_market_based_factor_kg_mwh" name="us_micro_market_based_factor_kg_mwh" type="number" step="any" value="240"></div>
-<div class="field"><label for="us_micro_optional_renewable_mwh">Renewable electricity (MWh)</label><input id="us_micro_optional_renewable_mwh" name="us_micro_optional_renewable_mwh" type="number" step="any" value="2000"></div>
-<div class="field"><label for="us_micro_loss_factor_pct">Delivery loss factor (%)</label><input id="us_micro_loss_factor_pct" name="us_micro_loss_factor_pct" type="number" step="any" value="5"></div>
-<div class="field"><label for="us_micro_offset_metric_tons">Purchased offsets (metric tons)</label><input id="us_micro_offset_metric_tons" name="us_micro_offset_metric_tons" type="number" step="any" value="1000"></div>
+<div class="field"><label for="annual_mwh">Annual electricity use (MWh)</label><input id="annual_mwh" name="annual_mwh" type="number" step="any" value="8000"></div>
+<div class="field"><label for="grid_emission_factor_kg_mwh">Location-based grid factor (kg/MWh)</label><input id="grid_emission_factor_kg_mwh" name="grid_emission_factor_kg_mwh" type="number" step="any" value="386"></div>
+<div class="field"><label for="market_based_factor_kg_mwh">Market-based factor (kg/MWh)</label><input id="market_based_factor_kg_mwh" name="market_based_factor_kg_mwh" type="number" step="any" value="240"></div>
+<div class="field"><label for="optional_renewable_mwh">Renewable electricity (MWh)</label><input id="optional_renewable_mwh" name="optional_renewable_mwh" type="number" step="any" value="2000"></div>
+<div class="field"><label for="loss_factor_pct">Delivery loss factor (%)</label><input id="loss_factor_pct" name="loss_factor_pct" type="number" step="any" value="5"></div>
+<div class="field"><label for="offset_metric_tons">Purchased offsets (metric tons)</label><input id="offset_metric_tons" name="offset_metric_tons" type="number" step="any" value="1000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Location-based emissions (t)</span><strong id="out_location_emissions_tons">-</strong></div>
 <div class="outrow"><span>Market-based emissions (t)</span><strong id="out_market_emissions_tons">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">delivered_mwh = us_micro_annual_mwh * (1 + us_micro_loss_factor_pct/100); location_emissions_tons = delivered_mwh * us_micro_grid_emission_factor_kg_mwh / 1000; market_emissions_tons = max(0, us_micro_annual_mwh - us_micro_optional_renewable_mwh) * us_micro_market_based_factor_kg_mwh / 1000; net_emissions_tons = max(0, market_emissions_tons - us_micro_offset_metric_tons); reduction_pct = (location_emissions_tons - net_emissions_tons) / max(1, location_emissions_tons) * 100  |  us_micro_annual_mwh = 8000; us_micro_grid_emission_factor_kg_mwh = 386; us_micro_market_based_factor_kg_mwh = 240; us_micro_optional_renewable_mwh = 2000; us_micro_loss_factor_pct = 5; us_micro_offset_metric_tons = 1000</p>
+<p class="formula" id="worked">delivered_mwh = annual_mwh * (1 + loss_factor_pct/100); location_emissions_tons = delivered_mwh * grid_emission_factor_kg_mwh / 1000; market_emissions_tons = max(0, annual_mwh - optional_renewable_mwh) * market_based_factor_kg_mwh / 1000; net_emissions_tons = max(0, market_emissions_tons - offset_metric_tons); reduction_pct = (location_emissions_tons - net_emissions_tons) / max(1, location_emissions_tons) * 100  |  annual_mwh = 8000; grid_emission_factor_kg_mwh = 386; market_based_factor_kg_mwh = 240; optional_renewable_mwh = 2000; loss_factor_pct = 5; offset_metric_tons = 1000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_annual_mwh = parseFloat(document.getElementById('us_micro_annual_mwh').value);
-const us_micro_grid_emission_factor_kg_mwh = parseFloat(document.getElementById('us_micro_grid_emission_factor_kg_mwh').value);
-const us_micro_market_based_factor_kg_mwh = parseFloat(document.getElementById('us_micro_market_based_factor_kg_mwh').value);
-const us_micro_optional_renewable_mwh = parseFloat(document.getElementById('us_micro_optional_renewable_mwh').value);
-const us_micro_loss_factor_pct = parseFloat(document.getElementById('us_micro_loss_factor_pct').value);
-const us_micro_offset_metric_tons = parseFloat(document.getElementById('us_micro_offset_metric_tons').value);
+const annual_mwh = parseFloat(document.getElementById('annual_mwh').value);
+const grid_emission_factor_kg_mwh = parseFloat(document.getElementById('grid_emission_factor_kg_mwh').value);
+const market_based_factor_kg_mwh = parseFloat(document.getElementById('market_based_factor_kg_mwh').value);
+const optional_renewable_mwh = parseFloat(document.getElementById('optional_renewable_mwh').value);
+const loss_factor_pct = parseFloat(document.getElementById('loss_factor_pct').value);
+const offset_metric_tons = parseFloat(document.getElementById('offset_metric_tons').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_annual_mwh) || !isFinite(us_micro_grid_emission_factor_kg_mwh) || !isFinite(us_micro_market_based_factor_kg_mwh) || !isFinite(us_micro_optional_renewable_mwh) || !isFinite(us_micro_loss_factor_pct) || !isFinite(us_micro_offset_metric_tons)) { msg.textContent = 'Enter a number in every field.'; return; }
-const delivered_mwh = (us_micro_annual_mwh * (1 + (us_micro_loss_factor_pct / 100)));
-const location_emissions_tons = ((delivered_mwh * us_micro_grid_emission_factor_kg_mwh) / 1000);
-const market_emissions_tons = ((Math.max(0, (us_micro_annual_mwh - us_micro_optional_renewable_mwh)) * us_micro_market_based_factor_kg_mwh) / 1000);
-const net_emissions_tons = Math.max(0, (market_emissions_tons - us_micro_offset_metric_tons));
+if (!isFinite(annual_mwh) || !isFinite(grid_emission_factor_kg_mwh) || !isFinite(market_based_factor_kg_mwh) || !isFinite(optional_renewable_mwh) || !isFinite(loss_factor_pct) || !isFinite(offset_metric_tons)) { msg.textContent = 'Enter a number in every field.'; return; }
+const delivered_mwh = (annual_mwh * (1 + (loss_factor_pct / 100)));
+const location_emissions_tons = ((delivered_mwh * grid_emission_factor_kg_mwh) / 1000);
+const market_emissions_tons = ((Math.max(0, (annual_mwh - optional_renewable_mwh)) * market_based_factor_kg_mwh) / 1000);
+const net_emissions_tons = Math.max(0, (market_emissions_tons - offset_metric_tons));
 const reduction_pct = (((location_emissions_tons - net_emissions_tons) / Math.max(1, location_emissions_tons)) * 100);
 const numericOutputs = [location_emissions_tons, market_emissions_tons, reduction_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -124,8 +124,8 @@ document.getElementById('out_location_emissions_tons').textContent = fmtNum2(loc
 document.getElementById('out_market_emissions_tons').textContent = fmtNum2(market_emissions_tons * 1);
 document.getElementById('out_reduction_pct').textContent = fmtPct(reduction_pct * 1);
 document.getElementById('worked').textContent =
-  "delivered_mwh = us_micro_annual_mwh * (1 + us_micro_loss_factor_pct/100); location_emissions_tons = delivered_mwh * us_micro_grid_emission_factor_kg_mwh / 1000; market_emissions_tons = max(0, us_micro_annual_mwh - us_micro_optional_renewable_mwh) * us_micro_market_based_factor_kg_mwh / 1000; net_emissions_tons = max(0, market_emissions_tons - us_micro_offset_metric_tons); reduction_pct = (location_emissions_tons - net_emissions_tons) / max(1, location_emissions_tons) * 100" + '  |  ' +
-  ["us_micro_annual_mwh = " + us_micro_annual_mwh, "us_micro_grid_emission_factor_kg_mwh = " + us_micro_grid_emission_factor_kg_mwh, "us_micro_market_based_factor_kg_mwh = " + us_micro_market_based_factor_kg_mwh, "us_micro_optional_renewable_mwh = " + us_micro_optional_renewable_mwh, "us_micro_loss_factor_pct = " + us_micro_loss_factor_pct, "us_micro_offset_metric_tons = " + us_micro_offset_metric_tons].join('; ');
+  "delivered_mwh = annual_mwh * (1 + loss_factor_pct/100); location_emissions_tons = delivered_mwh * grid_emission_factor_kg_mwh / 1000; market_emissions_tons = max(0, annual_mwh - optional_renewable_mwh) * market_based_factor_kg_mwh / 1000; net_emissions_tons = max(0, market_emissions_tons - offset_metric_tons); reduction_pct = (location_emissions_tons - net_emissions_tons) / max(1, location_emissions_tons) * 100" + '  |  ' +
+  ["annual_mwh = " + annual_mwh, "grid_emission_factor_kg_mwh = " + grid_emission_factor_kg_mwh, "market_based_factor_kg_mwh = " + market_based_factor_kg_mwh, "optional_renewable_mwh = " + optional_renewable_mwh, "loss_factor_pct = " + loss_factor_pct, "offset_metric_tons = " + offset_metric_tons].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

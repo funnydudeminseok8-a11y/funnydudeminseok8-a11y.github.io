@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the OSHA total recordable incident rate, DART rate and severity rate from recordable cases, days-away cases and employee hours worked.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_recordable_cases">Total recordable cases</label><input id="saas_micro_recordable_cases" name="saas_micro_recordable_cases" type="number" step="any" value="5"></div>
-<div class="field"><label for="saas_micro_hours_worked">Employee hours worked</label><input id="saas_micro_hours_worked" name="saas_micro_hours_worked" type="number" step="any" value="500000"></div>
-<div class="field"><label for="saas_micro_base_hours">OSHA base hours (200,000)</label><input id="saas_micro_base_hours" name="saas_micro_base_hours" type="number" step="any" value="200000"></div>
-<div class="field"><label for="saas_micro_days_away_cases">Days-away cases</label><input id="saas_micro_days_away_cases" name="saas_micro_days_away_cases" type="number" step="any" value="1"></div>
-<div class="field"><label for="saas_micro_restricted_cases">Restricted work cases</label><input id="saas_micro_restricted_cases" name="saas_micro_restricted_cases" type="number" step="any" value="2"></div>
-<div class="field"><label for="saas_micro_days_away_total">Total days away from work</label><input id="saas_micro_days_away_total" name="saas_micro_days_away_total" type="number" step="any" value="25"></div>
+<div class="field"><label for="recordable_cases">Total recordable cases</label><input id="recordable_cases" name="recordable_cases" type="number" step="any" value="5"></div>
+<div class="field"><label for="hours_worked">Employee hours worked</label><input id="hours_worked" name="hours_worked" type="number" step="any" value="500000"></div>
+<div class="field"><label for="base_hours">OSHA base hours (200,000)</label><input id="base_hours" name="base_hours" type="number" step="any" value="200000"></div>
+<div class="field"><label for="days_away_cases">Days-away cases</label><input id="days_away_cases" name="days_away_cases" type="number" step="any" value="1"></div>
+<div class="field"><label for="restricted_cases">Restricted work cases</label><input id="restricted_cases" name="restricted_cases" type="number" step="any" value="2"></div>
+<div class="field"><label for="days_away_total">Total days away from work</label><input id="days_away_total" name="days_away_total" type="number" step="any" value="25"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total recordable incident rate</span><strong id="out_trir">-</strong></div>
 <div class="outrow"><span>DART rate</span><strong id="out_dart_rate">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">trir = saas_micro_recordable_cases * saas_micro_base_hours / max(1, saas_micro_hours_worked); dart_rate = (saas_micro_days_away_cases + saas_micro_restricted_cases) * saas_micro_base_hours / max(1, saas_micro_hours_worked); severity_rate = saas_micro_days_away_total * saas_micro_base_hours / max(1, saas_micro_hours_worked)  |  saas_micro_recordable_cases = 5; saas_micro_hours_worked = 500000; saas_micro_base_hours = 200000; saas_micro_days_away_cases = 1; saas_micro_restricted_cases = 2; saas_micro_days_away_total = 25</p>
+<p class="formula" id="worked">trir = recordable_cases * base_hours / max(1, hours_worked); dart_rate = (days_away_cases + restricted_cases) * base_hours / max(1, hours_worked); severity_rate = days_away_total * base_hours / max(1, hours_worked)  |  recordable_cases = 5; hours_worked = 500000; base_hours = 200000; days_away_cases = 1; restricted_cases = 2; days_away_total = 25</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,17 +102,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_recordable_cases = parseFloat(document.getElementById('saas_micro_recordable_cases').value);
-const saas_micro_hours_worked = parseFloat(document.getElementById('saas_micro_hours_worked').value);
-const saas_micro_base_hours = parseFloat(document.getElementById('saas_micro_base_hours').value);
-const saas_micro_days_away_cases = parseFloat(document.getElementById('saas_micro_days_away_cases').value);
-const saas_micro_restricted_cases = parseFloat(document.getElementById('saas_micro_restricted_cases').value);
-const saas_micro_days_away_total = parseFloat(document.getElementById('saas_micro_days_away_total').value);
+const recordable_cases = parseFloat(document.getElementById('recordable_cases').value);
+const hours_worked = parseFloat(document.getElementById('hours_worked').value);
+const base_hours = parseFloat(document.getElementById('base_hours').value);
+const days_away_cases = parseFloat(document.getElementById('days_away_cases').value);
+const restricted_cases = parseFloat(document.getElementById('restricted_cases').value);
+const days_away_total = parseFloat(document.getElementById('days_away_total').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_recordable_cases) || !isFinite(saas_micro_hours_worked) || !isFinite(saas_micro_base_hours) || !isFinite(saas_micro_days_away_cases) || !isFinite(saas_micro_restricted_cases) || !isFinite(saas_micro_days_away_total)) { msg.textContent = 'Enter a number in every field.'; return; }
-const trir = ((saas_micro_recordable_cases * saas_micro_base_hours) / Math.max(1, saas_micro_hours_worked));
-const dart_rate = (((saas_micro_days_away_cases + saas_micro_restricted_cases) * saas_micro_base_hours) / Math.max(1, saas_micro_hours_worked));
-const severity_rate = ((saas_micro_days_away_total * saas_micro_base_hours) / Math.max(1, saas_micro_hours_worked));
+if (!isFinite(recordable_cases) || !isFinite(hours_worked) || !isFinite(base_hours) || !isFinite(days_away_cases) || !isFinite(restricted_cases) || !isFinite(days_away_total)) { msg.textContent = 'Enter a number in every field.'; return; }
+const trir = ((recordable_cases * base_hours) / Math.max(1, hours_worked));
+const dart_rate = (((days_away_cases + restricted_cases) * base_hours) / Math.max(1, hours_worked));
+const severity_rate = ((days_away_total * base_hours) / Math.max(1, hours_worked));
 const numericOutputs = [trir, dart_rate, severity_rate];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -123,8 +123,8 @@ document.getElementById('out_trir').textContent = fmtNum2(trir * 1);
 document.getElementById('out_dart_rate').textContent = fmtNum2(dart_rate * 1);
 document.getElementById('out_severity_rate').textContent = fmtNum2(severity_rate * 1);
 document.getElementById('worked').textContent =
-  "trir = saas_micro_recordable_cases * saas_micro_base_hours / max(1, saas_micro_hours_worked); dart_rate = (saas_micro_days_away_cases + saas_micro_restricted_cases) * saas_micro_base_hours / max(1, saas_micro_hours_worked); severity_rate = saas_micro_days_away_total * saas_micro_base_hours / max(1, saas_micro_hours_worked)" + '  |  ' +
-  ["saas_micro_recordable_cases = " + saas_micro_recordable_cases, "saas_micro_hours_worked = " + saas_micro_hours_worked, "saas_micro_base_hours = " + saas_micro_base_hours, "saas_micro_days_away_cases = " + saas_micro_days_away_cases, "saas_micro_restricted_cases = " + saas_micro_restricted_cases, "saas_micro_days_away_total = " + saas_micro_days_away_total].join('; ');
+  "trir = recordable_cases * base_hours / max(1, hours_worked); dart_rate = (days_away_cases + restricted_cases) * base_hours / max(1, hours_worked); severity_rate = days_away_total * base_hours / max(1, hours_worked)" + '  |  ' +
+  ["recordable_cases = " + recordable_cases, "hours_worked = " + hours_worked, "base_hours = " + base_hours, "days_away_cases = " + days_away_cases, "restricted_cases = " + restricted_cases, "days_away_total = " + days_away_total].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

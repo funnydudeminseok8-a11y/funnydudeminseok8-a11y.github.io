@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the commercial clean vehicle credit per kWh of battery capacity, apply the weight-based cap and total the credit and tax value for a fleet purchase.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_vehicle_gross_weight_lb">Vehicle gross weight (lb)</label><input id="single_low_vehicle_gross_weight_lb" name="single_low_vehicle_gross_weight_lb" type="number" step="any" value="12000"></div>
-<div class="field"><label for="single_low_battery_capacity_kwh">Battery capacity (kWh)</label><input id="single_low_battery_capacity_kwh" name="single_low_battery_capacity_kwh" type="number" step="any" value="60"></div>
-<div class="field"><label for="single_low_credit_per_kwh">Credit per kWh (USD)</label><input id="single_low_credit_per_kwh" name="single_low_credit_per_kwh" type="number" step="any" value="18.0"></div>
-<div class="field"><label for="single_low_zero_emission_cap">Zero-emission vehicle credit cap (USD)</label><input id="single_low_zero_emission_cap" name="single_low_zero_emission_cap" type="number" step="any" value="3000"></div>
-<div class="field"><label for="single_low_commercial_cap">Commercial vehicle credit cap (USD)</label><input id="single_low_commercial_cap" name="single_low_commercial_cap" type="number" step="any" value="16000"></div>
-<div class="field"><label for="single_low_vehicles_purchased">Vehicles purchased</label><input id="single_low_vehicles_purchased" name="single_low_vehicles_purchased" type="number" step="any" value="3"></div>
-<div class="field"><label for="single_low_taxable_rate_pct">Taxable rate on the credit (%)</label><input id="single_low_taxable_rate_pct" name="single_low_taxable_rate_pct" type="number" step="any" value="21"></div>
+<div class="field"><label for="vehicle_gross_weight_lb">Vehicle gross weight (lb)</label><input id="vehicle_gross_weight_lb" name="vehicle_gross_weight_lb" type="number" step="any" value="12000"></div>
+<div class="field"><label for="battery_capacity_kwh">Battery capacity (kWh)</label><input id="battery_capacity_kwh" name="battery_capacity_kwh" type="number" step="any" value="60"></div>
+<div class="field"><label for="credit_per_kwh">Credit per kWh (USD)</label><input id="credit_per_kwh" name="credit_per_kwh" type="number" step="any" value="18.0"></div>
+<div class="field"><label for="zero_emission_cap">Zero-emission vehicle credit cap (USD)</label><input id="zero_emission_cap" name="zero_emission_cap" type="number" step="any" value="3000"></div>
+<div class="field"><label for="commercial_cap">Commercial vehicle credit cap (USD)</label><input id="commercial_cap" name="commercial_cap" type="number" step="any" value="16000"></div>
+<div class="field"><label for="vehicles_purchased">Vehicles purchased</label><input id="vehicles_purchased" name="vehicles_purchased" type="number" step="any" value="3"></div>
+<div class="field"><label for="taxable_rate_pct">Taxable rate on the credit (%)</label><input id="taxable_rate_pct" name="taxable_rate_pct" type="number" step="any" value="21"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Credit per vehicle</span><strong id="out_per_vehicle_credit">-</strong></div>
 <div class="outrow"><span>Total fleet credit</span><strong id="out_total_credit">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">weight_ok = 1 if single_low_vehicle_gross_weight_lb &gt; 14000 else 0; kwh_credit = single_low_battery_capacity_kwh * single_low_credit_per_kwh; per_cap = single_low_commercial_cap if weight_ok == 1 else single_low_zero_emission_cap; per_vehicle_credit = min(kwh_credit, per_cap) if single_low_battery_capacity_kwh &gt;= 7 else 0; total_credit = per_vehicle_credit * single_low_vehicles_purchased; tax_savings = total_credit * single_low_taxable_rate_pct/100  |  single_low_vehicle_gross_weight_lb = 12000; single_low_battery_capacity_kwh = 60; single_low_credit_per_kwh = 18.0; single_low_zero_emission_cap = 3000; single_low_commercial_cap = 16000; single_low_vehicles_purchased = 3; single_low_taxable_rate_pct = 21</p>
+<p class="formula" id="worked">weight_ok = 1 if vehicle_gross_weight_lb &gt; 14000 else 0; kwh_credit = battery_capacity_kwh * credit_per_kwh; per_cap = commercial_cap if weight_ok == 1 else zero_emission_cap; per_vehicle_credit = min(kwh_credit, per_cap) if battery_capacity_kwh &gt;= 7 else 0; total_credit = per_vehicle_credit * vehicles_purchased; tax_savings = total_credit * taxable_rate_pct/100  |  vehicle_gross_weight_lb = 12000; battery_capacity_kwh = 60; credit_per_kwh = 18.0; zero_emission_cap = 3000; commercial_cap = 16000; vehicles_purchased = 3; taxable_rate_pct = 21</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -103,21 +103,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_vehicle_gross_weight_lb = parseFloat(document.getElementById('single_low_vehicle_gross_weight_lb').value);
-const single_low_battery_capacity_kwh = parseFloat(document.getElementById('single_low_battery_capacity_kwh').value);
-const single_low_credit_per_kwh = parseFloat(document.getElementById('single_low_credit_per_kwh').value);
-const single_low_zero_emission_cap = parseFloat(document.getElementById('single_low_zero_emission_cap').value);
-const single_low_commercial_cap = parseFloat(document.getElementById('single_low_commercial_cap').value);
-const single_low_vehicles_purchased = parseFloat(document.getElementById('single_low_vehicles_purchased').value);
-const single_low_taxable_rate_pct = parseFloat(document.getElementById('single_low_taxable_rate_pct').value);
+const vehicle_gross_weight_lb = parseFloat(document.getElementById('vehicle_gross_weight_lb').value);
+const battery_capacity_kwh = parseFloat(document.getElementById('battery_capacity_kwh').value);
+const credit_per_kwh = parseFloat(document.getElementById('credit_per_kwh').value);
+const zero_emission_cap = parseFloat(document.getElementById('zero_emission_cap').value);
+const commercial_cap = parseFloat(document.getElementById('commercial_cap').value);
+const vehicles_purchased = parseFloat(document.getElementById('vehicles_purchased').value);
+const taxable_rate_pct = parseFloat(document.getElementById('taxable_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_vehicle_gross_weight_lb) || !isFinite(single_low_battery_capacity_kwh) || !isFinite(single_low_credit_per_kwh) || !isFinite(single_low_zero_emission_cap) || !isFinite(single_low_commercial_cap) || !isFinite(single_low_vehicles_purchased) || !isFinite(single_low_taxable_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const weight_ok = ((single_low_vehicle_gross_weight_lb > 14000) ? 1 : 0);
-const kwh_credit = (single_low_battery_capacity_kwh * single_low_credit_per_kwh);
-const per_cap = ((weight_ok === 1) ? single_low_commercial_cap : single_low_zero_emission_cap);
-const per_vehicle_credit = ((single_low_battery_capacity_kwh >= 7) ? Math.min(kwh_credit, per_cap) : 0);
-const total_credit = (per_vehicle_credit * single_low_vehicles_purchased);
-const tax_savings = ((total_credit * single_low_taxable_rate_pct) / 100);
+if (!isFinite(vehicle_gross_weight_lb) || !isFinite(battery_capacity_kwh) || !isFinite(credit_per_kwh) || !isFinite(zero_emission_cap) || !isFinite(commercial_cap) || !isFinite(vehicles_purchased) || !isFinite(taxable_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const weight_ok = ((vehicle_gross_weight_lb > 14000) ? 1 : 0);
+const kwh_credit = (battery_capacity_kwh * credit_per_kwh);
+const per_cap = ((weight_ok === 1) ? commercial_cap : zero_emission_cap);
+const per_vehicle_credit = ((battery_capacity_kwh >= 7) ? Math.min(kwh_credit, per_cap) : 0);
+const total_credit = (per_vehicle_credit * vehicles_purchased);
+const tax_savings = ((total_credit * taxable_rate_pct) / 100);
 const numericOutputs = [per_vehicle_credit, total_credit, tax_savings];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -128,8 +128,8 @@ document.getElementById('out_per_vehicle_credit').textContent = fmtUsd(per_vehic
 document.getElementById('out_total_credit').textContent = fmtUsd(total_credit * 1);
 document.getElementById('out_tax_savings').textContent = fmtUsd(tax_savings * 1);
 document.getElementById('worked').textContent =
-  "weight_ok = 1 if single_low_vehicle_gross_weight_lb > 14000 else 0; kwh_credit = single_low_battery_capacity_kwh * single_low_credit_per_kwh; per_cap = single_low_commercial_cap if weight_ok == 1 else single_low_zero_emission_cap; per_vehicle_credit = min(kwh_credit, per_cap) if single_low_battery_capacity_kwh >= 7 else 0; total_credit = per_vehicle_credit * single_low_vehicles_purchased; tax_savings = total_credit * single_low_taxable_rate_pct/100" + '  |  ' +
-  ["single_low_vehicle_gross_weight_lb = " + single_low_vehicle_gross_weight_lb, "single_low_battery_capacity_kwh = " + single_low_battery_capacity_kwh, "single_low_credit_per_kwh = " + single_low_credit_per_kwh, "single_low_zero_emission_cap = " + single_low_zero_emission_cap, "single_low_commercial_cap = " + single_low_commercial_cap, "single_low_vehicles_purchased = " + single_low_vehicles_purchased, "single_low_taxable_rate_pct = " + single_low_taxable_rate_pct].join('; ');
+  "weight_ok = 1 if vehicle_gross_weight_lb > 14000 else 0; kwh_credit = battery_capacity_kwh * credit_per_kwh; per_cap = commercial_cap if weight_ok == 1 else zero_emission_cap; per_vehicle_credit = min(kwh_credit, per_cap) if battery_capacity_kwh >= 7 else 0; total_credit = per_vehicle_credit * vehicles_purchased; tax_savings = total_credit * taxable_rate_pct/100" + '  |  ' +
+  ["vehicle_gross_weight_lb = " + vehicle_gross_weight_lb, "battery_capacity_kwh = " + battery_capacity_kwh, "credit_per_kwh = " + credit_per_kwh, "zero_emission_cap = " + zero_emission_cap, "commercial_cap = " + commercial_cap, "vehicles_purchased = " + vehicles_purchased, "taxable_rate_pct = " + taxable_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

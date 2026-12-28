@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the 10% Medicare Part B late enrollment penalty for each 12-month period without coverage, then project the monthly premium and extra cost over time.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_standard_partb_premium">Standard Part B monthly premium (USD)</label><input id="single_low_standard_partb_premium" name="single_low_standard_partb_premium" type="number" step="any" value="185"></div>
-<div class="field"><label for="single_low_late_months">Months without Part B coverage</label><input id="single_low_late_months" name="single_low_late_months" type="number" step="any" value="24"></div>
-<div class="field"><label for="single_low_penalty_per_year_pct">Penalty per 12-month period (%)</label><input id="single_low_penalty_per_year_pct" name="single_low_penalty_per_year_pct" type="number" step="any" value="10"></div>
-<div class="field"><label for="single_low_years_penalized">Years the penalty is paid</label><input id="single_low_years_penalized" name="single_low_years_penalized" type="number" step="any" value="3"></div>
+<div class="field"><label for="standard_partb_premium">Standard Part B monthly premium (USD)</label><input id="standard_partb_premium" name="standard_partb_premium" type="number" step="any" value="185"></div>
+<div class="field"><label for="late_months">Months without Part B coverage</label><input id="late_months" name="late_months" type="number" step="any" value="24"></div>
+<div class="field"><label for="penalty_per_year_pct">Penalty per 12-month period (%)</label><input id="penalty_per_year_pct" name="penalty_per_year_pct" type="number" step="any" value="10"></div>
+<div class="field"><label for="years_penalized">Years the penalty is paid</label><input id="years_penalized" name="years_penalized" type="number" step="any" value="3"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Part B late penalty</span><strong id="out_penalty_pct">-</strong></div>
 <div class="outrow"><span>Monthly Part B premium with penalty</span><strong id="out_monthly_premium">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">penalty_years = ceil(single_low_late_months / 12); penalty_pct = penalty_years * single_low_penalty_per_year_pct; monthly_premium = single_low_standard_partb_premium * (1 + penalty_pct/100); annual_premium = monthly_premium * 12; total_extra_cost = (annual_premium - single_low_standard_partb_premium * 12) * single_low_years_penalized  |  single_low_standard_partb_premium = 185; single_low_late_months = 24; single_low_penalty_per_year_pct = 10; single_low_years_penalized = 3</p>
+<p class="formula" id="worked">penalty_years = ceil(late_months / 12); penalty_pct = penalty_years * penalty_per_year_pct; monthly_premium = standard_partb_premium * (1 + penalty_pct/100); annual_premium = monthly_premium * 12; total_extra_cost = (annual_premium - standard_partb_premium * 12) * years_penalized  |  standard_partb_premium = 185; late_months = 24; penalty_per_year_pct = 10; years_penalized = 3</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,17 +99,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_standard_partb_premium = parseFloat(document.getElementById('single_low_standard_partb_premium').value);
-const single_low_late_months = parseFloat(document.getElementById('single_low_late_months').value);
-const single_low_penalty_per_year_pct = parseFloat(document.getElementById('single_low_penalty_per_year_pct').value);
-const single_low_years_penalized = parseFloat(document.getElementById('single_low_years_penalized').value);
+const standard_partb_premium = parseFloat(document.getElementById('standard_partb_premium').value);
+const late_months = parseFloat(document.getElementById('late_months').value);
+const penalty_per_year_pct = parseFloat(document.getElementById('penalty_per_year_pct').value);
+const years_penalized = parseFloat(document.getElementById('years_penalized').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_standard_partb_premium) || !isFinite(single_low_late_months) || !isFinite(single_low_penalty_per_year_pct) || !isFinite(single_low_years_penalized)) { msg.textContent = 'Enter a number in every field.'; return; }
-const penalty_years = Math.ceil((single_low_late_months / 12));
-const penalty_pct = (penalty_years * single_low_penalty_per_year_pct);
-const monthly_premium = (single_low_standard_partb_premium * (1 + (penalty_pct / 100)));
+if (!isFinite(standard_partb_premium) || !isFinite(late_months) || !isFinite(penalty_per_year_pct) || !isFinite(years_penalized)) { msg.textContent = 'Enter a number in every field.'; return; }
+const penalty_years = Math.ceil((late_months / 12));
+const penalty_pct = (penalty_years * penalty_per_year_pct);
+const monthly_premium = (standard_partb_premium * (1 + (penalty_pct / 100)));
 const annual_premium = (monthly_premium * 12);
-const total_extra_cost = ((annual_premium - (single_low_standard_partb_premium * 12)) * single_low_years_penalized);
+const total_extra_cost = ((annual_premium - (standard_partb_premium * 12)) * years_penalized);
 const numericOutputs = [penalty_pct, monthly_premium, total_extra_cost];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -120,8 +120,8 @@ document.getElementById('out_penalty_pct').textContent = fmtPct(penalty_pct * 1)
 document.getElementById('out_monthly_premium').textContent = fmtUsd(monthly_premium * 1);
 document.getElementById('out_total_extra_cost').textContent = fmtUsd(total_extra_cost * 1);
 document.getElementById('worked').textContent =
-  "penalty_years = ceil(single_low_late_months / 12); penalty_pct = penalty_years * single_low_penalty_per_year_pct; monthly_premium = single_low_standard_partb_premium * (1 + penalty_pct/100); annual_premium = monthly_premium * 12; total_extra_cost = (annual_premium - single_low_standard_partb_premium * 12) * single_low_years_penalized" + '  |  ' +
-  ["single_low_standard_partb_premium = " + single_low_standard_partb_premium, "single_low_late_months = " + single_low_late_months, "single_low_penalty_per_year_pct = " + single_low_penalty_per_year_pct, "single_low_years_penalized = " + single_low_years_penalized].join('; ');
+  "penalty_years = ceil(late_months / 12); penalty_pct = penalty_years * penalty_per_year_pct; monthly_premium = standard_partb_premium * (1 + penalty_pct/100); annual_premium = monthly_premium * 12; total_extra_cost = (annual_premium - standard_partb_premium * 12) * years_penalized" + '  |  ' +
+  ["standard_partb_premium = " + standard_partb_premium, "late_months = " + late_months, "penalty_per_year_pct = " + penalty_per_year_pct, "years_penalized = " + years_penalized].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

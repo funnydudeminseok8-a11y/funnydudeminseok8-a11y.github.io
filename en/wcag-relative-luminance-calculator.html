@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Convert 8-bit sRGB values to WCAG relative luminance with the gamma formula and compare the resulting luminance contrast against black and white.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_red_8bit">Red channel (0-255)</label><input id="saas_micro_red_8bit" name="saas_micro_red_8bit" type="number" step="any" value="255"></div>
-<div class="field"><label for="saas_micro_green_8bit">Green channel (0-255)</label><input id="saas_micro_green_8bit" name="saas_micro_green_8bit" type="number" step="any" value="128"></div>
-<div class="field"><label for="saas_micro_blue_8bit">Blue channel (0-255)</label><input id="saas_micro_blue_8bit" name="saas_micro_blue_8bit" type="number" step="any" value="64"></div>
-<div class="field"><label for="saas_micro_gamma_threshold">sRGB linear threshold</label><input id="saas_micro_gamma_threshold" name="saas_micro_gamma_threshold" type="number" step="any" value="0.03928"></div>
-<div class="field"><label for="saas_micro_gamma_divisor">Linear divisor</label><input id="saas_micro_gamma_divisor" name="saas_micro_gamma_divisor" type="number" step="any" value="12.92"></div>
-<div class="field"><label for="saas_micro_gamma_offset">Gamma offset</label><input id="saas_micro_gamma_offset" name="saas_micro_gamma_offset" type="number" step="any" value="0.055"></div>
-<div class="field"><label for="saas_micro_gamma_power">Gamma exponent</label><input id="saas_micro_gamma_power" name="saas_micro_gamma_power" type="number" step="any" value="2.4"></div>
+<div class="field"><label for="red_8bit">Red channel (0-255)</label><input id="red_8bit" name="red_8bit" type="number" step="any" value="255"></div>
+<div class="field"><label for="green_8bit">Green channel (0-255)</label><input id="green_8bit" name="green_8bit" type="number" step="any" value="128"></div>
+<div class="field"><label for="blue_8bit">Blue channel (0-255)</label><input id="blue_8bit" name="blue_8bit" type="number" step="any" value="64"></div>
+<div class="field"><label for="gamma_threshold">sRGB linear threshold</label><input id="gamma_threshold" name="gamma_threshold" type="number" step="any" value="0.03928"></div>
+<div class="field"><label for="gamma_divisor">Linear divisor</label><input id="gamma_divisor" name="gamma_divisor" type="number" step="any" value="12.92"></div>
+<div class="field"><label for="gamma_offset">Gamma offset</label><input id="gamma_offset" name="gamma_offset" type="number" step="any" value="0.055"></div>
+<div class="field"><label for="gamma_power">Gamma exponent</label><input id="gamma_power" name="gamma_power" type="number" step="any" value="2.4"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Relative luminance</span><strong id="out_relative_luminance">-</strong></div>
 <div class="outrow"><span>Contrast against black</span><strong id="out_contrast_on_black">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">r = saas_micro_red_8bit/255; g = saas_micro_green_8bit/255; b = saas_micro_blue_8bit/255; r_lin = r/saas_micro_gamma_divisor if r &lt;= saas_micro_gamma_threshold else ((r + saas_micro_gamma_offset)/(1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power; g_lin = g/saas_micro_gamma_divisor if g &lt;= saas_micro_gamma_threshold else ((g + saas_micro_gamma_offset)/(1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power; b_lin = b/saas_micro_gamma_divisor if b &lt;= saas_micro_gamma_threshold else ((b + saas_micro_gamma_offset)/(1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power; relative_luminance = 0.2126 * r_lin + 0.7152 * g_lin + 0.0722 * b_lin; contrast_on_black = (relative_luminance + 0.05)/0.05; contrast_on_white = 1.05/(relative_luminance + 0.05)  |  saas_micro_red_8bit = 255; saas_micro_green_8bit = 128; saas_micro_blue_8bit = 64; saas_micro_gamma_threshold = 0.03928; saas_micro_gamma_divisor = 12.92; saas_micro_gamma_offset = 0.055; saas_micro_gamma_power = 2.4</p>
+<p class="formula" id="worked">r = red_8bit/255; g = green_8bit/255; b = blue_8bit/255; r_lin = r/gamma_divisor if r &lt;= gamma_threshold else ((r + gamma_offset)/(1 + gamma_offset)) ** gamma_power; g_lin = g/gamma_divisor if g &lt;= gamma_threshold else ((g + gamma_offset)/(1 + gamma_offset)) ** gamma_power; b_lin = b/gamma_divisor if b &lt;= gamma_threshold else ((b + gamma_offset)/(1 + gamma_offset)) ** gamma_power; relative_luminance = 0.2126 * r_lin + 0.7152 * g_lin + 0.0722 * b_lin; contrast_on_black = (relative_luminance + 0.05)/0.05; contrast_on_white = 1.05/(relative_luminance + 0.05)  |  red_8bit = 255; green_8bit = 128; blue_8bit = 64; gamma_threshold = 0.03928; gamma_divisor = 12.92; gamma_offset = 0.055; gamma_power = 2.4</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,21 +102,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_red_8bit = parseFloat(document.getElementById('saas_micro_red_8bit').value);
-const saas_micro_green_8bit = parseFloat(document.getElementById('saas_micro_green_8bit').value);
-const saas_micro_blue_8bit = parseFloat(document.getElementById('saas_micro_blue_8bit').value);
-const saas_micro_gamma_threshold = parseFloat(document.getElementById('saas_micro_gamma_threshold').value);
-const saas_micro_gamma_divisor = parseFloat(document.getElementById('saas_micro_gamma_divisor').value);
-const saas_micro_gamma_offset = parseFloat(document.getElementById('saas_micro_gamma_offset').value);
-const saas_micro_gamma_power = parseFloat(document.getElementById('saas_micro_gamma_power').value);
+const red_8bit = parseFloat(document.getElementById('red_8bit').value);
+const green_8bit = parseFloat(document.getElementById('green_8bit').value);
+const blue_8bit = parseFloat(document.getElementById('blue_8bit').value);
+const gamma_threshold = parseFloat(document.getElementById('gamma_threshold').value);
+const gamma_divisor = parseFloat(document.getElementById('gamma_divisor').value);
+const gamma_offset = parseFloat(document.getElementById('gamma_offset').value);
+const gamma_power = parseFloat(document.getElementById('gamma_power').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_red_8bit) || !isFinite(saas_micro_green_8bit) || !isFinite(saas_micro_blue_8bit) || !isFinite(saas_micro_gamma_threshold) || !isFinite(saas_micro_gamma_divisor) || !isFinite(saas_micro_gamma_offset) || !isFinite(saas_micro_gamma_power)) { msg.textContent = 'Enter a number in every field.'; return; }
-const r = (saas_micro_red_8bit / 255);
-const g = (saas_micro_green_8bit / 255);
-const b = (saas_micro_blue_8bit / 255);
-const r_lin = ((r <= saas_micro_gamma_threshold) ? (r / saas_micro_gamma_divisor) : (((r + saas_micro_gamma_offset) / (1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power));
-const g_lin = ((g <= saas_micro_gamma_threshold) ? (g / saas_micro_gamma_divisor) : (((g + saas_micro_gamma_offset) / (1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power));
-const b_lin = ((b <= saas_micro_gamma_threshold) ? (b / saas_micro_gamma_divisor) : (((b + saas_micro_gamma_offset) / (1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power));
+if (!isFinite(red_8bit) || !isFinite(green_8bit) || !isFinite(blue_8bit) || !isFinite(gamma_threshold) || !isFinite(gamma_divisor) || !isFinite(gamma_offset) || !isFinite(gamma_power)) { msg.textContent = 'Enter a number in every field.'; return; }
+const r = (red_8bit / 255);
+const g = (green_8bit / 255);
+const b = (blue_8bit / 255);
+const r_lin = ((r <= gamma_threshold) ? (r / gamma_divisor) : (((r + gamma_offset) / (1 + gamma_offset)) ** gamma_power));
+const g_lin = ((g <= gamma_threshold) ? (g / gamma_divisor) : (((g + gamma_offset) / (1 + gamma_offset)) ** gamma_power));
+const b_lin = ((b <= gamma_threshold) ? (b / gamma_divisor) : (((b + gamma_offset) / (1 + gamma_offset)) ** gamma_power));
 const relative_luminance = (((0.2126 * r_lin) + (0.7152 * g_lin)) + (0.0722 * b_lin));
 const contrast_on_black = ((relative_luminance + 0.05) / 0.05);
 const contrast_on_white = (1.05 / (relative_luminance + 0.05));
@@ -130,8 +130,8 @@ document.getElementById('out_relative_luminance').textContent = fmtNum2(relative
 document.getElementById('out_contrast_on_black').textContent = fmtNum2(contrast_on_black * 1);
 document.getElementById('out_contrast_on_white').textContent = fmtNum2(contrast_on_white * 1);
 document.getElementById('worked').textContent =
-  "r = saas_micro_red_8bit/255; g = saas_micro_green_8bit/255; b = saas_micro_blue_8bit/255; r_lin = r/saas_micro_gamma_divisor if r <= saas_micro_gamma_threshold else ((r + saas_micro_gamma_offset)/(1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power; g_lin = g/saas_micro_gamma_divisor if g <= saas_micro_gamma_threshold else ((g + saas_micro_gamma_offset)/(1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power; b_lin = b/saas_micro_gamma_divisor if b <= saas_micro_gamma_threshold else ((b + saas_micro_gamma_offset)/(1 + saas_micro_gamma_offset)) ** saas_micro_gamma_power; relative_luminance = 0.2126 * r_lin + 0.7152 * g_lin + 0.0722 * b_lin; contrast_on_black = (relative_luminance + 0.05)/0.05; contrast_on_white = 1.05/(relative_luminance + 0.05)" + '  |  ' +
-  ["saas_micro_red_8bit = " + saas_micro_red_8bit, "saas_micro_green_8bit = " + saas_micro_green_8bit, "saas_micro_blue_8bit = " + saas_micro_blue_8bit, "saas_micro_gamma_threshold = " + saas_micro_gamma_threshold, "saas_micro_gamma_divisor = " + saas_micro_gamma_divisor, "saas_micro_gamma_offset = " + saas_micro_gamma_offset, "saas_micro_gamma_power = " + saas_micro_gamma_power].join('; ');
+  "r = red_8bit/255; g = green_8bit/255; b = blue_8bit/255; r_lin = r/gamma_divisor if r <= gamma_threshold else ((r + gamma_offset)/(1 + gamma_offset)) ** gamma_power; g_lin = g/gamma_divisor if g <= gamma_threshold else ((g + gamma_offset)/(1 + gamma_offset)) ** gamma_power; b_lin = b/gamma_divisor if b <= gamma_threshold else ((b + gamma_offset)/(1 + gamma_offset)) ** gamma_power; relative_luminance = 0.2126 * r_lin + 0.7152 * g_lin + 0.0722 * b_lin; contrast_on_black = (relative_luminance + 0.05)/0.05; contrast_on_white = 1.05/(relative_luminance + 0.05)" + '  |  ' +
+  ["red_8bit = " + red_8bit, "green_8bit = " + green_8bit, "blue_8bit = " + blue_8bit, "gamma_threshold = " + gamma_threshold, "gamma_divisor = " + gamma_divisor, "gamma_offset = " + gamma_offset, "gamma_power = " + gamma_power].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

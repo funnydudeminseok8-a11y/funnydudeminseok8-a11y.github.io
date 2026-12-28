@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the per-item cap to a project, a per-door cap to doors and a window cap to windows, then combine them under the $1,200 general credit cap.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="mfj_high_project_cost">Qualifying project cost (USD)</label><input id="mfj_high_project_cost" name="mfj_high_project_cost" type="number" step="any" value="27000"></div>
-<div class="field"><label for="mfj_high_credit_rate_pct">Credit rate (%)</label><input id="mfj_high_credit_rate_pct" name="mfj_high_credit_rate_pct" type="number" step="any" value="30"></div>
-<div class="field"><label for="mfj_high_item_cap">Per-item credit cap (USD)</label><input id="mfj_high_item_cap" name="mfj_high_item_cap" type="number" step="any" value="6480"></div>
-<div class="field"><label for="mfj_high_door_cap_each">Cap per door (USD)</label><input id="mfj_high_door_cap_each" name="mfj_high_door_cap_each" type="number" step="any" value="2700"></div>
-<div class="field"><label for="mfj_high_doors_installed">Doors installed</label><input id="mfj_high_doors_installed" name="mfj_high_doors_installed" type="number" step="any" value="4"></div>
-<div class="field"><label for="mfj_high_windows_cap">Windows category cap (USD)</label><input id="mfj_high_windows_cap" name="mfj_high_windows_cap" type="number" step="any" value="6480"></div>
-<div class="field"><label for="mfj_high_windows_cost">Qualifying window cost (USD)</label><input id="mfj_high_windows_cost" name="mfj_high_windows_cost" type="number" step="any" value="32400"></div>
+<div class="field"><label for="project_cost">Qualifying project cost (USD)</label><input id="project_cost" name="project_cost" type="number" step="any" value="27000"></div>
+<div class="field"><label for="credit_rate_pct">Credit rate (%)</label><input id="credit_rate_pct" name="credit_rate_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="item_cap">Per-item credit cap (USD)</label><input id="item_cap" name="item_cap" type="number" step="any" value="6480"></div>
+<div class="field"><label for="door_cap_each">Cap per door (USD)</label><input id="door_cap_each" name="door_cap_each" type="number" step="any" value="2700"></div>
+<div class="field"><label for="doors_installed">Doors installed</label><input id="doors_installed" name="doors_installed" type="number" step="any" value="4"></div>
+<div class="field"><label for="windows_cap">Windows category cap (USD)</label><input id="windows_cap" name="windows_cap" type="number" step="any" value="6480"></div>
+<div class="field"><label for="windows_cost">Qualifying window cost (USD)</label><input id="windows_cost" name="windows_cost" type="number" step="any" value="32400"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Project credit</span><strong id="out_project_credit">-</strong></div>
 <div class="outrow"><span>Door credit</span><strong id="out_doors_credit">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">project_credit = min(mfj_high_project_cost * mfj_high_credit_rate_pct/100, mfj_high_item_cap); doors_credit = min(mfj_high_doors_installed * mfj_high_door_cap_each, mfj_high_item_cap); windows_credit = min(mfj_high_windows_cost * mfj_high_credit_rate_pct/100, mfj_high_windows_cap); combined_credit = min(project_credit + doors_credit + windows_credit, 1200); remaining_item_cap = max(0, mfj_high_item_cap - project_credit)  |  mfj_high_project_cost = 27000; mfj_high_credit_rate_pct = 30; mfj_high_item_cap = 6480; mfj_high_door_cap_each = 2700; mfj_high_doors_installed = 4; mfj_high_windows_cap = 6480; mfj_high_windows_cost = 32400</p>
+<p class="formula" id="worked">project_credit = min(project_cost * credit_rate_pct/100, item_cap); doors_credit = min(doors_installed * door_cap_each, item_cap); windows_credit = min(windows_cost * credit_rate_pct/100, windows_cap); combined_credit = min(project_credit + doors_credit + windows_credit, 1200); remaining_item_cap = max(0, item_cap - project_credit)  |  project_cost = 27000; credit_rate_pct = 30; item_cap = 6480; door_cap_each = 2700; doors_installed = 4; windows_cap = 6480; windows_cost = 32400</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,20 +102,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const mfj_high_project_cost = parseFloat(document.getElementById('mfj_high_project_cost').value);
-const mfj_high_credit_rate_pct = parseFloat(document.getElementById('mfj_high_credit_rate_pct').value);
-const mfj_high_item_cap = parseFloat(document.getElementById('mfj_high_item_cap').value);
-const mfj_high_door_cap_each = parseFloat(document.getElementById('mfj_high_door_cap_each').value);
-const mfj_high_doors_installed = parseFloat(document.getElementById('mfj_high_doors_installed').value);
-const mfj_high_windows_cap = parseFloat(document.getElementById('mfj_high_windows_cap').value);
-const mfj_high_windows_cost = parseFloat(document.getElementById('mfj_high_windows_cost').value);
+const project_cost = parseFloat(document.getElementById('project_cost').value);
+const credit_rate_pct = parseFloat(document.getElementById('credit_rate_pct').value);
+const item_cap = parseFloat(document.getElementById('item_cap').value);
+const door_cap_each = parseFloat(document.getElementById('door_cap_each').value);
+const doors_installed = parseFloat(document.getElementById('doors_installed').value);
+const windows_cap = parseFloat(document.getElementById('windows_cap').value);
+const windows_cost = parseFloat(document.getElementById('windows_cost').value);
 const msg = document.getElementById('msg');
-if (!isFinite(mfj_high_project_cost) || !isFinite(mfj_high_credit_rate_pct) || !isFinite(mfj_high_item_cap) || !isFinite(mfj_high_door_cap_each) || !isFinite(mfj_high_doors_installed) || !isFinite(mfj_high_windows_cap) || !isFinite(mfj_high_windows_cost)) { msg.textContent = 'Enter a number in every field.'; return; }
-const project_credit = Math.min(((mfj_high_project_cost * mfj_high_credit_rate_pct) / 100), mfj_high_item_cap);
-const doors_credit = Math.min((mfj_high_doors_installed * mfj_high_door_cap_each), mfj_high_item_cap);
-const windows_credit = Math.min(((mfj_high_windows_cost * mfj_high_credit_rate_pct) / 100), mfj_high_windows_cap);
+if (!isFinite(project_cost) || !isFinite(credit_rate_pct) || !isFinite(item_cap) || !isFinite(door_cap_each) || !isFinite(doors_installed) || !isFinite(windows_cap) || !isFinite(windows_cost)) { msg.textContent = 'Enter a number in every field.'; return; }
+const project_credit = Math.min(((project_cost * credit_rate_pct) / 100), item_cap);
+const doors_credit = Math.min((doors_installed * door_cap_each), item_cap);
+const windows_credit = Math.min(((windows_cost * credit_rate_pct) / 100), windows_cap);
 const combined_credit = Math.min(((project_credit + doors_credit) + windows_credit), 1200);
-const remaining_item_cap = Math.max(0, (mfj_high_item_cap - project_credit));
+const remaining_item_cap = Math.max(0, (item_cap - project_credit));
 const numericOutputs = [project_credit, doors_credit, combined_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_project_credit').textContent = fmtUsd(project_credi
 document.getElementById('out_doors_credit').textContent = fmtUsd(doors_credit * 1);
 document.getElementById('out_combined_credit').textContent = fmtUsd(combined_credit * 1);
 document.getElementById('worked').textContent =
-  "project_credit = min(mfj_high_project_cost * mfj_high_credit_rate_pct/100, mfj_high_item_cap); doors_credit = min(mfj_high_doors_installed * mfj_high_door_cap_each, mfj_high_item_cap); windows_credit = min(mfj_high_windows_cost * mfj_high_credit_rate_pct/100, mfj_high_windows_cap); combined_credit = min(project_credit + doors_credit + windows_credit, 1200); remaining_item_cap = max(0, mfj_high_item_cap - project_credit)" + '  |  ' +
-  ["mfj_high_project_cost = " + mfj_high_project_cost, "mfj_high_credit_rate_pct = " + mfj_high_credit_rate_pct, "mfj_high_item_cap = " + mfj_high_item_cap, "mfj_high_door_cap_each = " + mfj_high_door_cap_each, "mfj_high_doors_installed = " + mfj_high_doors_installed, "mfj_high_windows_cap = " + mfj_high_windows_cap, "mfj_high_windows_cost = " + mfj_high_windows_cost].join('; ');
+  "project_credit = min(project_cost * credit_rate_pct/100, item_cap); doors_credit = min(doors_installed * door_cap_each, item_cap); windows_credit = min(windows_cost * credit_rate_pct/100, windows_cap); combined_credit = min(project_credit + doors_credit + windows_credit, 1200); remaining_item_cap = max(0, item_cap - project_credit)" + '  |  ' +
+  ["project_cost = " + project_cost, "credit_rate_pct = " + credit_rate_pct, "item_cap = " + item_cap, "door_cap_each = " + door_cap_each, "doors_installed = " + doors_installed, "windows_cap = " + windows_cap, "windows_cost = " + windows_cost].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Track a charitable contribution carryforward over its five-year life and show the deduction room available this year and the carryforward left after use.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_carryforward_amount">Carryforward from prior years (USD)</label><input id="saas_micro_carryforward_amount" name="saas_micro_carryforward_amount" type="number" step="any" value="29400"></div>
-<div class="field"><label for="saas_micro_carryforward_years_used">Years the carryforward has been carried</label><input id="saas_micro_carryforward_years_used" name="saas_micro_carryforward_years_used" type="number" step="any" value="2"></div>
-<div class="field"><label for="saas_micro_max_carryforward_years">Maximum carryforward years</label><input id="saas_micro_max_carryforward_years" name="saas_micro_max_carryforward_years" type="number" step="any" value="5"></div>
-<div class="field"><label for="saas_micro_current_agi">Current-year AGI (USD)</label><input id="saas_micro_current_agi" name="saas_micro_current_agi" type="number" step="any" value="196000"></div>
-<div class="field"><label for="saas_micro_current_cash_limit_pct">Current-year cash limit (%)</label><input id="saas_micro_current_cash_limit_pct" name="saas_micro_current_cash_limit_pct" type="number" step="any" value="60"></div>
-<div class="field"><label for="saas_micro_current_cash_contributions">Current-year cash contributions (USD)</label><input id="saas_micro_current_cash_contributions" name="saas_micro_current_cash_contributions" type="number" step="any" value="24500"></div>
+<div class="field"><label for="carryforward_amount">Carryforward from prior years (USD)</label><input id="carryforward_amount" name="carryforward_amount" type="number" step="any" value="29400"></div>
+<div class="field"><label for="carryforward_years_used">Years the carryforward has been carried</label><input id="carryforward_years_used" name="carryforward_years_used" type="number" step="any" value="2"></div>
+<div class="field"><label for="max_carryforward_years">Maximum carryforward years</label><input id="max_carryforward_years" name="max_carryforward_years" type="number" step="any" value="5"></div>
+<div class="field"><label for="current_agi">Current-year AGI (USD)</label><input id="current_agi" name="current_agi" type="number" step="any" value="196000"></div>
+<div class="field"><label for="current_cash_limit_pct">Current-year cash limit (%)</label><input id="current_cash_limit_pct" name="current_cash_limit_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="current_cash_contributions">Current-year cash contributions (USD)</label><input id="current_cash_contributions" name="current_cash_contributions" type="number" step="any" value="24500"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Current-year deduction room</span><strong id="out_current_room">-</strong></div>
 <div class="outrow"><span>Carryforward usable this year</span><strong id="out_usable_carryforward">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">remaining_years = max(0, saas_micro_max_carryforward_years - saas_micro_carryforward_years_used); current_room = max(0, saas_micro_current_agi * saas_micro_current_cash_limit_pct/100 - saas_micro_current_cash_contributions); usable_carryforward = min(saas_micro_carryforward_amount, current_room) if remaining_years &gt; 0 else 0; unused_carryforward = saas_micro_carryforward_amount - usable_carryforward  |  saas_micro_carryforward_amount = 29400; saas_micro_carryforward_years_used = 2; saas_micro_max_carryforward_years = 5; saas_micro_current_agi = 196000; saas_micro_current_cash_limit_pct = 60; saas_micro_current_cash_contributions = 24500</p>
+<p class="formula" id="worked">remaining_years = max(0, max_carryforward_years - carryforward_years_used); current_room = max(0, current_agi * current_cash_limit_pct/100 - current_cash_contributions); usable_carryforward = min(carryforward_amount, current_room) if remaining_years &gt; 0 else 0; unused_carryforward = carryforward_amount - usable_carryforward  |  carryforward_amount = 29400; carryforward_years_used = 2; max_carryforward_years = 5; current_agi = 196000; current_cash_limit_pct = 60; current_cash_contributions = 24500</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_carryforward_amount = parseFloat(document.getElementById('saas_micro_carryforward_amount').value);
-const saas_micro_carryforward_years_used = parseFloat(document.getElementById('saas_micro_carryforward_years_used').value);
-const saas_micro_max_carryforward_years = parseFloat(document.getElementById('saas_micro_max_carryforward_years').value);
-const saas_micro_current_agi = parseFloat(document.getElementById('saas_micro_current_agi').value);
-const saas_micro_current_cash_limit_pct = parseFloat(document.getElementById('saas_micro_current_cash_limit_pct').value);
-const saas_micro_current_cash_contributions = parseFloat(document.getElementById('saas_micro_current_cash_contributions').value);
+const carryforward_amount = parseFloat(document.getElementById('carryforward_amount').value);
+const carryforward_years_used = parseFloat(document.getElementById('carryforward_years_used').value);
+const max_carryforward_years = parseFloat(document.getElementById('max_carryforward_years').value);
+const current_agi = parseFloat(document.getElementById('current_agi').value);
+const current_cash_limit_pct = parseFloat(document.getElementById('current_cash_limit_pct').value);
+const current_cash_contributions = parseFloat(document.getElementById('current_cash_contributions').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_carryforward_amount) || !isFinite(saas_micro_carryforward_years_used) || !isFinite(saas_micro_max_carryforward_years) || !isFinite(saas_micro_current_agi) || !isFinite(saas_micro_current_cash_limit_pct) || !isFinite(saas_micro_current_cash_contributions)) { msg.textContent = 'Enter a number in every field.'; return; }
-const remaining_years = Math.max(0, (saas_micro_max_carryforward_years - saas_micro_carryforward_years_used));
-const current_room = Math.max(0, (((saas_micro_current_agi * saas_micro_current_cash_limit_pct) / 100) - saas_micro_current_cash_contributions));
-const usable_carryforward = ((remaining_years > 0) ? Math.min(saas_micro_carryforward_amount, current_room) : 0);
-const unused_carryforward = (saas_micro_carryforward_amount - usable_carryforward);
+if (!isFinite(carryforward_amount) || !isFinite(carryforward_years_used) || !isFinite(max_carryforward_years) || !isFinite(current_agi) || !isFinite(current_cash_limit_pct) || !isFinite(current_cash_contributions)) { msg.textContent = 'Enter a number in every field.'; return; }
+const remaining_years = Math.max(0, (max_carryforward_years - carryforward_years_used));
+const current_room = Math.max(0, (((current_agi * current_cash_limit_pct) / 100) - current_cash_contributions));
+const usable_carryforward = ((remaining_years > 0) ? Math.min(carryforward_amount, current_room) : 0);
+const unused_carryforward = (carryforward_amount - usable_carryforward);
 const numericOutputs = [current_room, usable_carryforward, unused_carryforward];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -123,8 +123,8 @@ document.getElementById('out_current_room').textContent = fmtUsd(current_room * 
 document.getElementById('out_usable_carryforward').textContent = fmtUsd(usable_carryforward * 1);
 document.getElementById('out_unused_carryforward').textContent = fmtUsd(unused_carryforward * 1);
 document.getElementById('worked').textContent =
-  "remaining_years = max(0, saas_micro_max_carryforward_years - saas_micro_carryforward_years_used); current_room = max(0, saas_micro_current_agi * saas_micro_current_cash_limit_pct/100 - saas_micro_current_cash_contributions); usable_carryforward = min(saas_micro_carryforward_amount, current_room) if remaining_years > 0 else 0; unused_carryforward = saas_micro_carryforward_amount - usable_carryforward" + '  |  ' +
-  ["saas_micro_carryforward_amount = " + saas_micro_carryforward_amount, "saas_micro_carryforward_years_used = " + saas_micro_carryforward_years_used, "saas_micro_max_carryforward_years = " + saas_micro_max_carryforward_years, "saas_micro_current_agi = " + saas_micro_current_agi, "saas_micro_current_cash_limit_pct = " + saas_micro_current_cash_limit_pct, "saas_micro_current_cash_contributions = " + saas_micro_current_cash_contributions].join('; ');
+  "remaining_years = max(0, max_carryforward_years - carryforward_years_used); current_room = max(0, current_agi * current_cash_limit_pct/100 - current_cash_contributions); usable_carryforward = min(carryforward_amount, current_room) if remaining_years > 0 else 0; unused_carryforward = carryforward_amount - usable_carryforward" + '  |  ' +
+  ["carryforward_amount = " + carryforward_amount, "carryforward_years_used = " + carryforward_years_used, "max_carryforward_years = " + max_carryforward_years, "current_agi = " + current_agi, "current_cash_limit_pct = " + current_cash_limit_pct, "current_cash_contributions = " + current_cash_contributions].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

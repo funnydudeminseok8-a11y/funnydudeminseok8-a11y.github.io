@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Multiply sprinkler design density by design area, add the hose stream allowance and convert total flow over the required duration into water demand.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_design_density_gpm_sqft">Design density (gpm/sq ft)</label><input id="us_micro_design_density_gpm_sqft" name="us_micro_design_density_gpm_sqft" type="number" step="any" value="0.2"></div>
-<div class="field"><label for="us_micro_design_area_sqft">Design area (sq ft)</label><input id="us_micro_design_area_sqft" name="us_micro_design_area_sqft" type="number" step="any" value="525.0"></div>
-<div class="field"><label for="us_micro_hose_stream_gpm">Hose stream allowance (gpm)</label><input id="us_micro_hose_stream_gpm" name="us_micro_hose_stream_gpm" type="number" step="any" value="250"></div>
-<div class="field"><label for="us_micro_duration_minutes">Required duration (minutes)</label><input id="us_micro_duration_minutes" name="us_micro_duration_minutes" type="number" step="any" value="90"></div>
-<div class="field"><label for="us_micro_residual_pressure_psi">Residual pressure (psi)</label><input id="us_micro_residual_pressure_psi" name="us_micro_residual_pressure_psi" type="number" step="any" value="50"></div>
-<div class="field"><label for="us_micro_elevation_m">Elevation above supply (m)</label><input id="us_micro_elevation_m" name="us_micro_elevation_m" type="number" step="any" value="12"></div>
+<div class="field"><label for="design_density_gpm_sqft">Design density (gpm/sq ft)</label><input id="design_density_gpm_sqft" name="design_density_gpm_sqft" type="number" step="any" value="0.2"></div>
+<div class="field"><label for="design_area_sqft">Design area (sq ft)</label><input id="design_area_sqft" name="design_area_sqft" type="number" step="any" value="525.0"></div>
+<div class="field"><label for="hose_stream_gpm">Hose stream allowance (gpm)</label><input id="hose_stream_gpm" name="hose_stream_gpm" type="number" step="any" value="250"></div>
+<div class="field"><label for="duration_minutes">Required duration (minutes)</label><input id="duration_minutes" name="duration_minutes" type="number" step="any" value="90"></div>
+<div class="field"><label for="residual_pressure_psi">Residual pressure (psi)</label><input id="residual_pressure_psi" name="residual_pressure_psi" type="number" step="any" value="50"></div>
+<div class="field"><label for="elevation_m">Elevation above supply (m)</label><input id="elevation_m" name="elevation_m" type="number" step="any" value="12"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Sprinkler flow (gpm)</span><strong id="out_sprinkler_flow_gpm">-</strong></div>
 <div class="outrow"><span>Total hydraulic demand (gpm)</span><strong id="out_total_demand_gpm">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">sprinkler_flow_gpm = us_micro_design_density_gpm_sqft * us_micro_design_area_sqft; total_demand_gpm = sprinkler_flow_gpm + us_micro_hose_stream_gpm; water_demand_gallons = total_demand_gpm * us_micro_duration_minutes; elevation_loss_psi = us_micro_elevation_m * 0.433; available_pressure_psi = us_micro_residual_pressure_psi - elevation_loss_psi  |  us_micro_design_density_gpm_sqft = 0.2; us_micro_design_area_sqft = 525.0; us_micro_hose_stream_gpm = 250; us_micro_duration_minutes = 90; us_micro_residual_pressure_psi = 50; us_micro_elevation_m = 12</p>
+<p class="formula" id="worked">sprinkler_flow_gpm = design_density_gpm_sqft * design_area_sqft; total_demand_gpm = sprinkler_flow_gpm + hose_stream_gpm; water_demand_gallons = total_demand_gpm * duration_minutes; elevation_loss_psi = elevation_m * 0.433; available_pressure_psi = residual_pressure_psi - elevation_loss_psi  |  design_density_gpm_sqft = 0.2; design_area_sqft = 525.0; hose_stream_gpm = 250; duration_minutes = 90; residual_pressure_psi = 50; elevation_m = 12</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_design_density_gpm_sqft = parseFloat(document.getElementById('us_micro_design_density_gpm_sqft').value);
-const us_micro_design_area_sqft = parseFloat(document.getElementById('us_micro_design_area_sqft').value);
-const us_micro_hose_stream_gpm = parseFloat(document.getElementById('us_micro_hose_stream_gpm').value);
-const us_micro_duration_minutes = parseFloat(document.getElementById('us_micro_duration_minutes').value);
-const us_micro_residual_pressure_psi = parseFloat(document.getElementById('us_micro_residual_pressure_psi').value);
-const us_micro_elevation_m = parseFloat(document.getElementById('us_micro_elevation_m').value);
+const design_density_gpm_sqft = parseFloat(document.getElementById('design_density_gpm_sqft').value);
+const design_area_sqft = parseFloat(document.getElementById('design_area_sqft').value);
+const hose_stream_gpm = parseFloat(document.getElementById('hose_stream_gpm').value);
+const duration_minutes = parseFloat(document.getElementById('duration_minutes').value);
+const residual_pressure_psi = parseFloat(document.getElementById('residual_pressure_psi').value);
+const elevation_m = parseFloat(document.getElementById('elevation_m').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_design_density_gpm_sqft) || !isFinite(us_micro_design_area_sqft) || !isFinite(us_micro_hose_stream_gpm) || !isFinite(us_micro_duration_minutes) || !isFinite(us_micro_residual_pressure_psi) || !isFinite(us_micro_elevation_m)) { msg.textContent = 'Enter a number in every field.'; return; }
-const sprinkler_flow_gpm = (us_micro_design_density_gpm_sqft * us_micro_design_area_sqft);
-const total_demand_gpm = (sprinkler_flow_gpm + us_micro_hose_stream_gpm);
-const water_demand_gallons = (total_demand_gpm * us_micro_duration_minutes);
-const elevation_loss_psi = (us_micro_elevation_m * 0.433);
-const available_pressure_psi = (us_micro_residual_pressure_psi - elevation_loss_psi);
+if (!isFinite(design_density_gpm_sqft) || !isFinite(design_area_sqft) || !isFinite(hose_stream_gpm) || !isFinite(duration_minutes) || !isFinite(residual_pressure_psi) || !isFinite(elevation_m)) { msg.textContent = 'Enter a number in every field.'; return; }
+const sprinkler_flow_gpm = (design_density_gpm_sqft * design_area_sqft);
+const total_demand_gpm = (sprinkler_flow_gpm + hose_stream_gpm);
+const water_demand_gallons = (total_demand_gpm * duration_minutes);
+const elevation_loss_psi = (elevation_m * 0.433);
+const available_pressure_psi = (residual_pressure_psi - elevation_loss_psi);
 const numericOutputs = [sprinkler_flow_gpm, total_demand_gpm, water_demand_gallons];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_total_demand_gpm').textContent = fmtNum2(total_dema
 document.getElementById('out_water_demand_gallons').textContent = fmtNum(water_demand_gallons * 1);
 document.getElementById('out_available_pressure_psi').textContent = fmtNum2(available_pressure_psi * 1);
 document.getElementById('worked').textContent =
-  "sprinkler_flow_gpm = us_micro_design_density_gpm_sqft * us_micro_design_area_sqft; total_demand_gpm = sprinkler_flow_gpm + us_micro_hose_stream_gpm; water_demand_gallons = total_demand_gpm * us_micro_duration_minutes; elevation_loss_psi = us_micro_elevation_m * 0.433; available_pressure_psi = us_micro_residual_pressure_psi - elevation_loss_psi" + '  |  ' +
-  ["us_micro_design_density_gpm_sqft = " + us_micro_design_density_gpm_sqft, "us_micro_design_area_sqft = " + us_micro_design_area_sqft, "us_micro_hose_stream_gpm = " + us_micro_hose_stream_gpm, "us_micro_duration_minutes = " + us_micro_duration_minutes, "us_micro_residual_pressure_psi = " + us_micro_residual_pressure_psi, "us_micro_elevation_m = " + us_micro_elevation_m].join('; ');
+  "sprinkler_flow_gpm = design_density_gpm_sqft * design_area_sqft; total_demand_gpm = sprinkler_flow_gpm + hose_stream_gpm; water_demand_gallons = total_demand_gpm * duration_minutes; elevation_loss_psi = elevation_m * 0.433; available_pressure_psi = residual_pressure_psi - elevation_loss_psi" + '  |  ' +
+  ["design_density_gpm_sqft = " + design_density_gpm_sqft, "design_area_sqft = " + design_area_sqft, "hose_stream_gpm = " + hose_stream_gpm, "duration_minutes = " + duration_minutes, "residual_pressure_psi = " + residual_pressure_psi, "elevation_m = " + elevation_m].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

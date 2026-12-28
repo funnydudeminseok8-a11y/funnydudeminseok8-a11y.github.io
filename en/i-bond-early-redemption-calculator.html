@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate interest earned on an I bond, the three-month interest penalty for cashing within five years and the redemption value after the penalty.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_principal">Bond principal (USD)</label><input id="single_low_principal" name="single_low_principal" type="number" step="any" value="4000"></div>
-<div class="field"><label for="single_low_months_held">Months held</label><input id="single_low_months_held" name="single_low_months_held" type="number" step="any" value="18"></div>
-<div class="field"><label for="single_low_fixed_rate_pct">Fixed rate (%)</label><input id="single_low_fixed_rate_pct" name="single_low_fixed_rate_pct" type="number" step="any" value="1.1"></div>
-<div class="field"><label for="single_low_inflation_rate_pct">Annual inflation rate component (%)</label><input id="single_low_inflation_rate_pct" name="single_low_inflation_rate_pct" type="number" step="any" value="2.9"></div>
-<div class="field"><label for="single_low_penalty_months">Penalty months</label><input id="single_low_penalty_months" name="single_low_penalty_months" type="number" step="any" value="3"></div>
+<div class="field"><label for="principal">Bond principal (USD)</label><input id="principal" name="principal" type="number" step="any" value="4000"></div>
+<div class="field"><label for="months_held">Months held</label><input id="months_held" name="months_held" type="number" step="any" value="18"></div>
+<div class="field"><label for="fixed_rate_pct">Fixed rate (%)</label><input id="fixed_rate_pct" name="fixed_rate_pct" type="number" step="any" value="1.1"></div>
+<div class="field"><label for="inflation_rate_pct">Annual inflation rate component (%)</label><input id="inflation_rate_pct" name="inflation_rate_pct" type="number" step="any" value="2.9"></div>
+<div class="field"><label for="penalty_months">Penalty months</label><input id="penalty_months" name="penalty_months" type="number" step="any" value="3"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Interest earned</span><strong id="out_interest_earned">-</strong></div>
 <div class="outrow"><span>Early redemption penalty</span><strong id="out_penalty">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">annual_rate = single_low_fixed_rate_pct + single_low_inflation_rate_pct; interest_earned = single_low_principal * annual_rate/100 * (single_low_months_held / 12); penalty = single_low_principal * annual_rate/100 * (single_low_penalty_months / 12) if single_low_months_held &lt; 60 else 0; value_after_penalty = single_low_principal + interest_earned - penalty; net_return_pct = (interest_earned - penalty) / max(1, single_low_principal) * 100  |  single_low_principal = 4000; single_low_months_held = 18; single_low_fixed_rate_pct = 1.1; single_low_inflation_rate_pct = 2.9; single_low_penalty_months = 3</p>
+<p class="formula" id="worked">annual_rate = fixed_rate_pct + inflation_rate_pct; interest_earned = principal * annual_rate/100 * (months_held / 12); penalty = principal * annual_rate/100 * (penalty_months / 12) if months_held &lt; 60 else 0; value_after_penalty = principal + interest_earned - penalty; net_return_pct = (interest_earned - penalty) / max(1, principal) * 100  |  principal = 4000; months_held = 18; fixed_rate_pct = 1.1; inflation_rate_pct = 2.9; penalty_months = 3</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,18 +100,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_principal = parseFloat(document.getElementById('single_low_principal').value);
-const single_low_months_held = parseFloat(document.getElementById('single_low_months_held').value);
-const single_low_fixed_rate_pct = parseFloat(document.getElementById('single_low_fixed_rate_pct').value);
-const single_low_inflation_rate_pct = parseFloat(document.getElementById('single_low_inflation_rate_pct').value);
-const single_low_penalty_months = parseFloat(document.getElementById('single_low_penalty_months').value);
+const principal = parseFloat(document.getElementById('principal').value);
+const months_held = parseFloat(document.getElementById('months_held').value);
+const fixed_rate_pct = parseFloat(document.getElementById('fixed_rate_pct').value);
+const inflation_rate_pct = parseFloat(document.getElementById('inflation_rate_pct').value);
+const penalty_months = parseFloat(document.getElementById('penalty_months').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_principal) || !isFinite(single_low_months_held) || !isFinite(single_low_fixed_rate_pct) || !isFinite(single_low_inflation_rate_pct) || !isFinite(single_low_penalty_months)) { msg.textContent = 'Enter a number in every field.'; return; }
-const annual_rate = (single_low_fixed_rate_pct + single_low_inflation_rate_pct);
-const interest_earned = (((single_low_principal * annual_rate) / 100) * (single_low_months_held / 12));
-const penalty = ((single_low_months_held < 60) ? (((single_low_principal * annual_rate) / 100) * (single_low_penalty_months / 12)) : 0);
-const value_after_penalty = ((single_low_principal + interest_earned) - penalty);
-const net_return_pct = (((interest_earned - penalty) / Math.max(1, single_low_principal)) * 100);
+if (!isFinite(principal) || !isFinite(months_held) || !isFinite(fixed_rate_pct) || !isFinite(inflation_rate_pct) || !isFinite(penalty_months)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_rate = (fixed_rate_pct + inflation_rate_pct);
+const interest_earned = (((principal * annual_rate) / 100) * (months_held / 12));
+const penalty = ((months_held < 60) ? (((principal * annual_rate) / 100) * (penalty_months / 12)) : 0);
+const value_after_penalty = ((principal + interest_earned) - penalty);
+const net_return_pct = (((interest_earned - penalty) / Math.max(1, principal)) * 100);
 const numericOutputs = [interest_earned, penalty, value_after_penalty];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -122,8 +122,8 @@ document.getElementById('out_interest_earned').textContent = fmtUsd(interest_ear
 document.getElementById('out_penalty').textContent = fmtUsd(penalty * 1);
 document.getElementById('out_value_after_penalty').textContent = fmtUsd(value_after_penalty * 1);
 document.getElementById('worked').textContent =
-  "annual_rate = single_low_fixed_rate_pct + single_low_inflation_rate_pct; interest_earned = single_low_principal * annual_rate/100 * (single_low_months_held / 12); penalty = single_low_principal * annual_rate/100 * (single_low_penalty_months / 12) if single_low_months_held < 60 else 0; value_after_penalty = single_low_principal + interest_earned - penalty; net_return_pct = (interest_earned - penalty) / max(1, single_low_principal) * 100" + '  |  ' +
-  ["single_low_principal = " + single_low_principal, "single_low_months_held = " + single_low_months_held, "single_low_fixed_rate_pct = " + single_low_fixed_rate_pct, "single_low_inflation_rate_pct = " + single_low_inflation_rate_pct, "single_low_penalty_months = " + single_low_penalty_months].join('; ');
+  "annual_rate = fixed_rate_pct + inflation_rate_pct; interest_earned = principal * annual_rate/100 * (months_held / 12); penalty = principal * annual_rate/100 * (penalty_months / 12) if months_held < 60 else 0; value_after_penalty = principal + interest_earned - penalty; net_return_pct = (interest_earned - penalty) / max(1, principal) * 100" + '  |  ' +
+  ["principal = " + principal, "months_held = " + months_held, "fixed_rate_pct = " + fixed_rate_pct, "inflation_rate_pct = " + inflation_rate_pct, "penalty_months = " + penalty_months].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

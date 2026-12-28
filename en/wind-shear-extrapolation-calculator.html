@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Extrapolate measured wind speed to hub height with the power-law shear exponent, then estimate gust speed and the wind shear energy factor.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_measured_speed_m_s">Measured wind speed (m/s)</label><input id="us_micro_measured_speed_m_s" name="us_micro_measured_speed_m_s" type="number" step="any" value="6.8"></div>
-<div class="field"><label for="us_micro_measured_height_m">Measurement height (m)</label><input id="us_micro_measured_height_m" name="us_micro_measured_height_m" type="number" step="any" value="10"></div>
-<div class="field"><label for="us_micro_hub_height_m">Hub height (m)</label><input id="us_micro_hub_height_m" name="us_micro_hub_height_m" type="number" step="any" value="90"></div>
-<div class="field"><label for="us_micro_shear_exponent">Shear exponent</label><input id="us_micro_shear_exponent" name="us_micro_shear_exponent" type="number" step="any" value="0.14"></div>
-<div class="field"><label for="us_micro_turbulence_intensity_pct">Turbulence intensity (%)</label><input id="us_micro_turbulence_intensity_pct" name="us_micro_turbulence_intensity_pct" type="number" step="any" value="12"></div>
+<div class="field"><label for="measured_speed_m_s">Measured wind speed (m/s)</label><input id="measured_speed_m_s" name="measured_speed_m_s" type="number" step="any" value="6.8"></div>
+<div class="field"><label for="measured_height_m">Measurement height (m)</label><input id="measured_height_m" name="measured_height_m" type="number" step="any" value="10"></div>
+<div class="field"><label for="hub_height_m">Hub height (m)</label><input id="hub_height_m" name="hub_height_m" type="number" step="any" value="90"></div>
+<div class="field"><label for="shear_exponent">Shear exponent</label><input id="shear_exponent" name="shear_exponent" type="number" step="any" value="0.14"></div>
+<div class="field"><label for="turbulence_intensity_pct">Turbulence intensity (%)</label><input id="turbulence_intensity_pct" name="turbulence_intensity_pct" type="number" step="any" value="12"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Wind speed at hub height (m/s)</span><strong id="out_hub_speed_m_s">-</strong></div>
 <div class="outrow"><span>Estimated gust speed (m/s)</span><strong id="out_gust_speed_m_s">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">hub_speed_m_s = us_micro_measured_speed_m_s * (us_micro_hub_height_m / max(1, us_micro_measured_height_m)) ** us_micro_shear_exponent; speed_ratio = hub_speed_m_s / max(0.1, us_micro_measured_speed_m_s); gust_speed_m_s = hub_speed_m_s * (1 + us_micro_turbulence_intensity_pct/100 * 3.4); shear_energy_factor = speed_ratio ** 3  |  us_micro_measured_speed_m_s = 6.8; us_micro_measured_height_m = 10; us_micro_hub_height_m = 90; us_micro_shear_exponent = 0.14; us_micro_turbulence_intensity_pct = 12</p>
+<p class="formula" id="worked">hub_speed_m_s = measured_speed_m_s * (hub_height_m / max(1, measured_height_m)) ** shear_exponent; speed_ratio = hub_speed_m_s / max(0.1, measured_speed_m_s); gust_speed_m_s = hub_speed_m_s * (1 + turbulence_intensity_pct/100 * 3.4); shear_energy_factor = speed_ratio ** 3  |  measured_speed_m_s = 6.8; measured_height_m = 10; hub_height_m = 90; shear_exponent = 0.14; turbulence_intensity_pct = 12</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,16 +100,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_measured_speed_m_s = parseFloat(document.getElementById('us_micro_measured_speed_m_s').value);
-const us_micro_measured_height_m = parseFloat(document.getElementById('us_micro_measured_height_m').value);
-const us_micro_hub_height_m = parseFloat(document.getElementById('us_micro_hub_height_m').value);
-const us_micro_shear_exponent = parseFloat(document.getElementById('us_micro_shear_exponent').value);
-const us_micro_turbulence_intensity_pct = parseFloat(document.getElementById('us_micro_turbulence_intensity_pct').value);
+const measured_speed_m_s = parseFloat(document.getElementById('measured_speed_m_s').value);
+const measured_height_m = parseFloat(document.getElementById('measured_height_m').value);
+const hub_height_m = parseFloat(document.getElementById('hub_height_m').value);
+const shear_exponent = parseFloat(document.getElementById('shear_exponent').value);
+const turbulence_intensity_pct = parseFloat(document.getElementById('turbulence_intensity_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_measured_speed_m_s) || !isFinite(us_micro_measured_height_m) || !isFinite(us_micro_hub_height_m) || !isFinite(us_micro_shear_exponent) || !isFinite(us_micro_turbulence_intensity_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const hub_speed_m_s = (us_micro_measured_speed_m_s * ((us_micro_hub_height_m / Math.max(1, us_micro_measured_height_m)) ** us_micro_shear_exponent));
-const speed_ratio = (hub_speed_m_s / Math.max(0.1, us_micro_measured_speed_m_s));
-const gust_speed_m_s = (hub_speed_m_s * (1 + ((us_micro_turbulence_intensity_pct / 100) * 3.4)));
+if (!isFinite(measured_speed_m_s) || !isFinite(measured_height_m) || !isFinite(hub_height_m) || !isFinite(shear_exponent) || !isFinite(turbulence_intensity_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const hub_speed_m_s = (measured_speed_m_s * ((hub_height_m / Math.max(1, measured_height_m)) ** shear_exponent));
+const speed_ratio = (hub_speed_m_s / Math.max(0.1, measured_speed_m_s));
+const gust_speed_m_s = (hub_speed_m_s * (1 + ((turbulence_intensity_pct / 100) * 3.4)));
 const shear_energy_factor = (speed_ratio ** 3);
 const numericOutputs = [hub_speed_m_s, gust_speed_m_s, shear_energy_factor];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -121,8 +121,8 @@ document.getElementById('out_hub_speed_m_s').textContent = fmtNum2(hub_speed_m_s
 document.getElementById('out_gust_speed_m_s').textContent = fmtNum2(gust_speed_m_s * 1);
 document.getElementById('out_shear_energy_factor').textContent = fmtNum2(shear_energy_factor * 1);
 document.getElementById('worked').textContent =
-  "hub_speed_m_s = us_micro_measured_speed_m_s * (us_micro_hub_height_m / max(1, us_micro_measured_height_m)) ** us_micro_shear_exponent; speed_ratio = hub_speed_m_s / max(0.1, us_micro_measured_speed_m_s); gust_speed_m_s = hub_speed_m_s * (1 + us_micro_turbulence_intensity_pct/100 * 3.4); shear_energy_factor = speed_ratio ** 3" + '  |  ' +
-  ["us_micro_measured_speed_m_s = " + us_micro_measured_speed_m_s, "us_micro_measured_height_m = " + us_micro_measured_height_m, "us_micro_hub_height_m = " + us_micro_hub_height_m, "us_micro_shear_exponent = " + us_micro_shear_exponent, "us_micro_turbulence_intensity_pct = " + us_micro_turbulence_intensity_pct].join('; ');
+  "hub_speed_m_s = measured_speed_m_s * (hub_height_m / max(1, measured_height_m)) ** shear_exponent; speed_ratio = hub_speed_m_s / max(0.1, measured_speed_m_s); gust_speed_m_s = hub_speed_m_s * (1 + turbulence_intensity_pct/100 * 3.4); shear_energy_factor = speed_ratio ** 3" + '  |  ' +
+  ["measured_speed_m_s = " + measured_speed_m_s, "measured_height_m = " + measured_height_m, "hub_height_m = " + hub_height_m, "shear_exponent = " + shear_exponent, "turbulence_intensity_pct = " + turbulence_intensity_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

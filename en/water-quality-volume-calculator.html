@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the first-flush water quality volume from impervious area, runoff coefficient and rainfall depth, then the treatment time and drawdown time.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_impervious_area_sqft">Impervious area (sq ft)</label><input id="us_micro_impervious_area_sqft" name="us_micro_impervious_area_sqft" type="number" step="any" value="21000"></div>
-<div class="field"><label for="us_micro_impervious_pct">Impervious percent of the site (%)</label><input id="us_micro_impervious_pct" name="us_micro_impervious_pct" type="number" step="any" value="70"></div>
-<div class="field"><label for="us_micro_rainfall_depth_in">Water quality rainfall depth (in)</label><input id="us_micro_rainfall_depth_in" name="us_micro_rainfall_depth_in" type="number" step="any" value="1.2"></div>
-<div class="field"><label for="us_micro_first_flush_pct">First-flush treatment share (%)</label><input id="us_micro_first_flush_pct" name="us_micro_first_flush_pct" type="number" step="any" value="90"></div>
-<div class="field"><label for="us_micro_treatment_rate_gpm">Treatment flow rate (gpm)</label><input id="us_micro_treatment_rate_gpm" name="us_micro_treatment_rate_gpm" type="number" step="any" value="100"></div>
-<div class="field"><label for="us_micro_settling_time_hours">Settling time (hours)</label><input id="us_micro_settling_time_hours" name="us_micro_settling_time_hours" type="number" step="any" value="24"></div>
+<div class="field"><label for="impervious_area_sqft">Impervious area (sq ft)</label><input id="impervious_area_sqft" name="impervious_area_sqft" type="number" step="any" value="21000"></div>
+<div class="field"><label for="impervious_pct">Impervious percent of the site (%)</label><input id="impervious_pct" name="impervious_pct" type="number" step="any" value="70"></div>
+<div class="field"><label for="rainfall_depth_in">Water quality rainfall depth (in)</label><input id="rainfall_depth_in" name="rainfall_depth_in" type="number" step="any" value="1.2"></div>
+<div class="field"><label for="first_flush_pct">First-flush treatment share (%)</label><input id="first_flush_pct" name="first_flush_pct" type="number" step="any" value="90"></div>
+<div class="field"><label for="treatment_rate_gpm">Treatment flow rate (gpm)</label><input id="treatment_rate_gpm" name="treatment_rate_gpm" type="number" step="any" value="100"></div>
+<div class="field"><label for="settling_time_hours">Settling time (hours)</label><input id="settling_time_hours" name="settling_time_hours" type="number" step="any" value="24"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Composite runoff coefficient</span><strong id="out_runoff_coefficient">-</strong></div>
 <div class="outrow"><span>Water quality volume (gallons)</span><strong id="out_wq_volume_gallons">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">runoff_coefficient = 0.05 + 0.9 * us_micro_impervious_pct/100; wq_volume_cuft = us_micro_impervious_area_sqft * (us_micro_first_flush_pct/100) * runoff_coefficient * us_micro_rainfall_depth_in / 12; wq_volume_gallons = wq_volume_cuft * 7.48052; treatment_time_hours = wq_volume_gallons / max(1, us_micro_treatment_rate_gpm) / 60; required_area_sqft = wq_volume_cuft / max(0.1, us_micro_settling_time_hours / 24)  |  us_micro_impervious_area_sqft = 21000; us_micro_impervious_pct = 70; us_micro_rainfall_depth_in = 1.2; us_micro_first_flush_pct = 90; us_micro_treatment_rate_gpm = 100; us_micro_settling_time_hours = 24</p>
+<p class="formula" id="worked">runoff_coefficient = 0.05 + 0.9 * impervious_pct/100; wq_volume_cuft = impervious_area_sqft * (first_flush_pct/100) * runoff_coefficient * rainfall_depth_in / 12; wq_volume_gallons = wq_volume_cuft * 7.48052; treatment_time_hours = wq_volume_gallons / max(1, treatment_rate_gpm) / 60; required_area_sqft = wq_volume_cuft / max(0.1, settling_time_hours / 24)  |  impervious_area_sqft = 21000; impervious_pct = 70; rainfall_depth_in = 1.2; first_flush_pct = 90; treatment_rate_gpm = 100; settling_time_hours = 24</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_impervious_area_sqft = parseFloat(document.getElementById('us_micro_impervious_area_sqft').value);
-const us_micro_impervious_pct = parseFloat(document.getElementById('us_micro_impervious_pct').value);
-const us_micro_rainfall_depth_in = parseFloat(document.getElementById('us_micro_rainfall_depth_in').value);
-const us_micro_first_flush_pct = parseFloat(document.getElementById('us_micro_first_flush_pct').value);
-const us_micro_treatment_rate_gpm = parseFloat(document.getElementById('us_micro_treatment_rate_gpm').value);
-const us_micro_settling_time_hours = parseFloat(document.getElementById('us_micro_settling_time_hours').value);
+const impervious_area_sqft = parseFloat(document.getElementById('impervious_area_sqft').value);
+const impervious_pct = parseFloat(document.getElementById('impervious_pct').value);
+const rainfall_depth_in = parseFloat(document.getElementById('rainfall_depth_in').value);
+const first_flush_pct = parseFloat(document.getElementById('first_flush_pct').value);
+const treatment_rate_gpm = parseFloat(document.getElementById('treatment_rate_gpm').value);
+const settling_time_hours = parseFloat(document.getElementById('settling_time_hours').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_impervious_area_sqft) || !isFinite(us_micro_impervious_pct) || !isFinite(us_micro_rainfall_depth_in) || !isFinite(us_micro_first_flush_pct) || !isFinite(us_micro_treatment_rate_gpm) || !isFinite(us_micro_settling_time_hours)) { msg.textContent = 'Enter a number in every field.'; return; }
-const runoff_coefficient = (0.05 + ((0.9 * us_micro_impervious_pct) / 100));
-const wq_volume_cuft = ((((us_micro_impervious_area_sqft * (us_micro_first_flush_pct / 100)) * runoff_coefficient) * us_micro_rainfall_depth_in) / 12);
+if (!isFinite(impervious_area_sqft) || !isFinite(impervious_pct) || !isFinite(rainfall_depth_in) || !isFinite(first_flush_pct) || !isFinite(treatment_rate_gpm) || !isFinite(settling_time_hours)) { msg.textContent = 'Enter a number in every field.'; return; }
+const runoff_coefficient = (0.05 + ((0.9 * impervious_pct) / 100));
+const wq_volume_cuft = ((((impervious_area_sqft * (first_flush_pct / 100)) * runoff_coefficient) * rainfall_depth_in) / 12);
 const wq_volume_gallons = (wq_volume_cuft * 7.48052);
-const treatment_time_hours = ((wq_volume_gallons / Math.max(1, us_micro_treatment_rate_gpm)) / 60);
-const required_area_sqft = (wq_volume_cuft / Math.max(0.1, (us_micro_settling_time_hours / 24)));
+const treatment_time_hours = ((wq_volume_gallons / Math.max(1, treatment_rate_gpm)) / 60);
+const required_area_sqft = (wq_volume_cuft / Math.max(0.1, (settling_time_hours / 24)));
 const numericOutputs = [runoff_coefficient, wq_volume_gallons, treatment_time_hours];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_wq_volume_gallons').textContent = fmtNum(wq_volume_
 document.getElementById('out_treatment_time_hours').textContent = fmtNum2(treatment_time_hours * 1);
 document.getElementById('out_required_area_sqft').textContent = fmtNum2(required_area_sqft * 1);
 document.getElementById('worked').textContent =
-  "runoff_coefficient = 0.05 + 0.9 * us_micro_impervious_pct/100; wq_volume_cuft = us_micro_impervious_area_sqft * (us_micro_first_flush_pct/100) * runoff_coefficient * us_micro_rainfall_depth_in / 12; wq_volume_gallons = wq_volume_cuft * 7.48052; treatment_time_hours = wq_volume_gallons / max(1, us_micro_treatment_rate_gpm) / 60; required_area_sqft = wq_volume_cuft / max(0.1, us_micro_settling_time_hours / 24)" + '  |  ' +
-  ["us_micro_impervious_area_sqft = " + us_micro_impervious_area_sqft, "us_micro_impervious_pct = " + us_micro_impervious_pct, "us_micro_rainfall_depth_in = " + us_micro_rainfall_depth_in, "us_micro_first_flush_pct = " + us_micro_first_flush_pct, "us_micro_treatment_rate_gpm = " + us_micro_treatment_rate_gpm, "us_micro_settling_time_hours = " + us_micro_settling_time_hours].join('; ');
+  "runoff_coefficient = 0.05 + 0.9 * impervious_pct/100; wq_volume_cuft = impervious_area_sqft * (first_flush_pct/100) * runoff_coefficient * rainfall_depth_in / 12; wq_volume_gallons = wq_volume_cuft * 7.48052; treatment_time_hours = wq_volume_gallons / max(1, treatment_rate_gpm) / 60; required_area_sqft = wq_volume_cuft / max(0.1, settling_time_hours / 24)" + '  |  ' +
+  ["impervious_area_sqft = " + impervious_area_sqft, "impervious_pct = " + impervious_pct, "rainfall_depth_in = " + rainfall_depth_in, "first_flush_pct = " + first_flush_pct, "treatment_rate_gpm = " + treatment_rate_gpm, "settling_time_hours = " + settling_time_hours].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

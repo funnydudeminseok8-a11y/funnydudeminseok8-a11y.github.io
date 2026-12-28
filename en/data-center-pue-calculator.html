@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute data center power usage effectiveness from IT, cooling, lighting and other facility energy, with annual energy cost and grid emissions in tons.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_it_equipment_kwh">Annual IT equipment energy (kWh)</label><input id="us_micro_it_equipment_kwh" name="us_micro_it_equipment_kwh" type="number" step="any" value="1200000"></div>
-<div class="field"><label for="us_micro_cooling_kwh">Annual cooling energy (kWh)</label><input id="us_micro_cooling_kwh" name="us_micro_cooling_kwh" type="number" step="any" value="260000"></div>
-<div class="field"><label for="us_micro_lighting_kwh">Annual lighting energy (kWh)</label><input id="us_micro_lighting_kwh" name="us_micro_lighting_kwh" type="number" step="any" value="18000"></div>
-<div class="field"><label for="us_micro_other_facility_kwh">Other facility energy (kWh)</label><input id="us_micro_other_facility_kwh" name="us_micro_other_facility_kwh" type="number" step="any" value="42000"></div>
-<div class="field"><label for="us_micro_grid_emission_factor_kg_mwh">Grid emission factor (kg/MWh)</label><input id="us_micro_grid_emission_factor_kg_mwh" name="us_micro_grid_emission_factor_kg_mwh" type="number" step="any" value="386"></div>
-<div class="field"><label for="us_micro_electricity_rate_usd_kwh">Electricity rate per kWh (USD)</label><input id="us_micro_electricity_rate_usd_kwh" name="us_micro_electricity_rate_usd_kwh" type="number" step="any" value="0.12"></div>
+<div class="field"><label for="it_equipment_kwh">Annual IT equipment energy (kWh)</label><input id="it_equipment_kwh" name="it_equipment_kwh" type="number" step="any" value="1200000"></div>
+<div class="field"><label for="cooling_kwh">Annual cooling energy (kWh)</label><input id="cooling_kwh" name="cooling_kwh" type="number" step="any" value="260000"></div>
+<div class="field"><label for="lighting_kwh">Annual lighting energy (kWh)</label><input id="lighting_kwh" name="lighting_kwh" type="number" step="any" value="18000"></div>
+<div class="field"><label for="other_facility_kwh">Other facility energy (kWh)</label><input id="other_facility_kwh" name="other_facility_kwh" type="number" step="any" value="42000"></div>
+<div class="field"><label for="grid_emission_factor_kg_mwh">Grid emission factor (kg/MWh)</label><input id="grid_emission_factor_kg_mwh" name="grid_emission_factor_kg_mwh" type="number" step="any" value="386"></div>
+<div class="field"><label for="electricity_rate_usd_kwh">Electricity rate per kWh (USD)</label><input id="electricity_rate_usd_kwh" name="electricity_rate_usd_kwh" type="number" step="any" value="0.12"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Power usage effectiveness</span><strong id="out_pue">-</strong></div>
 <div class="outrow"><span>Annual energy cost</span><strong id="out_annual_energy_cost">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">total_facility_kwh = us_micro_it_equipment_kwh + us_micro_cooling_kwh + us_micro_lighting_kwh + us_micro_other_facility_kwh; pue = total_facility_kwh / max(1, us_micro_it_equipment_kwh); cooling_overhead_kwh = us_micro_cooling_kwh + us_micro_lighting_kwh + us_micro_other_facility_kwh; annual_energy_cost = total_facility_kwh * us_micro_electricity_rate_usd_kwh; annual_emissions_tons = total_facility_kwh * us_micro_grid_emission_factor_kg_mwh / 1000  |  us_micro_it_equipment_kwh = 1200000; us_micro_cooling_kwh = 260000; us_micro_lighting_kwh = 18000; us_micro_other_facility_kwh = 42000; us_micro_grid_emission_factor_kg_mwh = 386; us_micro_electricity_rate_usd_kwh = 0.12</p>
+<p class="formula" id="worked">total_facility_kwh = it_equipment_kwh + cooling_kwh + lighting_kwh + other_facility_kwh; pue = total_facility_kwh / max(1, it_equipment_kwh); cooling_overhead_kwh = cooling_kwh + lighting_kwh + other_facility_kwh; annual_energy_cost = total_facility_kwh * electricity_rate_usd_kwh; annual_emissions_tons = total_facility_kwh * grid_emission_factor_kg_mwh / 1000  |  it_equipment_kwh = 1200000; cooling_kwh = 260000; lighting_kwh = 18000; other_facility_kwh = 42000; grid_emission_factor_kg_mwh = 386; electricity_rate_usd_kwh = 0.12</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_it_equipment_kwh = parseFloat(document.getElementById('us_micro_it_equipment_kwh').value);
-const us_micro_cooling_kwh = parseFloat(document.getElementById('us_micro_cooling_kwh').value);
-const us_micro_lighting_kwh = parseFloat(document.getElementById('us_micro_lighting_kwh').value);
-const us_micro_other_facility_kwh = parseFloat(document.getElementById('us_micro_other_facility_kwh').value);
-const us_micro_grid_emission_factor_kg_mwh = parseFloat(document.getElementById('us_micro_grid_emission_factor_kg_mwh').value);
-const us_micro_electricity_rate_usd_kwh = parseFloat(document.getElementById('us_micro_electricity_rate_usd_kwh').value);
+const it_equipment_kwh = parseFloat(document.getElementById('it_equipment_kwh').value);
+const cooling_kwh = parseFloat(document.getElementById('cooling_kwh').value);
+const lighting_kwh = parseFloat(document.getElementById('lighting_kwh').value);
+const other_facility_kwh = parseFloat(document.getElementById('other_facility_kwh').value);
+const grid_emission_factor_kg_mwh = parseFloat(document.getElementById('grid_emission_factor_kg_mwh').value);
+const electricity_rate_usd_kwh = parseFloat(document.getElementById('electricity_rate_usd_kwh').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_it_equipment_kwh) || !isFinite(us_micro_cooling_kwh) || !isFinite(us_micro_lighting_kwh) || !isFinite(us_micro_other_facility_kwh) || !isFinite(us_micro_grid_emission_factor_kg_mwh) || !isFinite(us_micro_electricity_rate_usd_kwh)) { msg.textContent = 'Enter a number in every field.'; return; }
-const total_facility_kwh = (((us_micro_it_equipment_kwh + us_micro_cooling_kwh) + us_micro_lighting_kwh) + us_micro_other_facility_kwh);
-const pue = (total_facility_kwh / Math.max(1, us_micro_it_equipment_kwh));
-const cooling_overhead_kwh = ((us_micro_cooling_kwh + us_micro_lighting_kwh) + us_micro_other_facility_kwh);
-const annual_energy_cost = (total_facility_kwh * us_micro_electricity_rate_usd_kwh);
-const annual_emissions_tons = ((total_facility_kwh * us_micro_grid_emission_factor_kg_mwh) / 1000);
+if (!isFinite(it_equipment_kwh) || !isFinite(cooling_kwh) || !isFinite(lighting_kwh) || !isFinite(other_facility_kwh) || !isFinite(grid_emission_factor_kg_mwh) || !isFinite(electricity_rate_usd_kwh)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_facility_kwh = (((it_equipment_kwh + cooling_kwh) + lighting_kwh) + other_facility_kwh);
+const pue = (total_facility_kwh / Math.max(1, it_equipment_kwh));
+const cooling_overhead_kwh = ((cooling_kwh + lighting_kwh) + other_facility_kwh);
+const annual_energy_cost = (total_facility_kwh * electricity_rate_usd_kwh);
+const annual_emissions_tons = ((total_facility_kwh * grid_emission_factor_kg_mwh) / 1000);
 const numericOutputs = [pue, annual_energy_cost, annual_emissions_tons];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_pue').textContent = fmtNum2(pue * 1);
 document.getElementById('out_annual_energy_cost').textContent = fmtUsd(annual_energy_cost * 1);
 document.getElementById('out_annual_emissions_tons').textContent = fmtNum2(annual_emissions_tons * 1);
 document.getElementById('worked').textContent =
-  "total_facility_kwh = us_micro_it_equipment_kwh + us_micro_cooling_kwh + us_micro_lighting_kwh + us_micro_other_facility_kwh; pue = total_facility_kwh / max(1, us_micro_it_equipment_kwh); cooling_overhead_kwh = us_micro_cooling_kwh + us_micro_lighting_kwh + us_micro_other_facility_kwh; annual_energy_cost = total_facility_kwh * us_micro_electricity_rate_usd_kwh; annual_emissions_tons = total_facility_kwh * us_micro_grid_emission_factor_kg_mwh / 1000" + '  |  ' +
-  ["us_micro_it_equipment_kwh = " + us_micro_it_equipment_kwh, "us_micro_cooling_kwh = " + us_micro_cooling_kwh, "us_micro_lighting_kwh = " + us_micro_lighting_kwh, "us_micro_other_facility_kwh = " + us_micro_other_facility_kwh, "us_micro_grid_emission_factor_kg_mwh = " + us_micro_grid_emission_factor_kg_mwh, "us_micro_electricity_rate_usd_kwh = " + us_micro_electricity_rate_usd_kwh].join('; ');
+  "total_facility_kwh = it_equipment_kwh + cooling_kwh + lighting_kwh + other_facility_kwh; pue = total_facility_kwh / max(1, it_equipment_kwh); cooling_overhead_kwh = cooling_kwh + lighting_kwh + other_facility_kwh; annual_energy_cost = total_facility_kwh * electricity_rate_usd_kwh; annual_emissions_tons = total_facility_kwh * grid_emission_factor_kg_mwh / 1000" + '  |  ' +
+  ["it_equipment_kwh = " + it_equipment_kwh, "cooling_kwh = " + cooling_kwh, "lighting_kwh = " + lighting_kwh, "other_facility_kwh = " + other_facility_kwh, "grid_emission_factor_kg_mwh = " + grid_emission_factor_kg_mwh, "electricity_rate_usd_kwh = " + electricity_rate_usd_kwh].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

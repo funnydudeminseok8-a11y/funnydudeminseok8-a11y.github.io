@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Report Scope 2 location-based and market-based emissions from purchased electricity, RECs, supplier factors and steam, and compare their share of the total.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_purchased_electricity_mwh">Purchased electricity (MWh)</label><input id="us_micro_purchased_electricity_mwh" name="us_micro_purchased_electricity_mwh" type="number" step="any" value="12000"></div>
-<div class="field"><label for="us_micro_residual_mix_factor_kg_mwh">Residual mix factor (kg/MWh)</label><input id="us_micro_residual_mix_factor_kg_mwh" name="us_micro_residual_mix_factor_kg_mwh" type="number" step="any" value="420"></div>
-<div class="field"><label for="us_micro_supplier_specific_factor_kg_mwh">Supplier-specific factor (kg/MWh)</label><input id="us_micro_supplier_specific_factor_kg_mwh" name="us_micro_supplier_specific_factor_kg_mwh" type="number" step="any" value="310"></div>
-<div class="field"><label for="us_micro_recs_mwh">Renewable energy certificates (MWh)</label><input id="us_micro_recs_mwh" name="us_micro_recs_mwh" type="number" step="any" value="3000"></div>
-<div class="field"><label for="us_micro_chp_steam_gj">Purchased steam (GJ)</label><input id="us_micro_chp_steam_gj" name="us_micro_chp_steam_gj" type="number" step="any" value="5000"></div>
-<div class="field"><label for="us_micro_steam_factor_kg_gj">Steam emission factor (kg/GJ)</label><input id="us_micro_steam_factor_kg_gj" name="us_micro_steam_factor_kg_gj" type="number" step="any" value="70"></div>
+<div class="field"><label for="purchased_electricity_mwh">Purchased electricity (MWh)</label><input id="purchased_electricity_mwh" name="purchased_electricity_mwh" type="number" step="any" value="12000"></div>
+<div class="field"><label for="residual_mix_factor_kg_mwh">Residual mix factor (kg/MWh)</label><input id="residual_mix_factor_kg_mwh" name="residual_mix_factor_kg_mwh" type="number" step="any" value="420"></div>
+<div class="field"><label for="supplier_specific_factor_kg_mwh">Supplier-specific factor (kg/MWh)</label><input id="supplier_specific_factor_kg_mwh" name="supplier_specific_factor_kg_mwh" type="number" step="any" value="310"></div>
+<div class="field"><label for="recs_mwh">Renewable energy certificates (MWh)</label><input id="recs_mwh" name="recs_mwh" type="number" step="any" value="3000"></div>
+<div class="field"><label for="chp_steam_gj">Purchased steam (GJ)</label><input id="chp_steam_gj" name="chp_steam_gj" type="number" step="any" value="5000"></div>
+<div class="field"><label for="steam_factor_kg_gj">Steam emission factor (kg/GJ)</label><input id="steam_factor_kg_gj" name="steam_factor_kg_gj" type="number" step="any" value="70"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Scope 2 location-based (t)</span><strong id="out_scope2_location">-</strong></div>
 <div class="outrow"><span>Scope 2 market-based (t)</span><strong id="out_scope2_market">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">scope2_location = us_micro_purchased_electricity_mwh * us_micro_residual_mix_factor_kg_mwh / 1000; scope2_market = max(0, us_micro_purchased_electricity_mwh - us_micro_recs_mwh) * us_micro_supplier_specific_factor_kg_mwh / 1000; steam_emissions = us_micro_chp_steam_gj * us_micro_steam_factor_kg_gj / 1000; total_scope2 = scope2_location + steam_emissions; market_share_pct = scope2_market / max(1, total_scope2) * 100  |  us_micro_purchased_electricity_mwh = 12000; us_micro_residual_mix_factor_kg_mwh = 420; us_micro_supplier_specific_factor_kg_mwh = 310; us_micro_recs_mwh = 3000; us_micro_chp_steam_gj = 5000; us_micro_steam_factor_kg_gj = 70</p>
+<p class="formula" id="worked">scope2_location = purchased_electricity_mwh * residual_mix_factor_kg_mwh / 1000; scope2_market = max(0, purchased_electricity_mwh - recs_mwh) * supplier_specific_factor_kg_mwh / 1000; steam_emissions = chp_steam_gj * steam_factor_kg_gj / 1000; total_scope2 = scope2_location + steam_emissions; market_share_pct = scope2_market / max(1, total_scope2) * 100  |  purchased_electricity_mwh = 12000; residual_mix_factor_kg_mwh = 420; supplier_specific_factor_kg_mwh = 310; recs_mwh = 3000; chp_steam_gj = 5000; steam_factor_kg_gj = 70</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,17 +101,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_purchased_electricity_mwh = parseFloat(document.getElementById('us_micro_purchased_electricity_mwh').value);
-const us_micro_residual_mix_factor_kg_mwh = parseFloat(document.getElementById('us_micro_residual_mix_factor_kg_mwh').value);
-const us_micro_supplier_specific_factor_kg_mwh = parseFloat(document.getElementById('us_micro_supplier_specific_factor_kg_mwh').value);
-const us_micro_recs_mwh = parseFloat(document.getElementById('us_micro_recs_mwh').value);
-const us_micro_chp_steam_gj = parseFloat(document.getElementById('us_micro_chp_steam_gj').value);
-const us_micro_steam_factor_kg_gj = parseFloat(document.getElementById('us_micro_steam_factor_kg_gj').value);
+const purchased_electricity_mwh = parseFloat(document.getElementById('purchased_electricity_mwh').value);
+const residual_mix_factor_kg_mwh = parseFloat(document.getElementById('residual_mix_factor_kg_mwh').value);
+const supplier_specific_factor_kg_mwh = parseFloat(document.getElementById('supplier_specific_factor_kg_mwh').value);
+const recs_mwh = parseFloat(document.getElementById('recs_mwh').value);
+const chp_steam_gj = parseFloat(document.getElementById('chp_steam_gj').value);
+const steam_factor_kg_gj = parseFloat(document.getElementById('steam_factor_kg_gj').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_purchased_electricity_mwh) || !isFinite(us_micro_residual_mix_factor_kg_mwh) || !isFinite(us_micro_supplier_specific_factor_kg_mwh) || !isFinite(us_micro_recs_mwh) || !isFinite(us_micro_chp_steam_gj) || !isFinite(us_micro_steam_factor_kg_gj)) { msg.textContent = 'Enter a number in every field.'; return; }
-const scope2_location = ((us_micro_purchased_electricity_mwh * us_micro_residual_mix_factor_kg_mwh) / 1000);
-const scope2_market = ((Math.max(0, (us_micro_purchased_electricity_mwh - us_micro_recs_mwh)) * us_micro_supplier_specific_factor_kg_mwh) / 1000);
-const steam_emissions = ((us_micro_chp_steam_gj * us_micro_steam_factor_kg_gj) / 1000);
+if (!isFinite(purchased_electricity_mwh) || !isFinite(residual_mix_factor_kg_mwh) || !isFinite(supplier_specific_factor_kg_mwh) || !isFinite(recs_mwh) || !isFinite(chp_steam_gj) || !isFinite(steam_factor_kg_gj)) { msg.textContent = 'Enter a number in every field.'; return; }
+const scope2_location = ((purchased_electricity_mwh * residual_mix_factor_kg_mwh) / 1000);
+const scope2_market = ((Math.max(0, (purchased_electricity_mwh - recs_mwh)) * supplier_specific_factor_kg_mwh) / 1000);
+const steam_emissions = ((chp_steam_gj * steam_factor_kg_gj) / 1000);
 const total_scope2 = (scope2_location + steam_emissions);
 const market_share_pct = ((scope2_market / Math.max(1, total_scope2)) * 100);
 const numericOutputs = [scope2_location, scope2_market, total_scope2];
@@ -124,8 +124,8 @@ document.getElementById('out_scope2_location').textContent = fmtNum2(scope2_loca
 document.getElementById('out_scope2_market').textContent = fmtNum2(scope2_market * 1);
 document.getElementById('out_total_scope2').textContent = fmtNum2(total_scope2 * 1);
 document.getElementById('worked').textContent =
-  "scope2_location = us_micro_purchased_electricity_mwh * us_micro_residual_mix_factor_kg_mwh / 1000; scope2_market = max(0, us_micro_purchased_electricity_mwh - us_micro_recs_mwh) * us_micro_supplier_specific_factor_kg_mwh / 1000; steam_emissions = us_micro_chp_steam_gj * us_micro_steam_factor_kg_gj / 1000; total_scope2 = scope2_location + steam_emissions; market_share_pct = scope2_market / max(1, total_scope2) * 100" + '  |  ' +
-  ["us_micro_purchased_electricity_mwh = " + us_micro_purchased_electricity_mwh, "us_micro_residual_mix_factor_kg_mwh = " + us_micro_residual_mix_factor_kg_mwh, "us_micro_supplier_specific_factor_kg_mwh = " + us_micro_supplier_specific_factor_kg_mwh, "us_micro_recs_mwh = " + us_micro_recs_mwh, "us_micro_chp_steam_gj = " + us_micro_chp_steam_gj, "us_micro_steam_factor_kg_gj = " + us_micro_steam_factor_kg_gj].join('; ');
+  "scope2_location = purchased_electricity_mwh * residual_mix_factor_kg_mwh / 1000; scope2_market = max(0, purchased_electricity_mwh - recs_mwh) * supplier_specific_factor_kg_mwh / 1000; steam_emissions = chp_steam_gj * steam_factor_kg_gj / 1000; total_scope2 = scope2_location + steam_emissions; market_share_pct = scope2_market / max(1, total_scope2) * 100" + '  |  ' +
+  ["purchased_electricity_mwh = " + purchased_electricity_mwh, "residual_mix_factor_kg_mwh = " + residual_mix_factor_kg_mwh, "supplier_specific_factor_kg_mwh = " + supplier_specific_factor_kg_mwh, "recs_mwh = " + recs_mwh, "chp_steam_gj = " + chp_steam_gj, "steam_factor_kg_gj = " + steam_factor_kg_gj].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

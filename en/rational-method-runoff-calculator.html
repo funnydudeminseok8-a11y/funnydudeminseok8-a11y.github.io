@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute peak runoff with the rational method Q = CiA and convert the peak flow over the time of concentration into runoff volume in cubic feet and gallons.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_runoff_coefficient">Runoff coefficient</label><input id="us_micro_runoff_coefficient" name="us_micro_runoff_coefficient" type="number" step="any" value="0.65"></div>
-<div class="field"><label for="us_micro_rainfall_intensity_in_hr">Rainfall intensity (in/hr)</label><input id="us_micro_rainfall_intensity_in_hr" name="us_micro_rainfall_intensity_in_hr" type="number" step="any" value="2.5"></div>
-<div class="field"><label for="us_micro_drainage_area_acres">Drainage area (acres)</label><input id="us_micro_drainage_area_acres" name="us_micro_drainage_area_acres" type="number" step="any" value="5"></div>
-<div class="field"><label for="us_micro_time_of_concentration_min">Time of concentration (minutes)</label><input id="us_micro_time_of_concentration_min" name="us_micro_time_of_concentration_min" type="number" step="any" value="15"></div>
+<div class="field"><label for="runoff_coefficient">Runoff coefficient</label><input id="runoff_coefficient" name="runoff_coefficient" type="number" step="any" value="0.65"></div>
+<div class="field"><label for="rainfall_intensity_in_hr">Rainfall intensity (in/hr)</label><input id="rainfall_intensity_in_hr" name="rainfall_intensity_in_hr" type="number" step="any" value="2.5"></div>
+<div class="field"><label for="drainage_area_acres">Drainage area (acres)</label><input id="drainage_area_acres" name="drainage_area_acres" type="number" step="any" value="5"></div>
+<div class="field"><label for="time_of_concentration_min">Time of concentration (minutes)</label><input id="time_of_concentration_min" name="time_of_concentration_min" type="number" step="any" value="15"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Peak runoff (cfs)</span><strong id="out_peak_flow_cfs">-</strong></div>
 <div class="outrow"><span>Runoff volume (cu ft)</span><strong id="out_runoff_volume_cuft">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">peak_flow_cfs = us_micro_runoff_coefficient * us_micro_rainfall_intensity_in_hr * us_micro_drainage_area_acres; runoff_volume_cuft = peak_flow_cfs * us_micro_time_of_concentration_min * 60; runoff_volume_gallons = runoff_volume_cuft * 7.48052; rational_ratio_pct = peak_flow_cfs / max(0.01, us_micro_rainfall_intensity_in_hr * us_micro_drainage_area_acres) * 100  |  us_micro_runoff_coefficient = 0.65; us_micro_rainfall_intensity_in_hr = 2.5; us_micro_drainage_area_acres = 5; us_micro_time_of_concentration_min = 15</p>
+<p class="formula" id="worked">peak_flow_cfs = runoff_coefficient * rainfall_intensity_in_hr * drainage_area_acres; runoff_volume_cuft = peak_flow_cfs * time_of_concentration_min * 60; runoff_volume_gallons = runoff_volume_cuft * 7.48052; rational_ratio_pct = peak_flow_cfs / max(0.01, rainfall_intensity_in_hr * drainage_area_acres) * 100  |  runoff_coefficient = 0.65; rainfall_intensity_in_hr = 2.5; drainage_area_acres = 5; time_of_concentration_min = 15</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,16 +99,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_runoff_coefficient = parseFloat(document.getElementById('us_micro_runoff_coefficient').value);
-const us_micro_rainfall_intensity_in_hr = parseFloat(document.getElementById('us_micro_rainfall_intensity_in_hr').value);
-const us_micro_drainage_area_acres = parseFloat(document.getElementById('us_micro_drainage_area_acres').value);
-const us_micro_time_of_concentration_min = parseFloat(document.getElementById('us_micro_time_of_concentration_min').value);
+const runoff_coefficient = parseFloat(document.getElementById('runoff_coefficient').value);
+const rainfall_intensity_in_hr = parseFloat(document.getElementById('rainfall_intensity_in_hr').value);
+const drainage_area_acres = parseFloat(document.getElementById('drainage_area_acres').value);
+const time_of_concentration_min = parseFloat(document.getElementById('time_of_concentration_min').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_runoff_coefficient) || !isFinite(us_micro_rainfall_intensity_in_hr) || !isFinite(us_micro_drainage_area_acres) || !isFinite(us_micro_time_of_concentration_min)) { msg.textContent = 'Enter a number in every field.'; return; }
-const peak_flow_cfs = ((us_micro_runoff_coefficient * us_micro_rainfall_intensity_in_hr) * us_micro_drainage_area_acres);
-const runoff_volume_cuft = ((peak_flow_cfs * us_micro_time_of_concentration_min) * 60);
+if (!isFinite(runoff_coefficient) || !isFinite(rainfall_intensity_in_hr) || !isFinite(drainage_area_acres) || !isFinite(time_of_concentration_min)) { msg.textContent = 'Enter a number in every field.'; return; }
+const peak_flow_cfs = ((runoff_coefficient * rainfall_intensity_in_hr) * drainage_area_acres);
+const runoff_volume_cuft = ((peak_flow_cfs * time_of_concentration_min) * 60);
 const runoff_volume_gallons = (runoff_volume_cuft * 7.48052);
-const rational_ratio_pct = ((peak_flow_cfs / Math.max(0.01, (us_micro_rainfall_intensity_in_hr * us_micro_drainage_area_acres))) * 100);
+const rational_ratio_pct = ((peak_flow_cfs / Math.max(0.01, (rainfall_intensity_in_hr * drainage_area_acres))) * 100);
 const numericOutputs = [peak_flow_cfs, runoff_volume_cuft, runoff_volume_gallons];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -119,8 +119,8 @@ document.getElementById('out_peak_flow_cfs').textContent = fmtNum2(peak_flow_cfs
 document.getElementById('out_runoff_volume_cuft').textContent = fmtNum(runoff_volume_cuft * 1);
 document.getElementById('out_runoff_volume_gallons').textContent = fmtNum(runoff_volume_gallons * 1);
 document.getElementById('worked').textContent =
-  "peak_flow_cfs = us_micro_runoff_coefficient * us_micro_rainfall_intensity_in_hr * us_micro_drainage_area_acres; runoff_volume_cuft = peak_flow_cfs * us_micro_time_of_concentration_min * 60; runoff_volume_gallons = runoff_volume_cuft * 7.48052; rational_ratio_pct = peak_flow_cfs / max(0.01, us_micro_rainfall_intensity_in_hr * us_micro_drainage_area_acres) * 100" + '  |  ' +
-  ["us_micro_runoff_coefficient = " + us_micro_runoff_coefficient, "us_micro_rainfall_intensity_in_hr = " + us_micro_rainfall_intensity_in_hr, "us_micro_drainage_area_acres = " + us_micro_drainage_area_acres, "us_micro_time_of_concentration_min = " + us_micro_time_of_concentration_min].join('; ');
+  "peak_flow_cfs = runoff_coefficient * rainfall_intensity_in_hr * drainage_area_acres; runoff_volume_cuft = peak_flow_cfs * time_of_concentration_min * 60; runoff_volume_gallons = runoff_volume_cuft * 7.48052; rational_ratio_pct = peak_flow_cfs / max(0.01, rainfall_intensity_in_hr * drainage_area_acres) * 100" + '  |  ' +
+  ["runoff_coefficient = " + runoff_coefficient, "rainfall_intensity_in_hr = " + rainfall_intensity_in_hr, "drainage_area_acres = " + drainage_area_acres, "time_of_concentration_min = " + time_of_concentration_min].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

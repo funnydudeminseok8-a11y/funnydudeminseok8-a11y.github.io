@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Split a prescription into deductible, coinsurance and dispensing fee, track cumulative out-of-pocket spending and see how much is left to the annual cap.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_high_drug_negotiated_price">Drug negotiated price (USD)</label><input id="single_high_drug_negotiated_price" name="single_high_drug_negotiated_price" type="number" step="any" value="3000"></div>
-<div class="field"><label for="single_high_deductible_remaining">Deductible remaining (USD)</label><input id="single_high_deductible_remaining" name="single_high_deductible_remaining" type="number" step="any" value="1200"></div>
-<div class="field"><label for="single_high_coinsurance_pct">Coinsurance rate (%)</label><input id="single_high_coinsurance_pct" name="single_high_coinsurance_pct" type="number" step="any" value="25"></div>
-<div class="field"><label for="single_high_catastrophic_cap">Annual out-of-pocket cap (USD)</label><input id="single_high_catastrophic_cap" name="single_high_catastrophic_cap" type="number" step="any" value="12000"></div>
-<div class="field"><label for="single_high_prior_oop">Prior out-of-pocket spending (USD)</label><input id="single_high_prior_oop" name="single_high_prior_oop" type="number" step="any" value="9000"></div>
-<div class="field"><label for="single_high_dispensing_fee">Dispensing fee (USD)</label><input id="single_high_dispensing_fee" name="single_high_dispensing_fee" type="number" step="any" value="60.0"></div>
+<div class="field"><label for="drug_negotiated_price">Drug negotiated price (USD)</label><input id="drug_negotiated_price" name="drug_negotiated_price" type="number" step="any" value="3000"></div>
+<div class="field"><label for="deductible_remaining">Deductible remaining (USD)</label><input id="deductible_remaining" name="deductible_remaining" type="number" step="any" value="1200"></div>
+<div class="field"><label for="coinsurance_pct">Coinsurance rate (%)</label><input id="coinsurance_pct" name="coinsurance_pct" type="number" step="any" value="25"></div>
+<div class="field"><label for="catastrophic_cap">Annual out-of-pocket cap (USD)</label><input id="catastrophic_cap" name="catastrophic_cap" type="number" step="any" value="12000"></div>
+<div class="field"><label for="prior_oop">Prior out-of-pocket spending (USD)</label><input id="prior_oop" name="prior_oop" type="number" step="any" value="9000"></div>
+<div class="field"><label for="dispensing_fee">Dispensing fee (USD)</label><input id="dispensing_fee" name="dispensing_fee" type="number" step="any" value="60.0"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Patient cost for this fill</span><strong id="out_patient_cost">-</strong></div>
 <div class="outrow"><span>Out-of-pocket after this fill</span><strong id="out_oop_after">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">applied_deductible = min(single_high_drug_negotiated_price, single_high_deductible_remaining); after_deductible = single_high_drug_negotiated_price - applied_deductible; coinsurance = after_deductible * single_high_coinsurance_pct/100; patient_cost = applied_deductible + coinsurance + single_high_dispensing_fee; oop_after = single_high_prior_oop + applied_deductible + coinsurance; remaining_to_cap = max(0, single_high_catastrophic_cap - single_high_prior_oop)  |  single_high_drug_negotiated_price = 3000; single_high_deductible_remaining = 1200; single_high_coinsurance_pct = 25; single_high_catastrophic_cap = 12000; single_high_prior_oop = 9000; single_high_dispensing_fee = 60.0</p>
+<p class="formula" id="worked">applied_deductible = min(drug_negotiated_price, deductible_remaining); after_deductible = drug_negotiated_price - applied_deductible; coinsurance = after_deductible * coinsurance_pct/100; patient_cost = applied_deductible + coinsurance + dispensing_fee; oop_after = prior_oop + applied_deductible + coinsurance; remaining_to_cap = max(0, catastrophic_cap - prior_oop)  |  drug_negotiated_price = 3000; deductible_remaining = 1200; coinsurance_pct = 25; catastrophic_cap = 12000; prior_oop = 9000; dispensing_fee = 60.0</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,20 +101,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_high_drug_negotiated_price = parseFloat(document.getElementById('single_high_drug_negotiated_price').value);
-const single_high_deductible_remaining = parseFloat(document.getElementById('single_high_deductible_remaining').value);
-const single_high_coinsurance_pct = parseFloat(document.getElementById('single_high_coinsurance_pct').value);
-const single_high_catastrophic_cap = parseFloat(document.getElementById('single_high_catastrophic_cap').value);
-const single_high_prior_oop = parseFloat(document.getElementById('single_high_prior_oop').value);
-const single_high_dispensing_fee = parseFloat(document.getElementById('single_high_dispensing_fee').value);
+const drug_negotiated_price = parseFloat(document.getElementById('drug_negotiated_price').value);
+const deductible_remaining = parseFloat(document.getElementById('deductible_remaining').value);
+const coinsurance_pct = parseFloat(document.getElementById('coinsurance_pct').value);
+const catastrophic_cap = parseFloat(document.getElementById('catastrophic_cap').value);
+const prior_oop = parseFloat(document.getElementById('prior_oop').value);
+const dispensing_fee = parseFloat(document.getElementById('dispensing_fee').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_high_drug_negotiated_price) || !isFinite(single_high_deductible_remaining) || !isFinite(single_high_coinsurance_pct) || !isFinite(single_high_catastrophic_cap) || !isFinite(single_high_prior_oop) || !isFinite(single_high_dispensing_fee)) { msg.textContent = 'Enter a number in every field.'; return; }
-const applied_deductible = Math.min(single_high_drug_negotiated_price, single_high_deductible_remaining);
-const after_deductible = (single_high_drug_negotiated_price - applied_deductible);
-const coinsurance = ((after_deductible * single_high_coinsurance_pct) / 100);
-const patient_cost = ((applied_deductible + coinsurance) + single_high_dispensing_fee);
-const oop_after = ((single_high_prior_oop + applied_deductible) + coinsurance);
-const remaining_to_cap = Math.max(0, (single_high_catastrophic_cap - single_high_prior_oop));
+if (!isFinite(drug_negotiated_price) || !isFinite(deductible_remaining) || !isFinite(coinsurance_pct) || !isFinite(catastrophic_cap) || !isFinite(prior_oop) || !isFinite(dispensing_fee)) { msg.textContent = 'Enter a number in every field.'; return; }
+const applied_deductible = Math.min(drug_negotiated_price, deductible_remaining);
+const after_deductible = (drug_negotiated_price - applied_deductible);
+const coinsurance = ((after_deductible * coinsurance_pct) / 100);
+const patient_cost = ((applied_deductible + coinsurance) + dispensing_fee);
+const oop_after = ((prior_oop + applied_deductible) + coinsurance);
+const remaining_to_cap = Math.max(0, (catastrophic_cap - prior_oop));
 const numericOutputs = [patient_cost, oop_after, remaining_to_cap];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_patient_cost').textContent = fmtUsd(patient_cost * 
 document.getElementById('out_oop_after').textContent = fmtUsd(oop_after * 1);
 document.getElementById('out_remaining_to_cap').textContent = fmtUsd(remaining_to_cap * 1);
 document.getElementById('worked').textContent =
-  "applied_deductible = min(single_high_drug_negotiated_price, single_high_deductible_remaining); after_deductible = single_high_drug_negotiated_price - applied_deductible; coinsurance = after_deductible * single_high_coinsurance_pct/100; patient_cost = applied_deductible + coinsurance + single_high_dispensing_fee; oop_after = single_high_prior_oop + applied_deductible + coinsurance; remaining_to_cap = max(0, single_high_catastrophic_cap - single_high_prior_oop)" + '  |  ' +
-  ["single_high_drug_negotiated_price = " + single_high_drug_negotiated_price, "single_high_deductible_remaining = " + single_high_deductible_remaining, "single_high_coinsurance_pct = " + single_high_coinsurance_pct, "single_high_catastrophic_cap = " + single_high_catastrophic_cap, "single_high_prior_oop = " + single_high_prior_oop, "single_high_dispensing_fee = " + single_high_dispensing_fee].join('; ');
+  "applied_deductible = min(drug_negotiated_price, deductible_remaining); after_deductible = drug_negotiated_price - applied_deductible; coinsurance = after_deductible * coinsurance_pct/100; patient_cost = applied_deductible + coinsurance + dispensing_fee; oop_after = prior_oop + applied_deductible + coinsurance; remaining_to_cap = max(0, catastrophic_cap - prior_oop)" + '  |  ' +
+  ["drug_negotiated_price = " + drug_negotiated_price, "deductible_remaining = " + deductible_remaining, "coinsurance_pct = " + coinsurance_pct, "catastrophic_cap = " + catastrophic_cap, "prior_oop = " + prior_oop, "dispensing_fee = " + dispensing_fee].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

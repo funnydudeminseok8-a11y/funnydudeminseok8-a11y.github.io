@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare an older fixture flow rate with a WaterSense rate to estimate daily and annual gallons saved and the annual water bill saving per household.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_old_flow_gpm">Old fixture flow rate (gpm)</label><input id="us_micro_old_flow_gpm" name="us_micro_old_flow_gpm" type="number" step="any" value="2.5"></div>
-<div class="field"><label for="us_micro_new_flow_gpm">WaterSense flow rate (gpm)</label><input id="us_micro_new_flow_gpm" name="us_micro_new_flow_gpm" type="number" step="any" value="1.5"></div>
-<div class="field"><label for="us_micro_minutes_per_day">Minutes of use per day</label><input id="us_micro_minutes_per_day" name="us_micro_minutes_per_day" type="number" step="any" value="10"></div>
-<div class="field"><label for="us_micro_fixtures">Fixtures per household</label><input id="us_micro_fixtures" name="us_micro_fixtures" type="number" step="any" value="4"></div>
-<div class="field"><label for="us_micro_people">People in the household</label><input id="us_micro_people" name="us_micro_people" type="number" step="any" value="3"></div>
-<div class="field"><label for="us_micro_days_per_year">Days per year</label><input id="us_micro_days_per_year" name="us_micro_days_per_year" type="number" step="any" value="365"></div>
-<div class="field"><label for="us_micro_water_rate_usd_kgal">Water rate per 1,000 gallons (USD)</label><input id="us_micro_water_rate_usd_kgal" name="us_micro_water_rate_usd_kgal" type="number" step="any" value="8"></div>
+<div class="field"><label for="old_flow_gpm">Old fixture flow rate (gpm)</label><input id="old_flow_gpm" name="old_flow_gpm" type="number" step="any" value="2.5"></div>
+<div class="field"><label for="new_flow_gpm">WaterSense flow rate (gpm)</label><input id="new_flow_gpm" name="new_flow_gpm" type="number" step="any" value="1.5"></div>
+<div class="field"><label for="minutes_per_day">Minutes of use per day</label><input id="minutes_per_day" name="minutes_per_day" type="number" step="any" value="10"></div>
+<div class="field"><label for="fixtures">Fixtures per household</label><input id="fixtures" name="fixtures" type="number" step="any" value="4"></div>
+<div class="field"><label for="people">People in the household</label><input id="people" name="people" type="number" step="any" value="3"></div>
+<div class="field"><label for="days_per_year">Days per year</label><input id="days_per_year" name="days_per_year" type="number" step="any" value="365"></div>
+<div class="field"><label for="water_rate_usd_kgal">Water rate per 1,000 gallons (USD)</label><input id="water_rate_usd_kgal" name="water_rate_usd_kgal" type="number" step="any" value="8"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Daily water saved (gallons)</span><strong id="out_daily_gallons_saved">-</strong></div>
 <div class="outrow"><span>Annual water saved (gallons)</span><strong id="out_annual_gallons_saved">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">daily_gallons_saved = (us_micro_old_flow_gpm - us_micro_new_flow_gpm) * us_micro_minutes_per_day * us_micro_fixtures * us_micro_people; annual_gallons_saved = daily_gallons_saved * us_micro_days_per_year; annual_kgal_saved = annual_gallons_saved / 1000; annual_cost_saved = annual_kgal_saved * us_micro_water_rate_usd_kgal  |  us_micro_old_flow_gpm = 2.5; us_micro_new_flow_gpm = 1.5; us_micro_minutes_per_day = 10; us_micro_fixtures = 4; us_micro_people = 3; us_micro_days_per_year = 365; us_micro_water_rate_usd_kgal = 8</p>
+<p class="formula" id="worked">daily_gallons_saved = (old_flow_gpm - new_flow_gpm) * minutes_per_day * fixtures * people; annual_gallons_saved = daily_gallons_saved * days_per_year; annual_kgal_saved = annual_gallons_saved / 1000; annual_cost_saved = annual_kgal_saved * water_rate_usd_kgal  |  old_flow_gpm = 2.5; new_flow_gpm = 1.5; minutes_per_day = 10; fixtures = 4; people = 3; days_per_year = 365; water_rate_usd_kgal = 8</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_old_flow_gpm = parseFloat(document.getElementById('us_micro_old_flow_gpm').value);
-const us_micro_new_flow_gpm = parseFloat(document.getElementById('us_micro_new_flow_gpm').value);
-const us_micro_minutes_per_day = parseFloat(document.getElementById('us_micro_minutes_per_day').value);
-const us_micro_fixtures = parseFloat(document.getElementById('us_micro_fixtures').value);
-const us_micro_people = parseFloat(document.getElementById('us_micro_people').value);
-const us_micro_days_per_year = parseFloat(document.getElementById('us_micro_days_per_year').value);
-const us_micro_water_rate_usd_kgal = parseFloat(document.getElementById('us_micro_water_rate_usd_kgal').value);
+const old_flow_gpm = parseFloat(document.getElementById('old_flow_gpm').value);
+const new_flow_gpm = parseFloat(document.getElementById('new_flow_gpm').value);
+const minutes_per_day = parseFloat(document.getElementById('minutes_per_day').value);
+const fixtures = parseFloat(document.getElementById('fixtures').value);
+const people = parseFloat(document.getElementById('people').value);
+const days_per_year = parseFloat(document.getElementById('days_per_year').value);
+const water_rate_usd_kgal = parseFloat(document.getElementById('water_rate_usd_kgal').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_old_flow_gpm) || !isFinite(us_micro_new_flow_gpm) || !isFinite(us_micro_minutes_per_day) || !isFinite(us_micro_fixtures) || !isFinite(us_micro_people) || !isFinite(us_micro_days_per_year) || !isFinite(us_micro_water_rate_usd_kgal)) { msg.textContent = 'Enter a number in every field.'; return; }
-const daily_gallons_saved = ((((us_micro_old_flow_gpm - us_micro_new_flow_gpm) * us_micro_minutes_per_day) * us_micro_fixtures) * us_micro_people);
-const annual_gallons_saved = (daily_gallons_saved * us_micro_days_per_year);
+if (!isFinite(old_flow_gpm) || !isFinite(new_flow_gpm) || !isFinite(minutes_per_day) || !isFinite(fixtures) || !isFinite(people) || !isFinite(days_per_year) || !isFinite(water_rate_usd_kgal)) { msg.textContent = 'Enter a number in every field.'; return; }
+const daily_gallons_saved = ((((old_flow_gpm - new_flow_gpm) * minutes_per_day) * fixtures) * people);
+const annual_gallons_saved = (daily_gallons_saved * days_per_year);
 const annual_kgal_saved = (annual_gallons_saved / 1000);
-const annual_cost_saved = (annual_kgal_saved * us_micro_water_rate_usd_kgal);
+const annual_cost_saved = (annual_kgal_saved * water_rate_usd_kgal);
 const numericOutputs = [daily_gallons_saved, annual_gallons_saved, annual_cost_saved];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_daily_gallons_saved').textContent = fmtNum2(daily_g
 document.getElementById('out_annual_gallons_saved').textContent = fmtNum(annual_gallons_saved * 1);
 document.getElementById('out_annual_cost_saved').textContent = fmtUsd(annual_cost_saved * 1);
 document.getElementById('worked').textContent =
-  "daily_gallons_saved = (us_micro_old_flow_gpm - us_micro_new_flow_gpm) * us_micro_minutes_per_day * us_micro_fixtures * us_micro_people; annual_gallons_saved = daily_gallons_saved * us_micro_days_per_year; annual_kgal_saved = annual_gallons_saved / 1000; annual_cost_saved = annual_kgal_saved * us_micro_water_rate_usd_kgal" + '  |  ' +
-  ["us_micro_old_flow_gpm = " + us_micro_old_flow_gpm, "us_micro_new_flow_gpm = " + us_micro_new_flow_gpm, "us_micro_minutes_per_day = " + us_micro_minutes_per_day, "us_micro_fixtures = " + us_micro_fixtures, "us_micro_people = " + us_micro_people, "us_micro_days_per_year = " + us_micro_days_per_year, "us_micro_water_rate_usd_kgal = " + us_micro_water_rate_usd_kgal].join('; ');
+  "daily_gallons_saved = (old_flow_gpm - new_flow_gpm) * minutes_per_day * fixtures * people; annual_gallons_saved = daily_gallons_saved * days_per_year; annual_kgal_saved = annual_gallons_saved / 1000; annual_cost_saved = annual_kgal_saved * water_rate_usd_kgal" + '  |  ' +
+  ["old_flow_gpm = " + old_flow_gpm, "new_flow_gpm = " + new_flow_gpm, "minutes_per_day = " + minutes_per_day, "fixtures = " + fixtures, "people = " + people, "days_per_year = " + days_per_year, "water_rate_usd_kgal = " + water_rate_usd_kgal].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

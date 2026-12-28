@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Add a disallowed wash-sale loss to the replacement shares' basis per share, then calculate the gain when those replacement shares are later sold.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_original_basis">Original cost basis (USD)</label><input id="saas_micro_original_basis" name="saas_micro_original_basis" type="number" step="any" value="24500"></div>
-<div class="field"><label for="saas_micro_shares_sold">Shares sold</label><input id="saas_micro_shares_sold" name="saas_micro_shares_sold" type="number" step="any" value="100"></div>
-<div class="field"><label for="saas_micro_sale_price">Sale price per share (USD)</label><input id="saas_micro_sale_price" name="saas_micro_sale_price" type="number" step="any" value="19.6"></div>
-<div class="field"><label for="saas_micro_replacement_cost">Total cost of replacement shares (USD)</label><input id="saas_micro_replacement_cost" name="saas_micro_replacement_cost" type="number" step="any" value="2060"></div>
-<div class="field"><label for="saas_micro_replacement_shares">Replacement shares</label><input id="saas_micro_replacement_shares" name="saas_micro_replacement_shares" type="number" step="any" value="100"></div>
-<div class="field"><label for="saas_micro_later_sale_price">Later sale price per share (USD)</label><input id="saas_micro_later_sale_price" name="saas_micro_later_sale_price" type="number" step="any" value="22.1"></div>
+<div class="field"><label for="original_basis">Original cost basis (USD)</label><input id="original_basis" name="original_basis" type="number" step="any" value="24500"></div>
+<div class="field"><label for="shares_sold">Shares sold</label><input id="shares_sold" name="shares_sold" type="number" step="any" value="100"></div>
+<div class="field"><label for="sale_price">Sale price per share (USD)</label><input id="sale_price" name="sale_price" type="number" step="any" value="19.6"></div>
+<div class="field"><label for="replacement_cost">Total cost of replacement shares (USD)</label><input id="replacement_cost" name="replacement_cost" type="number" step="any" value="2060"></div>
+<div class="field"><label for="replacement_shares">Replacement shares</label><input id="replacement_shares" name="replacement_shares" type="number" step="any" value="100"></div>
+<div class="field"><label for="later_sale_price">Later sale price per share (USD)</label><input id="later_sale_price" name="later_sale_price" type="number" step="any" value="22.1"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Disallowed loss added to basis</span><strong id="out_disallowed_loss">-</strong></div>
 <div class="outrow"><span>New basis per replacement share</span><strong id="out_new_basis_per_share">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">loss_per_share = max(0, saas_micro_original_basis / max(1, saas_micro_shares_sold) - saas_micro_sale_price); matched = min(saas_micro_shares_sold, saas_micro_replacement_shares); disallowed_loss = loss_per_share * matched; new_basis_per_share = saas_micro_replacement_cost / max(1, saas_micro_replacement_shares) + disallowed_loss / max(1, saas_micro_replacement_shares); gain_on_later_sale = (saas_micro_later_sale_price - new_basis_per_share) * saas_micro_replacement_shares  |  saas_micro_original_basis = 24500; saas_micro_shares_sold = 100; saas_micro_sale_price = 19.6; saas_micro_replacement_cost = 2060; saas_micro_replacement_shares = 100; saas_micro_later_sale_price = 22.1</p>
+<p class="formula" id="worked">loss_per_share = max(0, original_basis / max(1, shares_sold) - sale_price); matched = min(shares_sold, replacement_shares); disallowed_loss = loss_per_share * matched; new_basis_per_share = replacement_cost / max(1, replacement_shares) + disallowed_loss / max(1, replacement_shares); gain_on_later_sale = (later_sale_price - new_basis_per_share) * replacement_shares  |  original_basis = 24500; shares_sold = 100; sale_price = 19.6; replacement_cost = 2060; replacement_shares = 100; later_sale_price = 22.1</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_original_basis = parseFloat(document.getElementById('saas_micro_original_basis').value);
-const saas_micro_shares_sold = parseFloat(document.getElementById('saas_micro_shares_sold').value);
-const saas_micro_sale_price = parseFloat(document.getElementById('saas_micro_sale_price').value);
-const saas_micro_replacement_cost = parseFloat(document.getElementById('saas_micro_replacement_cost').value);
-const saas_micro_replacement_shares = parseFloat(document.getElementById('saas_micro_replacement_shares').value);
-const saas_micro_later_sale_price = parseFloat(document.getElementById('saas_micro_later_sale_price').value);
+const original_basis = parseFloat(document.getElementById('original_basis').value);
+const shares_sold = parseFloat(document.getElementById('shares_sold').value);
+const sale_price = parseFloat(document.getElementById('sale_price').value);
+const replacement_cost = parseFloat(document.getElementById('replacement_cost').value);
+const replacement_shares = parseFloat(document.getElementById('replacement_shares').value);
+const later_sale_price = parseFloat(document.getElementById('later_sale_price').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_original_basis) || !isFinite(saas_micro_shares_sold) || !isFinite(saas_micro_sale_price) || !isFinite(saas_micro_replacement_cost) || !isFinite(saas_micro_replacement_shares) || !isFinite(saas_micro_later_sale_price)) { msg.textContent = 'Enter a number in every field.'; return; }
-const loss_per_share = Math.max(0, ((saas_micro_original_basis / Math.max(1, saas_micro_shares_sold)) - saas_micro_sale_price));
-const matched = Math.min(saas_micro_shares_sold, saas_micro_replacement_shares);
+if (!isFinite(original_basis) || !isFinite(shares_sold) || !isFinite(sale_price) || !isFinite(replacement_cost) || !isFinite(replacement_shares) || !isFinite(later_sale_price)) { msg.textContent = 'Enter a number in every field.'; return; }
+const loss_per_share = Math.max(0, ((original_basis / Math.max(1, shares_sold)) - sale_price));
+const matched = Math.min(shares_sold, replacement_shares);
 const disallowed_loss = (loss_per_share * matched);
-const new_basis_per_share = ((saas_micro_replacement_cost / Math.max(1, saas_micro_replacement_shares)) + (disallowed_loss / Math.max(1, saas_micro_replacement_shares)));
-const gain_on_later_sale = ((saas_micro_later_sale_price - new_basis_per_share) * saas_micro_replacement_shares);
+const new_basis_per_share = ((replacement_cost / Math.max(1, replacement_shares)) + (disallowed_loss / Math.max(1, replacement_shares)));
+const gain_on_later_sale = ((later_sale_price - new_basis_per_share) * replacement_shares);
 const numericOutputs = [disallowed_loss, new_basis_per_share, gain_on_later_sale];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_disallowed_loss').textContent = fmtUsd(disallowed_l
 document.getElementById('out_new_basis_per_share').textContent = fmtUsd(new_basis_per_share * 1);
 document.getElementById('out_gain_on_later_sale').textContent = fmtUsd(gain_on_later_sale * 1);
 document.getElementById('worked').textContent =
-  "loss_per_share = max(0, saas_micro_original_basis / max(1, saas_micro_shares_sold) - saas_micro_sale_price); matched = min(saas_micro_shares_sold, saas_micro_replacement_shares); disallowed_loss = loss_per_share * matched; new_basis_per_share = saas_micro_replacement_cost / max(1, saas_micro_replacement_shares) + disallowed_loss / max(1, saas_micro_replacement_shares); gain_on_later_sale = (saas_micro_later_sale_price - new_basis_per_share) * saas_micro_replacement_shares" + '  |  ' +
-  ["saas_micro_original_basis = " + saas_micro_original_basis, "saas_micro_shares_sold = " + saas_micro_shares_sold, "saas_micro_sale_price = " + saas_micro_sale_price, "saas_micro_replacement_cost = " + saas_micro_replacement_cost, "saas_micro_replacement_shares = " + saas_micro_replacement_shares, "saas_micro_later_sale_price = " + saas_micro_later_sale_price].join('; ');
+  "loss_per_share = max(0, original_basis / max(1, shares_sold) - sale_price); matched = min(shares_sold, replacement_shares); disallowed_loss = loss_per_share * matched; new_basis_per_share = replacement_cost / max(1, replacement_shares) + disallowed_loss / max(1, replacement_shares); gain_on_later_sale = (later_sale_price - new_basis_per_share) * replacement_shares" + '  |  ' +
+  ["original_basis = " + original_basis, "shares_sold = " + shares_sold, "sale_price = " + sale_price, "replacement_cost = " + replacement_cost, "replacement_shares = " + replacement_shares, "later_sale_price = " + later_sale_price].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

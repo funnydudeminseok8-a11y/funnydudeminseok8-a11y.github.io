@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the 30% used clean vehicle credit up to $4,000 and test income, price and two-year age limits to find the allowed credit and effective discount.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_purchase_price">Used vehicle purchase price (USD)</label><input id="single_low_purchase_price" name="single_low_purchase_price" type="number" step="any" value="8000"></div>
-<div class="field"><label for="single_low_credit_rate_pct">Credit rate (%)</label><input id="single_low_credit_rate_pct" name="single_low_credit_rate_pct" type="number" step="any" value="30"></div>
-<div class="field"><label for="single_low_credit_cap">Used vehicle credit cap (USD)</label><input id="single_low_credit_cap" name="single_low_credit_cap" type="number" step="any" value="4000"></div>
-<div class="field"><label for="single_low_agi">Modified adjusted gross income (USD)</label><input id="single_low_agi" name="single_low_agi" type="number" step="any" value="48000"></div>
-<div class="field"><label for="single_low_agi_limit">AGI limit for the credit (USD)</label><input id="single_low_agi_limit" name="single_low_agi_limit" type="number" step="any" value="60000"></div>
-<div class="field"><label for="single_low_vehicle_age_years">Vehicle age in years</label><input id="single_low_vehicle_age_years" name="single_low_vehicle_age_years" type="number" step="any" value="2"></div>
-<div class="field"><label for="single_low_price_cap">Purchase price cap (USD)</label><input id="single_low_price_cap" name="single_low_price_cap" type="number" step="any" value="10000"></div>
+<div class="field"><label for="purchase_price">Used vehicle purchase price (USD)</label><input id="purchase_price" name="purchase_price" type="number" step="any" value="8000"></div>
+<div class="field"><label for="credit_rate_pct">Credit rate (%)</label><input id="credit_rate_pct" name="credit_rate_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="credit_cap">Used vehicle credit cap (USD)</label><input id="credit_cap" name="credit_cap" type="number" step="any" value="4000"></div>
+<div class="field"><label for="agi">Modified adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="48000"></div>
+<div class="field"><label for="agi_limit">AGI limit for the credit (USD)</label><input id="agi_limit" name="agi_limit" type="number" step="any" value="60000"></div>
+<div class="field"><label for="vehicle_age_years">Vehicle age in years</label><input id="vehicle_age_years" name="vehicle_age_years" type="number" step="any" value="2"></div>
+<div class="field"><label for="price_cap">Purchase price cap (USD)</label><input id="price_cap" name="price_cap" type="number" step="any" value="10000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Credit after the $4,000 cap</span><strong id="out_capped_credit">-</strong></div>
 <div class="outrow"><span>Allowed used vehicle credit</span><strong id="out_allowed_credit">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">ratio_credit = single_low_purchase_price * single_low_credit_rate_pct/100; capped_credit = min(ratio_credit, single_low_credit_cap); income_ok = 1 if single_low_agi &lt;= single_low_agi_limit else 0; price_ok = 1 if single_low_purchase_price &lt;= single_low_price_cap else 0; age_ok = 1 if single_low_vehicle_age_years &gt;= 2 else 0; allowed_credit = capped_credit if income_ok == 1 and price_ok == 1 and age_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, single_low_purchase_price) * 100  |  single_low_purchase_price = 8000; single_low_credit_rate_pct = 30; single_low_credit_cap = 4000; single_low_agi = 48000; single_low_agi_limit = 60000; single_low_vehicle_age_years = 2; single_low_price_cap = 10000</p>
+<p class="formula" id="worked">ratio_credit = purchase_price * credit_rate_pct/100; capped_credit = min(ratio_credit, credit_cap); income_ok = 1 if agi &lt;= agi_limit else 0; price_ok = 1 if purchase_price &lt;= price_cap else 0; age_ok = 1 if vehicle_age_years &gt;= 2 else 0; allowed_credit = capped_credit if income_ok == 1 and price_ok == 1 and age_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, purchase_price) * 100  |  purchase_price = 8000; credit_rate_pct = 30; credit_cap = 4000; agi = 48000; agi_limit = 60000; vehicle_age_years = 2; price_cap = 10000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -103,22 +103,22 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_purchase_price = parseFloat(document.getElementById('single_low_purchase_price').value);
-const single_low_credit_rate_pct = parseFloat(document.getElementById('single_low_credit_rate_pct').value);
-const single_low_credit_cap = parseFloat(document.getElementById('single_low_credit_cap').value);
-const single_low_agi = parseFloat(document.getElementById('single_low_agi').value);
-const single_low_agi_limit = parseFloat(document.getElementById('single_low_agi_limit').value);
-const single_low_vehicle_age_years = parseFloat(document.getElementById('single_low_vehicle_age_years').value);
-const single_low_price_cap = parseFloat(document.getElementById('single_low_price_cap').value);
+const purchase_price = parseFloat(document.getElementById('purchase_price').value);
+const credit_rate_pct = parseFloat(document.getElementById('credit_rate_pct').value);
+const credit_cap = parseFloat(document.getElementById('credit_cap').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const agi_limit = parseFloat(document.getElementById('agi_limit').value);
+const vehicle_age_years = parseFloat(document.getElementById('vehicle_age_years').value);
+const price_cap = parseFloat(document.getElementById('price_cap').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_purchase_price) || !isFinite(single_low_credit_rate_pct) || !isFinite(single_low_credit_cap) || !isFinite(single_low_agi) || !isFinite(single_low_agi_limit) || !isFinite(single_low_vehicle_age_years) || !isFinite(single_low_price_cap)) { msg.textContent = 'Enter a number in every field.'; return; }
-const ratio_credit = ((single_low_purchase_price * single_low_credit_rate_pct) / 100);
-const capped_credit = Math.min(ratio_credit, single_low_credit_cap);
-const income_ok = ((single_low_agi <= single_low_agi_limit) ? 1 : 0);
-const price_ok = ((single_low_purchase_price <= single_low_price_cap) ? 1 : 0);
-const age_ok = ((single_low_vehicle_age_years >= 2) ? 1 : 0);
+if (!isFinite(purchase_price) || !isFinite(credit_rate_pct) || !isFinite(credit_cap) || !isFinite(agi) || !isFinite(agi_limit) || !isFinite(vehicle_age_years) || !isFinite(price_cap)) { msg.textContent = 'Enter a number in every field.'; return; }
+const ratio_credit = ((purchase_price * credit_rate_pct) / 100);
+const capped_credit = Math.min(ratio_credit, credit_cap);
+const income_ok = ((agi <= agi_limit) ? 1 : 0);
+const price_ok = ((purchase_price <= price_cap) ? 1 : 0);
+const age_ok = ((vehicle_age_years >= 2) ? 1 : 0);
 const allowed_credit = (((income_ok === 1) && (price_ok === 1) && (age_ok === 1)) ? capped_credit : 0);
-const effective_discount_pct = ((allowed_credit / Math.max(1, single_low_purchase_price)) * 100);
+const effective_discount_pct = ((allowed_credit / Math.max(1, purchase_price)) * 100);
 const numericOutputs = [capped_credit, allowed_credit, effective_discount_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -129,8 +129,8 @@ document.getElementById('out_capped_credit').textContent = fmtUsd(capped_credit 
 document.getElementById('out_allowed_credit').textContent = fmtUsd(allowed_credit * 1);
 document.getElementById('out_effective_discount_pct').textContent = fmtPct(effective_discount_pct * 1);
 document.getElementById('worked').textContent =
-  "ratio_credit = single_low_purchase_price * single_low_credit_rate_pct/100; capped_credit = min(ratio_credit, single_low_credit_cap); income_ok = 1 if single_low_agi <= single_low_agi_limit else 0; price_ok = 1 if single_low_purchase_price <= single_low_price_cap else 0; age_ok = 1 if single_low_vehicle_age_years >= 2 else 0; allowed_credit = capped_credit if income_ok == 1 and price_ok == 1 and age_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, single_low_purchase_price) * 100" + '  |  ' +
-  ["single_low_purchase_price = " + single_low_purchase_price, "single_low_credit_rate_pct = " + single_low_credit_rate_pct, "single_low_credit_cap = " + single_low_credit_cap, "single_low_agi = " + single_low_agi, "single_low_agi_limit = " + single_low_agi_limit, "single_low_vehicle_age_years = " + single_low_vehicle_age_years, "single_low_price_cap = " + single_low_price_cap].join('; ');
+  "ratio_credit = purchase_price * credit_rate_pct/100; capped_credit = min(ratio_credit, credit_cap); income_ok = 1 if agi <= agi_limit else 0; price_ok = 1 if purchase_price <= price_cap else 0; age_ok = 1 if vehicle_age_years >= 2 else 0; allowed_credit = capped_credit if income_ok == 1 and price_ok == 1 and age_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, purchase_price) * 100" + '  |  ' +
+  ["purchase_price = " + purchase_price, "credit_rate_pct = " + credit_rate_pct, "credit_cap = " + credit_cap, "agi = " + agi, "agi_limit = " + agi_limit, "vehicle_age_years = " + vehicle_age_years, "price_cap = " + price_cap].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

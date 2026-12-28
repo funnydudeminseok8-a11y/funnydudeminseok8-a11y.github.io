@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Multiply the per-child credit by qualifying children, subtract the $50-per-$1,000 phase-out above your AGI threshold and show the allowed child tax credit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_qualifying_children">Qualifying children</label><input id="single_low_qualifying_children" name="single_low_qualifying_children" type="number" step="any" value="2"></div>
-<div class="field"><label for="single_low_per_child_amount">Credit per qualifying child (USD)</label><input id="single_low_per_child_amount" name="single_low_per_child_amount" type="number" step="any" value="2200"></div>
-<div class="field"><label for="single_low_agi">Adjusted gross income (USD)</label><input id="single_low_agi" name="single_low_agi" type="number" step="any" value="60000"></div>
-<div class="field"><label for="single_low_threshold_single">AGI threshold (single) (USD)</label><input id="single_low_threshold_single" name="single_low_threshold_single" type="number" step="any" value="80000"></div>
-<div class="field"><label for="single_low_threshold_joint">AGI threshold (joint) (USD)</label><input id="single_low_threshold_joint" name="single_low_threshold_joint" type="number" step="any" value="160000"></div>
-<div class="field"><label for="single_low_filing_status">Filing status</label><select id="single_low_filing_status" name="single_low_filing_status"><option value="single" selected>single</option><option value="joint">joint</option></select></div>
-<div class="field"><label for="single_low_phaseout_per_step">Phase-out per $1,000 step (USD)</label><input id="single_low_phaseout_per_step" name="single_low_phaseout_per_step" type="number" step="any" value="50"></div>
+<div class="field"><label for="qualifying_children">Qualifying children</label><input id="qualifying_children" name="qualifying_children" type="number" step="any" value="2"></div>
+<div class="field"><label for="per_child_amount">Credit per qualifying child (USD)</label><input id="per_child_amount" name="per_child_amount" type="number" step="any" value="2200"></div>
+<div class="field"><label for="agi">Adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="60000"></div>
+<div class="field"><label for="threshold_single">AGI threshold (single) (USD)</label><input id="threshold_single" name="threshold_single" type="number" step="any" value="80000"></div>
+<div class="field"><label for="threshold_joint">AGI threshold (joint) (USD)</label><input id="threshold_joint" name="threshold_joint" type="number" step="any" value="160000"></div>
+<div class="field"><label for="filing_status">Filing status</label><select id="filing_status" name="filing_status"><option value="single" selected>single</option><option value="joint">joint</option></select></div>
+<div class="field"><label for="phaseout_per_step">Phase-out per $1,000 step (USD)</label><input id="phaseout_per_step" name="phaseout_per_step" type="number" step="any" value="50"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Gross child tax credit</span><strong id="out_gross_credit">-</strong></div>
 <div class="outrow"><span>Income phase-out</span><strong id="out_phaseout">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">gross_credit = single_low_qualifying_children * single_low_per_child_amount; threshold = single_low_threshold_joint if single_low_filing_status == &quot;joint&quot; else single_low_threshold_single; excess_agi = max(0, single_low_agi - threshold); phaseout = ceil(excess_agi / 1000) * single_low_phaseout_per_step; allowed_credit = max(0, gross_credit - phaseout)  |  single_low_qualifying_children = 2; single_low_per_child_amount = 2200; single_low_agi = 60000; single_low_threshold_single = 80000; single_low_threshold_joint = 160000; single_low_filing_status = single; single_low_phaseout_per_step = 50</p>
+<p class="formula" id="worked">gross_credit = qualifying_children * per_child_amount; threshold = threshold_joint if filing_status == &quot;joint&quot; else threshold_single; excess_agi = max(0, agi - threshold); phaseout = ceil(excess_agi / 1000) * phaseout_per_step; allowed_credit = max(0, gross_credit - phaseout)  |  qualifying_children = 2; per_child_amount = 2200; agi = 60000; threshold_single = 80000; threshold_joint = 160000; filing_status = single; phaseout_per_step = 50</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_qualifying_children = parseFloat(document.getElementById('single_low_qualifying_children').value);
-const single_low_per_child_amount = parseFloat(document.getElementById('single_low_per_child_amount').value);
-const single_low_agi = parseFloat(document.getElementById('single_low_agi').value);
-const single_low_threshold_single = parseFloat(document.getElementById('single_low_threshold_single').value);
-const single_low_threshold_joint = parseFloat(document.getElementById('single_low_threshold_joint').value);
-const single_low_filing_status = document.getElementById('single_low_filing_status').value;
-const single_low_phaseout_per_step = parseFloat(document.getElementById('single_low_phaseout_per_step').value);
+const qualifying_children = parseFloat(document.getElementById('qualifying_children').value);
+const per_child_amount = parseFloat(document.getElementById('per_child_amount').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const threshold_single = parseFloat(document.getElementById('threshold_single').value);
+const threshold_joint = parseFloat(document.getElementById('threshold_joint').value);
+const filing_status = document.getElementById('filing_status').value;
+const phaseout_per_step = parseFloat(document.getElementById('phaseout_per_step').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_qualifying_children) || !isFinite(single_low_per_child_amount) || !isFinite(single_low_agi) || !isFinite(single_low_threshold_single) || !isFinite(single_low_threshold_joint) || !isFinite(single_low_phaseout_per_step)) { msg.textContent = 'Enter a number in every field.'; return; }
-const gross_credit = (single_low_qualifying_children * single_low_per_child_amount);
-const threshold = ((single_low_filing_status === "joint") ? single_low_threshold_joint : single_low_threshold_single);
-const excess_agi = Math.max(0, (single_low_agi - threshold));
-const phaseout = (Math.ceil((excess_agi / 1000)) * single_low_phaseout_per_step);
+if (!isFinite(qualifying_children) || !isFinite(per_child_amount) || !isFinite(agi) || !isFinite(threshold_single) || !isFinite(threshold_joint) || !isFinite(phaseout_per_step)) { msg.textContent = 'Enter a number in every field.'; return; }
+const gross_credit = (qualifying_children * per_child_amount);
+const threshold = ((filing_status === "joint") ? threshold_joint : threshold_single);
+const excess_agi = Math.max(0, (agi - threshold));
+const phaseout = (Math.ceil((excess_agi / 1000)) * phaseout_per_step);
 const allowed_credit = Math.max(0, (gross_credit - phaseout));
 const numericOutputs = [gross_credit, phaseout, allowed_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -126,8 +126,8 @@ document.getElementById('out_gross_credit').textContent = fmtUsd(gross_credit * 
 document.getElementById('out_phaseout').textContent = fmtUsd(phaseout * 1);
 document.getElementById('out_allowed_credit').textContent = fmtUsd(allowed_credit * 1);
 document.getElementById('worked').textContent =
-  "gross_credit = single_low_qualifying_children * single_low_per_child_amount; threshold = single_low_threshold_joint if single_low_filing_status == \"joint\" else single_low_threshold_single; excess_agi = max(0, single_low_agi - threshold); phaseout = ceil(excess_agi / 1000) * single_low_phaseout_per_step; allowed_credit = max(0, gross_credit - phaseout)" + '  |  ' +
-  ["single_low_qualifying_children = " + single_low_qualifying_children, "single_low_per_child_amount = " + single_low_per_child_amount, "single_low_agi = " + single_low_agi, "single_low_threshold_single = " + single_low_threshold_single, "single_low_threshold_joint = " + single_low_threshold_joint, "single_low_filing_status = " + single_low_filing_status, "single_low_phaseout_per_step = " + single_low_phaseout_per_step].join('; ');
+  "gross_credit = qualifying_children * per_child_amount; threshold = threshold_joint if filing_status == \"joint\" else threshold_single; excess_agi = max(0, agi - threshold); phaseout = ceil(excess_agi / 1000) * phaseout_per_step; allowed_credit = max(0, gross_credit - phaseout)" + '  |  ' +
+  ["qualifying_children = " + qualifying_children, "per_child_amount = " + per_child_amount, "agi = " + agi, "threshold_single = " + threshold_single, "threshold_joint = " + threshold_joint, "filing_status = " + filing_status, "phaseout_per_step = " + phaseout_per_step].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

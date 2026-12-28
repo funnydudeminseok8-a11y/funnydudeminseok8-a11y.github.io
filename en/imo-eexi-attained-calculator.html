@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Calculate attained IMO EEXI from 75% MCR, specific fuel consumption and carbon factor, plus the power limit needed to meet a required EEXI.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_installed_power_kw">Installed power (kW)</label><input id="us_micro_installed_power_kw" name="us_micro_installed_power_kw" type="number" step="any" value="8000"></div>
-<div class="field"><label for="us_micro_specific_fuel_consumption_g_kwh">Specific fuel consumption (g/kWh)</label><input id="us_micro_specific_fuel_consumption_g_kwh" name="us_micro_specific_fuel_consumption_g_kwh" type="number" step="any" value="185"></div>
-<div class="field"><label for="us_micro_carbon_factor">Fuel carbon factor</label><input id="us_micro_carbon_factor" name="us_micro_carbon_factor" type="number" step="any" value="3.114"></div>
-<div class="field"><label for="us_micro_reference_speed_kn">Reference speed (knots)</label><input id="us_micro_reference_speed_kn" name="us_micro_reference_speed_kn" type="number" step="any" value="14"></div>
-<div class="field"><label for="us_micro_capacity_dwt">Capacity (DWT)</label><input id="us_micro_capacity_dwt" name="us_micro_capacity_dwt" type="number" step="any" value="50000"></div>
-<div class="field"><label for="us_micro_required_eexi">Required EEXI</label><input id="us_micro_required_eexi" name="us_micro_required_eexi" type="number" step="any" value="9.5"></div>
+<div class="field"><label for="installed_power_kw">Installed power (kW)</label><input id="installed_power_kw" name="installed_power_kw" type="number" step="any" value="8000"></div>
+<div class="field"><label for="specific_fuel_consumption_g_kwh">Specific fuel consumption (g/kWh)</label><input id="specific_fuel_consumption_g_kwh" name="specific_fuel_consumption_g_kwh" type="number" step="any" value="185"></div>
+<div class="field"><label for="carbon_factor">Fuel carbon factor</label><input id="carbon_factor" name="carbon_factor" type="number" step="any" value="3.114"></div>
+<div class="field"><label for="reference_speed_kn">Reference speed (knots)</label><input id="reference_speed_kn" name="reference_speed_kn" type="number" step="any" value="14"></div>
+<div class="field"><label for="capacity_dwt">Capacity (DWT)</label><input id="capacity_dwt" name="capacity_dwt" type="number" step="any" value="50000"></div>
+<div class="field"><label for="required_eexi">Required EEXI</label><input id="required_eexi" name="required_eexi" type="number" step="any" value="9.5"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Attained EEXI</span><strong id="out_eexi_attained">-</strong></div>
 <div class="outrow"><span>Power limit for required EEXI (kW)</span><strong id="out_required_power_limit_kw">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">seventyfive_mcr_kw = us_micro_installed_power_kw * 75/100; eexi_attained = (seventyfive_mcr_kw * us_micro_specific_fuel_consumption_g_kwh * us_micro_carbon_factor) / max(1, us_micro_capacity_dwt * us_micro_reference_speed_kn); required_power_limit_kw = us_micro_required_eexi * us_micro_capacity_dwt * us_micro_reference_speed_kn / max(0.01, us_micro_specific_fuel_consumption_g_kwh * us_micro_carbon_factor); compliance_pct = eexi_attained / us_micro_required_eexi * 100  |  us_micro_installed_power_kw = 8000; us_micro_specific_fuel_consumption_g_kwh = 185; us_micro_carbon_factor = 3.114; us_micro_reference_speed_kn = 14; us_micro_capacity_dwt = 50000; us_micro_required_eexi = 9.5</p>
+<p class="formula" id="worked">seventyfive_mcr_kw = installed_power_kw * 75/100; eexi_attained = (seventyfive_mcr_kw * specific_fuel_consumption_g_kwh * carbon_factor) / max(1, capacity_dwt * reference_speed_kn); required_power_limit_kw = required_eexi * capacity_dwt * reference_speed_kn / max(0.01, specific_fuel_consumption_g_kwh * carbon_factor); compliance_pct = eexi_attained / required_eexi * 100  |  installed_power_kw = 8000; specific_fuel_consumption_g_kwh = 185; carbon_factor = 3.114; reference_speed_kn = 14; capacity_dwt = 50000; required_eexi = 9.5</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_installed_power_kw = parseFloat(document.getElementById('us_micro_installed_power_kw').value);
-const us_micro_specific_fuel_consumption_g_kwh = parseFloat(document.getElementById('us_micro_specific_fuel_consumption_g_kwh').value);
-const us_micro_carbon_factor = parseFloat(document.getElementById('us_micro_carbon_factor').value);
-const us_micro_reference_speed_kn = parseFloat(document.getElementById('us_micro_reference_speed_kn').value);
-const us_micro_capacity_dwt = parseFloat(document.getElementById('us_micro_capacity_dwt').value);
-const us_micro_required_eexi = parseFloat(document.getElementById('us_micro_required_eexi').value);
+const installed_power_kw = parseFloat(document.getElementById('installed_power_kw').value);
+const specific_fuel_consumption_g_kwh = parseFloat(document.getElementById('specific_fuel_consumption_g_kwh').value);
+const carbon_factor = parseFloat(document.getElementById('carbon_factor').value);
+const reference_speed_kn = parseFloat(document.getElementById('reference_speed_kn').value);
+const capacity_dwt = parseFloat(document.getElementById('capacity_dwt').value);
+const required_eexi = parseFloat(document.getElementById('required_eexi').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_installed_power_kw) || !isFinite(us_micro_specific_fuel_consumption_g_kwh) || !isFinite(us_micro_carbon_factor) || !isFinite(us_micro_reference_speed_kn) || !isFinite(us_micro_capacity_dwt) || !isFinite(us_micro_required_eexi)) { msg.textContent = 'Enter a number in every field.'; return; }
-const seventyfive_mcr_kw = ((us_micro_installed_power_kw * 75) / 100);
-const eexi_attained = (((seventyfive_mcr_kw * us_micro_specific_fuel_consumption_g_kwh) * us_micro_carbon_factor) / Math.max(1, (us_micro_capacity_dwt * us_micro_reference_speed_kn)));
-const required_power_limit_kw = (((us_micro_required_eexi * us_micro_capacity_dwt) * us_micro_reference_speed_kn) / Math.max(0.01, (us_micro_specific_fuel_consumption_g_kwh * us_micro_carbon_factor)));
-const compliance_pct = ((eexi_attained / us_micro_required_eexi) * 100);
+if (!isFinite(installed_power_kw) || !isFinite(specific_fuel_consumption_g_kwh) || !isFinite(carbon_factor) || !isFinite(reference_speed_kn) || !isFinite(capacity_dwt) || !isFinite(required_eexi)) { msg.textContent = 'Enter a number in every field.'; return; }
+const seventyfive_mcr_kw = ((installed_power_kw * 75) / 100);
+const eexi_attained = (((seventyfive_mcr_kw * specific_fuel_consumption_g_kwh) * carbon_factor) / Math.max(1, (capacity_dwt * reference_speed_kn)));
+const required_power_limit_kw = (((required_eexi * capacity_dwt) * reference_speed_kn) / Math.max(0.01, (specific_fuel_consumption_g_kwh * carbon_factor)));
+const compliance_pct = ((eexi_attained / required_eexi) * 100);
 const numericOutputs = [eexi_attained, required_power_limit_kw, compliance_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -123,8 +123,8 @@ document.getElementById('out_eexi_attained').textContent = fmtNum2(eexi_attained
 document.getElementById('out_required_power_limit_kw').textContent = fmtNum2(required_power_limit_kw * 1);
 document.getElementById('out_compliance_pct').textContent = fmtPct(compliance_pct * 1);
 document.getElementById('worked').textContent =
-  "seventyfive_mcr_kw = us_micro_installed_power_kw * 75/100; eexi_attained = (seventyfive_mcr_kw * us_micro_specific_fuel_consumption_g_kwh * us_micro_carbon_factor) / max(1, us_micro_capacity_dwt * us_micro_reference_speed_kn); required_power_limit_kw = us_micro_required_eexi * us_micro_capacity_dwt * us_micro_reference_speed_kn / max(0.01, us_micro_specific_fuel_consumption_g_kwh * us_micro_carbon_factor); compliance_pct = eexi_attained / us_micro_required_eexi * 100" + '  |  ' +
-  ["us_micro_installed_power_kw = " + us_micro_installed_power_kw, "us_micro_specific_fuel_consumption_g_kwh = " + us_micro_specific_fuel_consumption_g_kwh, "us_micro_carbon_factor = " + us_micro_carbon_factor, "us_micro_reference_speed_kn = " + us_micro_reference_speed_kn, "us_micro_capacity_dwt = " + us_micro_capacity_dwt, "us_micro_required_eexi = " + us_micro_required_eexi].join('; ');
+  "seventyfive_mcr_kw = installed_power_kw * 75/100; eexi_attained = (seventyfive_mcr_kw * specific_fuel_consumption_g_kwh * carbon_factor) / max(1, capacity_dwt * reference_speed_kn); required_power_limit_kw = required_eexi * capacity_dwt * reference_speed_kn / max(0.01, specific_fuel_consumption_g_kwh * carbon_factor); compliance_pct = eexi_attained / required_eexi * 100" + '  |  ' +
+  ["installed_power_kw = " + installed_power_kw, "specific_fuel_consumption_g_kwh = " + specific_fuel_consumption_g_kwh, "carbon_factor = " + carbon_factor, "reference_speed_kn = " + reference_speed_kn, "capacity_dwt = " + capacity_dwt, "required_eexi = " + required_eexi].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

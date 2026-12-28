@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Roll a net operating loss pool forward one year using the current-year loss, the 80% deduction cap and the closing carryforward with utilization share.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_opening_nol">Opening NOL carryforward (USD)</label><input id="saas_micro_opening_nol" name="saas_micro_opening_nol" type="number" step="any" value="980000"></div>
-<div class="field"><label for="saas_micro_current_year_loss">Current-year NOL generated (USD)</label><input id="saas_micro_current_year_loss" name="saas_micro_current_year_loss" type="number" step="any" value="147000"></div>
-<div class="field"><label for="saas_micro_current_year_taxable_income">Current-year taxable income before NOL (USD)</label><input id="saas_micro_current_year_taxable_income" name="saas_micro_current_year_taxable_income" type="number" step="any" value="441000"></div>
-<div class="field"><label for="saas_micro_limit_pct">Taxable income limitation percentage (%)</label><input id="saas_micro_limit_pct" name="saas_micro_limit_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="opening_nol">Opening NOL carryforward (USD)</label><input id="opening_nol" name="opening_nol" type="number" step="any" value="980000"></div>
+<div class="field"><label for="current_year_loss">Current-year NOL generated (USD)</label><input id="current_year_loss" name="current_year_loss" type="number" step="any" value="147000"></div>
+<div class="field"><label for="current_year_taxable_income">Current-year taxable income before NOL (USD)</label><input id="current_year_taxable_income" name="current_year_taxable_income" type="number" step="any" value="441000"></div>
+<div class="field"><label for="limit_pct">Taxable income limitation percentage (%)</label><input id="limit_pct" name="limit_pct" type="number" step="any" value="80"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>NOL deduction used</span><strong id="out_deduction">-</strong></div>
 <div class="outrow"><span>Closing NOL carryforward</span><strong id="out_closing_nol">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">pool = saas_micro_opening_nol + saas_micro_current_year_loss; deduction_cap = saas_micro_current_year_taxable_income * saas_micro_limit_pct/100; deduction = min(pool, deduction_cap); closing_nol = pool - deduction; utilization_pct = deduction / max(1, pool) * 100  |  saas_micro_opening_nol = 980000; saas_micro_current_year_loss = 147000; saas_micro_current_year_taxable_income = 441000; saas_micro_limit_pct = 80</p>
+<p class="formula" id="worked">pool = opening_nol + current_year_loss; deduction_cap = current_year_taxable_income * limit_pct/100; deduction = min(pool, deduction_cap); closing_nol = pool - deduction; utilization_pct = deduction / max(1, pool) * 100  |  opening_nol = 980000; current_year_loss = 147000; current_year_taxable_income = 441000; limit_pct = 80</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,14 +99,14 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_opening_nol = parseFloat(document.getElementById('saas_micro_opening_nol').value);
-const saas_micro_current_year_loss = parseFloat(document.getElementById('saas_micro_current_year_loss').value);
-const saas_micro_current_year_taxable_income = parseFloat(document.getElementById('saas_micro_current_year_taxable_income').value);
-const saas_micro_limit_pct = parseFloat(document.getElementById('saas_micro_limit_pct').value);
+const opening_nol = parseFloat(document.getElementById('opening_nol').value);
+const current_year_loss = parseFloat(document.getElementById('current_year_loss').value);
+const current_year_taxable_income = parseFloat(document.getElementById('current_year_taxable_income').value);
+const limit_pct = parseFloat(document.getElementById('limit_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_opening_nol) || !isFinite(saas_micro_current_year_loss) || !isFinite(saas_micro_current_year_taxable_income) || !isFinite(saas_micro_limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const pool = (saas_micro_opening_nol + saas_micro_current_year_loss);
-const deduction_cap = ((saas_micro_current_year_taxable_income * saas_micro_limit_pct) / 100);
+if (!isFinite(opening_nol) || !isFinite(current_year_loss) || !isFinite(current_year_taxable_income) || !isFinite(limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const pool = (opening_nol + current_year_loss);
+const deduction_cap = ((current_year_taxable_income * limit_pct) / 100);
 const deduction = Math.min(pool, deduction_cap);
 const closing_nol = (pool - deduction);
 const utilization_pct = ((deduction / Math.max(1, pool)) * 100);
@@ -120,8 +120,8 @@ document.getElementById('out_deduction').textContent = fmtUsd(deduction * 1);
 document.getElementById('out_closing_nol').textContent = fmtUsd(closing_nol * 1);
 document.getElementById('out_utilization_pct').textContent = fmtPct(utilization_pct * 1);
 document.getElementById('worked').textContent =
-  "pool = saas_micro_opening_nol + saas_micro_current_year_loss; deduction_cap = saas_micro_current_year_taxable_income * saas_micro_limit_pct/100; deduction = min(pool, deduction_cap); closing_nol = pool - deduction; utilization_pct = deduction / max(1, pool) * 100" + '  |  ' +
-  ["saas_micro_opening_nol = " + saas_micro_opening_nol, "saas_micro_current_year_loss = " + saas_micro_current_year_loss, "saas_micro_current_year_taxable_income = " + saas_micro_current_year_taxable_income, "saas_micro_limit_pct = " + saas_micro_limit_pct].join('; ');
+  "pool = opening_nol + current_year_loss; deduction_cap = current_year_taxable_income * limit_pct/100; deduction = min(pool, deduction_cap); closing_nol = pool - deduction; utilization_pct = deduction / max(1, pool) * 100" + '  |  ' +
+  ["opening_nol = " + opening_nol, "current_year_loss = " + current_year_loss, "current_year_taxable_income = " + current_year_taxable_income, "limit_pct = " + limit_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

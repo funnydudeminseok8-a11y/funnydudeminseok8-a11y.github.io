@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Calculate EV charger power in kW and design load in amps for a charger bank, then check the remaining electrical service headroom against the service rating.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_charger_amps">Charger current (A)</label><input id="us_micro_charger_amps" name="us_micro_charger_amps" type="number" step="any" value="40"></div>
-<div class="field"><label for="us_micro_supply_voltage_v">Supply voltage (V)</label><input id="us_micro_supply_voltage_v" name="us_micro_supply_voltage_v" type="number" step="any" value="240"></div>
-<div class="field"><label for="us_micro_continuous_load_pct">Continuous load factor (%)</label><input id="us_micro_continuous_load_pct" name="us_micro_continuous_load_pct" type="number" step="any" value="125"></div>
-<div class="field"><label for="us_micro_existing_load_a">Existing service load (A)</label><input id="us_micro_existing_load_a" name="us_micro_existing_load_a" type="number" step="any" value="120"></div>
-<div class="field"><label for="us_micro_service_rating_a">Electrical service rating (A)</label><input id="us_micro_service_rating_a" name="us_micro_service_rating_a" type="number" step="any" value="200"></div>
-<div class="field"><label for="us_micro_chargers_count">EV chargers</label><input id="us_micro_chargers_count" name="us_micro_chargers_count" type="number" step="any" value="2"></div>
-<div class="field"><label for="us_micro_demand_factor_pct">Charger demand factor (%)</label><input id="us_micro_demand_factor_pct" name="us_micro_demand_factor_pct" type="number" step="any" value="100"></div>
+<div class="field"><label for="charger_amps">Charger current (A)</label><input id="charger_amps" name="charger_amps" type="number" step="any" value="40"></div>
+<div class="field"><label for="supply_voltage_v">Supply voltage (V)</label><input id="supply_voltage_v" name="supply_voltage_v" type="number" step="any" value="240"></div>
+<div class="field"><label for="continuous_load_pct">Continuous load factor (%)</label><input id="continuous_load_pct" name="continuous_load_pct" type="number" step="any" value="125"></div>
+<div class="field"><label for="existing_load_a">Existing service load (A)</label><input id="existing_load_a" name="existing_load_a" type="number" step="any" value="120"></div>
+<div class="field"><label for="service_rating_a">Electrical service rating (A)</label><input id="service_rating_a" name="service_rating_a" type="number" step="any" value="200"></div>
+<div class="field"><label for="chargers_count">EV chargers</label><input id="chargers_count" name="chargers_count" type="number" step="any" value="2"></div>
+<div class="field"><label for="demand_factor_pct">Charger demand factor (%)</label><input id="demand_factor_pct" name="demand_factor_pct" type="number" step="any" value="100"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Charger power (kW)</span><strong id="out_charger_kw">-</strong></div>
 <div class="outrow"><span>Design EV load (A)</span><strong id="out_design_load_a">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">charger_kw = us_micro_charger_amps * us_micro_supply_voltage_v / 1000; design_load_a = us_micro_charger_amps * us_micro_chargers_count * us_micro_demand_factor_pct/100 * us_micro_continuous_load_pct/100; total_service_load_a = us_micro_existing_load_a + design_load_a; service_headroom_a = us_micro_service_rating_a - total_service_load_a; service_capacity_pct = total_service_load_a / max(1, us_micro_service_rating_a) * 100  |  us_micro_charger_amps = 40; us_micro_supply_voltage_v = 240; us_micro_continuous_load_pct = 125; us_micro_existing_load_a = 120; us_micro_service_rating_a = 200; us_micro_chargers_count = 2; us_micro_demand_factor_pct = 100</p>
+<p class="formula" id="worked">charger_kw = charger_amps * supply_voltage_v / 1000; design_load_a = charger_amps * chargers_count * demand_factor_pct/100 * continuous_load_pct/100; total_service_load_a = existing_load_a + design_load_a; service_headroom_a = service_rating_a - total_service_load_a; service_capacity_pct = total_service_load_a / max(1, service_rating_a) * 100  |  charger_amps = 40; supply_voltage_v = 240; continuous_load_pct = 125; existing_load_a = 120; service_rating_a = 200; chargers_count = 2; demand_factor_pct = 100</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,20 +102,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_charger_amps = parseFloat(document.getElementById('us_micro_charger_amps').value);
-const us_micro_supply_voltage_v = parseFloat(document.getElementById('us_micro_supply_voltage_v').value);
-const us_micro_continuous_load_pct = parseFloat(document.getElementById('us_micro_continuous_load_pct').value);
-const us_micro_existing_load_a = parseFloat(document.getElementById('us_micro_existing_load_a').value);
-const us_micro_service_rating_a = parseFloat(document.getElementById('us_micro_service_rating_a').value);
-const us_micro_chargers_count = parseFloat(document.getElementById('us_micro_chargers_count').value);
-const us_micro_demand_factor_pct = parseFloat(document.getElementById('us_micro_demand_factor_pct').value);
+const charger_amps = parseFloat(document.getElementById('charger_amps').value);
+const supply_voltage_v = parseFloat(document.getElementById('supply_voltage_v').value);
+const continuous_load_pct = parseFloat(document.getElementById('continuous_load_pct').value);
+const existing_load_a = parseFloat(document.getElementById('existing_load_a').value);
+const service_rating_a = parseFloat(document.getElementById('service_rating_a').value);
+const chargers_count = parseFloat(document.getElementById('chargers_count').value);
+const demand_factor_pct = parseFloat(document.getElementById('demand_factor_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_charger_amps) || !isFinite(us_micro_supply_voltage_v) || !isFinite(us_micro_continuous_load_pct) || !isFinite(us_micro_existing_load_a) || !isFinite(us_micro_service_rating_a) || !isFinite(us_micro_chargers_count) || !isFinite(us_micro_demand_factor_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const charger_kw = ((us_micro_charger_amps * us_micro_supply_voltage_v) / 1000);
-const design_load_a = (((((us_micro_charger_amps * us_micro_chargers_count) * us_micro_demand_factor_pct) / 100) * us_micro_continuous_load_pct) / 100);
-const total_service_load_a = (us_micro_existing_load_a + design_load_a);
-const service_headroom_a = (us_micro_service_rating_a - total_service_load_a);
-const service_capacity_pct = ((total_service_load_a / Math.max(1, us_micro_service_rating_a)) * 100);
+if (!isFinite(charger_amps) || !isFinite(supply_voltage_v) || !isFinite(continuous_load_pct) || !isFinite(existing_load_a) || !isFinite(service_rating_a) || !isFinite(chargers_count) || !isFinite(demand_factor_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const charger_kw = ((charger_amps * supply_voltage_v) / 1000);
+const design_load_a = (((((charger_amps * chargers_count) * demand_factor_pct) / 100) * continuous_load_pct) / 100);
+const total_service_load_a = (existing_load_a + design_load_a);
+const service_headroom_a = (service_rating_a - total_service_load_a);
+const service_capacity_pct = ((total_service_load_a / Math.max(1, service_rating_a)) * 100);
 const numericOutputs = [charger_kw, design_load_a, service_headroom_a];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_charger_kw').textContent = fmtNum2(charger_kw * 1);
 document.getElementById('out_design_load_a').textContent = fmtNum2(design_load_a * 1);
 document.getElementById('out_service_headroom_a').textContent = fmtNum2(service_headroom_a * 1);
 document.getElementById('worked').textContent =
-  "charger_kw = us_micro_charger_amps * us_micro_supply_voltage_v / 1000; design_load_a = us_micro_charger_amps * us_micro_chargers_count * us_micro_demand_factor_pct/100 * us_micro_continuous_load_pct/100; total_service_load_a = us_micro_existing_load_a + design_load_a; service_headroom_a = us_micro_service_rating_a - total_service_load_a; service_capacity_pct = total_service_load_a / max(1, us_micro_service_rating_a) * 100" + '  |  ' +
-  ["us_micro_charger_amps = " + us_micro_charger_amps, "us_micro_supply_voltage_v = " + us_micro_supply_voltage_v, "us_micro_continuous_load_pct = " + us_micro_continuous_load_pct, "us_micro_existing_load_a = " + us_micro_existing_load_a, "us_micro_service_rating_a = " + us_micro_service_rating_a, "us_micro_chargers_count = " + us_micro_chargers_count, "us_micro_demand_factor_pct = " + us_micro_demand_factor_pct].join('; ');
+  "charger_kw = charger_amps * supply_voltage_v / 1000; design_load_a = charger_amps * chargers_count * demand_factor_pct/100 * continuous_load_pct/100; total_service_load_a = existing_load_a + design_load_a; service_headroom_a = service_rating_a - total_service_load_a; service_capacity_pct = total_service_load_a / max(1, service_rating_a) * 100" + '  |  ' +
+  ["charger_amps = " + charger_amps, "supply_voltage_v = " + supply_voltage_v, "continuous_load_pct = " + continuous_load_pct, "existing_load_a = " + existing_load_a, "service_rating_a = " + service_rating_a, "chargers_count = " + chargers_count, "demand_factor_pct = " + demand_factor_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

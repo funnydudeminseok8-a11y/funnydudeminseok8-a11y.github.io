@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate the IRC 453A interest charge on deferred tax from installment obligations above $150,000, showing the applicable percentage and interest due.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_installment_obligations">Face amount of installment obligations (USD)</label><input id="saas_micro_installment_obligations" name="saas_micro_installment_obligations" type="number" step="any" value="980000"></div>
-<div class="field"><label for="saas_micro_contract_price">Contract price (USD)</label><input id="saas_micro_contract_price" name="saas_micro_contract_price" type="number" step="any" value="1220000"></div>
-<div class="field"><label for="saas_micro_deferred_tax_liability">Deferred tax liability (USD)</label><input id="saas_micro_deferred_tax_liability" name="saas_micro_deferred_tax_liability" type="number" step="any" value="73500"></div>
-<div class="field"><label for="saas_micro_underpayment_rate_pct">Underpayment rate (%)</label><input id="saas_micro_underpayment_rate_pct" name="saas_micro_underpayment_rate_pct" type="number" step="any" value="8"></div>
-<div class="field"><label for="saas_micro_months_outstanding">Months the obligation was outstanding</label><input id="saas_micro_months_outstanding" name="saas_micro_months_outstanding" type="number" step="any" value="7"></div>
+<div class="field"><label for="installment_obligations">Face amount of installment obligations (USD)</label><input id="installment_obligations" name="installment_obligations" type="number" step="any" value="980000"></div>
+<div class="field"><label for="contract_price">Contract price (USD)</label><input id="contract_price" name="contract_price" type="number" step="any" value="1220000"></div>
+<div class="field"><label for="deferred_tax_liability">Deferred tax liability (USD)</label><input id="deferred_tax_liability" name="deferred_tax_liability" type="number" step="any" value="73500"></div>
+<div class="field"><label for="underpayment_rate_pct">Underpayment rate (%)</label><input id="underpayment_rate_pct" name="underpayment_rate_pct" type="number" step="any" value="8"></div>
+<div class="field"><label for="months_outstanding">Months the obligation was outstanding</label><input id="months_outstanding" name="months_outstanding" type="number" step="any" value="7"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Obligations over $150,000</span><strong id="out_excess_obligations">-</strong></div>
 <div class="outrow"><span>Applicable percentage</span><strong id="out_applicable_pct">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">excess_obligations = max(0, saas_micro_installment_obligations - 150000); applicable_pct = excess_obligations / max(1, saas_micro_contract_price) * 100; deferred_tax_interest = saas_micro_deferred_tax_liability * saas_micro_underpayment_rate_pct/100 * saas_micro_months_outstanding / 12; applicable_interest = deferred_tax_interest * applicable_pct/100  |  saas_micro_installment_obligations = 980000; saas_micro_contract_price = 1220000; saas_micro_deferred_tax_liability = 73500; saas_micro_underpayment_rate_pct = 8; saas_micro_months_outstanding = 7</p>
+<p class="formula" id="worked">excess_obligations = max(0, installment_obligations - 150000); applicable_pct = excess_obligations / max(1, contract_price) * 100; deferred_tax_interest = deferred_tax_liability * underpayment_rate_pct/100 * months_outstanding / 12; applicable_interest = deferred_tax_interest * applicable_pct/100  |  installment_obligations = 980000; contract_price = 1220000; deferred_tax_liability = 73500; underpayment_rate_pct = 8; months_outstanding = 7</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,16 +100,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_installment_obligations = parseFloat(document.getElementById('saas_micro_installment_obligations').value);
-const saas_micro_contract_price = parseFloat(document.getElementById('saas_micro_contract_price').value);
-const saas_micro_deferred_tax_liability = parseFloat(document.getElementById('saas_micro_deferred_tax_liability').value);
-const saas_micro_underpayment_rate_pct = parseFloat(document.getElementById('saas_micro_underpayment_rate_pct').value);
-const saas_micro_months_outstanding = parseFloat(document.getElementById('saas_micro_months_outstanding').value);
+const installment_obligations = parseFloat(document.getElementById('installment_obligations').value);
+const contract_price = parseFloat(document.getElementById('contract_price').value);
+const deferred_tax_liability = parseFloat(document.getElementById('deferred_tax_liability').value);
+const underpayment_rate_pct = parseFloat(document.getElementById('underpayment_rate_pct').value);
+const months_outstanding = parseFloat(document.getElementById('months_outstanding').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_installment_obligations) || !isFinite(saas_micro_contract_price) || !isFinite(saas_micro_deferred_tax_liability) || !isFinite(saas_micro_underpayment_rate_pct) || !isFinite(saas_micro_months_outstanding)) { msg.textContent = 'Enter a number in every field.'; return; }
-const excess_obligations = Math.max(0, (saas_micro_installment_obligations - 150000));
-const applicable_pct = ((excess_obligations / Math.max(1, saas_micro_contract_price)) * 100);
-const deferred_tax_interest = ((((saas_micro_deferred_tax_liability * saas_micro_underpayment_rate_pct) / 100) * saas_micro_months_outstanding) / 12);
+if (!isFinite(installment_obligations) || !isFinite(contract_price) || !isFinite(deferred_tax_liability) || !isFinite(underpayment_rate_pct) || !isFinite(months_outstanding)) { msg.textContent = 'Enter a number in every field.'; return; }
+const excess_obligations = Math.max(0, (installment_obligations - 150000));
+const applicable_pct = ((excess_obligations / Math.max(1, contract_price)) * 100);
+const deferred_tax_interest = ((((deferred_tax_liability * underpayment_rate_pct) / 100) * months_outstanding) / 12);
 const applicable_interest = ((deferred_tax_interest * applicable_pct) / 100);
 const numericOutputs = [excess_obligations, applicable_pct, applicable_interest];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -121,8 +121,8 @@ document.getElementById('out_excess_obligations').textContent = fmtUsd(excess_ob
 document.getElementById('out_applicable_pct').textContent = fmtPct(applicable_pct * 1);
 document.getElementById('out_applicable_interest').textContent = fmtUsd(applicable_interest * 1);
 document.getElementById('worked').textContent =
-  "excess_obligations = max(0, saas_micro_installment_obligations - 150000); applicable_pct = excess_obligations / max(1, saas_micro_contract_price) * 100; deferred_tax_interest = saas_micro_deferred_tax_liability * saas_micro_underpayment_rate_pct/100 * saas_micro_months_outstanding / 12; applicable_interest = deferred_tax_interest * applicable_pct/100" + '  |  ' +
-  ["saas_micro_installment_obligations = " + saas_micro_installment_obligations, "saas_micro_contract_price = " + saas_micro_contract_price, "saas_micro_deferred_tax_liability = " + saas_micro_deferred_tax_liability, "saas_micro_underpayment_rate_pct = " + saas_micro_underpayment_rate_pct, "saas_micro_months_outstanding = " + saas_micro_months_outstanding].join('; ');
+  "excess_obligations = max(0, installment_obligations - 150000); applicable_pct = excess_obligations / max(1, contract_price) * 100; deferred_tax_interest = deferred_tax_liability * underpayment_rate_pct/100 * months_outstanding / 12; applicable_interest = deferred_tax_interest * applicable_pct/100" + '  |  ' +
+  ["installment_obligations = " + installment_obligations, "contract_price = " + contract_price, "deferred_tax_liability = " + deferred_tax_liability, "underpayment_rate_pct = " + underpayment_rate_pct, "months_outstanding = " + months_outstanding].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

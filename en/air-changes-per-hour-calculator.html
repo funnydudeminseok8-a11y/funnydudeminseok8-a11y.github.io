@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Convert supply, outdoor and exhaust airflow into total and outdoor air changes per hour for a room, and check the outdoor air share of supply air.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="uk_enterprise_room_volume_cuft">Room volume (cu ft)</label><input id="uk_enterprise_room_volume_cuft" name="uk_enterprise_room_volume_cuft" type="number" step="any" value="5000"></div>
-<div class="field"><label for="uk_enterprise_supply_cfm">Supply airflow (CFM)</label><input id="uk_enterprise_supply_cfm" name="uk_enterprise_supply_cfm" type="number" step="any" value="450"></div>
-<div class="field"><label for="uk_enterprise_outdoor_cfm">Outdoor air (CFM)</label><input id="uk_enterprise_outdoor_cfm" name="uk_enterprise_outdoor_cfm" type="number" step="any" value="75"></div>
-<div class="field"><label for="uk_enterprise_exhaust_cfm">Exhaust airflow (CFM)</label><input id="uk_enterprise_exhaust_cfm" name="uk_enterprise_exhaust_cfm" type="number" step="any" value="300"></div>
+<div class="field"><label for="room_volume_cuft">Room volume (cu ft)</label><input id="room_volume_cuft" name="room_volume_cuft" type="number" step="any" value="5000"></div>
+<div class="field"><label for="supply_cfm">Supply airflow (CFM)</label><input id="supply_cfm" name="supply_cfm" type="number" step="any" value="450"></div>
+<div class="field"><label for="outdoor_cfm">Outdoor air (CFM)</label><input id="outdoor_cfm" name="outdoor_cfm" type="number" step="any" value="75"></div>
+<div class="field"><label for="exhaust_cfm">Exhaust airflow (CFM)</label><input id="exhaust_cfm" name="exhaust_cfm" type="number" step="any" value="300"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total air changes per hour</span><strong id="out_ach_total">-</strong></div>
 <div class="outrow"><span>Outdoor air changes per hour</span><strong id="out_ach_outdoor">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">ach_total = uk_enterprise_supply_cfm * 60 / max(1, uk_enterprise_room_volume_cuft); ach_outdoor = uk_enterprise_outdoor_cfm * 60 / max(1, uk_enterprise_room_volume_cuft); net_exhaust_cfm = uk_enterprise_supply_cfm - uk_enterprise_exhaust_cfm; infiltration_ratio_pct = uk_enterprise_outdoor_cfm / max(1, uk_enterprise_supply_cfm) * 100  |  uk_enterprise_room_volume_cuft = 5000; uk_enterprise_supply_cfm = 450; uk_enterprise_outdoor_cfm = 75; uk_enterprise_exhaust_cfm = 300</p>
+<p class="formula" id="worked">ach_total = supply_cfm * 60 / max(1, room_volume_cuft); ach_outdoor = outdoor_cfm * 60 / max(1, room_volume_cuft); net_exhaust_cfm = supply_cfm - exhaust_cfm; infiltration_ratio_pct = outdoor_cfm / max(1, supply_cfm) * 100  |  room_volume_cuft = 5000; supply_cfm = 450; outdoor_cfm = 75; exhaust_cfm = 300</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,16 +100,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const uk_enterprise_room_volume_cuft = parseFloat(document.getElementById('uk_enterprise_room_volume_cuft').value);
-const uk_enterprise_supply_cfm = parseFloat(document.getElementById('uk_enterprise_supply_cfm').value);
-const uk_enterprise_outdoor_cfm = parseFloat(document.getElementById('uk_enterprise_outdoor_cfm').value);
-const uk_enterprise_exhaust_cfm = parseFloat(document.getElementById('uk_enterprise_exhaust_cfm').value);
+const room_volume_cuft = parseFloat(document.getElementById('room_volume_cuft').value);
+const supply_cfm = parseFloat(document.getElementById('supply_cfm').value);
+const outdoor_cfm = parseFloat(document.getElementById('outdoor_cfm').value);
+const exhaust_cfm = parseFloat(document.getElementById('exhaust_cfm').value);
 const msg = document.getElementById('msg');
-if (!isFinite(uk_enterprise_room_volume_cuft) || !isFinite(uk_enterprise_supply_cfm) || !isFinite(uk_enterprise_outdoor_cfm) || !isFinite(uk_enterprise_exhaust_cfm)) { msg.textContent = 'Enter a number in every field.'; return; }
-const ach_total = ((uk_enterprise_supply_cfm * 60) / Math.max(1, uk_enterprise_room_volume_cuft));
-const ach_outdoor = ((uk_enterprise_outdoor_cfm * 60) / Math.max(1, uk_enterprise_room_volume_cuft));
-const net_exhaust_cfm = (uk_enterprise_supply_cfm - uk_enterprise_exhaust_cfm);
-const infiltration_ratio_pct = ((uk_enterprise_outdoor_cfm / Math.max(1, uk_enterprise_supply_cfm)) * 100);
+if (!isFinite(room_volume_cuft) || !isFinite(supply_cfm) || !isFinite(outdoor_cfm) || !isFinite(exhaust_cfm)) { msg.textContent = 'Enter a number in every field.'; return; }
+const ach_total = ((supply_cfm * 60) / Math.max(1, room_volume_cuft));
+const ach_outdoor = ((outdoor_cfm * 60) / Math.max(1, room_volume_cuft));
+const net_exhaust_cfm = (supply_cfm - exhaust_cfm);
+const infiltration_ratio_pct = ((outdoor_cfm / Math.max(1, supply_cfm)) * 100);
 const numericOutputs = [ach_total, ach_outdoor, infiltration_ratio_pct, net_exhaust_cfm];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -121,8 +121,8 @@ document.getElementById('out_ach_outdoor').textContent = fmtNum2(ach_outdoor * 1
 document.getElementById('out_infiltration_ratio_pct').textContent = fmtPct(infiltration_ratio_pct * 1);
 document.getElementById('out_net_exhaust_cfm').textContent = fmtNum2(net_exhaust_cfm * 1);
 document.getElementById('worked').textContent =
-  "ach_total = uk_enterprise_supply_cfm * 60 / max(1, uk_enterprise_room_volume_cuft); ach_outdoor = uk_enterprise_outdoor_cfm * 60 / max(1, uk_enterprise_room_volume_cuft); net_exhaust_cfm = uk_enterprise_supply_cfm - uk_enterprise_exhaust_cfm; infiltration_ratio_pct = uk_enterprise_outdoor_cfm / max(1, uk_enterprise_supply_cfm) * 100" + '  |  ' +
-  ["uk_enterprise_room_volume_cuft = " + uk_enterprise_room_volume_cuft, "uk_enterprise_supply_cfm = " + uk_enterprise_supply_cfm, "uk_enterprise_outdoor_cfm = " + uk_enterprise_outdoor_cfm, "uk_enterprise_exhaust_cfm = " + uk_enterprise_exhaust_cfm].join('; ');
+  "ach_total = supply_cfm * 60 / max(1, room_volume_cuft); ach_outdoor = outdoor_cfm * 60 / max(1, room_volume_cuft); net_exhaust_cfm = supply_cfm - exhaust_cfm; infiltration_ratio_pct = outdoor_cfm / max(1, supply_cfm) * 100" + '  |  ' +
+  ["room_volume_cuft = " + room_volume_cuft, "supply_cfm = " + supply_cfm, "outdoor_cfm = " + outdoor_cfm, "exhaust_cfm = " + exhaust_cfm].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

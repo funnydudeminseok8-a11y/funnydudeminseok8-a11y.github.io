@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Track excess foreign tax credits carried from prior years, the amount usable against the current-year limitation and the carryforward pool remaining.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_excess_credit_year1">Excess credit from prior year 1 (USD)</label><input id="saas_micro_excess_credit_year1" name="saas_micro_excess_credit_year1" type="number" step="any" value="19600"></div>
-<div class="field"><label for="saas_micro_excess_credit_year2">Excess credit from prior year 2 (USD)</label><input id="saas_micro_excess_credit_year2" name="saas_micro_excess_credit_year2" type="number" step="any" value="14700"></div>
-<div class="field"><label for="saas_micro_current_limitation">Current-year FTC limitation (USD)</label><input id="saas_micro_current_limitation" name="saas_micro_current_limitation" type="number" step="any" value="58800"></div>
-<div class="field"><label for="saas_micro_current_foreign_tax">Current-year foreign tax (USD)</label><input id="saas_micro_current_foreign_tax" name="saas_micro_current_foreign_tax" type="number" step="any" value="49000"></div>
+<div class="field"><label for="excess_credit_year1">Excess credit from prior year 1 (USD)</label><input id="excess_credit_year1" name="excess_credit_year1" type="number" step="any" value="19600"></div>
+<div class="field"><label for="excess_credit_year2">Excess credit from prior year 2 (USD)</label><input id="excess_credit_year2" name="excess_credit_year2" type="number" step="any" value="14700"></div>
+<div class="field"><label for="current_limitation">Current-year FTC limitation (USD)</label><input id="current_limitation" name="current_limitation" type="number" step="any" value="58800"></div>
+<div class="field"><label for="current_foreign_tax">Current-year foreign tax (USD)</label><input id="current_foreign_tax" name="current_foreign_tax" type="number" step="any" value="49000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total current-year credit</span><strong id="out_total_credit">-</strong></div>
 <div class="outrow"><span>Carryforward used this year</span><strong id="out_used_carryforward">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">pool = saas_micro_excess_credit_year1 + saas_micro_excess_credit_year2; current_excess = max(0, saas_micro_current_limitation - saas_micro_current_foreign_tax); used_carryforward = min(pool, current_excess); remaining_pool = pool - used_carryforward; total_credit = saas_micro_current_foreign_tax + used_carryforward  |  saas_micro_excess_credit_year1 = 19600; saas_micro_excess_credit_year2 = 14700; saas_micro_current_limitation = 58800; saas_micro_current_foreign_tax = 49000</p>
+<p class="formula" id="worked">pool = excess_credit_year1 + excess_credit_year2; current_excess = max(0, current_limitation - current_foreign_tax); used_carryforward = min(pool, current_excess); remaining_pool = pool - used_carryforward; total_credit = current_foreign_tax + used_carryforward  |  excess_credit_year1 = 19600; excess_credit_year2 = 14700; current_limitation = 58800; current_foreign_tax = 49000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,17 +99,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_excess_credit_year1 = parseFloat(document.getElementById('saas_micro_excess_credit_year1').value);
-const saas_micro_excess_credit_year2 = parseFloat(document.getElementById('saas_micro_excess_credit_year2').value);
-const saas_micro_current_limitation = parseFloat(document.getElementById('saas_micro_current_limitation').value);
-const saas_micro_current_foreign_tax = parseFloat(document.getElementById('saas_micro_current_foreign_tax').value);
+const excess_credit_year1 = parseFloat(document.getElementById('excess_credit_year1').value);
+const excess_credit_year2 = parseFloat(document.getElementById('excess_credit_year2').value);
+const current_limitation = parseFloat(document.getElementById('current_limitation').value);
+const current_foreign_tax = parseFloat(document.getElementById('current_foreign_tax').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_excess_credit_year1) || !isFinite(saas_micro_excess_credit_year2) || !isFinite(saas_micro_current_limitation) || !isFinite(saas_micro_current_foreign_tax)) { msg.textContent = 'Enter a number in every field.'; return; }
-const pool = (saas_micro_excess_credit_year1 + saas_micro_excess_credit_year2);
-const current_excess = Math.max(0, (saas_micro_current_limitation - saas_micro_current_foreign_tax));
+if (!isFinite(excess_credit_year1) || !isFinite(excess_credit_year2) || !isFinite(current_limitation) || !isFinite(current_foreign_tax)) { msg.textContent = 'Enter a number in every field.'; return; }
+const pool = (excess_credit_year1 + excess_credit_year2);
+const current_excess = Math.max(0, (current_limitation - current_foreign_tax));
 const used_carryforward = Math.min(pool, current_excess);
 const remaining_pool = (pool - used_carryforward);
-const total_credit = (saas_micro_current_foreign_tax + used_carryforward);
+const total_credit = (current_foreign_tax + used_carryforward);
 const numericOutputs = [total_credit, used_carryforward, remaining_pool];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -120,8 +120,8 @@ document.getElementById('out_total_credit').textContent = fmtUsd(total_credit * 
 document.getElementById('out_used_carryforward').textContent = fmtUsd(used_carryforward * 1);
 document.getElementById('out_remaining_pool').textContent = fmtUsd(remaining_pool * 1);
 document.getElementById('worked').textContent =
-  "pool = saas_micro_excess_credit_year1 + saas_micro_excess_credit_year2; current_excess = max(0, saas_micro_current_limitation - saas_micro_current_foreign_tax); used_carryforward = min(pool, current_excess); remaining_pool = pool - used_carryforward; total_credit = saas_micro_current_foreign_tax + used_carryforward" + '  |  ' +
-  ["saas_micro_excess_credit_year1 = " + saas_micro_excess_credit_year1, "saas_micro_excess_credit_year2 = " + saas_micro_excess_credit_year2, "saas_micro_current_limitation = " + saas_micro_current_limitation, "saas_micro_current_foreign_tax = " + saas_micro_current_foreign_tax].join('; ');
+  "pool = excess_credit_year1 + excess_credit_year2; current_excess = max(0, current_limitation - current_foreign_tax); used_carryforward = min(pool, current_excess); remaining_pool = pool - used_carryforward; total_credit = current_foreign_tax + used_carryforward" + '  |  ' +
+  ["excess_credit_year1 = " + excess_credit_year1, "excess_credit_year2 = " + excess_credit_year2, "current_limitation = " + current_limitation, "current_foreign_tax = " + current_foreign_tax].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>See how much net unrealized built-in gain increases the annual Section 382 limitation during the recognition period and how much NUBIG remains to recognize.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_nubig">Net unrealized built-in gain (USD)</label><input id="saas_micro_nubig" name="saas_micro_nubig" type="number" step="any" value="735000"></div>
-<div class="field"><label for="saas_micro_rbig_recognized_to_date">Recognized built-in gain to date (USD)</label><input id="saas_micro_rbig_recognized_to_date" name="saas_micro_rbig_recognized_to_date" type="number" step="any" value="147000"></div>
-<div class="field"><label for="saas_micro_annual_limit">Base annual Section 382 limitation (USD)</label><input id="saas_micro_annual_limit" name="saas_micro_annual_limit" type="number" step="any" value="196000"></div>
-<div class="field"><label for="saas_micro_recognition_period_years">Recognition period (years)</label><input id="saas_micro_recognition_period_years" name="saas_micro_recognition_period_years" type="number" step="any" value="5"></div>
-<div class="field"><label for="saas_micro_current_year">Current year of the recognition period</label><input id="saas_micro_current_year" name="saas_micro_current_year" type="number" step="any" value="2"></div>
+<div class="field"><label for="nubig">Net unrealized built-in gain (USD)</label><input id="nubig" name="nubig" type="number" step="any" value="735000"></div>
+<div class="field"><label for="rbig_recognized_to_date">Recognized built-in gain to date (USD)</label><input id="rbig_recognized_to_date" name="rbig_recognized_to_date" type="number" step="any" value="147000"></div>
+<div class="field"><label for="annual_limit">Base annual Section 382 limitation (USD)</label><input id="annual_limit" name="annual_limit" type="number" step="any" value="196000"></div>
+<div class="field"><label for="recognition_period_years">Recognition period (years)</label><input id="recognition_period_years" name="recognition_period_years" type="number" step="any" value="5"></div>
+<div class="field"><label for="current_year">Current year of the recognition period</label><input id="current_year" name="current_year" type="number" step="any" value="2"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Annual limitation with RBIG</span><strong id="out_rbig_allowance">-</strong></div>
 <div class="outrow"><span>NUBIG remaining to recognize</span><strong id="out_remaining_nubig">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">rbig_allowance = saas_micro_annual_limit + (saas_micro_rbig_recognized_to_date if saas_micro_current_year &lt;= saas_micro_recognition_period_years else 0); remaining_nubig = max(0, saas_micro_nubig - saas_micro_rbig_recognized_to_date); recognition_years_left = max(0, saas_micro_recognition_period_years - saas_micro_current_year + 1)  |  saas_micro_nubig = 735000; saas_micro_rbig_recognized_to_date = 147000; saas_micro_annual_limit = 196000; saas_micro_recognition_period_years = 5; saas_micro_current_year = 2</p>
+<p class="formula" id="worked">rbig_allowance = annual_limit + (rbig_recognized_to_date if current_year &lt;= recognition_period_years else 0); remaining_nubig = max(0, nubig - rbig_recognized_to_date); recognition_years_left = max(0, recognition_period_years - current_year + 1)  |  nubig = 735000; rbig_recognized_to_date = 147000; annual_limit = 196000; recognition_period_years = 5; current_year = 2</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,16 +100,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_nubig = parseFloat(document.getElementById('saas_micro_nubig').value);
-const saas_micro_rbig_recognized_to_date = parseFloat(document.getElementById('saas_micro_rbig_recognized_to_date').value);
-const saas_micro_annual_limit = parseFloat(document.getElementById('saas_micro_annual_limit').value);
-const saas_micro_recognition_period_years = parseFloat(document.getElementById('saas_micro_recognition_period_years').value);
-const saas_micro_current_year = parseFloat(document.getElementById('saas_micro_current_year').value);
+const nubig = parseFloat(document.getElementById('nubig').value);
+const rbig_recognized_to_date = parseFloat(document.getElementById('rbig_recognized_to_date').value);
+const annual_limit = parseFloat(document.getElementById('annual_limit').value);
+const recognition_period_years = parseFloat(document.getElementById('recognition_period_years').value);
+const current_year = parseFloat(document.getElementById('current_year').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_nubig) || !isFinite(saas_micro_rbig_recognized_to_date) || !isFinite(saas_micro_annual_limit) || !isFinite(saas_micro_recognition_period_years) || !isFinite(saas_micro_current_year)) { msg.textContent = 'Enter a number in every field.'; return; }
-const rbig_allowance = (saas_micro_annual_limit + ((saas_micro_current_year <= saas_micro_recognition_period_years) ? saas_micro_rbig_recognized_to_date : 0));
-const remaining_nubig = Math.max(0, (saas_micro_nubig - saas_micro_rbig_recognized_to_date));
-const recognition_years_left = Math.max(0, ((saas_micro_recognition_period_years - saas_micro_current_year) + 1));
+if (!isFinite(nubig) || !isFinite(rbig_recognized_to_date) || !isFinite(annual_limit) || !isFinite(recognition_period_years) || !isFinite(current_year)) { msg.textContent = 'Enter a number in every field.'; return; }
+const rbig_allowance = (annual_limit + ((current_year <= recognition_period_years) ? rbig_recognized_to_date : 0));
+const remaining_nubig = Math.max(0, (nubig - rbig_recognized_to_date));
+const recognition_years_left = Math.max(0, ((recognition_period_years - current_year) + 1));
 const numericOutputs = [rbig_allowance, remaining_nubig, recognition_years_left];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -120,8 +120,8 @@ document.getElementById('out_rbig_allowance').textContent = fmtUsd(rbig_allowanc
 document.getElementById('out_remaining_nubig').textContent = fmtUsd(remaining_nubig * 1);
 document.getElementById('out_recognition_years_left').textContent = fmtNum(recognition_years_left * 1);
 document.getElementById('worked').textContent =
-  "rbig_allowance = saas_micro_annual_limit + (saas_micro_rbig_recognized_to_date if saas_micro_current_year <= saas_micro_recognition_period_years else 0); remaining_nubig = max(0, saas_micro_nubig - saas_micro_rbig_recognized_to_date); recognition_years_left = max(0, saas_micro_recognition_period_years - saas_micro_current_year + 1)" + '  |  ' +
-  ["saas_micro_nubig = " + saas_micro_nubig, "saas_micro_rbig_recognized_to_date = " + saas_micro_rbig_recognized_to_date, "saas_micro_annual_limit = " + saas_micro_annual_limit, "saas_micro_recognition_period_years = " + saas_micro_recognition_period_years, "saas_micro_current_year = " + saas_micro_current_year].join('; ');
+  "rbig_allowance = annual_limit + (rbig_recognized_to_date if current_year <= recognition_period_years else 0); remaining_nubig = max(0, nubig - rbig_recognized_to_date); recognition_years_left = max(0, recognition_period_years - current_year + 1)" + '  |  ' +
+  ["nubig = " + nubig, "rbig_recognized_to_date = " + rbig_recognized_to_date, "annual_limit = " + annual_limit, "recognition_period_years = " + recognition_period_years, "current_year = " + current_year].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

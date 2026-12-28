@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the 1% per month Part D late enrollment penalty on the national base beneficiary premium, with excluded months, monthly penalty and annual cost.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_national_base_beneficiary_premium">National base beneficiary premium (USD)</label><input id="single_low_national_base_beneficiary_premium" name="single_low_national_base_beneficiary_premium" type="number" step="any" value="36.78"></div>
-<div class="field"><label for="single_low_uninsured_months">Months without creditable drug coverage</label><input id="single_low_uninsured_months" name="single_low_uninsured_months" type="number" step="any" value="14"></div>
-<div class="field"><label for="single_low_excluded_months">Months excluded from the penalty</label><input id="single_low_excluded_months" name="single_low_excluded_months" type="number" step="any" value="2"></div>
-<div class="field"><label for="single_low_penalty_rate_pct_per_month">Penalty rate per month (%)</label><input id="single_low_penalty_rate_pct_per_month" name="single_low_penalty_rate_pct_per_month" type="number" step="any" value="1"></div>
+<div class="field"><label for="national_base_beneficiary_premium">National base beneficiary premium (USD)</label><input id="national_base_beneficiary_premium" name="national_base_beneficiary_premium" type="number" step="any" value="36.78"></div>
+<div class="field"><label for="uninsured_months">Months without creditable drug coverage</label><input id="uninsured_months" name="uninsured_months" type="number" step="any" value="14"></div>
+<div class="field"><label for="excluded_months">Months excluded from the penalty</label><input id="excluded_months" name="excluded_months" type="number" step="any" value="2"></div>
+<div class="field"><label for="penalty_rate_pct_per_month">Penalty rate per month (%)</label><input id="penalty_rate_pct_per_month" name="penalty_rate_pct_per_month" type="number" step="any" value="1"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Part D late penalty</span><strong id="out_penalty_pct">-</strong></div>
 <div class="outrow"><span>Monthly penalty added to premium</span><strong id="out_monthly_penalty">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">countable_months = max(0, single_low_uninsured_months - single_low_excluded_months); penalty_pct = countable_months * single_low_penalty_rate_pct_per_month; monthly_penalty = single_low_national_base_beneficiary_premium * penalty_pct/100; annual_penalty = monthly_penalty * 12  |  single_low_national_base_beneficiary_premium = 36.78; single_low_uninsured_months = 14; single_low_excluded_months = 2; single_low_penalty_rate_pct_per_month = 1</p>
+<p class="formula" id="worked">countable_months = max(0, uninsured_months - excluded_months); penalty_pct = countable_months * penalty_rate_pct_per_month; monthly_penalty = national_base_beneficiary_premium * penalty_pct/100; annual_penalty = monthly_penalty * 12  |  national_base_beneficiary_premium = 36.78; uninsured_months = 14; excluded_months = 2; penalty_rate_pct_per_month = 1</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,15 +99,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_national_base_beneficiary_premium = parseFloat(document.getElementById('single_low_national_base_beneficiary_premium').value);
-const single_low_uninsured_months = parseFloat(document.getElementById('single_low_uninsured_months').value);
-const single_low_excluded_months = parseFloat(document.getElementById('single_low_excluded_months').value);
-const single_low_penalty_rate_pct_per_month = parseFloat(document.getElementById('single_low_penalty_rate_pct_per_month').value);
+const national_base_beneficiary_premium = parseFloat(document.getElementById('national_base_beneficiary_premium').value);
+const uninsured_months = parseFloat(document.getElementById('uninsured_months').value);
+const excluded_months = parseFloat(document.getElementById('excluded_months').value);
+const penalty_rate_pct_per_month = parseFloat(document.getElementById('penalty_rate_pct_per_month').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_national_base_beneficiary_premium) || !isFinite(single_low_uninsured_months) || !isFinite(single_low_excluded_months) || !isFinite(single_low_penalty_rate_pct_per_month)) { msg.textContent = 'Enter a number in every field.'; return; }
-const countable_months = Math.max(0, (single_low_uninsured_months - single_low_excluded_months));
-const penalty_pct = (countable_months * single_low_penalty_rate_pct_per_month);
-const monthly_penalty = ((single_low_national_base_beneficiary_premium * penalty_pct) / 100);
+if (!isFinite(national_base_beneficiary_premium) || !isFinite(uninsured_months) || !isFinite(excluded_months) || !isFinite(penalty_rate_pct_per_month)) { msg.textContent = 'Enter a number in every field.'; return; }
+const countable_months = Math.max(0, (uninsured_months - excluded_months));
+const penalty_pct = (countable_months * penalty_rate_pct_per_month);
+const monthly_penalty = ((national_base_beneficiary_premium * penalty_pct) / 100);
 const annual_penalty = (monthly_penalty * 12);
 const numericOutputs = [penalty_pct, monthly_penalty, annual_penalty];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -119,8 +119,8 @@ document.getElementById('out_penalty_pct').textContent = fmtPct(penalty_pct * 1)
 document.getElementById('out_monthly_penalty').textContent = fmtUsd(monthly_penalty * 1);
 document.getElementById('out_annual_penalty').textContent = fmtUsd(annual_penalty * 1);
 document.getElementById('worked').textContent =
-  "countable_months = max(0, single_low_uninsured_months - single_low_excluded_months); penalty_pct = countable_months * single_low_penalty_rate_pct_per_month; monthly_penalty = single_low_national_base_beneficiary_premium * penalty_pct/100; annual_penalty = monthly_penalty * 12" + '  |  ' +
-  ["single_low_national_base_beneficiary_premium = " + single_low_national_base_beneficiary_premium, "single_low_uninsured_months = " + single_low_uninsured_months, "single_low_excluded_months = " + single_low_excluded_months, "single_low_penalty_rate_pct_per_month = " + single_low_penalty_rate_pct_per_month].join('; ');
+  "countable_months = max(0, uninsured_months - excluded_months); penalty_pct = countable_months * penalty_rate_pct_per_month; monthly_penalty = national_base_beneficiary_premium * penalty_pct/100; annual_penalty = monthly_penalty * 12" + '  |  ' +
+  ["national_base_beneficiary_premium = " + national_base_beneficiary_premium, "uninsured_months = " + uninsured_months, "excluded_months = " + excluded_months, "penalty_rate_pct_per_month = " + penalty_rate_pct_per_month].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

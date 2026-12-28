@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Add end-use, leak and artificial compressed air demand, then check compressor utilization, storage per CFM and compressor starts per hour against the limit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_end_use_cfm">End-use demand (CFM)</label><input id="us_micro_end_use_cfm" name="us_micro_end_use_cfm" type="number" step="any" value="100"></div>
-<div class="field"><label for="us_micro_leak_cfm">Leak demand (CFM)</label><input id="us_micro_leak_cfm" name="us_micro_leak_cfm" type="number" step="any" value="15"></div>
-<div class="field"><label for="us_micro_artificial_demand_cfm">Artificial demand (CFM)</label><input id="us_micro_artificial_demand_cfm" name="us_micro_artificial_demand_cfm" type="number" step="any" value="10"></div>
-<div class="field"><label for="us_micro_compressor_capacity_cfm">Compressor capacity (CFM)</label><input id="us_micro_compressor_capacity_cfm" name="us_micro_compressor_capacity_cfm" type="number" step="any" value="150"></div>
-<div class="field"><label for="us_micro_storage_gallons">Storage receiver (gallons)</label><input id="us_micro_storage_gallons" name="us_micro_storage_gallons" type="number" step="any" value="1000"></div>
-<div class="field"><label for="us_micro_allowed_starts_per_hour">Allowed compressor starts per hour</label><input id="us_micro_allowed_starts_per_hour" name="us_micro_allowed_starts_per_hour" type="number" step="any" value="8"></div>
-<div class="field"><label for="us_micro_cycle_time_min">Cycle time (minutes)</label><input id="us_micro_cycle_time_min" name="us_micro_cycle_time_min" type="number" step="any" value="4"></div>
+<div class="field"><label for="end_use_cfm">End-use demand (CFM)</label><input id="end_use_cfm" name="end_use_cfm" type="number" step="any" value="100"></div>
+<div class="field"><label for="leak_cfm">Leak demand (CFM)</label><input id="leak_cfm" name="leak_cfm" type="number" step="any" value="15"></div>
+<div class="field"><label for="artificial_demand_cfm">Artificial demand (CFM)</label><input id="artificial_demand_cfm" name="artificial_demand_cfm" type="number" step="any" value="10"></div>
+<div class="field"><label for="compressor_capacity_cfm">Compressor capacity (CFM)</label><input id="compressor_capacity_cfm" name="compressor_capacity_cfm" type="number" step="any" value="150"></div>
+<div class="field"><label for="storage_gallons">Storage receiver (gallons)</label><input id="storage_gallons" name="storage_gallons" type="number" step="any" value="1000"></div>
+<div class="field"><label for="allowed_starts_per_hour">Allowed compressor starts per hour</label><input id="allowed_starts_per_hour" name="allowed_starts_per_hour" type="number" step="any" value="8"></div>
+<div class="field"><label for="cycle_time_min">Cycle time (minutes)</label><input id="cycle_time_min" name="cycle_time_min" type="number" step="any" value="4"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total air demand (CFM)</span><strong id="out_total_demand_cfm">-</strong></div>
 <div class="outrow"><span>Compressor utilization</span><strong id="out_compressor_utilization_pct">-</strong></div>
@@ -75,7 +75,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">total_demand_cfm = us_micro_end_use_cfm + us_micro_leak_cfm + us_micro_artificial_demand_cfm; compressor_utilization_pct = total_demand_cfm / max(1, us_micro_compressor_capacity_cfm) * 100; storage_gal_per_cfm = us_micro_storage_gallons / max(1, us_micro_compressor_capacity_cfm); starts_per_hour = 60 / max(0.5, us_micro_cycle_time_min); exceeds_starts = &quot;Yes&quot; if starts_per_hour &gt; us_micro_allowed_starts_per_hour else &quot;No&quot;  |  us_micro_end_use_cfm = 100; us_micro_leak_cfm = 15; us_micro_artificial_demand_cfm = 10; us_micro_compressor_capacity_cfm = 150; us_micro_storage_gallons = 1000; us_micro_allowed_starts_per_hour = 8; us_micro_cycle_time_min = 4</p>
+<p class="formula" id="worked">total_demand_cfm = end_use_cfm + leak_cfm + artificial_demand_cfm; compressor_utilization_pct = total_demand_cfm / max(1, compressor_capacity_cfm) * 100; storage_gal_per_cfm = storage_gallons / max(1, compressor_capacity_cfm); starts_per_hour = 60 / max(0.5, cycle_time_min); exceeds_starts = &quot;Yes&quot; if starts_per_hour &gt; allowed_starts_per_hour else &quot;No&quot;  |  end_use_cfm = 100; leak_cfm = 15; artificial_demand_cfm = 10; compressor_capacity_cfm = 150; storage_gallons = 1000; allowed_starts_per_hour = 8; cycle_time_min = 4</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -104,20 +104,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_end_use_cfm = parseFloat(document.getElementById('us_micro_end_use_cfm').value);
-const us_micro_leak_cfm = parseFloat(document.getElementById('us_micro_leak_cfm').value);
-const us_micro_artificial_demand_cfm = parseFloat(document.getElementById('us_micro_artificial_demand_cfm').value);
-const us_micro_compressor_capacity_cfm = parseFloat(document.getElementById('us_micro_compressor_capacity_cfm').value);
-const us_micro_storage_gallons = parseFloat(document.getElementById('us_micro_storage_gallons').value);
-const us_micro_allowed_starts_per_hour = parseFloat(document.getElementById('us_micro_allowed_starts_per_hour').value);
-const us_micro_cycle_time_min = parseFloat(document.getElementById('us_micro_cycle_time_min').value);
+const end_use_cfm = parseFloat(document.getElementById('end_use_cfm').value);
+const leak_cfm = parseFloat(document.getElementById('leak_cfm').value);
+const artificial_demand_cfm = parseFloat(document.getElementById('artificial_demand_cfm').value);
+const compressor_capacity_cfm = parseFloat(document.getElementById('compressor_capacity_cfm').value);
+const storage_gallons = parseFloat(document.getElementById('storage_gallons').value);
+const allowed_starts_per_hour = parseFloat(document.getElementById('allowed_starts_per_hour').value);
+const cycle_time_min = parseFloat(document.getElementById('cycle_time_min').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_end_use_cfm) || !isFinite(us_micro_leak_cfm) || !isFinite(us_micro_artificial_demand_cfm) || !isFinite(us_micro_compressor_capacity_cfm) || !isFinite(us_micro_storage_gallons) || !isFinite(us_micro_allowed_starts_per_hour) || !isFinite(us_micro_cycle_time_min)) { msg.textContent = 'Enter a number in every field.'; return; }
-const total_demand_cfm = ((us_micro_end_use_cfm + us_micro_leak_cfm) + us_micro_artificial_demand_cfm);
-const compressor_utilization_pct = ((total_demand_cfm / Math.max(1, us_micro_compressor_capacity_cfm)) * 100);
-const storage_gal_per_cfm = (us_micro_storage_gallons / Math.max(1, us_micro_compressor_capacity_cfm));
-const starts_per_hour = (60 / Math.max(0.5, us_micro_cycle_time_min));
-const exceeds_starts = ((starts_per_hour > us_micro_allowed_starts_per_hour) ? "Yes" : "No");
+if (!isFinite(end_use_cfm) || !isFinite(leak_cfm) || !isFinite(artificial_demand_cfm) || !isFinite(compressor_capacity_cfm) || !isFinite(storage_gallons) || !isFinite(allowed_starts_per_hour) || !isFinite(cycle_time_min)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_demand_cfm = ((end_use_cfm + leak_cfm) + artificial_demand_cfm);
+const compressor_utilization_pct = ((total_demand_cfm / Math.max(1, compressor_capacity_cfm)) * 100);
+const storage_gal_per_cfm = (storage_gallons / Math.max(1, compressor_capacity_cfm));
+const starts_per_hour = (60 / Math.max(0.5, cycle_time_min));
+const exceeds_starts = ((starts_per_hour > allowed_starts_per_hour) ? "Yes" : "No");
 const numericOutputs = [total_demand_cfm, compressor_utilization_pct, storage_gal_per_cfm, starts_per_hour];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -130,8 +130,8 @@ document.getElementById('out_storage_gal_per_cfm').textContent = fmtNum2(storage
 document.getElementById('out_starts_per_hour').textContent = fmtNum2(starts_per_hour * 1);
 document.getElementById('out_exceeds_starts').textContent = String(exceeds_starts);
 document.getElementById('worked').textContent =
-  "total_demand_cfm = us_micro_end_use_cfm + us_micro_leak_cfm + us_micro_artificial_demand_cfm; compressor_utilization_pct = total_demand_cfm / max(1, us_micro_compressor_capacity_cfm) * 100; storage_gal_per_cfm = us_micro_storage_gallons / max(1, us_micro_compressor_capacity_cfm); starts_per_hour = 60 / max(0.5, us_micro_cycle_time_min); exceeds_starts = \"Yes\" if starts_per_hour > us_micro_allowed_starts_per_hour else \"No\"" + '  |  ' +
-  ["us_micro_end_use_cfm = " + us_micro_end_use_cfm, "us_micro_leak_cfm = " + us_micro_leak_cfm, "us_micro_artificial_demand_cfm = " + us_micro_artificial_demand_cfm, "us_micro_compressor_capacity_cfm = " + us_micro_compressor_capacity_cfm, "us_micro_storage_gallons = " + us_micro_storage_gallons, "us_micro_allowed_starts_per_hour = " + us_micro_allowed_starts_per_hour, "us_micro_cycle_time_min = " + us_micro_cycle_time_min].join('; ');
+  "total_demand_cfm = end_use_cfm + leak_cfm + artificial_demand_cfm; compressor_utilization_pct = total_demand_cfm / max(1, compressor_capacity_cfm) * 100; storage_gal_per_cfm = storage_gallons / max(1, compressor_capacity_cfm); starts_per_hour = 60 / max(0.5, cycle_time_min); exceeds_starts = \"Yes\" if starts_per_hour > allowed_starts_per_hour else \"No\"" + '  |  ' +
+  ["end_use_cfm = " + end_use_cfm, "leak_cfm = " + leak_cfm, "artificial_demand_cfm = " + artificial_demand_cfm, "compressor_capacity_cfm = " + compressor_capacity_cfm, "storage_gallons = " + storage_gallons, "allowed_starts_per_hour = " + allowed_starts_per_hour, "cycle_time_min = " + cycle_time_min].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

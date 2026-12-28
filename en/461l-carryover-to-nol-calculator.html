@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Convert a disallowed excess business loss into next-year NOL carryover and see how much of it is usable after the standard deduction and income limit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_disallowed_loss">Disallowed excess business loss (USD)</label><input id="saas_micro_disallowed_loss" name="saas_micro_disallowed_loss" type="number" step="any" value="122000"></div>
-<div class="field"><label for="saas_micro_next_year_income">Next-year taxable income (USD)</label><input id="saas_micro_next_year_income" name="saas_micro_next_year_income" type="number" step="any" value="196000"></div>
-<div class="field"><label for="saas_micro_standard_deduction">Standard deduction (USD)</label><input id="saas_micro_standard_deduction" name="saas_micro_standard_deduction" type="number" step="any" value="7350"></div>
-<div class="field"><label for="saas_micro_nol_limit_pct">NOL taxable income limit (%)</label><input id="saas_micro_nol_limit_pct" name="saas_micro_nol_limit_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="disallowed_loss">Disallowed excess business loss (USD)</label><input id="disallowed_loss" name="disallowed_loss" type="number" step="any" value="122000"></div>
+<div class="field"><label for="next_year_income">Next-year taxable income (USD)</label><input id="next_year_income" name="next_year_income" type="number" step="any" value="196000"></div>
+<div class="field"><label for="standard_deduction">Standard deduction (USD)</label><input id="standard_deduction" name="standard_deduction" type="number" step="any" value="7350"></div>
+<div class="field"><label for="nol_limit_pct">NOL taxable income limit (%)</label><input id="nol_limit_pct" name="nol_limit_pct" type="number" step="any" value="80"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Loss converted to NOL</span><strong id="out_converted_nol">-</strong></div>
 <div class="outrow"><span>NOL usable next year</span><strong id="out_usable_nol">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">converted_nol = min(saas_micro_disallowed_loss, max(0, saas_micro_next_year_income - saas_micro_standard_deduction)); nol_deduction_cap = max(0, saas_micro_next_year_income - saas_micro_standard_deduction) * saas_micro_nol_limit_pct/100; usable_nol = min(converted_nol, nol_deduction_cap); remaining_loss = saas_micro_disallowed_loss - usable_nol  |  saas_micro_disallowed_loss = 122000; saas_micro_next_year_income = 196000; saas_micro_standard_deduction = 7350; saas_micro_nol_limit_pct = 80</p>
+<p class="formula" id="worked">converted_nol = min(disallowed_loss, max(0, next_year_income - standard_deduction)); nol_deduction_cap = max(0, next_year_income - standard_deduction) * nol_limit_pct/100; usable_nol = min(converted_nol, nol_deduction_cap); remaining_loss = disallowed_loss - usable_nol  |  disallowed_loss = 122000; next_year_income = 196000; standard_deduction = 7350; nol_limit_pct = 80</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,16 +99,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_disallowed_loss = parseFloat(document.getElementById('saas_micro_disallowed_loss').value);
-const saas_micro_next_year_income = parseFloat(document.getElementById('saas_micro_next_year_income').value);
-const saas_micro_standard_deduction = parseFloat(document.getElementById('saas_micro_standard_deduction').value);
-const saas_micro_nol_limit_pct = parseFloat(document.getElementById('saas_micro_nol_limit_pct').value);
+const disallowed_loss = parseFloat(document.getElementById('disallowed_loss').value);
+const next_year_income = parseFloat(document.getElementById('next_year_income').value);
+const standard_deduction = parseFloat(document.getElementById('standard_deduction').value);
+const nol_limit_pct = parseFloat(document.getElementById('nol_limit_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_disallowed_loss) || !isFinite(saas_micro_next_year_income) || !isFinite(saas_micro_standard_deduction) || !isFinite(saas_micro_nol_limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const converted_nol = Math.min(saas_micro_disallowed_loss, Math.max(0, (saas_micro_next_year_income - saas_micro_standard_deduction)));
-const nol_deduction_cap = ((Math.max(0, (saas_micro_next_year_income - saas_micro_standard_deduction)) * saas_micro_nol_limit_pct) / 100);
+if (!isFinite(disallowed_loss) || !isFinite(next_year_income) || !isFinite(standard_deduction) || !isFinite(nol_limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const converted_nol = Math.min(disallowed_loss, Math.max(0, (next_year_income - standard_deduction)));
+const nol_deduction_cap = ((Math.max(0, (next_year_income - standard_deduction)) * nol_limit_pct) / 100);
 const usable_nol = Math.min(converted_nol, nol_deduction_cap);
-const remaining_loss = (saas_micro_disallowed_loss - usable_nol);
+const remaining_loss = (disallowed_loss - usable_nol);
 const numericOutputs = [converted_nol, usable_nol, remaining_loss];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -119,8 +119,8 @@ document.getElementById('out_converted_nol').textContent = fmtUsd(converted_nol 
 document.getElementById('out_usable_nol').textContent = fmtUsd(usable_nol * 1);
 document.getElementById('out_remaining_loss').textContent = fmtUsd(remaining_loss * 1);
 document.getElementById('worked').textContent =
-  "converted_nol = min(saas_micro_disallowed_loss, max(0, saas_micro_next_year_income - saas_micro_standard_deduction)); nol_deduction_cap = max(0, saas_micro_next_year_income - saas_micro_standard_deduction) * saas_micro_nol_limit_pct/100; usable_nol = min(converted_nol, nol_deduction_cap); remaining_loss = saas_micro_disallowed_loss - usable_nol" + '  |  ' +
-  ["saas_micro_disallowed_loss = " + saas_micro_disallowed_loss, "saas_micro_next_year_income = " + saas_micro_next_year_income, "saas_micro_standard_deduction = " + saas_micro_standard_deduction, "saas_micro_nol_limit_pct = " + saas_micro_nol_limit_pct].join('; ');
+  "converted_nol = min(disallowed_loss, max(0, next_year_income - standard_deduction)); nol_deduction_cap = max(0, next_year_income - standard_deduction) * nol_limit_pct/100; usable_nol = min(converted_nol, nol_deduction_cap); remaining_loss = disallowed_loss - usable_nol" + '  |  ' +
+  ["disallowed_loss = " + disallowed_loss, "next_year_income = " + next_year_income, "standard_deduction = " + standard_deduction, "nol_limit_pct = " + nol_limit_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

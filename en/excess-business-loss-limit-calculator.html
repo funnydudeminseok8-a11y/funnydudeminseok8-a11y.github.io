@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute net business loss, apply the single or joint Section 461(l) threshold and split the loss into the allowed amount, excess loss and carryover.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_aggregate_business_loss">Aggregate business losses (USD)</label><input id="saas_micro_aggregate_business_loss" name="saas_micro_aggregate_business_loss" type="number" step="any" value="441000"></div>
-<div class="field"><label for="saas_micro_business_income">Business income (USD)</label><input id="saas_micro_business_income" name="saas_micro_business_income" type="number" step="any" value="49000"></div>
-<div class="field"><label for="saas_micro_threshold_single">Threshold for single filers (USD)</label><input id="saas_micro_threshold_single" name="saas_micro_threshold_single" type="number" step="any" value="149000"></div>
-<div class="field"><label for="saas_micro_threshold_joint">Threshold for joint filers (USD)</label><input id="saas_micro_threshold_joint" name="saas_micro_threshold_joint" type="number" step="any" value="299000"></div>
-<div class="field"><label for="saas_micro_filing_status">Filing status</label><select id="saas_micro_filing_status" name="saas_micro_filing_status"><option value="single" selected>single</option><option value="joint">joint</option></select></div>
+<div class="field"><label for="aggregate_business_loss">Aggregate business losses (USD)</label><input id="aggregate_business_loss" name="aggregate_business_loss" type="number" step="any" value="441000"></div>
+<div class="field"><label for="business_income">Business income (USD)</label><input id="business_income" name="business_income" type="number" step="any" value="49000"></div>
+<div class="field"><label for="threshold_single">Threshold for single filers (USD)</label><input id="threshold_single" name="threshold_single" type="number" step="any" value="149000"></div>
+<div class="field"><label for="threshold_joint">Threshold for joint filers (USD)</label><input id="threshold_joint" name="threshold_joint" type="number" step="any" value="299000"></div>
+<div class="field"><label for="filing_status">Filing status</label><select id="filing_status" name="filing_status"><option value="single" selected>single</option><option value="joint">joint</option></select></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Allowed business loss</span><strong id="out_allowed_loss">-</strong></div>
 <div class="outrow"><span>Excess business loss</span><strong id="out_excess_loss">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">net_business_loss = max(0, saas_micro_aggregate_business_loss - saas_micro_business_income); threshold = saas_micro_threshold_joint if saas_micro_filing_status == &quot;joint&quot; else saas_micro_threshold_single; excess_loss = max(0, net_business_loss - threshold); allowed_loss = net_business_loss - excess_loss  |  saas_micro_aggregate_business_loss = 441000; saas_micro_business_income = 49000; saas_micro_threshold_single = 149000; saas_micro_threshold_joint = 299000; saas_micro_filing_status = single</p>
+<p class="formula" id="worked">net_business_loss = max(0, aggregate_business_loss - business_income); threshold = threshold_joint if filing_status == &quot;joint&quot; else threshold_single; excess_loss = max(0, net_business_loss - threshold); allowed_loss = net_business_loss - excess_loss  |  aggregate_business_loss = 441000; business_income = 49000; threshold_single = 149000; threshold_joint = 299000; filing_status = single</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,15 +100,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_aggregate_business_loss = parseFloat(document.getElementById('saas_micro_aggregate_business_loss').value);
-const saas_micro_business_income = parseFloat(document.getElementById('saas_micro_business_income').value);
-const saas_micro_threshold_single = parseFloat(document.getElementById('saas_micro_threshold_single').value);
-const saas_micro_threshold_joint = parseFloat(document.getElementById('saas_micro_threshold_joint').value);
-const saas_micro_filing_status = document.getElementById('saas_micro_filing_status').value;
+const aggregate_business_loss = parseFloat(document.getElementById('aggregate_business_loss').value);
+const business_income = parseFloat(document.getElementById('business_income').value);
+const threshold_single = parseFloat(document.getElementById('threshold_single').value);
+const threshold_joint = parseFloat(document.getElementById('threshold_joint').value);
+const filing_status = document.getElementById('filing_status').value;
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_aggregate_business_loss) || !isFinite(saas_micro_business_income) || !isFinite(saas_micro_threshold_single) || !isFinite(saas_micro_threshold_joint)) { msg.textContent = 'Enter a number in every field.'; return; }
-const net_business_loss = Math.max(0, (saas_micro_aggregate_business_loss - saas_micro_business_income));
-const threshold = ((saas_micro_filing_status === "joint") ? saas_micro_threshold_joint : saas_micro_threshold_single);
+if (!isFinite(aggregate_business_loss) || !isFinite(business_income) || !isFinite(threshold_single) || !isFinite(threshold_joint)) { msg.textContent = 'Enter a number in every field.'; return; }
+const net_business_loss = Math.max(0, (aggregate_business_loss - business_income));
+const threshold = ((filing_status === "joint") ? threshold_joint : threshold_single);
 const excess_loss = Math.max(0, (net_business_loss - threshold));
 const allowed_loss = (net_business_loss - excess_loss);
 const carryover = excess_loss;
@@ -122,8 +122,8 @@ document.getElementById('out_allowed_loss').textContent = fmtUsd(allowed_loss * 
 document.getElementById('out_excess_loss').textContent = fmtUsd(excess_loss * 1);
 document.getElementById('out_carryover').textContent = fmtUsd(carryover * 1);
 document.getElementById('worked').textContent =
-  "net_business_loss = max(0, saas_micro_aggregate_business_loss - saas_micro_business_income); threshold = saas_micro_threshold_joint if saas_micro_filing_status == \"joint\" else saas_micro_threshold_single; excess_loss = max(0, net_business_loss - threshold); allowed_loss = net_business_loss - excess_loss" + '  |  ' +
-  ["saas_micro_aggregate_business_loss = " + saas_micro_aggregate_business_loss, "saas_micro_business_income = " + saas_micro_business_income, "saas_micro_threshold_single = " + saas_micro_threshold_single, "saas_micro_threshold_joint = " + saas_micro_threshold_joint, "saas_micro_filing_status = " + saas_micro_filing_status].join('; ');
+  "net_business_loss = max(0, aggregate_business_loss - business_income); threshold = threshold_joint if filing_status == \"joint\" else threshold_single; excess_loss = max(0, net_business_loss - threshold); allowed_loss = net_business_loss - excess_loss" + '  |  ' +
+  ["aggregate_business_loss = " + aggregate_business_loss, "business_income = " + business_income, "threshold_single = " + threshold_single, "threshold_joint = " + threshold_joint, "filing_status = " + filing_status].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the small or micro entity discount to a large-entity USPTO fee and see the discount applied, discounted fee per item, total fees and amount saved.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_large_entity_fee">Undiscounted large-entity fee (USD)</label><input id="saas_micro_large_entity_fee" name="saas_micro_large_entity_fee" type="number" step="any" value="980.0"></div>
-<div class="field"><label for="saas_micro_entity_type">Entity status</label><select id="saas_micro_entity_type" name="saas_micro_entity_type"><option value="large">large</option><option value="small" selected>small</option><option value="micro">micro</option></select></div>
-<div class="field"><label for="saas_micro_small_discount_pct">Small entity discount (%)</label><input id="saas_micro_small_discount_pct" name="saas_micro_small_discount_pct" type="number" step="any" value="60"></div>
-<div class="field"><label for="saas_micro_micro_discount_pct">Micro entity discount (%)</label><input id="saas_micro_micro_discount_pct" name="saas_micro_micro_discount_pct" type="number" step="any" value="80"></div>
-<div class="field"><label for="saas_micro_fee_count">Number of fee items</label><input id="saas_micro_fee_count" name="saas_micro_fee_count" type="number" step="any" value="3"></div>
+<div class="field"><label for="large_entity_fee">Undiscounted large-entity fee (USD)</label><input id="large_entity_fee" name="large_entity_fee" type="number" step="any" value="980.0"></div>
+<div class="field"><label for="entity_type">Entity status</label><select id="entity_type" name="entity_type"><option value="large">large</option><option value="small" selected>small</option><option value="micro">micro</option></select></div>
+<div class="field"><label for="small_discount_pct">Small entity discount (%)</label><input id="small_discount_pct" name="small_discount_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="micro_discount_pct">Micro entity discount (%)</label><input id="micro_discount_pct" name="micro_discount_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="fee_count">Number of fee items</label><input id="fee_count" name="fee_count" type="number" step="any" value="3"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Applied entity discount</span><strong id="out_discount_pct">-</strong></div>
 <div class="outrow"><span>Discounted fee per item</span><strong id="out_fee_per_item">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">discount_pct = saas_micro_micro_discount_pct if saas_micro_entity_type == &quot;micro&quot; else saas_micro_small_discount_pct if saas_micro_entity_type == &quot;small&quot; else 0; fee_per_item = saas_micro_large_entity_fee * (1 - discount_pct/100); total_fee = fee_per_item * saas_micro_fee_count; amount_saved = saas_micro_large_entity_fee * saas_micro_fee_count - total_fee  |  saas_micro_large_entity_fee = 980.0; saas_micro_entity_type = small; saas_micro_small_discount_pct = 60; saas_micro_micro_discount_pct = 80; saas_micro_fee_count = 3</p>
+<p class="formula" id="worked">discount_pct = micro_discount_pct if entity_type == &quot;micro&quot; else small_discount_pct if entity_type == &quot;small&quot; else 0; fee_per_item = large_entity_fee * (1 - discount_pct/100); total_fee = fee_per_item * fee_count; amount_saved = large_entity_fee * fee_count - total_fee  |  large_entity_fee = 980.0; entity_type = small; small_discount_pct = 60; micro_discount_pct = 80; fee_count = 3</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,17 +100,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_large_entity_fee = parseFloat(document.getElementById('saas_micro_large_entity_fee').value);
-const saas_micro_entity_type = document.getElementById('saas_micro_entity_type').value;
-const saas_micro_small_discount_pct = parseFloat(document.getElementById('saas_micro_small_discount_pct').value);
-const saas_micro_micro_discount_pct = parseFloat(document.getElementById('saas_micro_micro_discount_pct').value);
-const saas_micro_fee_count = parseFloat(document.getElementById('saas_micro_fee_count').value);
+const large_entity_fee = parseFloat(document.getElementById('large_entity_fee').value);
+const entity_type = document.getElementById('entity_type').value;
+const small_discount_pct = parseFloat(document.getElementById('small_discount_pct').value);
+const micro_discount_pct = parseFloat(document.getElementById('micro_discount_pct').value);
+const fee_count = parseFloat(document.getElementById('fee_count').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_large_entity_fee) || !isFinite(saas_micro_small_discount_pct) || !isFinite(saas_micro_micro_discount_pct) || !isFinite(saas_micro_fee_count)) { msg.textContent = 'Enter a number in every field.'; return; }
-const discount_pct = ((saas_micro_entity_type === "micro") ? saas_micro_micro_discount_pct : ((saas_micro_entity_type === "small") ? saas_micro_small_discount_pct : 0));
-const fee_per_item = (saas_micro_large_entity_fee * (1 - (discount_pct / 100)));
-const total_fee = (fee_per_item * saas_micro_fee_count);
-const amount_saved = ((saas_micro_large_entity_fee * saas_micro_fee_count) - total_fee);
+if (!isFinite(large_entity_fee) || !isFinite(small_discount_pct) || !isFinite(micro_discount_pct) || !isFinite(fee_count)) { msg.textContent = 'Enter a number in every field.'; return; }
+const discount_pct = ((entity_type === "micro") ? micro_discount_pct : ((entity_type === "small") ? small_discount_pct : 0));
+const fee_per_item = (large_entity_fee * (1 - (discount_pct / 100)));
+const total_fee = (fee_per_item * fee_count);
+const amount_saved = ((large_entity_fee * fee_count) - total_fee);
 const numericOutputs = [discount_pct, fee_per_item, total_fee];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -121,8 +121,8 @@ document.getElementById('out_discount_pct').textContent = fmtPct(discount_pct * 
 document.getElementById('out_fee_per_item').textContent = fmtUsd(fee_per_item * 1);
 document.getElementById('out_total_fee').textContent = fmtUsd(total_fee * 1);
 document.getElementById('worked').textContent =
-  "discount_pct = saas_micro_micro_discount_pct if saas_micro_entity_type == \"micro\" else saas_micro_small_discount_pct if saas_micro_entity_type == \"small\" else 0; fee_per_item = saas_micro_large_entity_fee * (1 - discount_pct/100); total_fee = fee_per_item * saas_micro_fee_count; amount_saved = saas_micro_large_entity_fee * saas_micro_fee_count - total_fee" + '  |  ' +
-  ["saas_micro_large_entity_fee = " + saas_micro_large_entity_fee, "saas_micro_entity_type = " + saas_micro_entity_type, "saas_micro_small_discount_pct = " + saas_micro_small_discount_pct, "saas_micro_micro_discount_pct = " + saas_micro_micro_discount_pct, "saas_micro_fee_count = " + saas_micro_fee_count].join('; ');
+  "discount_pct = micro_discount_pct if entity_type == \"micro\" else small_discount_pct if entity_type == \"small\" else 0; fee_per_item = large_entity_fee * (1 - discount_pct/100); total_fee = fee_per_item * fee_count; amount_saved = large_entity_fee * fee_count - total_fee" + '  |  ' +
+  ["large_entity_fee = " + large_entity_fee, "entity_type = " + entity_type, "small_discount_pct = " + small_discount_pct, "micro_discount_pct = " + micro_discount_pct, "fee_count = " + fee_count].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

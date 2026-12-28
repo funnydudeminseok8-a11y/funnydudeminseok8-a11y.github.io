@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the gross profit ratio on an installment sale and the gain recognized this year from the down payment and principal payments received.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_sale_price">Sale price of the property (USD)</label><input id="saas_micro_sale_price" name="saas_micro_sale_price" type="number" step="any" value="735000"></div>
-<div class="field"><label for="saas_micro_selling_expenses">Selling expenses (USD)</label><input id="saas_micro_selling_expenses" name="saas_micro_selling_expenses" type="number" step="any" value="29400"></div>
-<div class="field"><label for="saas_micro_adjusted_basis">Adjusted basis (USD)</label><input id="saas_micro_adjusted_basis" name="saas_micro_adjusted_basis" type="number" step="any" value="343000"></div>
-<div class="field"><label for="saas_micro_down_payment">Down payment received (USD)</label><input id="saas_micro_down_payment" name="saas_micro_down_payment" type="number" step="any" value="147000"></div>
-<div class="field"><label for="saas_micro_principal_received">Principal payments received this year (USD)</label><input id="saas_micro_principal_received" name="saas_micro_principal_received" type="number" step="any" value="122000"></div>
+<div class="field"><label for="sale_price">Sale price of the property (USD)</label><input id="sale_price" name="sale_price" type="number" step="any" value="735000"></div>
+<div class="field"><label for="selling_expenses">Selling expenses (USD)</label><input id="selling_expenses" name="selling_expenses" type="number" step="any" value="29400"></div>
+<div class="field"><label for="adjusted_basis">Adjusted basis (USD)</label><input id="adjusted_basis" name="adjusted_basis" type="number" step="any" value="343000"></div>
+<div class="field"><label for="down_payment">Down payment received (USD)</label><input id="down_payment" name="down_payment" type="number" step="any" value="147000"></div>
+<div class="field"><label for="principal_received">Principal payments received this year (USD)</label><input id="principal_received" name="principal_received" type="number" step="any" value="122000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Gross profit ratio</span><strong id="out_gross_profit_ratio">-</strong></div>
 <div class="outrow"><span>Gain recognized this year</span><strong id="out_recognized_gain">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">contract_price = saas_micro_sale_price - saas_micro_selling_expenses; gross_profit = contract_price - saas_micro_adjusted_basis; gross_profit_ratio = gross_profit / max(1, contract_price) * 100; payments = saas_micro_down_payment + saas_micro_principal_received; recognized_gain = payments * gross_profit_ratio/100; contract_debt_remaining = max(0, contract_price - payments)  |  saas_micro_sale_price = 735000; saas_micro_selling_expenses = 29400; saas_micro_adjusted_basis = 343000; saas_micro_down_payment = 147000; saas_micro_principal_received = 122000</p>
+<p class="formula" id="worked">contract_price = sale_price - selling_expenses; gross_profit = contract_price - adjusted_basis; gross_profit_ratio = gross_profit / max(1, contract_price) * 100; payments = down_payment + principal_received; recognized_gain = payments * gross_profit_ratio/100; contract_debt_remaining = max(0, contract_price - payments)  |  sale_price = 735000; selling_expenses = 29400; adjusted_basis = 343000; down_payment = 147000; principal_received = 122000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,17 +100,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_sale_price = parseFloat(document.getElementById('saas_micro_sale_price').value);
-const saas_micro_selling_expenses = parseFloat(document.getElementById('saas_micro_selling_expenses').value);
-const saas_micro_adjusted_basis = parseFloat(document.getElementById('saas_micro_adjusted_basis').value);
-const saas_micro_down_payment = parseFloat(document.getElementById('saas_micro_down_payment').value);
-const saas_micro_principal_received = parseFloat(document.getElementById('saas_micro_principal_received').value);
+const sale_price = parseFloat(document.getElementById('sale_price').value);
+const selling_expenses = parseFloat(document.getElementById('selling_expenses').value);
+const adjusted_basis = parseFloat(document.getElementById('adjusted_basis').value);
+const down_payment = parseFloat(document.getElementById('down_payment').value);
+const principal_received = parseFloat(document.getElementById('principal_received').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_sale_price) || !isFinite(saas_micro_selling_expenses) || !isFinite(saas_micro_adjusted_basis) || !isFinite(saas_micro_down_payment) || !isFinite(saas_micro_principal_received)) { msg.textContent = 'Enter a number in every field.'; return; }
-const contract_price = (saas_micro_sale_price - saas_micro_selling_expenses);
-const gross_profit = (contract_price - saas_micro_adjusted_basis);
+if (!isFinite(sale_price) || !isFinite(selling_expenses) || !isFinite(adjusted_basis) || !isFinite(down_payment) || !isFinite(principal_received)) { msg.textContent = 'Enter a number in every field.'; return; }
+const contract_price = (sale_price - selling_expenses);
+const gross_profit = (contract_price - adjusted_basis);
 const gross_profit_ratio = ((gross_profit / Math.max(1, contract_price)) * 100);
-const payments = (saas_micro_down_payment + saas_micro_principal_received);
+const payments = (down_payment + principal_received);
 const recognized_gain = ((payments * gross_profit_ratio) / 100);
 const contract_debt_remaining = Math.max(0, (contract_price - payments));
 const numericOutputs = [gross_profit_ratio, recognized_gain, contract_debt_remaining];
@@ -123,8 +123,8 @@ document.getElementById('out_gross_profit_ratio').textContent = fmtPct(gross_pro
 document.getElementById('out_recognized_gain').textContent = fmtUsd(recognized_gain * 1);
 document.getElementById('out_contract_debt_remaining').textContent = fmtUsd(contract_debt_remaining * 1);
 document.getElementById('worked').textContent =
-  "contract_price = saas_micro_sale_price - saas_micro_selling_expenses; gross_profit = contract_price - saas_micro_adjusted_basis; gross_profit_ratio = gross_profit / max(1, contract_price) * 100; payments = saas_micro_down_payment + saas_micro_principal_received; recognized_gain = payments * gross_profit_ratio/100; contract_debt_remaining = max(0, contract_price - payments)" + '  |  ' +
-  ["saas_micro_sale_price = " + saas_micro_sale_price, "saas_micro_selling_expenses = " + saas_micro_selling_expenses, "saas_micro_adjusted_basis = " + saas_micro_adjusted_basis, "saas_micro_down_payment = " + saas_micro_down_payment, "saas_micro_principal_received = " + saas_micro_principal_received].join('; ');
+  "contract_price = sale_price - selling_expenses; gross_profit = contract_price - adjusted_basis; gross_profit_ratio = gross_profit / max(1, contract_price) * 100; payments = down_payment + principal_received; recognized_gain = payments * gross_profit_ratio/100; contract_debt_remaining = max(0, contract_price - payments)" + '  |  ' +
+  ["sale_price = " + sale_price, "selling_expenses = " + selling_expenses, "adjusted_basis = " + adjusted_basis, "down_payment = " + down_payment, "principal_received = " + principal_received].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

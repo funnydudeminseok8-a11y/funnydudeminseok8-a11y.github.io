@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Split monthly solar generation into self-consumption and exports, compute the net metering bill with export credit and compare it to the bill without solar.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_monthly_generation_kwh">Monthly solar generation (kWh)</label><input id="us_micro_monthly_generation_kwh" name="us_micro_monthly_generation_kwh" type="number" step="any" value="900"></div>
-<div class="field"><label for="us_micro_monthly_consumption_kwh">Monthly consumption (kWh)</label><input id="us_micro_monthly_consumption_kwh" name="us_micro_monthly_consumption_kwh" type="number" step="any" value="1100"></div>
-<div class="field"><label for="us_micro_retail_rate_usd_kwh">Retail rate per kWh (USD)</label><input id="us_micro_retail_rate_usd_kwh" name="us_micro_retail_rate_usd_kwh" type="number" step="any" value="0.16"></div>
-<div class="field"><label for="us_micro_export_credit_rate_usd_kwh">Export credit per kWh (USD)</label><input id="us_micro_export_credit_rate_usd_kwh" name="us_micro_export_credit_rate_usd_kwh" type="number" step="any" value="0.09"></div>
-<div class="field"><label for="us_micro_fixed_charge_usd">Fixed monthly charge (USD)</label><input id="us_micro_fixed_charge_usd" name="us_micro_fixed_charge_usd" type="number" step="any" value="15"></div>
+<div class="field"><label for="monthly_generation_kwh">Monthly solar generation (kWh)</label><input id="monthly_generation_kwh" name="monthly_generation_kwh" type="number" step="any" value="900"></div>
+<div class="field"><label for="monthly_consumption_kwh">Monthly consumption (kWh)</label><input id="monthly_consumption_kwh" name="monthly_consumption_kwh" type="number" step="any" value="1100"></div>
+<div class="field"><label for="retail_rate_usd_kwh">Retail rate per kWh (USD)</label><input id="retail_rate_usd_kwh" name="retail_rate_usd_kwh" type="number" step="any" value="0.16"></div>
+<div class="field"><label for="export_credit_rate_usd_kwh">Export credit per kWh (USD)</label><input id="export_credit_rate_usd_kwh" name="export_credit_rate_usd_kwh" type="number" step="any" value="0.09"></div>
+<div class="field"><label for="fixed_charge_usd">Fixed monthly charge (USD)</label><input id="fixed_charge_usd" name="fixed_charge_usd" type="number" step="any" value="15"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Grid import (kWh)</span><strong id="out_grid_import_kwh">-</strong></div>
 <div class="outrow"><span>Net metering bill</span><strong id="out_net_bill">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">self_consumed_kwh = min(us_micro_monthly_generation_kwh, us_micro_monthly_consumption_kwh); exported_kwh = max(0, us_micro_monthly_generation_kwh - us_micro_monthly_consumption_kwh); grid_import_kwh = max(0, us_micro_monthly_consumption_kwh - us_micro_monthly_generation_kwh); net_bill = grid_import_kwh * us_micro_retail_rate_usd_kwh + us_micro_fixed_charge_usd - exported_kwh * us_micro_export_credit_rate_usd_kwh; bill_without_solar = us_micro_monthly_consumption_kwh * us_micro_retail_rate_usd_kwh + us_micro_fixed_charge_usd; monthly_savings = max(0, bill_without_solar - net_bill)  |  us_micro_monthly_generation_kwh = 900; us_micro_monthly_consumption_kwh = 1100; us_micro_retail_rate_usd_kwh = 0.16; us_micro_export_credit_rate_usd_kwh = 0.09; us_micro_fixed_charge_usd = 15</p>
+<p class="formula" id="worked">self_consumed_kwh = min(monthly_generation_kwh, monthly_consumption_kwh); exported_kwh = max(0, monthly_generation_kwh - monthly_consumption_kwh); grid_import_kwh = max(0, monthly_consumption_kwh - monthly_generation_kwh); net_bill = grid_import_kwh * retail_rate_usd_kwh + fixed_charge_usd - exported_kwh * export_credit_rate_usd_kwh; bill_without_solar = monthly_consumption_kwh * retail_rate_usd_kwh + fixed_charge_usd; monthly_savings = max(0, bill_without_solar - net_bill)  |  monthly_generation_kwh = 900; monthly_consumption_kwh = 1100; retail_rate_usd_kwh = 0.16; export_credit_rate_usd_kwh = 0.09; fixed_charge_usd = 15</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,18 +100,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_monthly_generation_kwh = parseFloat(document.getElementById('us_micro_monthly_generation_kwh').value);
-const us_micro_monthly_consumption_kwh = parseFloat(document.getElementById('us_micro_monthly_consumption_kwh').value);
-const us_micro_retail_rate_usd_kwh = parseFloat(document.getElementById('us_micro_retail_rate_usd_kwh').value);
-const us_micro_export_credit_rate_usd_kwh = parseFloat(document.getElementById('us_micro_export_credit_rate_usd_kwh').value);
-const us_micro_fixed_charge_usd = parseFloat(document.getElementById('us_micro_fixed_charge_usd').value);
+const monthly_generation_kwh = parseFloat(document.getElementById('monthly_generation_kwh').value);
+const monthly_consumption_kwh = parseFloat(document.getElementById('monthly_consumption_kwh').value);
+const retail_rate_usd_kwh = parseFloat(document.getElementById('retail_rate_usd_kwh').value);
+const export_credit_rate_usd_kwh = parseFloat(document.getElementById('export_credit_rate_usd_kwh').value);
+const fixed_charge_usd = parseFloat(document.getElementById('fixed_charge_usd').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_monthly_generation_kwh) || !isFinite(us_micro_monthly_consumption_kwh) || !isFinite(us_micro_retail_rate_usd_kwh) || !isFinite(us_micro_export_credit_rate_usd_kwh) || !isFinite(us_micro_fixed_charge_usd)) { msg.textContent = 'Enter a number in every field.'; return; }
-const self_consumed_kwh = Math.min(us_micro_monthly_generation_kwh, us_micro_monthly_consumption_kwh);
-const exported_kwh = Math.max(0, (us_micro_monthly_generation_kwh - us_micro_monthly_consumption_kwh));
-const grid_import_kwh = Math.max(0, (us_micro_monthly_consumption_kwh - us_micro_monthly_generation_kwh));
-const net_bill = (((grid_import_kwh * us_micro_retail_rate_usd_kwh) + us_micro_fixed_charge_usd) - (exported_kwh * us_micro_export_credit_rate_usd_kwh));
-const bill_without_solar = ((us_micro_monthly_consumption_kwh * us_micro_retail_rate_usd_kwh) + us_micro_fixed_charge_usd);
+if (!isFinite(monthly_generation_kwh) || !isFinite(monthly_consumption_kwh) || !isFinite(retail_rate_usd_kwh) || !isFinite(export_credit_rate_usd_kwh) || !isFinite(fixed_charge_usd)) { msg.textContent = 'Enter a number in every field.'; return; }
+const self_consumed_kwh = Math.min(monthly_generation_kwh, monthly_consumption_kwh);
+const exported_kwh = Math.max(0, (monthly_generation_kwh - monthly_consumption_kwh));
+const grid_import_kwh = Math.max(0, (monthly_consumption_kwh - monthly_generation_kwh));
+const net_bill = (((grid_import_kwh * retail_rate_usd_kwh) + fixed_charge_usd) - (exported_kwh * export_credit_rate_usd_kwh));
+const bill_without_solar = ((monthly_consumption_kwh * retail_rate_usd_kwh) + fixed_charge_usd);
 const monthly_savings = Math.max(0, (bill_without_solar - net_bill));
 const numericOutputs = [grid_import_kwh, net_bill, monthly_savings];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -123,8 +123,8 @@ document.getElementById('out_grid_import_kwh').textContent = fmtNum(grid_import_
 document.getElementById('out_net_bill').textContent = fmtUsd(net_bill * 1);
 document.getElementById('out_monthly_savings').textContent = fmtUsd(monthly_savings * 1);
 document.getElementById('worked').textContent =
-  "self_consumed_kwh = min(us_micro_monthly_generation_kwh, us_micro_monthly_consumption_kwh); exported_kwh = max(0, us_micro_monthly_generation_kwh - us_micro_monthly_consumption_kwh); grid_import_kwh = max(0, us_micro_monthly_consumption_kwh - us_micro_monthly_generation_kwh); net_bill = grid_import_kwh * us_micro_retail_rate_usd_kwh + us_micro_fixed_charge_usd - exported_kwh * us_micro_export_credit_rate_usd_kwh; bill_without_solar = us_micro_monthly_consumption_kwh * us_micro_retail_rate_usd_kwh + us_micro_fixed_charge_usd; monthly_savings = max(0, bill_without_solar - net_bill)" + '  |  ' +
-  ["us_micro_monthly_generation_kwh = " + us_micro_monthly_generation_kwh, "us_micro_monthly_consumption_kwh = " + us_micro_monthly_consumption_kwh, "us_micro_retail_rate_usd_kwh = " + us_micro_retail_rate_usd_kwh, "us_micro_export_credit_rate_usd_kwh = " + us_micro_export_credit_rate_usd_kwh, "us_micro_fixed_charge_usd = " + us_micro_fixed_charge_usd].join('; ');
+  "self_consumed_kwh = min(monthly_generation_kwh, monthly_consumption_kwh); exported_kwh = max(0, monthly_generation_kwh - monthly_consumption_kwh); grid_import_kwh = max(0, monthly_consumption_kwh - monthly_generation_kwh); net_bill = grid_import_kwh * retail_rate_usd_kwh + fixed_charge_usd - exported_kwh * export_credit_rate_usd_kwh; bill_without_solar = monthly_consumption_kwh * retail_rate_usd_kwh + fixed_charge_usd; monthly_savings = max(0, bill_without_solar - net_bill)" + '  |  ' +
+  ["monthly_generation_kwh = " + monthly_generation_kwh, "monthly_consumption_kwh = " + monthly_consumption_kwh, "retail_rate_usd_kwh = " + retail_rate_usd_kwh, "export_credit_rate_usd_kwh = " + export_credit_rate_usd_kwh, "fixed_charge_usd = " + fixed_charge_usd].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

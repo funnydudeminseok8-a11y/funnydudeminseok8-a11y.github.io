@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Calculate data center water usage effectiveness in L/kWh, cooling tower WUE and potable water use from annual water and IT energy figures.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_total_water_liters">Annual total water use (liters)</label><input id="us_micro_total_water_liters" name="us_micro_total_water_liters" type="number" step="any" value="18000000"></div>
-<div class="field"><label for="us_micro_it_equipment_kwh">Annual IT equipment energy (kWh)</label><input id="us_micro_it_equipment_kwh" name="us_micro_it_equipment_kwh" type="number" step="any" value="1200000"></div>
-<div class="field"><label for="us_micro_cooling_tower_evaporation_l">Cooling tower evaporation (liters)</label><input id="us_micro_cooling_tower_evaporation_l" name="us_micro_cooling_tower_evaporation_l" type="number" step="any" value="9000000"></div>
-<div class="field"><label for="us_micro_cooling_tower_blowdown_l">Cooling tower blowdown (liters)</label><input id="us_micro_cooling_tower_blowdown_l" name="us_micro_cooling_tower_blowdown_l" type="number" step="any" value="3000000"></div>
-<div class="field"><label for="us_micro_potable_water_pct">Potable water share (%)</label><input id="us_micro_potable_water_pct" name="us_micro_potable_water_pct" type="number" step="any" value="70"></div>
+<div class="field"><label for="total_water_liters">Annual total water use (liters)</label><input id="total_water_liters" name="total_water_liters" type="number" step="any" value="18000000"></div>
+<div class="field"><label for="it_equipment_kwh">Annual IT equipment energy (kWh)</label><input id="it_equipment_kwh" name="it_equipment_kwh" type="number" step="any" value="1200000"></div>
+<div class="field"><label for="cooling_tower_evaporation_l">Cooling tower evaporation (liters)</label><input id="cooling_tower_evaporation_l" name="cooling_tower_evaporation_l" type="number" step="any" value="9000000"></div>
+<div class="field"><label for="cooling_tower_blowdown_l">Cooling tower blowdown (liters)</label><input id="cooling_tower_blowdown_l" name="cooling_tower_blowdown_l" type="number" step="any" value="3000000"></div>
+<div class="field"><label for="potable_water_pct">Potable water share (%)</label><input id="potable_water_pct" name="potable_water_pct" type="number" step="any" value="70"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Water usage effectiveness (L/kWh)</span><strong id="out_wue_l_per_kwh">-</strong></div>
 <div class="outrow"><span>Cooling tower WUE (L/kWh)</span><strong id="out_wue_cooling_l_per_kwh">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">wue_l_per_kwh = us_micro_total_water_liters / max(1, us_micro_it_equipment_kwh); cooling_tower_total_l = us_micro_cooling_tower_evaporation_l + us_micro_cooling_tower_blowdown_l; wue_cooling_l_per_kwh = cooling_tower_total_l / max(1, us_micro_it_equipment_kwh); potable_water_l = us_micro_total_water_liters * us_micro_potable_water_pct/100  |  us_micro_total_water_liters = 18000000; us_micro_it_equipment_kwh = 1200000; us_micro_cooling_tower_evaporation_l = 9000000; us_micro_cooling_tower_blowdown_l = 3000000; us_micro_potable_water_pct = 70</p>
+<p class="formula" id="worked">wue_l_per_kwh = total_water_liters / max(1, it_equipment_kwh); cooling_tower_total_l = cooling_tower_evaporation_l + cooling_tower_blowdown_l; wue_cooling_l_per_kwh = cooling_tower_total_l / max(1, it_equipment_kwh); potable_water_l = total_water_liters * potable_water_pct/100  |  total_water_liters = 18000000; it_equipment_kwh = 1200000; cooling_tower_evaporation_l = 9000000; cooling_tower_blowdown_l = 3000000; potable_water_pct = 70</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,17 +100,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_total_water_liters = parseFloat(document.getElementById('us_micro_total_water_liters').value);
-const us_micro_it_equipment_kwh = parseFloat(document.getElementById('us_micro_it_equipment_kwh').value);
-const us_micro_cooling_tower_evaporation_l = parseFloat(document.getElementById('us_micro_cooling_tower_evaporation_l').value);
-const us_micro_cooling_tower_blowdown_l = parseFloat(document.getElementById('us_micro_cooling_tower_blowdown_l').value);
-const us_micro_potable_water_pct = parseFloat(document.getElementById('us_micro_potable_water_pct').value);
+const total_water_liters = parseFloat(document.getElementById('total_water_liters').value);
+const it_equipment_kwh = parseFloat(document.getElementById('it_equipment_kwh').value);
+const cooling_tower_evaporation_l = parseFloat(document.getElementById('cooling_tower_evaporation_l').value);
+const cooling_tower_blowdown_l = parseFloat(document.getElementById('cooling_tower_blowdown_l').value);
+const potable_water_pct = parseFloat(document.getElementById('potable_water_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_total_water_liters) || !isFinite(us_micro_it_equipment_kwh) || !isFinite(us_micro_cooling_tower_evaporation_l) || !isFinite(us_micro_cooling_tower_blowdown_l) || !isFinite(us_micro_potable_water_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const wue_l_per_kwh = (us_micro_total_water_liters / Math.max(1, us_micro_it_equipment_kwh));
-const cooling_tower_total_l = (us_micro_cooling_tower_evaporation_l + us_micro_cooling_tower_blowdown_l);
-const wue_cooling_l_per_kwh = (cooling_tower_total_l / Math.max(1, us_micro_it_equipment_kwh));
-const potable_water_l = ((us_micro_total_water_liters * us_micro_potable_water_pct) / 100);
+if (!isFinite(total_water_liters) || !isFinite(it_equipment_kwh) || !isFinite(cooling_tower_evaporation_l) || !isFinite(cooling_tower_blowdown_l) || !isFinite(potable_water_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const wue_l_per_kwh = (total_water_liters / Math.max(1, it_equipment_kwh));
+const cooling_tower_total_l = (cooling_tower_evaporation_l + cooling_tower_blowdown_l);
+const wue_cooling_l_per_kwh = (cooling_tower_total_l / Math.max(1, it_equipment_kwh));
+const potable_water_l = ((total_water_liters * potable_water_pct) / 100);
 const numericOutputs = [wue_l_per_kwh, wue_cooling_l_per_kwh, potable_water_l];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -121,8 +121,8 @@ document.getElementById('out_wue_l_per_kwh').textContent = fmtNum2(wue_l_per_kwh
 document.getElementById('out_wue_cooling_l_per_kwh').textContent = fmtNum2(wue_cooling_l_per_kwh * 1);
 document.getElementById('out_potable_water_l').textContent = fmtNum(potable_water_l * 1);
 document.getElementById('worked').textContent =
-  "wue_l_per_kwh = us_micro_total_water_liters / max(1, us_micro_it_equipment_kwh); cooling_tower_total_l = us_micro_cooling_tower_evaporation_l + us_micro_cooling_tower_blowdown_l; wue_cooling_l_per_kwh = cooling_tower_total_l / max(1, us_micro_it_equipment_kwh); potable_water_l = us_micro_total_water_liters * us_micro_potable_water_pct/100" + '  |  ' +
-  ["us_micro_total_water_liters = " + us_micro_total_water_liters, "us_micro_it_equipment_kwh = " + us_micro_it_equipment_kwh, "us_micro_cooling_tower_evaporation_l = " + us_micro_cooling_tower_evaporation_l, "us_micro_cooling_tower_blowdown_l = " + us_micro_cooling_tower_blowdown_l, "us_micro_potable_water_pct = " + us_micro_potable_water_pct].join('; ');
+  "wue_l_per_kwh = total_water_liters / max(1, it_equipment_kwh); cooling_tower_total_l = cooling_tower_evaporation_l + cooling_tower_blowdown_l; wue_cooling_l_per_kwh = cooling_tower_total_l / max(1, it_equipment_kwh); potable_water_l = total_water_liters * potable_water_pct/100" + '  |  ' +
+  ["total_water_liters = " + total_water_liters, "it_equipment_kwh = " + it_equipment_kwh, "cooling_tower_evaporation_l = " + cooling_tower_evaporation_l, "cooling_tower_blowdown_l = " + cooling_tower_blowdown_l, "potable_water_pct = " + potable_water_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

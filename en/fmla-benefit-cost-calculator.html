@@ -58,9 +58,9 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Split health insurance premiums during an FMLA leave into the total premium, the employer share and the employee share for the months of leave.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_monthly_premium">Monthly health premium (USD)</label><input id="saas_micro_monthly_premium" name="saas_micro_monthly_premium" type="number" step="any" value="220.5"></div>
-<div class="field"><label for="saas_micro_months_leave">Months of leave</label><input id="saas_micro_months_leave" name="saas_micro_months_leave" type="number" step="any" value="3"></div>
-<div class="field"><label for="saas_micro_employee_share_pct">Employee premium share (%)</label><input id="saas_micro_employee_share_pct" name="saas_micro_employee_share_pct" type="number" step="any" value="20"></div>
+<div class="field"><label for="monthly_premium">Monthly health premium (USD)</label><input id="monthly_premium" name="monthly_premium" type="number" step="any" value="220.5"></div>
+<div class="field"><label for="months_leave">Months of leave</label><input id="months_leave" name="months_leave" type="number" step="any" value="3"></div>
+<div class="field"><label for="employee_share_pct">Employee premium share (%)</label><input id="employee_share_pct" name="employee_share_pct" type="number" step="any" value="20"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total premium during leave</span><strong id="out_total_premium">-</strong></div>
 <div class="outrow"><span>Employer share</span><strong id="out_employer_cost">-</strong></div>
@@ -69,7 +69,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">total_premium = saas_micro_monthly_premium * saas_micro_months_leave; employer_cost = total_premium * (1 - saas_micro_employee_share_pct/100); employee_cost = total_premium * saas_micro_employee_share_pct/100; monthly_employer_cost = employer_cost / max(1, saas_micro_months_leave)  |  saas_micro_monthly_premium = 220.5; saas_micro_months_leave = 3; saas_micro_employee_share_pct = 20</p>
+<p class="formula" id="worked">total_premium = monthly_premium * months_leave; employer_cost = total_premium * (1 - employee_share_pct/100); employee_cost = total_premium * employee_share_pct/100; monthly_employer_cost = employer_cost / max(1, months_leave)  |  monthly_premium = 220.5; months_leave = 3; employee_share_pct = 20</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -98,15 +98,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_monthly_premium = parseFloat(document.getElementById('saas_micro_monthly_premium').value);
-const saas_micro_months_leave = parseFloat(document.getElementById('saas_micro_months_leave').value);
-const saas_micro_employee_share_pct = parseFloat(document.getElementById('saas_micro_employee_share_pct').value);
+const monthly_premium = parseFloat(document.getElementById('monthly_premium').value);
+const months_leave = parseFloat(document.getElementById('months_leave').value);
+const employee_share_pct = parseFloat(document.getElementById('employee_share_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_monthly_premium) || !isFinite(saas_micro_months_leave) || !isFinite(saas_micro_employee_share_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const total_premium = (saas_micro_monthly_premium * saas_micro_months_leave);
-const employer_cost = (total_premium * (1 - (saas_micro_employee_share_pct / 100)));
-const employee_cost = ((total_premium * saas_micro_employee_share_pct) / 100);
-const monthly_employer_cost = (employer_cost / Math.max(1, saas_micro_months_leave));
+if (!isFinite(monthly_premium) || !isFinite(months_leave) || !isFinite(employee_share_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_premium = (monthly_premium * months_leave);
+const employer_cost = (total_premium * (1 - (employee_share_pct / 100)));
+const employee_cost = ((total_premium * employee_share_pct) / 100);
+const monthly_employer_cost = (employer_cost / Math.max(1, months_leave));
 const numericOutputs = [total_premium, employer_cost, employee_cost];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -117,8 +117,8 @@ document.getElementById('out_total_premium').textContent = fmtUsd(total_premium 
 document.getElementById('out_employer_cost').textContent = fmtUsd(employer_cost * 1);
 document.getElementById('out_employee_cost').textContent = fmtUsd(employee_cost * 1);
 document.getElementById('worked').textContent =
-  "total_premium = saas_micro_monthly_premium * saas_micro_months_leave; employer_cost = total_premium * (1 - saas_micro_employee_share_pct/100); employee_cost = total_premium * saas_micro_employee_share_pct/100; monthly_employer_cost = employer_cost / max(1, saas_micro_months_leave)" + '  |  ' +
-  ["saas_micro_monthly_premium = " + saas_micro_monthly_premium, "saas_micro_months_leave = " + saas_micro_months_leave, "saas_micro_employee_share_pct = " + saas_micro_employee_share_pct].join('; ');
+  "total_premium = monthly_premium * months_leave; employer_cost = total_premium * (1 - employee_share_pct/100); employee_cost = total_premium * employee_share_pct/100; monthly_employer_cost = employer_cost / max(1, months_leave)" + '  |  ' +
+  ["monthly_premium = " + monthly_premium, "months_leave = " + months_leave, "employee_share_pct = " + employee_share_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

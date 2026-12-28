@@ -58,9 +58,9 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the 80% taxable income limitation to an NOL carryforward and report the allowed deduction, remaining carryforward and taxable income after the NOL.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_taxable_income_before_nol">Taxable income before the NOL deduction (USD)</label><input id="saas_micro_taxable_income_before_nol" name="saas_micro_taxable_income_before_nol" type="number" step="any" value="588000"></div>
-<div class="field"><label for="saas_micro_nol_carryforward">NOL carryforward available (USD)</label><input id="saas_micro_nol_carryforward" name="saas_micro_nol_carryforward" type="number" step="any" value="735000"></div>
-<div class="field"><label for="saas_micro_limit_pct">Taxable income limitation percentage (%)</label><input id="saas_micro_limit_pct" name="saas_micro_limit_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="taxable_income_before_nol">Taxable income before the NOL deduction (USD)</label><input id="taxable_income_before_nol" name="taxable_income_before_nol" type="number" step="any" value="588000"></div>
+<div class="field"><label for="nol_carryforward">NOL carryforward available (USD)</label><input id="nol_carryforward" name="nol_carryforward" type="number" step="any" value="735000"></div>
+<div class="field"><label for="limit_pct">Taxable income limitation percentage (%)</label><input id="limit_pct" name="limit_pct" type="number" step="any" value="80"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>NOL deduction allowed</span><strong id="out_allowed_nol">-</strong></div>
 <div class="outrow"><span>NOL carryforward remaining</span><strong id="out_remaining_nol">-</strong></div>
@@ -69,7 +69,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">max_nol_deduction = saas_micro_taxable_income_before_nol * saas_micro_limit_pct/100; allowed_nol = min(saas_micro_nol_carryforward, max_nol_deduction); remaining_nol = saas_micro_nol_carryforward - allowed_nol; taxable_after_nol = max(0, saas_micro_taxable_income_before_nol - allowed_nol)  |  saas_micro_taxable_income_before_nol = 588000; saas_micro_nol_carryforward = 735000; saas_micro_limit_pct = 80</p>
+<p class="formula" id="worked">max_nol_deduction = taxable_income_before_nol * limit_pct/100; allowed_nol = min(nol_carryforward, max_nol_deduction); remaining_nol = nol_carryforward - allowed_nol; taxable_after_nol = max(0, taxable_income_before_nol - allowed_nol)  |  taxable_income_before_nol = 588000; nol_carryforward = 735000; limit_pct = 80</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -98,15 +98,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_taxable_income_before_nol = parseFloat(document.getElementById('saas_micro_taxable_income_before_nol').value);
-const saas_micro_nol_carryforward = parseFloat(document.getElementById('saas_micro_nol_carryforward').value);
-const saas_micro_limit_pct = parseFloat(document.getElementById('saas_micro_limit_pct').value);
+const taxable_income_before_nol = parseFloat(document.getElementById('taxable_income_before_nol').value);
+const nol_carryforward = parseFloat(document.getElementById('nol_carryforward').value);
+const limit_pct = parseFloat(document.getElementById('limit_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_taxable_income_before_nol) || !isFinite(saas_micro_nol_carryforward) || !isFinite(saas_micro_limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const max_nol_deduction = ((saas_micro_taxable_income_before_nol * saas_micro_limit_pct) / 100);
-const allowed_nol = Math.min(saas_micro_nol_carryforward, max_nol_deduction);
-const remaining_nol = (saas_micro_nol_carryforward - allowed_nol);
-const taxable_after_nol = Math.max(0, (saas_micro_taxable_income_before_nol - allowed_nol));
+if (!isFinite(taxable_income_before_nol) || !isFinite(nol_carryforward) || !isFinite(limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const max_nol_deduction = ((taxable_income_before_nol * limit_pct) / 100);
+const allowed_nol = Math.min(nol_carryforward, max_nol_deduction);
+const remaining_nol = (nol_carryforward - allowed_nol);
+const taxable_after_nol = Math.max(0, (taxable_income_before_nol - allowed_nol));
 const numericOutputs = [allowed_nol, remaining_nol, taxable_after_nol];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -117,8 +117,8 @@ document.getElementById('out_allowed_nol').textContent = fmtUsd(allowed_nol * 1)
 document.getElementById('out_remaining_nol').textContent = fmtUsd(remaining_nol * 1);
 document.getElementById('out_taxable_after_nol').textContent = fmtUsd(taxable_after_nol * 1);
 document.getElementById('worked').textContent =
-  "max_nol_deduction = saas_micro_taxable_income_before_nol * saas_micro_limit_pct/100; allowed_nol = min(saas_micro_nol_carryforward, max_nol_deduction); remaining_nol = saas_micro_nol_carryforward - allowed_nol; taxable_after_nol = max(0, saas_micro_taxable_income_before_nol - allowed_nol)" + '  |  ' +
-  ["saas_micro_taxable_income_before_nol = " + saas_micro_taxable_income_before_nol, "saas_micro_nol_carryforward = " + saas_micro_nol_carryforward, "saas_micro_limit_pct = " + saas_micro_limit_pct].join('; ');
+  "max_nol_deduction = taxable_income_before_nol * limit_pct/100; allowed_nol = min(nol_carryforward, max_nol_deduction); remaining_nol = nol_carryforward - allowed_nol; taxable_after_nol = max(0, taxable_income_before_nol - allowed_nol)" + '  |  ' +
+  ["taxable_income_before_nol = " + taxable_income_before_nol, "nol_carryforward = " + nol_carryforward, "limit_pct = " + limit_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

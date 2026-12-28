@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the Section 382 annual limitation from equity value, the long-term tax-exempt rate and recognized built-in gain, and see the NOL usable this year.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_equity_value">Equity value immediately before the ownership change (USD)</label><input id="saas_micro_equity_value" name="saas_micro_equity_value" type="number" step="any" value="2450000"></div>
-<div class="field"><label for="saas_micro_long_term_rate_pct">Long-term tax-exempt rate (%)</label><input id="saas_micro_long_term_rate_pct" name="saas_micro_long_term_rate_pct" type="number" step="any" value="3.2"></div>
-<div class="field"><label for="saas_micro_recognized_builtin_gain">Recognized built-in gain this year (USD)</label><input id="saas_micro_recognized_builtin_gain" name="saas_micro_recognized_builtin_gain" type="number" step="any" value="0"></div>
-<div class="field"><label for="saas_micro_nol_carryforward">NOL carryforward available (USD)</label><input id="saas_micro_nol_carryforward" name="saas_micro_nol_carryforward" type="number" step="any" value="1960000"></div>
+<div class="field"><label for="equity_value">Equity value immediately before the ownership change (USD)</label><input id="equity_value" name="equity_value" type="number" step="any" value="2450000"></div>
+<div class="field"><label for="long_term_rate_pct">Long-term tax-exempt rate (%)</label><input id="long_term_rate_pct" name="long_term_rate_pct" type="number" step="any" value="3.2"></div>
+<div class="field"><label for="recognized_builtin_gain">Recognized built-in gain this year (USD)</label><input id="recognized_builtin_gain" name="recognized_builtin_gain" type="number" step="any" value="0"></div>
+<div class="field"><label for="nol_carryforward">NOL carryforward available (USD)</label><input id="nol_carryforward" name="nol_carryforward" type="number" step="any" value="1960000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Section 382 annual limitation</span><strong id="out_annual_limit">-</strong></div>
 <div class="outrow"><span>NOL usable this year</span><strong id="out_usable_nol">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">annual_limit = max(0, saas_micro_equity_value * saas_micro_long_term_rate_pct/100 + saas_micro_recognized_builtin_gain); usable_nol = min(saas_micro_nol_carryforward, annual_limit); remaining_nol = saas_micro_nol_carryforward - usable_nol; coverage_years = saas_micro_nol_carryforward / max(1, annual_limit)  |  saas_micro_equity_value = 2450000; saas_micro_long_term_rate_pct = 3.2; saas_micro_recognized_builtin_gain = 0; saas_micro_nol_carryforward = 1960000</p>
+<p class="formula" id="worked">annual_limit = max(0, equity_value * long_term_rate_pct/100 + recognized_builtin_gain); usable_nol = min(nol_carryforward, annual_limit); remaining_nol = nol_carryforward - usable_nol; coverage_years = nol_carryforward / max(1, annual_limit)  |  equity_value = 2450000; long_term_rate_pct = 3.2; recognized_builtin_gain = 0; nol_carryforward = 1960000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,16 +99,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_equity_value = parseFloat(document.getElementById('saas_micro_equity_value').value);
-const saas_micro_long_term_rate_pct = parseFloat(document.getElementById('saas_micro_long_term_rate_pct').value);
-const saas_micro_recognized_builtin_gain = parseFloat(document.getElementById('saas_micro_recognized_builtin_gain').value);
-const saas_micro_nol_carryforward = parseFloat(document.getElementById('saas_micro_nol_carryforward').value);
+const equity_value = parseFloat(document.getElementById('equity_value').value);
+const long_term_rate_pct = parseFloat(document.getElementById('long_term_rate_pct').value);
+const recognized_builtin_gain = parseFloat(document.getElementById('recognized_builtin_gain').value);
+const nol_carryforward = parseFloat(document.getElementById('nol_carryforward').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_equity_value) || !isFinite(saas_micro_long_term_rate_pct) || !isFinite(saas_micro_recognized_builtin_gain) || !isFinite(saas_micro_nol_carryforward)) { msg.textContent = 'Enter a number in every field.'; return; }
-const annual_limit = Math.max(0, (((saas_micro_equity_value * saas_micro_long_term_rate_pct) / 100) + saas_micro_recognized_builtin_gain));
-const usable_nol = Math.min(saas_micro_nol_carryforward, annual_limit);
-const remaining_nol = (saas_micro_nol_carryforward - usable_nol);
-const coverage_years = (saas_micro_nol_carryforward / Math.max(1, annual_limit));
+if (!isFinite(equity_value) || !isFinite(long_term_rate_pct) || !isFinite(recognized_builtin_gain) || !isFinite(nol_carryforward)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_limit = Math.max(0, (((equity_value * long_term_rate_pct) / 100) + recognized_builtin_gain));
+const usable_nol = Math.min(nol_carryforward, annual_limit);
+const remaining_nol = (nol_carryforward - usable_nol);
+const coverage_years = (nol_carryforward / Math.max(1, annual_limit));
 const numericOutputs = [annual_limit, usable_nol, coverage_years];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -119,8 +119,8 @@ document.getElementById('out_annual_limit').textContent = fmtUsd(annual_limit * 
 document.getElementById('out_usable_nol').textContent = fmtUsd(usable_nol * 1);
 document.getElementById('out_coverage_years').textContent = fmtNum2(coverage_years * 1);
 document.getElementById('worked').textContent =
-  "annual_limit = max(0, saas_micro_equity_value * saas_micro_long_term_rate_pct/100 + saas_micro_recognized_builtin_gain); usable_nol = min(saas_micro_nol_carryforward, annual_limit); remaining_nol = saas_micro_nol_carryforward - usable_nol; coverage_years = saas_micro_nol_carryforward / max(1, annual_limit)" + '  |  ' +
-  ["saas_micro_equity_value = " + saas_micro_equity_value, "saas_micro_long_term_rate_pct = " + saas_micro_long_term_rate_pct, "saas_micro_recognized_builtin_gain = " + saas_micro_recognized_builtin_gain, "saas_micro_nol_carryforward = " + saas_micro_nol_carryforward].join('; ');
+  "annual_limit = max(0, equity_value * long_term_rate_pct/100 + recognized_builtin_gain); usable_nol = min(nol_carryforward, annual_limit); remaining_nol = nol_carryforward - usable_nol; coverage_years = nol_carryforward / max(1, annual_limit)" + '  |  ' +
+  ["equity_value = " + equity_value, "long_term_rate_pct = " + long_term_rate_pct, "recognized_builtin_gain = " + recognized_builtin_gain, "nol_carryforward = " + nol_carryforward].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

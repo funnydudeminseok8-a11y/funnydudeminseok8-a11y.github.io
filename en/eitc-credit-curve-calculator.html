@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Walk the EITC curve through phase-in, plateau and phase-out stages to report the credit at your earned income and see the effective rate.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="hoh_low_earned_income">Earned income (USD)</label><input id="hoh_low_earned_income" name="hoh_low_earned_income" type="number" step="any" value="10400"></div>
-<div class="field"><label for="hoh_low_phase_in_rate_pct">Phase-in rate (%)</label><input id="hoh_low_phase_in_rate_pct" name="hoh_low_phase_in_rate_pct" type="number" step="any" value="34"></div>
-<div class="field"><label for="hoh_low_max_credit">Maximum credit (USD)</label><input id="hoh_low_max_credit" name="hoh_low_max_credit" type="number" step="any" value="4000"></div>
-<div class="field"><label for="hoh_low_phaseout_start">Phase-out start income (USD)</label><input id="hoh_low_phaseout_start" name="hoh_low_phaseout_start" type="number" step="any" value="11400"></div>
-<div class="field"><label for="hoh_low_phaseout_rate_pct">Phase-out rate (%)</label><input id="hoh_low_phaseout_rate_pct" name="hoh_low_phaseout_rate_pct" type="number" step="any" value="15.98"></div>
+<div class="field"><label for="earned_income">Earned income (USD)</label><input id="earned_income" name="earned_income" type="number" step="any" value="10400"></div>
+<div class="field"><label for="phase_in_rate_pct">Phase-in rate (%)</label><input id="phase_in_rate_pct" name="phase_in_rate_pct" type="number" step="any" value="34"></div>
+<div class="field"><label for="max_credit">Maximum credit (USD)</label><input id="max_credit" name="max_credit" type="number" step="any" value="4000"></div>
+<div class="field"><label for="phaseout_start">Phase-out start income (USD)</label><input id="phaseout_start" name="phaseout_start" type="number" step="any" value="11400"></div>
+<div class="field"><label for="phaseout_rate_pct">Phase-out rate (%)</label><input id="phaseout_rate_pct" name="phaseout_rate_pct" type="number" step="any" value="15.98"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Phase-in credit</span><strong id="out_phase_in_credit">-</strong></div>
 <div class="outrow"><span>Phase-out reduction</span><strong id="out_phaseout_reduction">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">phase_in_credit = hoh_low_earned_income * hoh_low_phase_in_rate_pct/100; capped_credit = min(hoh_low_max_credit, phase_in_credit); phaseout_reduction = max(0, hoh_low_earned_income - hoh_low_phaseout_start) * hoh_low_phaseout_rate_pct/100; eitc = max(0, capped_credit - phaseout_reduction); effective_rate_pct = eitc / max(1, hoh_low_earned_income) * 100  |  hoh_low_earned_income = 10400; hoh_low_phase_in_rate_pct = 34; hoh_low_max_credit = 4000; hoh_low_phaseout_start = 11400; hoh_low_phaseout_rate_pct = 15.98</p>
+<p class="formula" id="worked">phase_in_credit = earned_income * phase_in_rate_pct/100; capped_credit = min(max_credit, phase_in_credit); phaseout_reduction = max(0, earned_income - phaseout_start) * phaseout_rate_pct/100; eitc = max(0, capped_credit - phaseout_reduction); effective_rate_pct = eitc / max(1, earned_income) * 100  |  earned_income = 10400; phase_in_rate_pct = 34; max_credit = 4000; phaseout_start = 11400; phaseout_rate_pct = 15.98</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,18 +100,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const hoh_low_earned_income = parseFloat(document.getElementById('hoh_low_earned_income').value);
-const hoh_low_phase_in_rate_pct = parseFloat(document.getElementById('hoh_low_phase_in_rate_pct').value);
-const hoh_low_max_credit = parseFloat(document.getElementById('hoh_low_max_credit').value);
-const hoh_low_phaseout_start = parseFloat(document.getElementById('hoh_low_phaseout_start').value);
-const hoh_low_phaseout_rate_pct = parseFloat(document.getElementById('hoh_low_phaseout_rate_pct').value);
+const earned_income = parseFloat(document.getElementById('earned_income').value);
+const phase_in_rate_pct = parseFloat(document.getElementById('phase_in_rate_pct').value);
+const max_credit = parseFloat(document.getElementById('max_credit').value);
+const phaseout_start = parseFloat(document.getElementById('phaseout_start').value);
+const phaseout_rate_pct = parseFloat(document.getElementById('phaseout_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(hoh_low_earned_income) || !isFinite(hoh_low_phase_in_rate_pct) || !isFinite(hoh_low_max_credit) || !isFinite(hoh_low_phaseout_start) || !isFinite(hoh_low_phaseout_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const phase_in_credit = ((hoh_low_earned_income * hoh_low_phase_in_rate_pct) / 100);
-const capped_credit = Math.min(hoh_low_max_credit, phase_in_credit);
-const phaseout_reduction = ((Math.max(0, (hoh_low_earned_income - hoh_low_phaseout_start)) * hoh_low_phaseout_rate_pct) / 100);
+if (!isFinite(earned_income) || !isFinite(phase_in_rate_pct) || !isFinite(max_credit) || !isFinite(phaseout_start) || !isFinite(phaseout_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const phase_in_credit = ((earned_income * phase_in_rate_pct) / 100);
+const capped_credit = Math.min(max_credit, phase_in_credit);
+const phaseout_reduction = ((Math.max(0, (earned_income - phaseout_start)) * phaseout_rate_pct) / 100);
 const eitc = Math.max(0, (capped_credit - phaseout_reduction));
-const effective_rate_pct = ((eitc / Math.max(1, hoh_low_earned_income)) * 100);
+const effective_rate_pct = ((eitc / Math.max(1, earned_income)) * 100);
 const numericOutputs = [phase_in_credit, phaseout_reduction, eitc];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -122,8 +122,8 @@ document.getElementById('out_phase_in_credit').textContent = fmtUsd(phase_in_cre
 document.getElementById('out_phaseout_reduction').textContent = fmtUsd(phaseout_reduction * 1);
 document.getElementById('out_eitc').textContent = fmtUsd(eitc * 1);
 document.getElementById('worked').textContent =
-  "phase_in_credit = hoh_low_earned_income * hoh_low_phase_in_rate_pct/100; capped_credit = min(hoh_low_max_credit, phase_in_credit); phaseout_reduction = max(0, hoh_low_earned_income - hoh_low_phaseout_start) * hoh_low_phaseout_rate_pct/100; eitc = max(0, capped_credit - phaseout_reduction); effective_rate_pct = eitc / max(1, hoh_low_earned_income) * 100" + '  |  ' +
-  ["hoh_low_earned_income = " + hoh_low_earned_income, "hoh_low_phase_in_rate_pct = " + hoh_low_phase_in_rate_pct, "hoh_low_max_credit = " + hoh_low_max_credit, "hoh_low_phaseout_start = " + hoh_low_phaseout_start, "hoh_low_phaseout_rate_pct = " + hoh_low_phaseout_rate_pct].join('; ');
+  "phase_in_credit = earned_income * phase_in_rate_pct/100; capped_credit = min(max_credit, phase_in_credit); phaseout_reduction = max(0, earned_income - phaseout_start) * phaseout_rate_pct/100; eitc = max(0, capped_credit - phaseout_reduction); effective_rate_pct = eitc / max(1, earned_income) * 100" + '  |  ' +
+  ["earned_income = " + earned_income, "phase_in_rate_pct = " + phase_in_rate_pct, "max_credit = " + max_credit, "phaseout_start = " + phaseout_start, "phaseout_rate_pct = " + phaseout_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

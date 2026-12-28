@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute realized gain on a principal residence sale, exclude up to the single or joint IRC 121 limit and show the taxable gain left over.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_sale_price">Sale price (USD)</label><input id="single_low_sale_price" name="single_low_sale_price" type="number" step="any" value="240000"></div>
-<div class="field"><label for="single_low_selling_expenses">Selling expenses (USD)</label><input id="single_low_selling_expenses" name="single_low_selling_expenses" type="number" step="any" value="14400"></div>
-<div class="field"><label for="single_low_purchase_price">Purchase price (USD)</label><input id="single_low_purchase_price" name="single_low_purchase_price" type="number" step="any" value="120000"></div>
-<div class="field"><label for="single_low_improvements">Capital improvements (USD)</label><input id="single_low_improvements" name="single_low_improvements" type="number" step="any" value="20000"></div>
-<div class="field"><label for="single_low_married_joint">Married filing jointly</label><select id="single_low_married_joint" name="single_low_married_joint"><option value="no" selected>no</option><option value="yes">yes</option></select></div>
-<div class="field"><label for="single_low_single_limit">Single exclusion limit (USD)</label><input id="single_low_single_limit" name="single_low_single_limit" type="number" step="any" value="100000"></div>
-<div class="field"><label for="single_low_joint_limit">Joint exclusion limit (USD)</label><input id="single_low_joint_limit" name="single_low_joint_limit" type="number" step="any" value="200000"></div>
+<div class="field"><label for="sale_price">Sale price (USD)</label><input id="sale_price" name="sale_price" type="number" step="any" value="240000"></div>
+<div class="field"><label for="selling_expenses">Selling expenses (USD)</label><input id="selling_expenses" name="selling_expenses" type="number" step="any" value="14400"></div>
+<div class="field"><label for="purchase_price">Purchase price (USD)</label><input id="purchase_price" name="purchase_price" type="number" step="any" value="120000"></div>
+<div class="field"><label for="improvements">Capital improvements (USD)</label><input id="improvements" name="improvements" type="number" step="any" value="20000"></div>
+<div class="field"><label for="married_joint">Married filing jointly</label><select id="married_joint" name="married_joint"><option value="no" selected>no</option><option value="yes">yes</option></select></div>
+<div class="field"><label for="single_limit">Single exclusion limit (USD)</label><input id="single_limit" name="single_limit" type="number" step="any" value="100000"></div>
+<div class="field"><label for="joint_limit">Joint exclusion limit (USD)</label><input id="joint_limit" name="joint_limit" type="number" step="any" value="200000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Realized gain</span><strong id="out_realized_gain">-</strong></div>
 <div class="outrow"><span>Excluded gain</span><strong id="out_excluded_gain">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">amount_realized = single_low_sale_price - single_low_selling_expenses; adjusted_basis = single_low_purchase_price + single_low_improvements; realized_gain = max(0, amount_realized - adjusted_basis); exclusion_limit = single_low_joint_limit if single_low_married_joint == &quot;yes&quot; else single_low_single_limit; excluded_gain = min(realized_gain, exclusion_limit); taxable_gain = max(0, realized_gain - exclusion_limit)  |  single_low_sale_price = 240000; single_low_selling_expenses = 14400; single_low_purchase_price = 120000; single_low_improvements = 20000; single_low_married_joint = no; single_low_single_limit = 100000; single_low_joint_limit = 200000</p>
+<p class="formula" id="worked">amount_realized = sale_price - selling_expenses; adjusted_basis = purchase_price + improvements; realized_gain = max(0, amount_realized - adjusted_basis); exclusion_limit = joint_limit if married_joint == &quot;yes&quot; else single_limit; excluded_gain = min(realized_gain, exclusion_limit); taxable_gain = max(0, realized_gain - exclusion_limit)  |  sale_price = 240000; selling_expenses = 14400; purchase_price = 120000; improvements = 20000; married_joint = no; single_limit = 100000; joint_limit = 200000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_sale_price = parseFloat(document.getElementById('single_low_sale_price').value);
-const single_low_selling_expenses = parseFloat(document.getElementById('single_low_selling_expenses').value);
-const single_low_purchase_price = parseFloat(document.getElementById('single_low_purchase_price').value);
-const single_low_improvements = parseFloat(document.getElementById('single_low_improvements').value);
-const single_low_married_joint = document.getElementById('single_low_married_joint').value;
-const single_low_single_limit = parseFloat(document.getElementById('single_low_single_limit').value);
-const single_low_joint_limit = parseFloat(document.getElementById('single_low_joint_limit').value);
+const sale_price = parseFloat(document.getElementById('sale_price').value);
+const selling_expenses = parseFloat(document.getElementById('selling_expenses').value);
+const purchase_price = parseFloat(document.getElementById('purchase_price').value);
+const improvements = parseFloat(document.getElementById('improvements').value);
+const married_joint = document.getElementById('married_joint').value;
+const single_limit = parseFloat(document.getElementById('single_limit').value);
+const joint_limit = parseFloat(document.getElementById('joint_limit').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_sale_price) || !isFinite(single_low_selling_expenses) || !isFinite(single_low_purchase_price) || !isFinite(single_low_improvements) || !isFinite(single_low_single_limit) || !isFinite(single_low_joint_limit)) { msg.textContent = 'Enter a number in every field.'; return; }
-const amount_realized = (single_low_sale_price - single_low_selling_expenses);
-const adjusted_basis = (single_low_purchase_price + single_low_improvements);
+if (!isFinite(sale_price) || !isFinite(selling_expenses) || !isFinite(purchase_price) || !isFinite(improvements) || !isFinite(single_limit) || !isFinite(joint_limit)) { msg.textContent = 'Enter a number in every field.'; return; }
+const amount_realized = (sale_price - selling_expenses);
+const adjusted_basis = (purchase_price + improvements);
 const realized_gain = Math.max(0, (amount_realized - adjusted_basis));
-const exclusion_limit = ((single_low_married_joint === "yes") ? single_low_joint_limit : single_low_single_limit);
+const exclusion_limit = ((married_joint === "yes") ? joint_limit : single_limit);
 const excluded_gain = Math.min(realized_gain, exclusion_limit);
 const taxable_gain = Math.max(0, (realized_gain - exclusion_limit));
 const numericOutputs = [realized_gain, excluded_gain, taxable_gain];
@@ -127,8 +127,8 @@ document.getElementById('out_realized_gain').textContent = fmtUsd(realized_gain 
 document.getElementById('out_excluded_gain').textContent = fmtUsd(excluded_gain * 1);
 document.getElementById('out_taxable_gain').textContent = fmtUsd(taxable_gain * 1);
 document.getElementById('worked').textContent =
-  "amount_realized = single_low_sale_price - single_low_selling_expenses; adjusted_basis = single_low_purchase_price + single_low_improvements; realized_gain = max(0, amount_realized - adjusted_basis); exclusion_limit = single_low_joint_limit if single_low_married_joint == \"yes\" else single_low_single_limit; excluded_gain = min(realized_gain, exclusion_limit); taxable_gain = max(0, realized_gain - exclusion_limit)" + '  |  ' +
-  ["single_low_sale_price = " + single_low_sale_price, "single_low_selling_expenses = " + single_low_selling_expenses, "single_low_purchase_price = " + single_low_purchase_price, "single_low_improvements = " + single_low_improvements, "single_low_married_joint = " + single_low_married_joint, "single_low_single_limit = " + single_low_single_limit, "single_low_joint_limit = " + single_low_joint_limit].join('; ');
+  "amount_realized = sale_price - selling_expenses; adjusted_basis = purchase_price + improvements; realized_gain = max(0, amount_realized - adjusted_basis); exclusion_limit = joint_limit if married_joint == \"yes\" else single_limit; excluded_gain = min(realized_gain, exclusion_limit); taxable_gain = max(0, realized_gain - exclusion_limit)" + '  |  ' +
+  ["sale_price = " + sale_price, "selling_expenses = " + selling_expenses, "purchase_price = " + purchase_price, "improvements = " + improvements, "married_joint = " + married_joint, "single_limit = " + single_limit, "joint_limit = " + joint_limit].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

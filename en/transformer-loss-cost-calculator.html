@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate annual transformer no-load and load losses in kWh, the energy cost with an HVAC penalty factor and the annual demand charge attributable to losses.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_no_load_loss_kw">No-load loss (kW)</label><input id="us_micro_no_load_loss_kw" name="us_micro_no_load_loss_kw" type="number" step="any" value="1.8"></div>
-<div class="field"><label for="us_micro_load_loss_kw">Full-load loss (kW)</label><input id="us_micro_load_loss_kw" name="us_micro_load_loss_kw" type="number" step="any" value="12"></div>
-<div class="field"><label for="us_micro_load_factor">Load factor</label><input id="us_micro_load_factor" name="us_micro_load_factor" type="number" step="any" value="0.55"></div>
-<div class="field"><label for="us_micro_hours_per_year">Hours per year</label><input id="us_micro_hours_per_year" name="us_micro_hours_per_year" type="number" step="any" value="8760"></div>
-<div class="field"><label for="us_micro_energy_rate_usd_kwh">Energy rate per kWh (USD)</label><input id="us_micro_energy_rate_usd_kwh" name="us_micro_energy_rate_usd_kwh" type="number" step="any" value="0.12"></div>
-<div class="field"><label for="us_micro_demand_charge_usd_kw">Demand charge per kW (USD)</label><input id="us_micro_demand_charge_usd_kw" name="us_micro_demand_charge_usd_kw" type="number" step="any" value="15"></div>
-<div class="field"><label for="us_micro_hvac_penalty_factor">HVAC removal penalty factor</label><input id="us_micro_hvac_penalty_factor" name="us_micro_hvac_penalty_factor" type="number" step="any" value="1.1"></div>
+<div class="field"><label for="no_load_loss_kw">No-load loss (kW)</label><input id="no_load_loss_kw" name="no_load_loss_kw" type="number" step="any" value="1.8"></div>
+<div class="field"><label for="load_loss_kw">Full-load loss (kW)</label><input id="load_loss_kw" name="load_loss_kw" type="number" step="any" value="12"></div>
+<div class="field"><label for="load_factor">Load factor</label><input id="load_factor" name="load_factor" type="number" step="any" value="0.55"></div>
+<div class="field"><label for="hours_per_year">Hours per year</label><input id="hours_per_year" name="hours_per_year" type="number" step="any" value="8760"></div>
+<div class="field"><label for="energy_rate_usd_kwh">Energy rate per kWh (USD)</label><input id="energy_rate_usd_kwh" name="energy_rate_usd_kwh" type="number" step="any" value="0.12"></div>
+<div class="field"><label for="demand_charge_usd_kw">Demand charge per kW (USD)</label><input id="demand_charge_usd_kw" name="demand_charge_usd_kw" type="number" step="any" value="15"></div>
+<div class="field"><label for="hvac_penalty_factor">HVAC removal penalty factor</label><input id="hvac_penalty_factor" name="hvac_penalty_factor" type="number" step="any" value="1.1"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total annual loss (kWh)</span><strong id="out_total_loss_kwh">-</strong></div>
 <div class="outrow"><span>Annual energy cost of losses</span><strong id="out_annual_energy_cost">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">annual_no_load_kwh = us_micro_no_load_loss_kw * us_micro_hours_per_year; annual_load_loss_kwh = us_micro_load_loss_kw * us_micro_load_factor ** 2 * us_micro_hours_per_year; total_loss_kwh = (annual_no_load_kwh + annual_load_loss_kwh) * us_micro_hvac_penalty_factor; annual_energy_cost = total_loss_kwh * us_micro_energy_rate_usd_kwh; peak_loss_kw = us_micro_no_load_loss_kw + us_micro_load_loss_kw * us_micro_load_factor ** 2; annual_demand_cost = peak_loss_kw * us_micro_demand_charge_usd_kw * 12  |  us_micro_no_load_loss_kw = 1.8; us_micro_load_loss_kw = 12; us_micro_load_factor = 0.55; us_micro_hours_per_year = 8760; us_micro_energy_rate_usd_kwh = 0.12; us_micro_demand_charge_usd_kw = 15; us_micro_hvac_penalty_factor = 1.1</p>
+<p class="formula" id="worked">annual_no_load_kwh = no_load_loss_kw * hours_per_year; annual_load_loss_kwh = load_loss_kw * load_factor ** 2 * hours_per_year; total_loss_kwh = (annual_no_load_kwh + annual_load_loss_kwh) * hvac_penalty_factor; annual_energy_cost = total_loss_kwh * energy_rate_usd_kwh; peak_loss_kw = no_load_loss_kw + load_loss_kw * load_factor ** 2; annual_demand_cost = peak_loss_kw * demand_charge_usd_kw * 12  |  no_load_loss_kw = 1.8; load_loss_kw = 12; load_factor = 0.55; hours_per_year = 8760; energy_rate_usd_kwh = 0.12; demand_charge_usd_kw = 15; hvac_penalty_factor = 1.1</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,21 +102,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_no_load_loss_kw = parseFloat(document.getElementById('us_micro_no_load_loss_kw').value);
-const us_micro_load_loss_kw = parseFloat(document.getElementById('us_micro_load_loss_kw').value);
-const us_micro_load_factor = parseFloat(document.getElementById('us_micro_load_factor').value);
-const us_micro_hours_per_year = parseFloat(document.getElementById('us_micro_hours_per_year').value);
-const us_micro_energy_rate_usd_kwh = parseFloat(document.getElementById('us_micro_energy_rate_usd_kwh').value);
-const us_micro_demand_charge_usd_kw = parseFloat(document.getElementById('us_micro_demand_charge_usd_kw').value);
-const us_micro_hvac_penalty_factor = parseFloat(document.getElementById('us_micro_hvac_penalty_factor').value);
+const no_load_loss_kw = parseFloat(document.getElementById('no_load_loss_kw').value);
+const load_loss_kw = parseFloat(document.getElementById('load_loss_kw').value);
+const load_factor = parseFloat(document.getElementById('load_factor').value);
+const hours_per_year = parseFloat(document.getElementById('hours_per_year').value);
+const energy_rate_usd_kwh = parseFloat(document.getElementById('energy_rate_usd_kwh').value);
+const demand_charge_usd_kw = parseFloat(document.getElementById('demand_charge_usd_kw').value);
+const hvac_penalty_factor = parseFloat(document.getElementById('hvac_penalty_factor').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_no_load_loss_kw) || !isFinite(us_micro_load_loss_kw) || !isFinite(us_micro_load_factor) || !isFinite(us_micro_hours_per_year) || !isFinite(us_micro_energy_rate_usd_kwh) || !isFinite(us_micro_demand_charge_usd_kw) || !isFinite(us_micro_hvac_penalty_factor)) { msg.textContent = 'Enter a number in every field.'; return; }
-const annual_no_load_kwh = (us_micro_no_load_loss_kw * us_micro_hours_per_year);
-const annual_load_loss_kwh = ((us_micro_load_loss_kw * (us_micro_load_factor ** 2)) * us_micro_hours_per_year);
-const total_loss_kwh = ((annual_no_load_kwh + annual_load_loss_kwh) * us_micro_hvac_penalty_factor);
-const annual_energy_cost = (total_loss_kwh * us_micro_energy_rate_usd_kwh);
-const peak_loss_kw = (us_micro_no_load_loss_kw + (us_micro_load_loss_kw * (us_micro_load_factor ** 2)));
-const annual_demand_cost = ((peak_loss_kw * us_micro_demand_charge_usd_kw) * 12);
+if (!isFinite(no_load_loss_kw) || !isFinite(load_loss_kw) || !isFinite(load_factor) || !isFinite(hours_per_year) || !isFinite(energy_rate_usd_kwh) || !isFinite(demand_charge_usd_kw) || !isFinite(hvac_penalty_factor)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_no_load_kwh = (no_load_loss_kw * hours_per_year);
+const annual_load_loss_kwh = ((load_loss_kw * (load_factor ** 2)) * hours_per_year);
+const total_loss_kwh = ((annual_no_load_kwh + annual_load_loss_kwh) * hvac_penalty_factor);
+const annual_energy_cost = (total_loss_kwh * energy_rate_usd_kwh);
+const peak_loss_kw = (no_load_loss_kw + (load_loss_kw * (load_factor ** 2)));
+const annual_demand_cost = ((peak_loss_kw * demand_charge_usd_kw) * 12);
 const numericOutputs = [total_loss_kwh, annual_energy_cost, annual_demand_cost];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -127,8 +127,8 @@ document.getElementById('out_total_loss_kwh').textContent = fmtNum(total_loss_kw
 document.getElementById('out_annual_energy_cost').textContent = fmtUsd(annual_energy_cost * 1);
 document.getElementById('out_annual_demand_cost').textContent = fmtUsd(annual_demand_cost * 1);
 document.getElementById('worked').textContent =
-  "annual_no_load_kwh = us_micro_no_load_loss_kw * us_micro_hours_per_year; annual_load_loss_kwh = us_micro_load_loss_kw * us_micro_load_factor ** 2 * us_micro_hours_per_year; total_loss_kwh = (annual_no_load_kwh + annual_load_loss_kwh) * us_micro_hvac_penalty_factor; annual_energy_cost = total_loss_kwh * us_micro_energy_rate_usd_kwh; peak_loss_kw = us_micro_no_load_loss_kw + us_micro_load_loss_kw * us_micro_load_factor ** 2; annual_demand_cost = peak_loss_kw * us_micro_demand_charge_usd_kw * 12" + '  |  ' +
-  ["us_micro_no_load_loss_kw = " + us_micro_no_load_loss_kw, "us_micro_load_loss_kw = " + us_micro_load_loss_kw, "us_micro_load_factor = " + us_micro_load_factor, "us_micro_hours_per_year = " + us_micro_hours_per_year, "us_micro_energy_rate_usd_kwh = " + us_micro_energy_rate_usd_kwh, "us_micro_demand_charge_usd_kw = " + us_micro_demand_charge_usd_kw, "us_micro_hvac_penalty_factor = " + us_micro_hvac_penalty_factor].join('; ');
+  "annual_no_load_kwh = no_load_loss_kw * hours_per_year; annual_load_loss_kwh = load_loss_kw * load_factor ** 2 * hours_per_year; total_loss_kwh = (annual_no_load_kwh + annual_load_loss_kwh) * hvac_penalty_factor; annual_energy_cost = total_loss_kwh * energy_rate_usd_kwh; peak_loss_kw = no_load_loss_kw + load_loss_kw * load_factor ** 2; annual_demand_cost = peak_loss_kw * demand_charge_usd_kw * 12" + '  |  ' +
+  ["no_load_loss_kw = " + no_load_loss_kw, "load_loss_kw = " + load_loss_kw, "load_factor = " + load_factor, "hours_per_year = " + hours_per_year, "energy_rate_usd_kwh = " + energy_rate_usd_kwh, "demand_charge_usd_kw = " + demand_charge_usd_kw, "hvac_penalty_factor = " + hvac_penalty_factor].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

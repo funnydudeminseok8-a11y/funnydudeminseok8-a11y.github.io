@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate stationary combustion, process and purchased electricity emissions, compare the total with the 25,000 metric ton threshold and show the ratio.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_stationary_combustion_mmbtu">Stationary combustion (MMBtu)</label><input id="us_micro_stationary_combustion_mmbtu" name="us_micro_stationary_combustion_mmbtu" type="number" step="any" value="600000"></div>
-<div class="field"><label for="us_micro_combustion_emission_factor_kg_mmbtu">Combustion emission factor (kg/MMBtu)</label><input id="us_micro_combustion_emission_factor_kg_mmbtu" name="us_micro_combustion_emission_factor_kg_mmbtu" type="number" step="any" value="53.06"></div>
-<div class="field"><label for="us_micro_process_emissions_metric_tons">Process emissions (metric tons)</label><input id="us_micro_process_emissions_metric_tons" name="us_micro_process_emissions_metric_tons" type="number" step="any" value="10000"></div>
-<div class="field"><label for="us_micro_electricity_mwh">Purchased electricity (MWh)</label><input id="us_micro_electricity_mwh" name="us_micro_electricity_mwh" type="number" step="any" value="5000"></div>
-<div class="field"><label for="us_micro_grid_factor_kg_per_mwh">Grid emission factor (kg/MWh)</label><input id="us_micro_grid_factor_kg_per_mwh" name="us_micro_grid_factor_kg_per_mwh" type="number" step="any" value="386"></div>
-<div class="field"><label for="us_micro_threshold_metric_tons">Reporting threshold (metric tons)</label><input id="us_micro_threshold_metric_tons" name="us_micro_threshold_metric_tons" type="number" step="any" value="25000"></div>
+<div class="field"><label for="stationary_combustion_mmbtu">Stationary combustion (MMBtu)</label><input id="stationary_combustion_mmbtu" name="stationary_combustion_mmbtu" type="number" step="any" value="600000"></div>
+<div class="field"><label for="combustion_emission_factor_kg_mmbtu">Combustion emission factor (kg/MMBtu)</label><input id="combustion_emission_factor_kg_mmbtu" name="combustion_emission_factor_kg_mmbtu" type="number" step="any" value="53.06"></div>
+<div class="field"><label for="process_emissions_metric_tons">Process emissions (metric tons)</label><input id="process_emissions_metric_tons" name="process_emissions_metric_tons" type="number" step="any" value="10000"></div>
+<div class="field"><label for="electricity_mwh">Purchased electricity (MWh)</label><input id="electricity_mwh" name="electricity_mwh" type="number" step="any" value="5000"></div>
+<div class="field"><label for="grid_factor_kg_per_mwh">Grid emission factor (kg/MWh)</label><input id="grid_factor_kg_per_mwh" name="grid_factor_kg_per_mwh" type="number" step="any" value="386"></div>
+<div class="field"><label for="threshold_metric_tons">Reporting threshold (metric tons)</label><input id="threshold_metric_tons" name="threshold_metric_tons" type="number" step="any" value="25000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Combustion emissions (t CO2e)</span><strong id="out_combustion_emissions">-</strong></div>
 <div class="outrow"><span>Total emissions (t CO2e)</span><strong id="out_total_emissions">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">combustion_emissions = us_micro_stationary_combustion_mmbtu * us_micro_combustion_emission_factor_kg_mmbtu / 1000; electricity_emissions = us_micro_electricity_mwh * us_micro_grid_factor_kg_per_mwh / 1000; total_emissions = combustion_emissions + us_micro_process_emissions_metric_tons + electricity_emissions; over_threshold = &quot;Yes&quot; if total_emissions &gt;= us_micro_threshold_metric_tons else &quot;No&quot;; threshold_ratio_pct = total_emissions / max(1, us_micro_threshold_metric_tons) * 100  |  us_micro_stationary_combustion_mmbtu = 600000; us_micro_combustion_emission_factor_kg_mmbtu = 53.06; us_micro_process_emissions_metric_tons = 10000; us_micro_electricity_mwh = 5000; us_micro_grid_factor_kg_per_mwh = 386; us_micro_threshold_metric_tons = 25000</p>
+<p class="formula" id="worked">combustion_emissions = stationary_combustion_mmbtu * combustion_emission_factor_kg_mmbtu / 1000; electricity_emissions = electricity_mwh * grid_factor_kg_per_mwh / 1000; total_emissions = combustion_emissions + process_emissions_metric_tons + electricity_emissions; over_threshold = &quot;Yes&quot; if total_emissions &gt;= threshold_metric_tons else &quot;No&quot;; threshold_ratio_pct = total_emissions / max(1, threshold_metric_tons) * 100  |  stationary_combustion_mmbtu = 600000; combustion_emission_factor_kg_mmbtu = 53.06; process_emissions_metric_tons = 10000; electricity_mwh = 5000; grid_factor_kg_per_mwh = 386; threshold_metric_tons = 25000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_stationary_combustion_mmbtu = parseFloat(document.getElementById('us_micro_stationary_combustion_mmbtu').value);
-const us_micro_combustion_emission_factor_kg_mmbtu = parseFloat(document.getElementById('us_micro_combustion_emission_factor_kg_mmbtu').value);
-const us_micro_process_emissions_metric_tons = parseFloat(document.getElementById('us_micro_process_emissions_metric_tons').value);
-const us_micro_electricity_mwh = parseFloat(document.getElementById('us_micro_electricity_mwh').value);
-const us_micro_grid_factor_kg_per_mwh = parseFloat(document.getElementById('us_micro_grid_factor_kg_per_mwh').value);
-const us_micro_threshold_metric_tons = parseFloat(document.getElementById('us_micro_threshold_metric_tons').value);
+const stationary_combustion_mmbtu = parseFloat(document.getElementById('stationary_combustion_mmbtu').value);
+const combustion_emission_factor_kg_mmbtu = parseFloat(document.getElementById('combustion_emission_factor_kg_mmbtu').value);
+const process_emissions_metric_tons = parseFloat(document.getElementById('process_emissions_metric_tons').value);
+const electricity_mwh = parseFloat(document.getElementById('electricity_mwh').value);
+const grid_factor_kg_per_mwh = parseFloat(document.getElementById('grid_factor_kg_per_mwh').value);
+const threshold_metric_tons = parseFloat(document.getElementById('threshold_metric_tons').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_stationary_combustion_mmbtu) || !isFinite(us_micro_combustion_emission_factor_kg_mmbtu) || !isFinite(us_micro_process_emissions_metric_tons) || !isFinite(us_micro_electricity_mwh) || !isFinite(us_micro_grid_factor_kg_per_mwh) || !isFinite(us_micro_threshold_metric_tons)) { msg.textContent = 'Enter a number in every field.'; return; }
-const combustion_emissions = ((us_micro_stationary_combustion_mmbtu * us_micro_combustion_emission_factor_kg_mmbtu) / 1000);
-const electricity_emissions = ((us_micro_electricity_mwh * us_micro_grid_factor_kg_per_mwh) / 1000);
-const total_emissions = ((combustion_emissions + us_micro_process_emissions_metric_tons) + electricity_emissions);
-const over_threshold = ((total_emissions >= us_micro_threshold_metric_tons) ? "Yes" : "No");
-const threshold_ratio_pct = ((total_emissions / Math.max(1, us_micro_threshold_metric_tons)) * 100);
+if (!isFinite(stationary_combustion_mmbtu) || !isFinite(combustion_emission_factor_kg_mmbtu) || !isFinite(process_emissions_metric_tons) || !isFinite(electricity_mwh) || !isFinite(grid_factor_kg_per_mwh) || !isFinite(threshold_metric_tons)) { msg.textContent = 'Enter a number in every field.'; return; }
+const combustion_emissions = ((stationary_combustion_mmbtu * combustion_emission_factor_kg_mmbtu) / 1000);
+const electricity_emissions = ((electricity_mwh * grid_factor_kg_per_mwh) / 1000);
+const total_emissions = ((combustion_emissions + process_emissions_metric_tons) + electricity_emissions);
+const over_threshold = ((total_emissions >= threshold_metric_tons) ? "Yes" : "No");
+const threshold_ratio_pct = ((total_emissions / Math.max(1, threshold_metric_tons)) * 100);
 const numericOutputs = [combustion_emissions, total_emissions, threshold_ratio_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_combustion_emissions').textContent = fmtNum2(combus
 document.getElementById('out_total_emissions').textContent = fmtNum2(total_emissions * 1);
 document.getElementById('out_threshold_ratio_pct').textContent = fmtPct(threshold_ratio_pct * 1);
 document.getElementById('worked').textContent =
-  "combustion_emissions = us_micro_stationary_combustion_mmbtu * us_micro_combustion_emission_factor_kg_mmbtu / 1000; electricity_emissions = us_micro_electricity_mwh * us_micro_grid_factor_kg_per_mwh / 1000; total_emissions = combustion_emissions + us_micro_process_emissions_metric_tons + electricity_emissions; over_threshold = \"Yes\" if total_emissions >= us_micro_threshold_metric_tons else \"No\"; threshold_ratio_pct = total_emissions / max(1, us_micro_threshold_metric_tons) * 100" + '  |  ' +
-  ["us_micro_stationary_combustion_mmbtu = " + us_micro_stationary_combustion_mmbtu, "us_micro_combustion_emission_factor_kg_mmbtu = " + us_micro_combustion_emission_factor_kg_mmbtu, "us_micro_process_emissions_metric_tons = " + us_micro_process_emissions_metric_tons, "us_micro_electricity_mwh = " + us_micro_electricity_mwh, "us_micro_grid_factor_kg_per_mwh = " + us_micro_grid_factor_kg_per_mwh, "us_micro_threshold_metric_tons = " + us_micro_threshold_metric_tons].join('; ');
+  "combustion_emissions = stationary_combustion_mmbtu * combustion_emission_factor_kg_mmbtu / 1000; electricity_emissions = electricity_mwh * grid_factor_kg_per_mwh / 1000; total_emissions = combustion_emissions + process_emissions_metric_tons + electricity_emissions; over_threshold = \"Yes\" if total_emissions >= threshold_metric_tons else \"No\"; threshold_ratio_pct = total_emissions / max(1, threshold_metric_tons) * 100" + '  |  ' +
+  ["stationary_combustion_mmbtu = " + stationary_combustion_mmbtu, "combustion_emission_factor_kg_mmbtu = " + combustion_emission_factor_kg_mmbtu, "process_emissions_metric_tons = " + process_emissions_metric_tons, "electricity_mwh = " + electricity_mwh, "grid_factor_kg_per_mwh = " + grid_factor_kg_per_mwh, "threshold_metric_tons = " + threshold_metric_tons].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

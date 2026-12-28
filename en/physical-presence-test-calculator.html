@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Check days in a foreign country against the 330-day physical presence test and report the presence percentage, days short and whether the test is met.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_days_in_foreign_country">Days in a foreign country</label><input id="single_low_days_in_foreign_country" name="single_low_days_in_foreign_country" type="number" step="any" value="335"></div>
-<div class="field"><label for="single_low_days_in_us">Days in the United States</label><input id="single_low_days_in_us" name="single_low_days_in_us" type="number" step="any" value="20"></div>
-<div class="field"><label for="single_low_period_days">Days in the 12-month period</label><input id="single_low_period_days" name="single_low_period_days" type="number" step="any" value="365"></div>
-<div class="field"><label for="single_low_qualifying_days_required">Qualifying days required</label><input id="single_low_qualifying_days_required" name="single_low_qualifying_days_required" type="number" step="any" value="330"></div>
+<div class="field"><label for="days_in_foreign_country">Days in a foreign country</label><input id="days_in_foreign_country" name="days_in_foreign_country" type="number" step="any" value="335"></div>
+<div class="field"><label for="days_in_us">Days in the United States</label><input id="days_in_us" name="days_in_us" type="number" step="any" value="20"></div>
+<div class="field"><label for="period_days">Days in the 12-month period</label><input id="period_days" name="period_days" type="number" step="any" value="365"></div>
+<div class="field"><label for="qualifying_days_required">Qualifying days required</label><input id="qualifying_days_required" name="qualifying_days_required" type="number" step="any" value="330"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Foreign presence percentage</span><strong id="out_foreign_presence_pct">-</strong></div>
 <div class="outrow"><span>Days short of the test</span><strong id="out_shortfall_days">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">total_days_in_window = single_low_days_in_foreign_country + single_low_days_in_us; foreign_presence_pct = single_low_days_in_foreign_country / max(1, single_low_period_days) * 100; qualifies = &quot;Yes&quot; if single_low_days_in_foreign_country &gt;= single_low_qualifying_days_required else &quot;No&quot;; shortfall_days = max(0, single_low_qualifying_days_required - single_low_days_in_foreign_country)  |  single_low_days_in_foreign_country = 335; single_low_days_in_us = 20; single_low_period_days = 365; single_low_qualifying_days_required = 330</p>
+<p class="formula" id="worked">total_days_in_window = days_in_foreign_country + days_in_us; foreign_presence_pct = days_in_foreign_country / max(1, period_days) * 100; qualifies = &quot;Yes&quot; if days_in_foreign_country &gt;= qualifying_days_required else &quot;No&quot;; shortfall_days = max(0, qualifying_days_required - days_in_foreign_country)  |  days_in_foreign_country = 335; days_in_us = 20; period_days = 365; qualifying_days_required = 330</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,16 +100,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_days_in_foreign_country = parseFloat(document.getElementById('single_low_days_in_foreign_country').value);
-const single_low_days_in_us = parseFloat(document.getElementById('single_low_days_in_us').value);
-const single_low_period_days = parseFloat(document.getElementById('single_low_period_days').value);
-const single_low_qualifying_days_required = parseFloat(document.getElementById('single_low_qualifying_days_required').value);
+const days_in_foreign_country = parseFloat(document.getElementById('days_in_foreign_country').value);
+const days_in_us = parseFloat(document.getElementById('days_in_us').value);
+const period_days = parseFloat(document.getElementById('period_days').value);
+const qualifying_days_required = parseFloat(document.getElementById('qualifying_days_required').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_days_in_foreign_country) || !isFinite(single_low_days_in_us) || !isFinite(single_low_period_days) || !isFinite(single_low_qualifying_days_required)) { msg.textContent = 'Enter a number in every field.'; return; }
-const total_days_in_window = (single_low_days_in_foreign_country + single_low_days_in_us);
-const foreign_presence_pct = ((single_low_days_in_foreign_country / Math.max(1, single_low_period_days)) * 100);
-const qualifies = ((single_low_days_in_foreign_country >= single_low_qualifying_days_required) ? "Yes" : "No");
-const shortfall_days = Math.max(0, (single_low_qualifying_days_required - single_low_days_in_foreign_country));
+if (!isFinite(days_in_foreign_country) || !isFinite(days_in_us) || !isFinite(period_days) || !isFinite(qualifying_days_required)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_days_in_window = (days_in_foreign_country + days_in_us);
+const foreign_presence_pct = ((days_in_foreign_country / Math.max(1, period_days)) * 100);
+const qualifies = ((days_in_foreign_country >= qualifying_days_required) ? "Yes" : "No");
+const shortfall_days = Math.max(0, (qualifying_days_required - days_in_foreign_country));
 const numericOutputs = [foreign_presence_pct, shortfall_days];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -121,8 +121,8 @@ document.getElementById('out_shortfall_days').textContent = fmtNum(shortfall_day
 document.getElementById('out_qualifies').textContent = String(qualifies);
 document.getElementById('out_total_days_in_window').textContent = fmtNum(total_days_in_window * 1);
 document.getElementById('worked').textContent =
-  "total_days_in_window = single_low_days_in_foreign_country + single_low_days_in_us; foreign_presence_pct = single_low_days_in_foreign_country / max(1, single_low_period_days) * 100; qualifies = \"Yes\" if single_low_days_in_foreign_country >= single_low_qualifying_days_required else \"No\"; shortfall_days = max(0, single_low_qualifying_days_required - single_low_days_in_foreign_country)" + '  |  ' +
-  ["single_low_days_in_foreign_country = " + single_low_days_in_foreign_country, "single_low_days_in_us = " + single_low_days_in_us, "single_low_period_days = " + single_low_period_days, "single_low_qualifying_days_required = " + single_low_qualifying_days_required].join('; ');
+  "total_days_in_window = days_in_foreign_country + days_in_us; foreign_presence_pct = days_in_foreign_country / max(1, period_days) * 100; qualifies = \"Yes\" if days_in_foreign_country >= qualifying_days_required else \"No\"; shortfall_days = max(0, qualifying_days_required - days_in_foreign_country)" + '  |  ' +
+  ["days_in_foreign_country = " + days_in_foreign_country, "days_in_us = " + days_in_us, "period_days = " + period_days, "qualifying_days_required = " + qualifying_days_required].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

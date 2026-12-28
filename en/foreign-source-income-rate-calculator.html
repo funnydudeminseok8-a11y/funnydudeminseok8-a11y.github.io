@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Calculate net foreign-source income, the foreign effective tax rate and the foreign-source share of worldwide income that drives the FTC limitation ratio.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_foreign_branch_income">Foreign branch gross income (USD)</label><input id="saas_micro_foreign_branch_income" name="saas_micro_foreign_branch_income" type="number" step="any" value="294000"></div>
-<div class="field"><label for="saas_micro_foreign_branch_taxes">Foreign taxes paid (USD)</label><input id="saas_micro_foreign_branch_taxes" name="saas_micro_foreign_branch_taxes" type="number" step="any" value="58800"></div>
-<div class="field"><label for="saas_micro_domestic_income">Domestic taxable income (USD)</label><input id="saas_micro_domestic_income" name="saas_micro_domestic_income" type="number" step="any" value="686000"></div>
-<div class="field"><label for="saas_micro_foreign_source_expense">Foreign-source allocable expenses (USD)</label><input id="saas_micro_foreign_source_expense" name="saas_micro_foreign_source_expense" type="number" step="any" value="73500"></div>
+<div class="field"><label for="foreign_branch_income">Foreign branch gross income (USD)</label><input id="foreign_branch_income" name="foreign_branch_income" type="number" step="any" value="294000"></div>
+<div class="field"><label for="foreign_branch_taxes">Foreign taxes paid (USD)</label><input id="foreign_branch_taxes" name="foreign_branch_taxes" type="number" step="any" value="58800"></div>
+<div class="field"><label for="domestic_income">Domestic taxable income (USD)</label><input id="domestic_income" name="domestic_income" type="number" step="any" value="686000"></div>
+<div class="field"><label for="foreign_source_expense">Foreign-source allocable expenses (USD)</label><input id="foreign_source_expense" name="foreign_source_expense" type="number" step="any" value="73500"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Net foreign-source income</span><strong id="out_net_foreign_source_income">-</strong></div>
 <div class="outrow"><span>Foreign effective tax rate</span><strong id="out_foreign_effective_rate">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">net_foreign_source_income = max(0, saas_micro_foreign_branch_income - saas_micro_foreign_source_expense); foreign_effective_rate = saas_micro_foreign_branch_taxes / max(1, saas_micro_foreign_branch_income) * 100; limitation_ratio_pct = saas_micro_foreign_branch_income / max(1, saas_micro_foreign_branch_income + saas_micro_domestic_income) * 100  |  saas_micro_foreign_branch_income = 294000; saas_micro_foreign_branch_taxes = 58800; saas_micro_domestic_income = 686000; saas_micro_foreign_source_expense = 73500</p>
+<p class="formula" id="worked">net_foreign_source_income = max(0, foreign_branch_income - foreign_source_expense); foreign_effective_rate = foreign_branch_taxes / max(1, foreign_branch_income) * 100; limitation_ratio_pct = foreign_branch_income / max(1, foreign_branch_income + domestic_income) * 100  |  foreign_branch_income = 294000; foreign_branch_taxes = 58800; domestic_income = 686000; foreign_source_expense = 73500</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,15 +99,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_foreign_branch_income = parseFloat(document.getElementById('saas_micro_foreign_branch_income').value);
-const saas_micro_foreign_branch_taxes = parseFloat(document.getElementById('saas_micro_foreign_branch_taxes').value);
-const saas_micro_domestic_income = parseFloat(document.getElementById('saas_micro_domestic_income').value);
-const saas_micro_foreign_source_expense = parseFloat(document.getElementById('saas_micro_foreign_source_expense').value);
+const foreign_branch_income = parseFloat(document.getElementById('foreign_branch_income').value);
+const foreign_branch_taxes = parseFloat(document.getElementById('foreign_branch_taxes').value);
+const domestic_income = parseFloat(document.getElementById('domestic_income').value);
+const foreign_source_expense = parseFloat(document.getElementById('foreign_source_expense').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_foreign_branch_income) || !isFinite(saas_micro_foreign_branch_taxes) || !isFinite(saas_micro_domestic_income) || !isFinite(saas_micro_foreign_source_expense)) { msg.textContent = 'Enter a number in every field.'; return; }
-const net_foreign_source_income = Math.max(0, (saas_micro_foreign_branch_income - saas_micro_foreign_source_expense));
-const foreign_effective_rate = ((saas_micro_foreign_branch_taxes / Math.max(1, saas_micro_foreign_branch_income)) * 100);
-const limitation_ratio_pct = ((saas_micro_foreign_branch_income / Math.max(1, (saas_micro_foreign_branch_income + saas_micro_domestic_income))) * 100);
+if (!isFinite(foreign_branch_income) || !isFinite(foreign_branch_taxes) || !isFinite(domestic_income) || !isFinite(foreign_source_expense)) { msg.textContent = 'Enter a number in every field.'; return; }
+const net_foreign_source_income = Math.max(0, (foreign_branch_income - foreign_source_expense));
+const foreign_effective_rate = ((foreign_branch_taxes / Math.max(1, foreign_branch_income)) * 100);
+const limitation_ratio_pct = ((foreign_branch_income / Math.max(1, (foreign_branch_income + domestic_income))) * 100);
 const numericOutputs = [net_foreign_source_income, foreign_effective_rate, limitation_ratio_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -118,8 +118,8 @@ document.getElementById('out_net_foreign_source_income').textContent = fmtUsd(ne
 document.getElementById('out_foreign_effective_rate').textContent = fmtPct(foreign_effective_rate * 1);
 document.getElementById('out_limitation_ratio_pct').textContent = fmtPct(limitation_ratio_pct * 1);
 document.getElementById('worked').textContent =
-  "net_foreign_source_income = max(0, saas_micro_foreign_branch_income - saas_micro_foreign_source_expense); foreign_effective_rate = saas_micro_foreign_branch_taxes / max(1, saas_micro_foreign_branch_income) * 100; limitation_ratio_pct = saas_micro_foreign_branch_income / max(1, saas_micro_foreign_branch_income + saas_micro_domestic_income) * 100" + '  |  ' +
-  ["saas_micro_foreign_branch_income = " + saas_micro_foreign_branch_income, "saas_micro_foreign_branch_taxes = " + saas_micro_foreign_branch_taxes, "saas_micro_domestic_income = " + saas_micro_domestic_income, "saas_micro_foreign_source_expense = " + saas_micro_foreign_source_expense].join('; ');
+  "net_foreign_source_income = max(0, foreign_branch_income - foreign_source_expense); foreign_effective_rate = foreign_branch_taxes / max(1, foreign_branch_income) * 100; limitation_ratio_pct = foreign_branch_income / max(1, foreign_branch_income + domestic_income) * 100" + '  |  ' +
+  ["foreign_branch_income = " + foreign_branch_income, "foreign_branch_taxes = " + foreign_branch_taxes, "domestic_income = " + domestic_income, "foreign_source_expense = " + foreign_source_expense].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

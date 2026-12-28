@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute GILTI inclusion after the net deemed tangible income return, the deemed paid foreign tax credit and the resulting net inclusion in US taxable income.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_tested_income">Tested income (USD)</label><input id="saas_micro_tested_income" name="saas_micro_tested_income" type="number" step="any" value="735000"></div>
-<div class="field"><label for="saas_micro_qbai">Qualified business asset investment (USD)</label><input id="saas_micro_qbai" name="saas_micro_qbai" type="number" step="any" value="3920000"></div>
-<div class="field"><label for="saas_micro_deemed_return_pct">Deemed return on QBAI (%)</label><input id="saas_micro_deemed_return_pct" name="saas_micro_deemed_return_pct" type="number" step="any" value="10"></div>
-<div class="field"><label for="saas_micro_tested_foreign_tax">Foreign taxes paid on tested income (USD)</label><input id="saas_micro_tested_foreign_tax" name="saas_micro_tested_foreign_tax" type="number" step="any" value="49000"></div>
-<div class="field"><label for="saas_micro_foreign_tax_credit_pct">Foreign tax credit percentage (%)</label><input id="saas_micro_foreign_tax_credit_pct" name="saas_micro_foreign_tax_credit_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="tested_income">Tested income (USD)</label><input id="tested_income" name="tested_income" type="number" step="any" value="735000"></div>
+<div class="field"><label for="qbai">Qualified business asset investment (USD)</label><input id="qbai" name="qbai" type="number" step="any" value="3920000"></div>
+<div class="field"><label for="deemed_return_pct">Deemed return on QBAI (%)</label><input id="deemed_return_pct" name="deemed_return_pct" type="number" step="any" value="10"></div>
+<div class="field"><label for="tested_foreign_tax">Foreign taxes paid on tested income (USD)</label><input id="tested_foreign_tax" name="tested_foreign_tax" type="number" step="any" value="49000"></div>
+<div class="field"><label for="foreign_tax_credit_pct">Foreign tax credit percentage (%)</label><input id="foreign_tax_credit_pct" name="foreign_tax_credit_pct" type="number" step="any" value="80"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Net deemed tangible income return</span><strong id="out_net_deemed_return">-</strong></div>
 <div class="outrow"><span>GILTI inclusion</span><strong id="out_gilti_inclusion">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">net_deemed_return = saas_micro_qbai * saas_micro_deemed_return_pct/100; gilti_inclusion = max(0, saas_micro_tested_income - net_deemed_return); foreign_tax_credit = saas_micro_tested_foreign_tax * saas_micro_foreign_tax_credit_pct/100; net_inclusion = max(0, gilti_inclusion - foreign_tax_credit)  |  saas_micro_tested_income = 735000; saas_micro_qbai = 3920000; saas_micro_deemed_return_pct = 10; saas_micro_tested_foreign_tax = 49000; saas_micro_foreign_tax_credit_pct = 80</p>
+<p class="formula" id="worked">net_deemed_return = qbai * deemed_return_pct/100; gilti_inclusion = max(0, tested_income - net_deemed_return); foreign_tax_credit = tested_foreign_tax * foreign_tax_credit_pct/100; net_inclusion = max(0, gilti_inclusion - foreign_tax_credit)  |  tested_income = 735000; qbai = 3920000; deemed_return_pct = 10; tested_foreign_tax = 49000; foreign_tax_credit_pct = 80</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,16 +102,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_tested_income = parseFloat(document.getElementById('saas_micro_tested_income').value);
-const saas_micro_qbai = parseFloat(document.getElementById('saas_micro_qbai').value);
-const saas_micro_deemed_return_pct = parseFloat(document.getElementById('saas_micro_deemed_return_pct').value);
-const saas_micro_tested_foreign_tax = parseFloat(document.getElementById('saas_micro_tested_foreign_tax').value);
-const saas_micro_foreign_tax_credit_pct = parseFloat(document.getElementById('saas_micro_foreign_tax_credit_pct').value);
+const tested_income = parseFloat(document.getElementById('tested_income').value);
+const qbai = parseFloat(document.getElementById('qbai').value);
+const deemed_return_pct = parseFloat(document.getElementById('deemed_return_pct').value);
+const tested_foreign_tax = parseFloat(document.getElementById('tested_foreign_tax').value);
+const foreign_tax_credit_pct = parseFloat(document.getElementById('foreign_tax_credit_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_tested_income) || !isFinite(saas_micro_qbai) || !isFinite(saas_micro_deemed_return_pct) || !isFinite(saas_micro_tested_foreign_tax) || !isFinite(saas_micro_foreign_tax_credit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const net_deemed_return = ((saas_micro_qbai * saas_micro_deemed_return_pct) / 100);
-const gilti_inclusion = Math.max(0, (saas_micro_tested_income - net_deemed_return));
-const foreign_tax_credit = ((saas_micro_tested_foreign_tax * saas_micro_foreign_tax_credit_pct) / 100);
+if (!isFinite(tested_income) || !isFinite(qbai) || !isFinite(deemed_return_pct) || !isFinite(tested_foreign_tax) || !isFinite(foreign_tax_credit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const net_deemed_return = ((qbai * deemed_return_pct) / 100);
+const gilti_inclusion = Math.max(0, (tested_income - net_deemed_return));
+const foreign_tax_credit = ((tested_foreign_tax * foreign_tax_credit_pct) / 100);
 const net_inclusion = Math.max(0, (gilti_inclusion - foreign_tax_credit));
 const numericOutputs = [net_deemed_return, gilti_inclusion, foreign_tax_credit, net_inclusion];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -124,8 +124,8 @@ document.getElementById('out_gilti_inclusion').textContent = fmtUsd(gilti_inclus
 document.getElementById('out_foreign_tax_credit').textContent = fmtUsd(foreign_tax_credit * 1);
 document.getElementById('out_net_inclusion').textContent = fmtUsd(net_inclusion * 1);
 document.getElementById('worked').textContent =
-  "net_deemed_return = saas_micro_qbai * saas_micro_deemed_return_pct/100; gilti_inclusion = max(0, saas_micro_tested_income - net_deemed_return); foreign_tax_credit = saas_micro_tested_foreign_tax * saas_micro_foreign_tax_credit_pct/100; net_inclusion = max(0, gilti_inclusion - foreign_tax_credit)" + '  |  ' +
-  ["saas_micro_tested_income = " + saas_micro_tested_income, "saas_micro_qbai = " + saas_micro_qbai, "saas_micro_deemed_return_pct = " + saas_micro_deemed_return_pct, "saas_micro_tested_foreign_tax = " + saas_micro_tested_foreign_tax, "saas_micro_foreign_tax_credit_pct = " + saas_micro_foreign_tax_credit_pct].join('; ');
+  "net_deemed_return = qbai * deemed_return_pct/100; gilti_inclusion = max(0, tested_income - net_deemed_return); foreign_tax_credit = tested_foreign_tax * foreign_tax_credit_pct/100; net_inclusion = max(0, gilti_inclusion - foreign_tax_credit)" + '  |  ' +
+  ["tested_income = " + tested_income, "qbai = " + qbai, "deemed_return_pct = " + deemed_return_pct, "tested_foreign_tax = " + tested_foreign_tax, "foreign_tax_credit_pct = " + foreign_tax_credit_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

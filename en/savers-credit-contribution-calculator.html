@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Combine 401(k) and IRA contributions, cap the eligible amount, test the AGI cutoff and apply the Saver's Credit rate to see the credit earned.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_contributions_401k">401(k) contributions (USD)</label><input id="single_low_contributions_401k" name="single_low_contributions_401k" type="number" step="any" value="2400"></div>
-<div class="field"><label for="single_low_contributions_ira">Traditional IRA contributions (USD)</label><input id="single_low_contributions_ira" name="single_low_contributions_ira" type="number" step="any" value="1200"></div>
-<div class="field"><label for="single_low_contribution_cap">Credit-eligible contribution cap (USD)</label><input id="single_low_contribution_cap" name="single_low_contribution_cap" type="number" step="any" value="800.0"></div>
-<div class="field"><label for="single_low_agi">Adjusted gross income (USD)</label><input id="single_low_agi" name="single_low_agi" type="number" step="any" value="24000"></div>
-<div class="field"><label for="single_low_cutoff_agi">AGI cutoff for any credit (USD)</label><input id="single_low_cutoff_agi" name="single_low_cutoff_agi" type="number" step="any" value="31600"></div>
-<div class="field"><label for="single_low_saver_rate_pct">Credit rate (%)</label><input id="single_low_saver_rate_pct" name="single_low_saver_rate_pct" type="number" step="any" value="10"></div>
+<div class="field"><label for="contributions_401k">401(k) contributions (USD)</label><input id="contributions_401k" name="contributions_401k" type="number" step="any" value="2400"></div>
+<div class="field"><label for="contributions_ira">Traditional IRA contributions (USD)</label><input id="contributions_ira" name="contributions_ira" type="number" step="any" value="1200"></div>
+<div class="field"><label for="contribution_cap">Credit-eligible contribution cap (USD)</label><input id="contribution_cap" name="contribution_cap" type="number" step="any" value="800.0"></div>
+<div class="field"><label for="agi">Adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="24000"></div>
+<div class="field"><label for="cutoff_agi">AGI cutoff for any credit (USD)</label><input id="cutoff_agi" name="cutoff_agi" type="number" step="any" value="31600"></div>
+<div class="field"><label for="saver_rate_pct">Credit rate (%)</label><input id="saver_rate_pct" name="saver_rate_pct" type="number" step="any" value="10"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total retirement contributions</span><strong id="out_total_contributions">-</strong></div>
 <div class="outrow"><span>Credit-eligible amount</span><strong id="out_eligible_amount">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">total_contributions = single_low_contributions_401k + single_low_contributions_ira; eligible_amount = min(total_contributions, single_low_contribution_cap); eligible_status = &quot;Yes&quot; if single_low_agi &lt;= single_low_cutoff_agi else &quot;No&quot;; credit = eligible_amount * single_low_saver_rate_pct/100 if single_low_agi &lt;= single_low_cutoff_agi else 0; share_eligible_pct = eligible_amount / max(1, total_contributions) * 100  |  single_low_contributions_401k = 2400; single_low_contributions_ira = 1200; single_low_contribution_cap = 800.0; single_low_agi = 24000; single_low_cutoff_agi = 31600; single_low_saver_rate_pct = 10</p>
+<p class="formula" id="worked">total_contributions = contributions_401k + contributions_ira; eligible_amount = min(total_contributions, contribution_cap); eligible_status = &quot;Yes&quot; if agi &lt;= cutoff_agi else &quot;No&quot;; credit = eligible_amount * saver_rate_pct/100 if agi &lt;= cutoff_agi else 0; share_eligible_pct = eligible_amount / max(1, total_contributions) * 100  |  contributions_401k = 2400; contributions_ira = 1200; contribution_cap = 800.0; agi = 24000; cutoff_agi = 31600; saver_rate_pct = 10</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_contributions_401k = parseFloat(document.getElementById('single_low_contributions_401k').value);
-const single_low_contributions_ira = parseFloat(document.getElementById('single_low_contributions_ira').value);
-const single_low_contribution_cap = parseFloat(document.getElementById('single_low_contribution_cap').value);
-const single_low_agi = parseFloat(document.getElementById('single_low_agi').value);
-const single_low_cutoff_agi = parseFloat(document.getElementById('single_low_cutoff_agi').value);
-const single_low_saver_rate_pct = parseFloat(document.getElementById('single_low_saver_rate_pct').value);
+const contributions_401k = parseFloat(document.getElementById('contributions_401k').value);
+const contributions_ira = parseFloat(document.getElementById('contributions_ira').value);
+const contribution_cap = parseFloat(document.getElementById('contribution_cap').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const cutoff_agi = parseFloat(document.getElementById('cutoff_agi').value);
+const saver_rate_pct = parseFloat(document.getElementById('saver_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_contributions_401k) || !isFinite(single_low_contributions_ira) || !isFinite(single_low_contribution_cap) || !isFinite(single_low_agi) || !isFinite(single_low_cutoff_agi) || !isFinite(single_low_saver_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const total_contributions = (single_low_contributions_401k + single_low_contributions_ira);
-const eligible_amount = Math.min(total_contributions, single_low_contribution_cap);
-const eligible_status = ((single_low_agi <= single_low_cutoff_agi) ? "Yes" : "No");
-const credit = ((single_low_agi <= single_low_cutoff_agi) ? ((eligible_amount * single_low_saver_rate_pct) / 100) : 0);
+if (!isFinite(contributions_401k) || !isFinite(contributions_ira) || !isFinite(contribution_cap) || !isFinite(agi) || !isFinite(cutoff_agi) || !isFinite(saver_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_contributions = (contributions_401k + contributions_ira);
+const eligible_amount = Math.min(total_contributions, contribution_cap);
+const eligible_status = ((agi <= cutoff_agi) ? "Yes" : "No");
+const credit = ((agi <= cutoff_agi) ? ((eligible_amount * saver_rate_pct) / 100) : 0);
 const share_eligible_pct = ((eligible_amount / Math.max(1, total_contributions)) * 100);
 const numericOutputs = [total_contributions, eligible_amount, credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -124,8 +124,8 @@ document.getElementById('out_total_contributions').textContent = fmtUsd(total_co
 document.getElementById('out_eligible_amount').textContent = fmtUsd(eligible_amount * 1);
 document.getElementById('out_credit').textContent = fmtUsd(credit * 1);
 document.getElementById('worked').textContent =
-  "total_contributions = single_low_contributions_401k + single_low_contributions_ira; eligible_amount = min(total_contributions, single_low_contribution_cap); eligible_status = \"Yes\" if single_low_agi <= single_low_cutoff_agi else \"No\"; credit = eligible_amount * single_low_saver_rate_pct/100 if single_low_agi <= single_low_cutoff_agi else 0; share_eligible_pct = eligible_amount / max(1, total_contributions) * 100" + '  |  ' +
-  ["single_low_contributions_401k = " + single_low_contributions_401k, "single_low_contributions_ira = " + single_low_contributions_ira, "single_low_contribution_cap = " + single_low_contribution_cap, "single_low_agi = " + single_low_agi, "single_low_cutoff_agi = " + single_low_cutoff_agi, "single_low_saver_rate_pct = " + single_low_saver_rate_pct].join('; ');
+  "total_contributions = contributions_401k + contributions_ira; eligible_amount = min(total_contributions, contribution_cap); eligible_status = \"Yes\" if agi <= cutoff_agi else \"No\"; credit = eligible_amount * saver_rate_pct/100 if agi <= cutoff_agi else 0; share_eligible_pct = eligible_amount / max(1, total_contributions) * 100" + '  |  ' +
+  ["contributions_401k = " + contributions_401k, "contributions_ira = " + contributions_ira, "contribution_cap = " + contribution_cap, "agi = " + agi, "cutoff_agi = " + cutoff_agi, "saver_rate_pct = " + saver_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

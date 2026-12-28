@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Split a loss on a sale to a related party into the disallowed portion and the allowed portion using the ownership attribution threshold.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="agriculture_enterprise_sale_price">Sale price (USD)</label><input id="agriculture_enterprise_sale_price" name="agriculture_enterprise_sale_price" type="number" step="any" value="4680000"></div>
-<div class="field"><label for="agriculture_enterprise_adjusted_basis">Adjusted basis (USD)</label><input id="agriculture_enterprise_adjusted_basis" name="agriculture_enterprise_adjusted_basis" type="number" step="any" value="6080000"></div>
-<div class="field"><label for="agriculture_enterprise_ownership_pct">Buyer ownership after attribution (%)</label><input id="agriculture_enterprise_ownership_pct" name="agriculture_enterprise_ownership_pct" type="number" step="any" value="65"></div>
-<div class="field"><label for="agriculture_enterprise_threshold_pct">Related-party ownership threshold (%)</label><input id="agriculture_enterprise_threshold_pct" name="agriculture_enterprise_threshold_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="sale_price">Sale price (USD)</label><input id="sale_price" name="sale_price" type="number" step="any" value="4680000"></div>
+<div class="field"><label for="adjusted_basis">Adjusted basis (USD)</label><input id="adjusted_basis" name="adjusted_basis" type="number" step="any" value="6080000"></div>
+<div class="field"><label for="ownership_pct">Buyer ownership after attribution (%)</label><input id="ownership_pct" name="ownership_pct" type="number" step="any" value="65"></div>
+<div class="field"><label for="threshold_pct">Related-party ownership threshold (%)</label><input id="threshold_pct" name="threshold_pct" type="number" step="any" value="50"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Realized loss</span><strong id="out_gross_loss">-</strong></div>
 <div class="outrow"><span>Disallowed loss</span><strong id="out_disallowed_loss">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">gross_loss = max(0, agriculture_enterprise_adjusted_basis - agriculture_enterprise_sale_price); disallowed_loss = gross_loss if agriculture_enterprise_ownership_pct &gt; agriculture_enterprise_threshold_pct else 0; allowed_loss = gross_loss - disallowed_loss  |  agriculture_enterprise_sale_price = 4680000; agriculture_enterprise_adjusted_basis = 6080000; agriculture_enterprise_ownership_pct = 65; agriculture_enterprise_threshold_pct = 50</p>
+<p class="formula" id="worked">gross_loss = max(0, adjusted_basis - sale_price); disallowed_loss = gross_loss if ownership_pct &gt; threshold_pct else 0; allowed_loss = gross_loss - disallowed_loss  |  sale_price = 4680000; adjusted_basis = 6080000; ownership_pct = 65; threshold_pct = 50</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,14 +99,14 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const agriculture_enterprise_sale_price = parseFloat(document.getElementById('agriculture_enterprise_sale_price').value);
-const agriculture_enterprise_adjusted_basis = parseFloat(document.getElementById('agriculture_enterprise_adjusted_basis').value);
-const agriculture_enterprise_ownership_pct = parseFloat(document.getElementById('agriculture_enterprise_ownership_pct').value);
-const agriculture_enterprise_threshold_pct = parseFloat(document.getElementById('agriculture_enterprise_threshold_pct').value);
+const sale_price = parseFloat(document.getElementById('sale_price').value);
+const adjusted_basis = parseFloat(document.getElementById('adjusted_basis').value);
+const ownership_pct = parseFloat(document.getElementById('ownership_pct').value);
+const threshold_pct = parseFloat(document.getElementById('threshold_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(agriculture_enterprise_sale_price) || !isFinite(agriculture_enterprise_adjusted_basis) || !isFinite(agriculture_enterprise_ownership_pct) || !isFinite(agriculture_enterprise_threshold_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const gross_loss = Math.max(0, (agriculture_enterprise_adjusted_basis - agriculture_enterprise_sale_price));
-const disallowed_loss = ((agriculture_enterprise_ownership_pct > agriculture_enterprise_threshold_pct) ? gross_loss : 0);
+if (!isFinite(sale_price) || !isFinite(adjusted_basis) || !isFinite(ownership_pct) || !isFinite(threshold_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const gross_loss = Math.max(0, (adjusted_basis - sale_price));
+const disallowed_loss = ((ownership_pct > threshold_pct) ? gross_loss : 0);
 const allowed_loss = (gross_loss - disallowed_loss);
 const numericOutputs = [gross_loss, disallowed_loss, allowed_loss];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -118,8 +118,8 @@ document.getElementById('out_gross_loss').textContent = fmtUsd(gross_loss * 1);
 document.getElementById('out_disallowed_loss').textContent = fmtUsd(disallowed_loss * 1);
 document.getElementById('out_allowed_loss').textContent = fmtUsd(allowed_loss * 1);
 document.getElementById('worked').textContent =
-  "gross_loss = max(0, agriculture_enterprise_adjusted_basis - agriculture_enterprise_sale_price); disallowed_loss = gross_loss if agriculture_enterprise_ownership_pct > agriculture_enterprise_threshold_pct else 0; allowed_loss = gross_loss - disallowed_loss" + '  |  ' +
-  ["agriculture_enterprise_sale_price = " + agriculture_enterprise_sale_price, "agriculture_enterprise_adjusted_basis = " + agriculture_enterprise_adjusted_basis, "agriculture_enterprise_ownership_pct = " + agriculture_enterprise_ownership_pct, "agriculture_enterprise_threshold_pct = " + agriculture_enterprise_threshold_pct].join('; ');
+  "gross_loss = max(0, adjusted_basis - sale_price); disallowed_loss = gross_loss if ownership_pct > threshold_pct else 0; allowed_loss = gross_loss - disallowed_loss" + '  |  ' +
+  ["sale_price = " + sale_price, "adjusted_basis = " + adjusted_basis, "ownership_pct = " + ownership_pct, "threshold_pct = " + threshold_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

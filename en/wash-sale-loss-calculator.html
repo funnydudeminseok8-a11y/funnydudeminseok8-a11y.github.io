@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Match replacement shares bought inside the wash-sale window and split the realized loss into the disallowed wash-sale amount and the allowed loss.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_shares_sold">Shares sold</label><input id="saas_micro_shares_sold" name="saas_micro_shares_sold" type="number" step="any" value="100"></div>
-<div class="field"><label for="saas_micro_sale_price_per_share">Sale price per share (USD)</label><input id="saas_micro_sale_price_per_share" name="saas_micro_sale_price_per_share" type="number" step="any" value="19.6"></div>
-<div class="field"><label for="saas_micro_purchase_price_per_share">Original purchase price per share (USD)</label><input id="saas_micro_purchase_price_per_share" name="saas_micro_purchase_price_per_share" type="number" step="any" value="24.5"></div>
-<div class="field"><label for="saas_micro_replacement_shares">Replacement shares purchased</label><input id="saas_micro_replacement_shares" name="saas_micro_replacement_shares" type="number" step="any" value="80"></div>
-<div class="field"><label for="saas_micro_replacement_price">Replacement purchase price per share (USD)</label><input id="saas_micro_replacement_price" name="saas_micro_replacement_price" type="number" step="any" value="20.6"></div>
+<div class="field"><label for="shares_sold">Shares sold</label><input id="shares_sold" name="shares_sold" type="number" step="any" value="100"></div>
+<div class="field"><label for="sale_price_per_share">Sale price per share (USD)</label><input id="sale_price_per_share" name="sale_price_per_share" type="number" step="any" value="19.6"></div>
+<div class="field"><label for="purchase_price_per_share">Original purchase price per share (USD)</label><input id="purchase_price_per_share" name="purchase_price_per_share" type="number" step="any" value="24.5"></div>
+<div class="field"><label for="replacement_shares">Replacement shares purchased</label><input id="replacement_shares" name="replacement_shares" type="number" step="any" value="80"></div>
+<div class="field"><label for="replacement_price">Replacement purchase price per share (USD)</label><input id="replacement_price" name="replacement_price" type="number" step="any" value="20.6"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Realized loss</span><strong id="out_realized_loss">-</strong></div>
 <div class="outrow"><span>Disallowed wash-sale loss</span><strong id="out_disallowed_loss">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">per_share_loss = saas_micro_purchase_price_per_share - saas_micro_sale_price_per_share; realized_loss = per_share_loss * saas_micro_shares_sold; matched_shares = min(saas_micro_shares_sold, saas_micro_replacement_shares); disallowed_loss = max(0, per_share_loss) * matched_shares; allowed_loss = realized_loss - disallowed_loss; adjusted_replacement_basis = saas_micro_replacement_price * matched_shares + disallowed_loss  |  saas_micro_shares_sold = 100; saas_micro_sale_price_per_share = 19.6; saas_micro_purchase_price_per_share = 24.5; saas_micro_replacement_shares = 80; saas_micro_replacement_price = 20.6</p>
+<p class="formula" id="worked">per_share_loss = purchase_price_per_share - sale_price_per_share; realized_loss = per_share_loss * shares_sold; matched_shares = min(shares_sold, replacement_shares); disallowed_loss = max(0, per_share_loss) * matched_shares; allowed_loss = realized_loss - disallowed_loss; adjusted_replacement_basis = replacement_price * matched_shares + disallowed_loss  |  shares_sold = 100; sale_price_per_share = 19.6; purchase_price_per_share = 24.5; replacement_shares = 80; replacement_price = 20.6</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_shares_sold = parseFloat(document.getElementById('saas_micro_shares_sold').value);
-const saas_micro_sale_price_per_share = parseFloat(document.getElementById('saas_micro_sale_price_per_share').value);
-const saas_micro_purchase_price_per_share = parseFloat(document.getElementById('saas_micro_purchase_price_per_share').value);
-const saas_micro_replacement_shares = parseFloat(document.getElementById('saas_micro_replacement_shares').value);
-const saas_micro_replacement_price = parseFloat(document.getElementById('saas_micro_replacement_price').value);
+const shares_sold = parseFloat(document.getElementById('shares_sold').value);
+const sale_price_per_share = parseFloat(document.getElementById('sale_price_per_share').value);
+const purchase_price_per_share = parseFloat(document.getElementById('purchase_price_per_share').value);
+const replacement_shares = parseFloat(document.getElementById('replacement_shares').value);
+const replacement_price = parseFloat(document.getElementById('replacement_price').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_shares_sold) || !isFinite(saas_micro_sale_price_per_share) || !isFinite(saas_micro_purchase_price_per_share) || !isFinite(saas_micro_replacement_shares) || !isFinite(saas_micro_replacement_price)) { msg.textContent = 'Enter a number in every field.'; return; }
-const per_share_loss = (saas_micro_purchase_price_per_share - saas_micro_sale_price_per_share);
-const realized_loss = (per_share_loss * saas_micro_shares_sold);
-const matched_shares = Math.min(saas_micro_shares_sold, saas_micro_replacement_shares);
+if (!isFinite(shares_sold) || !isFinite(sale_price_per_share) || !isFinite(purchase_price_per_share) || !isFinite(replacement_shares) || !isFinite(replacement_price)) { msg.textContent = 'Enter a number in every field.'; return; }
+const per_share_loss = (purchase_price_per_share - sale_price_per_share);
+const realized_loss = (per_share_loss * shares_sold);
+const matched_shares = Math.min(shares_sold, replacement_shares);
 const disallowed_loss = (Math.max(0, per_share_loss) * matched_shares);
 const allowed_loss = (realized_loss - disallowed_loss);
-const adjusted_replacement_basis = ((saas_micro_replacement_price * matched_shares) + disallowed_loss);
+const adjusted_replacement_basis = ((replacement_price * matched_shares) + disallowed_loss);
 const numericOutputs = [realized_loss, disallowed_loss, allowed_loss, adjusted_replacement_basis];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_disallowed_loss').textContent = fmtUsd(disallowed_l
 document.getElementById('out_allowed_loss').textContent = fmtUsd(allowed_loss * 1);
 document.getElementById('out_adjusted_replacement_basis').textContent = fmtUsd(adjusted_replacement_basis * 1);
 document.getElementById('worked').textContent =
-  "per_share_loss = saas_micro_purchase_price_per_share - saas_micro_sale_price_per_share; realized_loss = per_share_loss * saas_micro_shares_sold; matched_shares = min(saas_micro_shares_sold, saas_micro_replacement_shares); disallowed_loss = max(0, per_share_loss) * matched_shares; allowed_loss = realized_loss - disallowed_loss; adjusted_replacement_basis = saas_micro_replacement_price * matched_shares + disallowed_loss" + '  |  ' +
-  ["saas_micro_shares_sold = " + saas_micro_shares_sold, "saas_micro_sale_price_per_share = " + saas_micro_sale_price_per_share, "saas_micro_purchase_price_per_share = " + saas_micro_purchase_price_per_share, "saas_micro_replacement_shares = " + saas_micro_replacement_shares, "saas_micro_replacement_price = " + saas_micro_replacement_price].join('; ');
+  "per_share_loss = purchase_price_per_share - sale_price_per_share; realized_loss = per_share_loss * shares_sold; matched_shares = min(shares_sold, replacement_shares); disallowed_loss = max(0, per_share_loss) * matched_shares; allowed_loss = realized_loss - disallowed_loss; adjusted_replacement_basis = replacement_price * matched_shares + disallowed_loss" + '  |  ' +
+  ["shares_sold = " + shares_sold, "sale_price_per_share = " + sale_price_per_share, "purchase_price_per_share = " + purchase_price_per_share, "replacement_shares = " + replacement_shares, "replacement_price = " + replacement_price].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

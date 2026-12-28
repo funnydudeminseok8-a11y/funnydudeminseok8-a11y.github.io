@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Determine a corporation's required annual estimated tax payment from current-year tax or the prior-year safe harbor, then split it into four installments.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_current_year_tax">Current-year tax (USD)</label><input id="saas_micro_current_year_tax" name="saas_micro_current_year_tax" type="number" step="any" value="392000"></div>
-<div class="field"><label for="saas_micro_prior_year_tax">Prior-year tax (USD)</label><input id="saas_micro_prior_year_tax" name="saas_micro_prior_year_tax" type="number" step="any" value="343000"></div>
-<div class="field"><label for="saas_micro_small_corp_threshold">Prior-year tax threshold for safe harbor (USD)</label><input id="saas_micro_small_corp_threshold" name="saas_micro_small_corp_threshold" type="number" step="any" value="490000"></div>
-<div class="field"><label for="saas_micro_prior_year_months">Months covered by the prior-year return</label><input id="saas_micro_prior_year_months" name="saas_micro_prior_year_months" type="number" step="any" value="12"></div>
+<div class="field"><label for="current_year_tax">Current-year tax (USD)</label><input id="current_year_tax" name="current_year_tax" type="number" step="any" value="392000"></div>
+<div class="field"><label for="prior_year_tax">Prior-year tax (USD)</label><input id="prior_year_tax" name="prior_year_tax" type="number" step="any" value="343000"></div>
+<div class="field"><label for="small_corp_threshold">Prior-year tax threshold for safe harbor (USD)</label><input id="small_corp_threshold" name="small_corp_threshold" type="number" step="any" value="490000"></div>
+<div class="field"><label for="prior_year_months">Months covered by the prior-year return</label><input id="prior_year_months" name="prior_year_months" type="number" step="any" value="12"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Required annual payment</span><strong id="out_annual_required">-</strong></div>
 <div class="outrow"><span>Each quarterly installment</span><strong id="out_quarterly_installment">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">prior_ok = 1 if saas_micro_prior_year_tax &lt;= saas_micro_small_corp_threshold and saas_micro_prior_year_months &gt;= 12 else 0; annual_required = min(saas_micro_current_year_tax, saas_micro_prior_year_tax) if prior_ok == 1 else saas_micro_current_year_tax; quarterly_installment = annual_required / 4; safe_harbor_option = &quot;Prior-year safe harbor&quot; if prior_ok == 1 else &quot;Current-year tax&quot;  |  saas_micro_current_year_tax = 392000; saas_micro_prior_year_tax = 343000; saas_micro_small_corp_threshold = 490000; saas_micro_prior_year_months = 12</p>
+<p class="formula" id="worked">prior_ok = 1 if prior_year_tax &lt;= small_corp_threshold and prior_year_months &gt;= 12 else 0; annual_required = min(current_year_tax, prior_year_tax) if prior_ok == 1 else current_year_tax; quarterly_installment = annual_required / 4; safe_harbor_option = &quot;Prior-year safe harbor&quot; if prior_ok == 1 else &quot;Current-year tax&quot;  |  current_year_tax = 392000; prior_year_tax = 343000; small_corp_threshold = 490000; prior_year_months = 12</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,14 +99,14 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_current_year_tax = parseFloat(document.getElementById('saas_micro_current_year_tax').value);
-const saas_micro_prior_year_tax = parseFloat(document.getElementById('saas_micro_prior_year_tax').value);
-const saas_micro_small_corp_threshold = parseFloat(document.getElementById('saas_micro_small_corp_threshold').value);
-const saas_micro_prior_year_months = parseFloat(document.getElementById('saas_micro_prior_year_months').value);
+const current_year_tax = parseFloat(document.getElementById('current_year_tax').value);
+const prior_year_tax = parseFloat(document.getElementById('prior_year_tax').value);
+const small_corp_threshold = parseFloat(document.getElementById('small_corp_threshold').value);
+const prior_year_months = parseFloat(document.getElementById('prior_year_months').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_current_year_tax) || !isFinite(saas_micro_prior_year_tax) || !isFinite(saas_micro_small_corp_threshold) || !isFinite(saas_micro_prior_year_months)) { msg.textContent = 'Enter a number in every field.'; return; }
-const prior_ok = (((saas_micro_prior_year_tax <= saas_micro_small_corp_threshold) && (saas_micro_prior_year_months >= 12)) ? 1 : 0);
-const annual_required = ((prior_ok === 1) ? Math.min(saas_micro_current_year_tax, saas_micro_prior_year_tax) : saas_micro_current_year_tax);
+if (!isFinite(current_year_tax) || !isFinite(prior_year_tax) || !isFinite(small_corp_threshold) || !isFinite(prior_year_months)) { msg.textContent = 'Enter a number in every field.'; return; }
+const prior_ok = (((prior_year_tax <= small_corp_threshold) && (prior_year_months >= 12)) ? 1 : 0);
+const annual_required = ((prior_ok === 1) ? Math.min(current_year_tax, prior_year_tax) : current_year_tax);
 const quarterly_installment = (annual_required / 4);
 const safe_harbor_option = ((prior_ok === 1) ? "Prior-year safe harbor" : "Current-year tax");
 const numericOutputs = [annual_required, quarterly_installment];
@@ -119,8 +119,8 @@ document.getElementById('out_annual_required').textContent = fmtUsd(annual_requi
 document.getElementById('out_quarterly_installment').textContent = fmtUsd(quarterly_installment * 1);
 document.getElementById('out_safe_harbor_option').textContent = String(safe_harbor_option);
 document.getElementById('worked').textContent =
-  "prior_ok = 1 if saas_micro_prior_year_tax <= saas_micro_small_corp_threshold and saas_micro_prior_year_months >= 12 else 0; annual_required = min(saas_micro_current_year_tax, saas_micro_prior_year_tax) if prior_ok == 1 else saas_micro_current_year_tax; quarterly_installment = annual_required / 4; safe_harbor_option = \"Prior-year safe harbor\" if prior_ok == 1 else \"Current-year tax\"" + '  |  ' +
-  ["saas_micro_current_year_tax = " + saas_micro_current_year_tax, "saas_micro_prior_year_tax = " + saas_micro_prior_year_tax, "saas_micro_small_corp_threshold = " + saas_micro_small_corp_threshold, "saas_micro_prior_year_months = " + saas_micro_prior_year_months].join('; ');
+  "prior_ok = 1 if prior_year_tax <= small_corp_threshold and prior_year_months >= 12 else 0; annual_required = min(current_year_tax, prior_year_tax) if prior_ok == 1 else current_year_tax; quarterly_installment = annual_required / 4; safe_harbor_option = \"Prior-year safe harbor\" if prior_ok == 1 else \"Current-year tax\"" + '  |  ' +
+  ["current_year_tax = " + current_year_tax, "prior_year_tax = " + prior_year_tax, "small_corp_threshold = " + small_corp_threshold, "prior_year_months = " + prior_year_months].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

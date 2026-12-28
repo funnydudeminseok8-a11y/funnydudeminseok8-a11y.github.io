@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Measure the hours between discovering a personal data breach and notifying the regulator, and see the hours remaining before the 72-hour GDPR deadline.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_discovery_hour">Discovery hour (0-23)</label><input id="saas_micro_discovery_hour" name="saas_micro_discovery_hour" type="number" step="any" value="9"></div>
-<div class="field"><label for="saas_micro_discovery_minute">Discovery minute</label><input id="saas_micro_discovery_minute" name="saas_micro_discovery_minute" type="number" step="any" value="30"></div>
-<div class="field"><label for="saas_micro_notification_hour">Notification hour (0-23)</label><input id="saas_micro_notification_hour" name="saas_micro_notification_hour" type="number" step="any" value="20"></div>
-<div class="field"><label for="saas_micro_notification_minute">Notification minute</label><input id="saas_micro_notification_minute" name="saas_micro_notification_minute" type="number" step="any" value="0"></div>
-<div class="field"><label for="saas_micro_elapsed_days">Whole days between discovery and notice</label><input id="saas_micro_elapsed_days" name="saas_micro_elapsed_days" type="number" step="any" value="0"></div>
-<div class="field"><label for="saas_micro_notice_hours">Notice deadline in hours</label><input id="saas_micro_notice_hours" name="saas_micro_notice_hours" type="number" step="any" value="72"></div>
+<div class="field"><label for="discovery_hour">Discovery hour (0-23)</label><input id="discovery_hour" name="discovery_hour" type="number" step="any" value="9"></div>
+<div class="field"><label for="discovery_minute">Discovery minute</label><input id="discovery_minute" name="discovery_minute" type="number" step="any" value="30"></div>
+<div class="field"><label for="notification_hour">Notification hour (0-23)</label><input id="notification_hour" name="notification_hour" type="number" step="any" value="20"></div>
+<div class="field"><label for="notification_minute">Notification minute</label><input id="notification_minute" name="notification_minute" type="number" step="any" value="0"></div>
+<div class="field"><label for="elapsed_days">Whole days between discovery and notice</label><input id="elapsed_days" name="elapsed_days" type="number" step="any" value="0"></div>
+<div class="field"><label for="notice_hours">Notice deadline in hours</label><input id="notice_hours" name="notice_hours" type="number" step="any" value="72"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Hours from discovery to notice</span><strong id="out_elapsed_hours">-</strong></div>
 <div class="outrow"><span>Hours remaining before deadline</span><strong id="out_hours_remaining">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">discovery_min = saas_micro_discovery_hour * 60 + saas_micro_discovery_minute; notice_min = saas_micro_notification_hour * 60 + saas_micro_notification_minute + saas_micro_elapsed_days * 1440; elapsed_hours = (notice_min - discovery_min) / 60; hours_remaining = saas_micro_notice_hours - elapsed_hours; on_time = &quot;Yes&quot; if elapsed_hours &lt;= saas_micro_notice_hours else &quot;No&quot;  |  saas_micro_discovery_hour = 9; saas_micro_discovery_minute = 30; saas_micro_notification_hour = 20; saas_micro_notification_minute = 0; saas_micro_elapsed_days = 0; saas_micro_notice_hours = 72</p>
+<p class="formula" id="worked">discovery_min = discovery_hour * 60 + discovery_minute; notice_min = notification_hour * 60 + notification_minute + elapsed_days * 1440; elapsed_hours = (notice_min - discovery_min) / 60; hours_remaining = notice_hours - elapsed_hours; on_time = &quot;Yes&quot; if elapsed_hours &lt;= notice_hours else &quot;No&quot;  |  discovery_hour = 9; discovery_minute = 30; notification_hour = 20; notification_minute = 0; elapsed_days = 0; notice_hours = 72</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_discovery_hour = parseFloat(document.getElementById('saas_micro_discovery_hour').value);
-const saas_micro_discovery_minute = parseFloat(document.getElementById('saas_micro_discovery_minute').value);
-const saas_micro_notification_hour = parseFloat(document.getElementById('saas_micro_notification_hour').value);
-const saas_micro_notification_minute = parseFloat(document.getElementById('saas_micro_notification_minute').value);
-const saas_micro_elapsed_days = parseFloat(document.getElementById('saas_micro_elapsed_days').value);
-const saas_micro_notice_hours = parseFloat(document.getElementById('saas_micro_notice_hours').value);
+const discovery_hour = parseFloat(document.getElementById('discovery_hour').value);
+const discovery_minute = parseFloat(document.getElementById('discovery_minute').value);
+const notification_hour = parseFloat(document.getElementById('notification_hour').value);
+const notification_minute = parseFloat(document.getElementById('notification_minute').value);
+const elapsed_days = parseFloat(document.getElementById('elapsed_days').value);
+const notice_hours = parseFloat(document.getElementById('notice_hours').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_discovery_hour) || !isFinite(saas_micro_discovery_minute) || !isFinite(saas_micro_notification_hour) || !isFinite(saas_micro_notification_minute) || !isFinite(saas_micro_elapsed_days) || !isFinite(saas_micro_notice_hours)) { msg.textContent = 'Enter a number in every field.'; return; }
-const discovery_min = ((saas_micro_discovery_hour * 60) + saas_micro_discovery_minute);
-const notice_min = (((saas_micro_notification_hour * 60) + saas_micro_notification_minute) + (saas_micro_elapsed_days * 1440));
+if (!isFinite(discovery_hour) || !isFinite(discovery_minute) || !isFinite(notification_hour) || !isFinite(notification_minute) || !isFinite(elapsed_days) || !isFinite(notice_hours)) { msg.textContent = 'Enter a number in every field.'; return; }
+const discovery_min = ((discovery_hour * 60) + discovery_minute);
+const notice_min = (((notification_hour * 60) + notification_minute) + (elapsed_days * 1440));
 const elapsed_hours = ((notice_min - discovery_min) / 60);
-const hours_remaining = (saas_micro_notice_hours - elapsed_hours);
-const on_time = ((elapsed_hours <= saas_micro_notice_hours) ? "Yes" : "No");
+const hours_remaining = (notice_hours - elapsed_hours);
+const on_time = ((elapsed_hours <= notice_hours) ? "Yes" : "No");
 const numericOutputs = [elapsed_hours, hours_remaining];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_elapsed_hours').textContent = fmtNum2(elapsed_hours
 document.getElementById('out_hours_remaining').textContent = fmtNum2(hours_remaining * 1);
 document.getElementById('out_on_time').textContent = String(on_time);
 document.getElementById('worked').textContent =
-  "discovery_min = saas_micro_discovery_hour * 60 + saas_micro_discovery_minute; notice_min = saas_micro_notification_hour * 60 + saas_micro_notification_minute + saas_micro_elapsed_days * 1440; elapsed_hours = (notice_min - discovery_min) / 60; hours_remaining = saas_micro_notice_hours - elapsed_hours; on_time = \"Yes\" if elapsed_hours <= saas_micro_notice_hours else \"No\"" + '  |  ' +
-  ["saas_micro_discovery_hour = " + saas_micro_discovery_hour, "saas_micro_discovery_minute = " + saas_micro_discovery_minute, "saas_micro_notification_hour = " + saas_micro_notification_hour, "saas_micro_notification_minute = " + saas_micro_notification_minute, "saas_micro_elapsed_days = " + saas_micro_elapsed_days, "saas_micro_notice_hours = " + saas_micro_notice_hours].join('; ');
+  "discovery_min = discovery_hour * 60 + discovery_minute; notice_min = notification_hour * 60 + notification_minute + elapsed_days * 1440; elapsed_hours = (notice_min - discovery_min) / 60; hours_remaining = notice_hours - elapsed_hours; on_time = \"Yes\" if elapsed_hours <= notice_hours else \"No\"" + '  |  ' +
+  ["discovery_hour = " + discovery_hour, "discovery_minute = " + discovery_minute, "notification_hour = " + notification_hour, "notification_minute = " + notification_minute, "elapsed_days = " + elapsed_days, "notice_hours = " + notice_hours].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

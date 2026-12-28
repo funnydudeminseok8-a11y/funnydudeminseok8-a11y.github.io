@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate annual boiler blowdown heat loss in BTU, the recoverable heat share and the annual fuel cost savings from blowdown rate, enthalpies and efficiency.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_blowdown_rate_klb_hr">Blowdown rate (1,000 lb/h)</label><input id="us_micro_blowdown_rate_klb_hr" name="us_micro_blowdown_rate_klb_hr" type="number" step="any" value="2.5"></div>
-<div class="field"><label for="us_micro_operating_hours">Operating hours per year</label><input id="us_micro_operating_hours" name="us_micro_operating_hours" type="number" step="any" value="7000"></div>
-<div class="field"><label for="us_micro_blowdown_enthalpy_btu_lb">Blowdown enthalpy (BTU/lb)</label><input id="us_micro_blowdown_enthalpy_btu_lb" name="us_micro_blowdown_enthalpy_btu_lb" type="number" step="any" value="338"></div>
-<div class="field"><label for="us_micro_feedwater_enthalpy_btu_lb">Feedwater enthalpy (BTU/lb)</label><input id="us_micro_feedwater_enthalpy_btu_lb" name="us_micro_feedwater_enthalpy_btu_lb" type="number" step="any" value="168"></div>
-<div class="field"><label for="us_micro_boiler_efficiency_pct">Boiler efficiency (%)</label><input id="us_micro_boiler_efficiency_pct" name="us_micro_boiler_efficiency_pct" type="number" step="any" value="82"></div>
-<div class="field"><label for="us_micro_fuel_cost_per_mmbtu">Fuel cost per MMBtu (USD)</label><input id="us_micro_fuel_cost_per_mmbtu" name="us_micro_fuel_cost_per_mmbtu" type="number" step="any" value="8"></div>
-<div class="field"><label for="us_micro_heat_recovery_pct">Heat recovery share (%)</label><input id="us_micro_heat_recovery_pct" name="us_micro_heat_recovery_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="blowdown_rate_klb_hr">Blowdown rate (1,000 lb/h)</label><input id="blowdown_rate_klb_hr" name="blowdown_rate_klb_hr" type="number" step="any" value="2.5"></div>
+<div class="field"><label for="operating_hours">Operating hours per year</label><input id="operating_hours" name="operating_hours" type="number" step="any" value="7000"></div>
+<div class="field"><label for="blowdown_enthalpy_btu_lb">Blowdown enthalpy (BTU/lb)</label><input id="blowdown_enthalpy_btu_lb" name="blowdown_enthalpy_btu_lb" type="number" step="any" value="338"></div>
+<div class="field"><label for="feedwater_enthalpy_btu_lb">Feedwater enthalpy (BTU/lb)</label><input id="feedwater_enthalpy_btu_lb" name="feedwater_enthalpy_btu_lb" type="number" step="any" value="168"></div>
+<div class="field"><label for="boiler_efficiency_pct">Boiler efficiency (%)</label><input id="boiler_efficiency_pct" name="boiler_efficiency_pct" type="number" step="any" value="82"></div>
+<div class="field"><label for="fuel_cost_per_mmbtu">Fuel cost per MMBtu (USD)</label><input id="fuel_cost_per_mmbtu" name="fuel_cost_per_mmbtu" type="number" step="any" value="8"></div>
+<div class="field"><label for="heat_recovery_pct">Heat recovery share (%)</label><input id="heat_recovery_pct" name="heat_recovery_pct" type="number" step="any" value="50"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Annual blowdown heat (BTU)</span><strong id="out_annual_heat_btu">-</strong></div>
 <div class="outrow"><span>Recoverable heat (BTU)</span><strong id="out_recoverable_btu">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">blowdown_heat_btu_hr = us_micro_blowdown_rate_klb_hr * 1000 * (us_micro_blowdown_enthalpy_btu_lb - us_micro_feedwater_enthalpy_btu_lb); annual_heat_btu = blowdown_heat_btu_hr * us_micro_operating_hours; recoverable_btu = annual_heat_btu * us_micro_heat_recovery_pct/100; fuel_savings_mmbtu = recoverable_btu / (us_micro_boiler_efficiency_pct/100) / 1000000; annual_savings_usd = fuel_savings_mmbtu * us_micro_fuel_cost_per_mmbtu  |  us_micro_blowdown_rate_klb_hr = 2.5; us_micro_operating_hours = 7000; us_micro_blowdown_enthalpy_btu_lb = 338; us_micro_feedwater_enthalpy_btu_lb = 168; us_micro_boiler_efficiency_pct = 82; us_micro_fuel_cost_per_mmbtu = 8; us_micro_heat_recovery_pct = 50</p>
+<p class="formula" id="worked">blowdown_heat_btu_hr = blowdown_rate_klb_hr * 1000 * (blowdown_enthalpy_btu_lb - feedwater_enthalpy_btu_lb); annual_heat_btu = blowdown_heat_btu_hr * operating_hours; recoverable_btu = annual_heat_btu * heat_recovery_pct/100; fuel_savings_mmbtu = recoverable_btu / (boiler_efficiency_pct/100) / 1000000; annual_savings_usd = fuel_savings_mmbtu * fuel_cost_per_mmbtu  |  blowdown_rate_klb_hr = 2.5; operating_hours = 7000; blowdown_enthalpy_btu_lb = 338; feedwater_enthalpy_btu_lb = 168; boiler_efficiency_pct = 82; fuel_cost_per_mmbtu = 8; heat_recovery_pct = 50</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,20 +102,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_blowdown_rate_klb_hr = parseFloat(document.getElementById('us_micro_blowdown_rate_klb_hr').value);
-const us_micro_operating_hours = parseFloat(document.getElementById('us_micro_operating_hours').value);
-const us_micro_blowdown_enthalpy_btu_lb = parseFloat(document.getElementById('us_micro_blowdown_enthalpy_btu_lb').value);
-const us_micro_feedwater_enthalpy_btu_lb = parseFloat(document.getElementById('us_micro_feedwater_enthalpy_btu_lb').value);
-const us_micro_boiler_efficiency_pct = parseFloat(document.getElementById('us_micro_boiler_efficiency_pct').value);
-const us_micro_fuel_cost_per_mmbtu = parseFloat(document.getElementById('us_micro_fuel_cost_per_mmbtu').value);
-const us_micro_heat_recovery_pct = parseFloat(document.getElementById('us_micro_heat_recovery_pct').value);
+const blowdown_rate_klb_hr = parseFloat(document.getElementById('blowdown_rate_klb_hr').value);
+const operating_hours = parseFloat(document.getElementById('operating_hours').value);
+const blowdown_enthalpy_btu_lb = parseFloat(document.getElementById('blowdown_enthalpy_btu_lb').value);
+const feedwater_enthalpy_btu_lb = parseFloat(document.getElementById('feedwater_enthalpy_btu_lb').value);
+const boiler_efficiency_pct = parseFloat(document.getElementById('boiler_efficiency_pct').value);
+const fuel_cost_per_mmbtu = parseFloat(document.getElementById('fuel_cost_per_mmbtu').value);
+const heat_recovery_pct = parseFloat(document.getElementById('heat_recovery_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_blowdown_rate_klb_hr) || !isFinite(us_micro_operating_hours) || !isFinite(us_micro_blowdown_enthalpy_btu_lb) || !isFinite(us_micro_feedwater_enthalpy_btu_lb) || !isFinite(us_micro_boiler_efficiency_pct) || !isFinite(us_micro_fuel_cost_per_mmbtu) || !isFinite(us_micro_heat_recovery_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const blowdown_heat_btu_hr = ((us_micro_blowdown_rate_klb_hr * 1000) * (us_micro_blowdown_enthalpy_btu_lb - us_micro_feedwater_enthalpy_btu_lb));
-const annual_heat_btu = (blowdown_heat_btu_hr * us_micro_operating_hours);
-const recoverable_btu = ((annual_heat_btu * us_micro_heat_recovery_pct) / 100);
-const fuel_savings_mmbtu = ((recoverable_btu / (us_micro_boiler_efficiency_pct / 100)) / 1000000);
-const annual_savings_usd = (fuel_savings_mmbtu * us_micro_fuel_cost_per_mmbtu);
+if (!isFinite(blowdown_rate_klb_hr) || !isFinite(operating_hours) || !isFinite(blowdown_enthalpy_btu_lb) || !isFinite(feedwater_enthalpy_btu_lb) || !isFinite(boiler_efficiency_pct) || !isFinite(fuel_cost_per_mmbtu) || !isFinite(heat_recovery_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const blowdown_heat_btu_hr = ((blowdown_rate_klb_hr * 1000) * (blowdown_enthalpy_btu_lb - feedwater_enthalpy_btu_lb));
+const annual_heat_btu = (blowdown_heat_btu_hr * operating_hours);
+const recoverable_btu = ((annual_heat_btu * heat_recovery_pct) / 100);
+const fuel_savings_mmbtu = ((recoverable_btu / (boiler_efficiency_pct / 100)) / 1000000);
+const annual_savings_usd = (fuel_savings_mmbtu * fuel_cost_per_mmbtu);
 const numericOutputs = [annual_heat_btu, recoverable_btu, annual_savings_usd];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_annual_heat_btu').textContent = fmtNum(annual_heat_
 document.getElementById('out_recoverable_btu').textContent = fmtNum(recoverable_btu * 1);
 document.getElementById('out_annual_savings_usd').textContent = fmtUsd(annual_savings_usd * 1);
 document.getElementById('worked').textContent =
-  "blowdown_heat_btu_hr = us_micro_blowdown_rate_klb_hr * 1000 * (us_micro_blowdown_enthalpy_btu_lb - us_micro_feedwater_enthalpy_btu_lb); annual_heat_btu = blowdown_heat_btu_hr * us_micro_operating_hours; recoverable_btu = annual_heat_btu * us_micro_heat_recovery_pct/100; fuel_savings_mmbtu = recoverable_btu / (us_micro_boiler_efficiency_pct/100) / 1000000; annual_savings_usd = fuel_savings_mmbtu * us_micro_fuel_cost_per_mmbtu" + '  |  ' +
-  ["us_micro_blowdown_rate_klb_hr = " + us_micro_blowdown_rate_klb_hr, "us_micro_operating_hours = " + us_micro_operating_hours, "us_micro_blowdown_enthalpy_btu_lb = " + us_micro_blowdown_enthalpy_btu_lb, "us_micro_feedwater_enthalpy_btu_lb = " + us_micro_feedwater_enthalpy_btu_lb, "us_micro_boiler_efficiency_pct = " + us_micro_boiler_efficiency_pct, "us_micro_fuel_cost_per_mmbtu = " + us_micro_fuel_cost_per_mmbtu, "us_micro_heat_recovery_pct = " + us_micro_heat_recovery_pct].join('; ');
+  "blowdown_heat_btu_hr = blowdown_rate_klb_hr * 1000 * (blowdown_enthalpy_btu_lb - feedwater_enthalpy_btu_lb); annual_heat_btu = blowdown_heat_btu_hr * operating_hours; recoverable_btu = annual_heat_btu * heat_recovery_pct/100; fuel_savings_mmbtu = recoverable_btu / (boiler_efficiency_pct/100) / 1000000; annual_savings_usd = fuel_savings_mmbtu * fuel_cost_per_mmbtu" + '  |  ' +
+  ["blowdown_rate_klb_hr = " + blowdown_rate_klb_hr, "operating_hours = " + operating_hours, "blowdown_enthalpy_btu_lb = " + blowdown_enthalpy_btu_lb, "feedwater_enthalpy_btu_lb = " + feedwater_enthalpy_btu_lb, "boiler_efficiency_pct = " + boiler_efficiency_pct, "fuel_cost_per_mmbtu = " + fuel_cost_per_mmbtu, "heat_recovery_pct = " + heat_recovery_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

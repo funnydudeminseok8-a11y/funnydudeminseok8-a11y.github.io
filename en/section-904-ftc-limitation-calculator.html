@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the Section 904 foreign tax credit limitation from foreign-source and worldwide income and split foreign taxes into allowed credit and excess credit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_foreign_source_taxable_income">Foreign-source taxable income (USD)</label><input id="saas_micro_foreign_source_taxable_income" name="saas_micro_foreign_source_taxable_income" type="number" step="any" value="245000"></div>
-<div class="field"><label for="saas_micro_worldwide_taxable_income">Worldwide taxable income (USD)</label><input id="saas_micro_worldwide_taxable_income" name="saas_micro_worldwide_taxable_income" type="number" step="any" value="980000"></div>
-<div class="field"><label for="saas_micro_us_tax_before_credit">US tax before foreign tax credit (USD)</label><input id="saas_micro_us_tax_before_credit" name="saas_micro_us_tax_before_credit" type="number" step="any" value="206000"></div>
-<div class="field"><label for="saas_micro_foreign_taxes_paid">Foreign taxes paid (USD)</label><input id="saas_micro_foreign_taxes_paid" name="saas_micro_foreign_taxes_paid" type="number" step="any" value="44100"></div>
+<div class="field"><label for="foreign_source_taxable_income">Foreign-source taxable income (USD)</label><input id="foreign_source_taxable_income" name="foreign_source_taxable_income" type="number" step="any" value="245000"></div>
+<div class="field"><label for="worldwide_taxable_income">Worldwide taxable income (USD)</label><input id="worldwide_taxable_income" name="worldwide_taxable_income" type="number" step="any" value="980000"></div>
+<div class="field"><label for="us_tax_before_credit">US tax before foreign tax credit (USD)</label><input id="us_tax_before_credit" name="us_tax_before_credit" type="number" step="any" value="206000"></div>
+<div class="field"><label for="foreign_taxes_paid">Foreign taxes paid (USD)</label><input id="foreign_taxes_paid" name="foreign_taxes_paid" type="number" step="any" value="44100"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>FTC limitation</span><strong id="out_limitation">-</strong></div>
 <div class="outrow"><span>Foreign tax credit allowed</span><strong id="out_allowed_credit">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">limitation = saas_micro_us_tax_before_credit * saas_micro_foreign_source_taxable_income / max(1, saas_micro_worldwide_taxable_income); allowed_credit = min(saas_micro_foreign_taxes_paid, limitation); excess_credit = max(0, saas_micro_foreign_taxes_paid - limitation)  |  saas_micro_foreign_source_taxable_income = 245000; saas_micro_worldwide_taxable_income = 980000; saas_micro_us_tax_before_credit = 206000; saas_micro_foreign_taxes_paid = 44100</p>
+<p class="formula" id="worked">limitation = us_tax_before_credit * foreign_source_taxable_income / max(1, worldwide_taxable_income); allowed_credit = min(foreign_taxes_paid, limitation); excess_credit = max(0, foreign_taxes_paid - limitation)  |  foreign_source_taxable_income = 245000; worldwide_taxable_income = 980000; us_tax_before_credit = 206000; foreign_taxes_paid = 44100</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,15 +99,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_foreign_source_taxable_income = parseFloat(document.getElementById('saas_micro_foreign_source_taxable_income').value);
-const saas_micro_worldwide_taxable_income = parseFloat(document.getElementById('saas_micro_worldwide_taxable_income').value);
-const saas_micro_us_tax_before_credit = parseFloat(document.getElementById('saas_micro_us_tax_before_credit').value);
-const saas_micro_foreign_taxes_paid = parseFloat(document.getElementById('saas_micro_foreign_taxes_paid').value);
+const foreign_source_taxable_income = parseFloat(document.getElementById('foreign_source_taxable_income').value);
+const worldwide_taxable_income = parseFloat(document.getElementById('worldwide_taxable_income').value);
+const us_tax_before_credit = parseFloat(document.getElementById('us_tax_before_credit').value);
+const foreign_taxes_paid = parseFloat(document.getElementById('foreign_taxes_paid').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_foreign_source_taxable_income) || !isFinite(saas_micro_worldwide_taxable_income) || !isFinite(saas_micro_us_tax_before_credit) || !isFinite(saas_micro_foreign_taxes_paid)) { msg.textContent = 'Enter a number in every field.'; return; }
-const limitation = ((saas_micro_us_tax_before_credit * saas_micro_foreign_source_taxable_income) / Math.max(1, saas_micro_worldwide_taxable_income));
-const allowed_credit = Math.min(saas_micro_foreign_taxes_paid, limitation);
-const excess_credit = Math.max(0, (saas_micro_foreign_taxes_paid - limitation));
+if (!isFinite(foreign_source_taxable_income) || !isFinite(worldwide_taxable_income) || !isFinite(us_tax_before_credit) || !isFinite(foreign_taxes_paid)) { msg.textContent = 'Enter a number in every field.'; return; }
+const limitation = ((us_tax_before_credit * foreign_source_taxable_income) / Math.max(1, worldwide_taxable_income));
+const allowed_credit = Math.min(foreign_taxes_paid, limitation);
+const excess_credit = Math.max(0, (foreign_taxes_paid - limitation));
 const numericOutputs = [limitation, allowed_credit, excess_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -118,8 +118,8 @@ document.getElementById('out_limitation').textContent = fmtUsd(limitation * 1);
 document.getElementById('out_allowed_credit').textContent = fmtUsd(allowed_credit * 1);
 document.getElementById('out_excess_credit').textContent = fmtUsd(excess_credit * 1);
 document.getElementById('worked').textContent =
-  "limitation = saas_micro_us_tax_before_credit * saas_micro_foreign_source_taxable_income / max(1, saas_micro_worldwide_taxable_income); allowed_credit = min(saas_micro_foreign_taxes_paid, limitation); excess_credit = max(0, saas_micro_foreign_taxes_paid - limitation)" + '  |  ' +
-  ["saas_micro_foreign_source_taxable_income = " + saas_micro_foreign_source_taxable_income, "saas_micro_worldwide_taxable_income = " + saas_micro_worldwide_taxable_income, "saas_micro_us_tax_before_credit = " + saas_micro_us_tax_before_credit, "saas_micro_foreign_taxes_paid = " + saas_micro_foreign_taxes_paid].join('; ');
+  "limitation = us_tax_before_credit * foreign_source_taxable_income / max(1, worldwide_taxable_income); allowed_credit = min(foreign_taxes_paid, limitation); excess_credit = max(0, foreign_taxes_paid - limitation)" + '  |  ' +
+  ["foreign_source_taxable_income = " + foreign_source_taxable_income, "worldwide_taxable_income = " + worldwide_taxable_income, "us_tax_before_credit = " + us_tax_before_credit, "foreign_taxes_paid = " + foreign_taxes_paid].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

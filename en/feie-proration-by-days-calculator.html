@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Prorate the foreign earned income exclusion limit by days abroad in the tax year, find the excluded income and estimate tax on the excess at your rate.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_annual_limit">Annual exclusion limit (USD)</label><input id="single_low_annual_limit" name="single_low_annual_limit" type="number" step="any" value="50600"></div>
-<div class="field"><label for="single_low_days_abroad">Days abroad in the tax year</label><input id="single_low_days_abroad" name="single_low_days_abroad" type="number" step="any" value="250"></div>
-<div class="field"><label for="single_low_days_in_tax_year">Days in the tax year</label><input id="single_low_days_in_tax_year" name="single_low_days_in_tax_year" type="number" step="any" value="365"></div>
-<div class="field"><label for="single_low_foreign_earned_income">Foreign earned income (USD)</label><input id="single_low_foreign_earned_income" name="single_low_foreign_earned_income" type="number" step="any" value="48000"></div>
-<div class="field"><label for="single_low_tax_rate_pct">Marginal tax rate (%)</label><input id="single_low_tax_rate_pct" name="single_low_tax_rate_pct" type="number" step="any" value="24"></div>
+<div class="field"><label for="annual_limit">Annual exclusion limit (USD)</label><input id="annual_limit" name="annual_limit" type="number" step="any" value="50600"></div>
+<div class="field"><label for="days_abroad">Days abroad in the tax year</label><input id="days_abroad" name="days_abroad" type="number" step="any" value="250"></div>
+<div class="field"><label for="days_in_tax_year">Days in the tax year</label><input id="days_in_tax_year" name="days_in_tax_year" type="number" step="any" value="365"></div>
+<div class="field"><label for="foreign_earned_income">Foreign earned income (USD)</label><input id="foreign_earned_income" name="foreign_earned_income" type="number" step="any" value="48000"></div>
+<div class="field"><label for="tax_rate_pct">Marginal tax rate (%)</label><input id="tax_rate_pct" name="tax_rate_pct" type="number" step="any" value="24"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Daily exclusion limit</span><strong id="out_daily_limit">-</strong></div>
 <div class="outrow"><span>Excluded income</span><strong id="out_excluded_income">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">daily_limit = single_low_annual_limit / max(1, single_low_days_in_tax_year); prorated_exclusion_limit = daily_limit * single_low_days_abroad; excluded_income = min(single_low_foreign_earned_income, prorated_exclusion_limit); taxable_income = max(0, single_low_foreign_earned_income - excluded_income); tax_on_excess = taxable_income * single_low_tax_rate_pct/100  |  single_low_annual_limit = 50600; single_low_days_abroad = 250; single_low_days_in_tax_year = 365; single_low_foreign_earned_income = 48000; single_low_tax_rate_pct = 24</p>
+<p class="formula" id="worked">daily_limit = annual_limit / max(1, days_in_tax_year); prorated_exclusion_limit = daily_limit * days_abroad; excluded_income = min(foreign_earned_income, prorated_exclusion_limit); taxable_income = max(0, foreign_earned_income - excluded_income); tax_on_excess = taxable_income * tax_rate_pct/100  |  annual_limit = 50600; days_abroad = 250; days_in_tax_year = 365; foreign_earned_income = 48000; tax_rate_pct = 24</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,18 +100,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_annual_limit = parseFloat(document.getElementById('single_low_annual_limit').value);
-const single_low_days_abroad = parseFloat(document.getElementById('single_low_days_abroad').value);
-const single_low_days_in_tax_year = parseFloat(document.getElementById('single_low_days_in_tax_year').value);
-const single_low_foreign_earned_income = parseFloat(document.getElementById('single_low_foreign_earned_income').value);
-const single_low_tax_rate_pct = parseFloat(document.getElementById('single_low_tax_rate_pct').value);
+const annual_limit = parseFloat(document.getElementById('annual_limit').value);
+const days_abroad = parseFloat(document.getElementById('days_abroad').value);
+const days_in_tax_year = parseFloat(document.getElementById('days_in_tax_year').value);
+const foreign_earned_income = parseFloat(document.getElementById('foreign_earned_income').value);
+const tax_rate_pct = parseFloat(document.getElementById('tax_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_annual_limit) || !isFinite(single_low_days_abroad) || !isFinite(single_low_days_in_tax_year) || !isFinite(single_low_foreign_earned_income) || !isFinite(single_low_tax_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const daily_limit = (single_low_annual_limit / Math.max(1, single_low_days_in_tax_year));
-const prorated_exclusion_limit = (daily_limit * single_low_days_abroad);
-const excluded_income = Math.min(single_low_foreign_earned_income, prorated_exclusion_limit);
-const taxable_income = Math.max(0, (single_low_foreign_earned_income - excluded_income));
-const tax_on_excess = ((taxable_income * single_low_tax_rate_pct) / 100);
+if (!isFinite(annual_limit) || !isFinite(days_abroad) || !isFinite(days_in_tax_year) || !isFinite(foreign_earned_income) || !isFinite(tax_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const daily_limit = (annual_limit / Math.max(1, days_in_tax_year));
+const prorated_exclusion_limit = (daily_limit * days_abroad);
+const excluded_income = Math.min(foreign_earned_income, prorated_exclusion_limit);
+const taxable_income = Math.max(0, (foreign_earned_income - excluded_income));
+const tax_on_excess = ((taxable_income * tax_rate_pct) / 100);
 const numericOutputs = [daily_limit, excluded_income, tax_on_excess];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -122,8 +122,8 @@ document.getElementById('out_daily_limit').textContent = fmtNum2(daily_limit * 1
 document.getElementById('out_excluded_income').textContent = fmtUsd(excluded_income * 1);
 document.getElementById('out_tax_on_excess').textContent = fmtUsd(tax_on_excess * 1);
 document.getElementById('worked').textContent =
-  "daily_limit = single_low_annual_limit / max(1, single_low_days_in_tax_year); prorated_exclusion_limit = daily_limit * single_low_days_abroad; excluded_income = min(single_low_foreign_earned_income, prorated_exclusion_limit); taxable_income = max(0, single_low_foreign_earned_income - excluded_income); tax_on_excess = taxable_income * single_low_tax_rate_pct/100" + '  |  ' +
-  ["single_low_annual_limit = " + single_low_annual_limit, "single_low_days_abroad = " + single_low_days_abroad, "single_low_days_in_tax_year = " + single_low_days_in_tax_year, "single_low_foreign_earned_income = " + single_low_foreign_earned_income, "single_low_tax_rate_pct = " + single_low_tax_rate_pct].join('; ');
+  "daily_limit = annual_limit / max(1, days_in_tax_year); prorated_exclusion_limit = daily_limit * days_abroad; excluded_income = min(foreign_earned_income, prorated_exclusion_limit); taxable_income = max(0, foreign_earned_income - excluded_income); tax_on_excess = taxable_income * tax_rate_pct/100" + '  |  ' +
+  ["annual_limit = " + annual_limit, "days_abroad = " + days_abroad, "days_in_tax_year = " + days_in_tax_year, "foreign_earned_income = " + foreign_earned_income, "tax_rate_pct = " + tax_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

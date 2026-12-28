@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the 60% AGI cash limit and 30% appreciated stock limit to charitable contributions, showing the allowed deduction for each and the carryover.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_agi">Adjusted gross income (USD)</label><input id="saas_micro_agi" name="saas_micro_agi" type="number" step="any" value="245000"></div>
-<div class="field"><label for="saas_micro_cash_contributions">Cash contributions (USD)</label><input id="saas_micro_cash_contributions" name="saas_micro_cash_contributions" type="number" step="any" value="44100"></div>
-<div class="field"><label for="saas_micro_appreciated_stock_value">Appreciated stock fair market value (USD)</label><input id="saas_micro_appreciated_stock_value" name="saas_micro_appreciated_stock_value" type="number" step="any" value="49000"></div>
-<div class="field"><label for="saas_micro_cash_limit_pct">Cash contribution AGI limit (%)</label><input id="saas_micro_cash_limit_pct" name="saas_micro_cash_limit_pct" type="number" step="any" value="60"></div>
-<div class="field"><label for="saas_micro_stock_limit_pct">Appreciated stock AGI limit (%)</label><input id="saas_micro_stock_limit_pct" name="saas_micro_stock_limit_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="agi">Adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="245000"></div>
+<div class="field"><label for="cash_contributions">Cash contributions (USD)</label><input id="cash_contributions" name="cash_contributions" type="number" step="any" value="44100"></div>
+<div class="field"><label for="appreciated_stock_value">Appreciated stock fair market value (USD)</label><input id="appreciated_stock_value" name="appreciated_stock_value" type="number" step="any" value="49000"></div>
+<div class="field"><label for="cash_limit_pct">Cash contribution AGI limit (%)</label><input id="cash_limit_pct" name="cash_limit_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="stock_limit_pct">Appreciated stock AGI limit (%)</label><input id="stock_limit_pct" name="stock_limit_pct" type="number" step="any" value="30"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Cash deduction allowed</span><strong id="out_allowed_cash">-</strong></div>
 <div class="outrow"><span>Stock deduction allowed</span><strong id="out_allowed_stock">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">cash_cap = saas_micro_agi * saas_micro_cash_limit_pct/100; stock_cap = saas_micro_agi * saas_micro_stock_limit_pct/100; allowed_cash = min(saas_micro_cash_contributions, cash_cap); allowed_stock = min(saas_micro_appreciated_stock_value, stock_cap); carryover = saas_micro_cash_contributions + saas_micro_appreciated_stock_value - allowed_cash - allowed_stock  |  saas_micro_agi = 245000; saas_micro_cash_contributions = 44100; saas_micro_appreciated_stock_value = 49000; saas_micro_cash_limit_pct = 60; saas_micro_stock_limit_pct = 30</p>
+<p class="formula" id="worked">cash_cap = agi * cash_limit_pct/100; stock_cap = agi * stock_limit_pct/100; allowed_cash = min(cash_contributions, cash_cap); allowed_stock = min(appreciated_stock_value, stock_cap); carryover = cash_contributions + appreciated_stock_value - allowed_cash - allowed_stock  |  agi = 245000; cash_contributions = 44100; appreciated_stock_value = 49000; cash_limit_pct = 60; stock_limit_pct = 30</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,18 +100,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_agi = parseFloat(document.getElementById('saas_micro_agi').value);
-const saas_micro_cash_contributions = parseFloat(document.getElementById('saas_micro_cash_contributions').value);
-const saas_micro_appreciated_stock_value = parseFloat(document.getElementById('saas_micro_appreciated_stock_value').value);
-const saas_micro_cash_limit_pct = parseFloat(document.getElementById('saas_micro_cash_limit_pct').value);
-const saas_micro_stock_limit_pct = parseFloat(document.getElementById('saas_micro_stock_limit_pct').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const cash_contributions = parseFloat(document.getElementById('cash_contributions').value);
+const appreciated_stock_value = parseFloat(document.getElementById('appreciated_stock_value').value);
+const cash_limit_pct = parseFloat(document.getElementById('cash_limit_pct').value);
+const stock_limit_pct = parseFloat(document.getElementById('stock_limit_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_agi) || !isFinite(saas_micro_cash_contributions) || !isFinite(saas_micro_appreciated_stock_value) || !isFinite(saas_micro_cash_limit_pct) || !isFinite(saas_micro_stock_limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const cash_cap = ((saas_micro_agi * saas_micro_cash_limit_pct) / 100);
-const stock_cap = ((saas_micro_agi * saas_micro_stock_limit_pct) / 100);
-const allowed_cash = Math.min(saas_micro_cash_contributions, cash_cap);
-const allowed_stock = Math.min(saas_micro_appreciated_stock_value, stock_cap);
-const carryover = (((saas_micro_cash_contributions + saas_micro_appreciated_stock_value) - allowed_cash) - allowed_stock);
+if (!isFinite(agi) || !isFinite(cash_contributions) || !isFinite(appreciated_stock_value) || !isFinite(cash_limit_pct) || !isFinite(stock_limit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const cash_cap = ((agi * cash_limit_pct) / 100);
+const stock_cap = ((agi * stock_limit_pct) / 100);
+const allowed_cash = Math.min(cash_contributions, cash_cap);
+const allowed_stock = Math.min(appreciated_stock_value, stock_cap);
+const carryover = (((cash_contributions + appreciated_stock_value) - allowed_cash) - allowed_stock);
 const numericOutputs = [allowed_cash, allowed_stock, carryover];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -122,8 +122,8 @@ document.getElementById('out_allowed_cash').textContent = fmtUsd(allowed_cash * 
 document.getElementById('out_allowed_stock').textContent = fmtUsd(allowed_stock * 1);
 document.getElementById('out_carryover').textContent = fmtUsd(carryover * 1);
 document.getElementById('worked').textContent =
-  "cash_cap = saas_micro_agi * saas_micro_cash_limit_pct/100; stock_cap = saas_micro_agi * saas_micro_stock_limit_pct/100; allowed_cash = min(saas_micro_cash_contributions, cash_cap); allowed_stock = min(saas_micro_appreciated_stock_value, stock_cap); carryover = saas_micro_cash_contributions + saas_micro_appreciated_stock_value - allowed_cash - allowed_stock" + '  |  ' +
-  ["saas_micro_agi = " + saas_micro_agi, "saas_micro_cash_contributions = " + saas_micro_cash_contributions, "saas_micro_appreciated_stock_value = " + saas_micro_appreciated_stock_value, "saas_micro_cash_limit_pct = " + saas_micro_cash_limit_pct, "saas_micro_stock_limit_pct = " + saas_micro_stock_limit_pct].join('; ');
+  "cash_cap = agi * cash_limit_pct/100; stock_cap = agi * stock_limit_pct/100; allowed_cash = min(cash_contributions, cash_cap); allowed_stock = min(appreciated_stock_value, stock_cap); carryover = cash_contributions + appreciated_stock_value - allowed_cash - allowed_stock" + '  |  ' +
+  ["agi = " + agi, "cash_contributions = " + cash_contributions, "appreciated_stock_value = " + appreciated_stock_value, "cash_limit_pct = " + cash_limit_pct, "stock_limit_pct = " + stock_limit_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

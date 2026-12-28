@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Project solar production with annual degradation, escalate the PPA rate to a chosen contract year and compare the PPA payment with the utility bill.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_system_kw_dc">System size (kW DC)</label><input id="us_micro_system_kw_dc" name="us_micro_system_kw_dc" type="number" step="any" value="8"></div>
-<div class="field"><label for="us_micro_annual_production_kwh_per_kw">Year-1 production per kW (kWh)</label><input id="us_micro_annual_production_kwh_per_kw" name="us_micro_annual_production_kwh_per_kw" type="number" step="any" value="1400"></div>
-<div class="field"><label for="us_micro_ppa_rate_usd_kwh">Year-1 PPA rate per kWh (USD)</label><input id="us_micro_ppa_rate_usd_kwh" name="us_micro_ppa_rate_usd_kwh" type="number" step="any" value="0.09"></div>
-<div class="field"><label for="us_micro_utility_rate_usd_kwh">Utility rate per kWh (USD)</label><input id="us_micro_utility_rate_usd_kwh" name="us_micro_utility_rate_usd_kwh" type="number" step="any" value="0.16"></div>
-<div class="field"><label for="us_micro_escalation_pct">PPA rate escalation (%)</label><input id="us_micro_escalation_pct" name="us_micro_escalation_pct" type="number" step="any" value="2.5"></div>
-<div class="field"><label for="us_micro_year">Contract year</label><input id="us_micro_year" name="us_micro_year" type="number" step="any" value="10"></div>
-<div class="field"><label for="us_micro_degradation_pct">Annual production degradation (%)</label><input id="us_micro_degradation_pct" name="us_micro_degradation_pct" type="number" step="any" value="0.5"></div>
+<div class="field"><label for="system_kw_dc">System size (kW DC)</label><input id="system_kw_dc" name="system_kw_dc" type="number" step="any" value="8"></div>
+<div class="field"><label for="annual_production_kwh_per_kw">Year-1 production per kW (kWh)</label><input id="annual_production_kwh_per_kw" name="annual_production_kwh_per_kw" type="number" step="any" value="1400"></div>
+<div class="field"><label for="ppa_rate_usd_kwh">Year-1 PPA rate per kWh (USD)</label><input id="ppa_rate_usd_kwh" name="ppa_rate_usd_kwh" type="number" step="any" value="0.09"></div>
+<div class="field"><label for="utility_rate_usd_kwh">Utility rate per kWh (USD)</label><input id="utility_rate_usd_kwh" name="utility_rate_usd_kwh" type="number" step="any" value="0.16"></div>
+<div class="field"><label for="escalation_pct">PPA rate escalation (%)</label><input id="escalation_pct" name="escalation_pct" type="number" step="any" value="2.5"></div>
+<div class="field"><label for="year">Contract year</label><input id="year" name="year" type="number" step="any" value="10"></div>
+<div class="field"><label for="degradation_pct">Annual production degradation (%)</label><input id="degradation_pct" name="degradation_pct" type="number" step="any" value="0.5"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Year production (kWh)</span><strong id="out_production_kwh">-</strong></div>
 <div class="outrow"><span>Annual PPA payment</span><strong id="out_annual_ppa_payment">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">year1_production_kwh = us_micro_system_kw_dc * us_micro_annual_production_kwh_per_kw; production_kwh = year1_production_kwh * (1 - us_micro_degradation_pct/100) ** (us_micro_year - 1); ppa_rate = us_micro_ppa_rate_usd_kwh * (1 + us_micro_escalation_pct/100) ** (us_micro_year - 1); annual_ppa_payment = production_kwh * ppa_rate; utility_cost = production_kwh * us_micro_utility_rate_usd_kwh; annual_savings = utility_cost - annual_ppa_payment  |  us_micro_system_kw_dc = 8; us_micro_annual_production_kwh_per_kw = 1400; us_micro_ppa_rate_usd_kwh = 0.09; us_micro_utility_rate_usd_kwh = 0.16; us_micro_escalation_pct = 2.5; us_micro_year = 10; us_micro_degradation_pct = 0.5</p>
+<p class="formula" id="worked">year1_production_kwh = system_kw_dc * annual_production_kwh_per_kw; production_kwh = year1_production_kwh * (1 - degradation_pct/100) ** (year - 1); ppa_rate = ppa_rate_usd_kwh * (1 + escalation_pct/100) ** (year - 1); annual_ppa_payment = production_kwh * ppa_rate; utility_cost = production_kwh * utility_rate_usd_kwh; annual_savings = utility_cost - annual_ppa_payment  |  system_kw_dc = 8; annual_production_kwh_per_kw = 1400; ppa_rate_usd_kwh = 0.09; utility_rate_usd_kwh = 0.16; escalation_pct = 2.5; year = 10; degradation_pct = 0.5</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,20 +102,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_system_kw_dc = parseFloat(document.getElementById('us_micro_system_kw_dc').value);
-const us_micro_annual_production_kwh_per_kw = parseFloat(document.getElementById('us_micro_annual_production_kwh_per_kw').value);
-const us_micro_ppa_rate_usd_kwh = parseFloat(document.getElementById('us_micro_ppa_rate_usd_kwh').value);
-const us_micro_utility_rate_usd_kwh = parseFloat(document.getElementById('us_micro_utility_rate_usd_kwh').value);
-const us_micro_escalation_pct = parseFloat(document.getElementById('us_micro_escalation_pct').value);
-const us_micro_year = parseFloat(document.getElementById('us_micro_year').value);
-const us_micro_degradation_pct = parseFloat(document.getElementById('us_micro_degradation_pct').value);
+const system_kw_dc = parseFloat(document.getElementById('system_kw_dc').value);
+const annual_production_kwh_per_kw = parseFloat(document.getElementById('annual_production_kwh_per_kw').value);
+const ppa_rate_usd_kwh = parseFloat(document.getElementById('ppa_rate_usd_kwh').value);
+const utility_rate_usd_kwh = parseFloat(document.getElementById('utility_rate_usd_kwh').value);
+const escalation_pct = parseFloat(document.getElementById('escalation_pct').value);
+const year = parseFloat(document.getElementById('year').value);
+const degradation_pct = parseFloat(document.getElementById('degradation_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_system_kw_dc) || !isFinite(us_micro_annual_production_kwh_per_kw) || !isFinite(us_micro_ppa_rate_usd_kwh) || !isFinite(us_micro_utility_rate_usd_kwh) || !isFinite(us_micro_escalation_pct) || !isFinite(us_micro_year) || !isFinite(us_micro_degradation_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const year1_production_kwh = (us_micro_system_kw_dc * us_micro_annual_production_kwh_per_kw);
-const production_kwh = (year1_production_kwh * ((1 - (us_micro_degradation_pct / 100)) ** (us_micro_year - 1)));
-const ppa_rate = (us_micro_ppa_rate_usd_kwh * ((1 + (us_micro_escalation_pct / 100)) ** (us_micro_year - 1)));
+if (!isFinite(system_kw_dc) || !isFinite(annual_production_kwh_per_kw) || !isFinite(ppa_rate_usd_kwh) || !isFinite(utility_rate_usd_kwh) || !isFinite(escalation_pct) || !isFinite(year) || !isFinite(degradation_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const year1_production_kwh = (system_kw_dc * annual_production_kwh_per_kw);
+const production_kwh = (year1_production_kwh * ((1 - (degradation_pct / 100)) ** (year - 1)));
+const ppa_rate = (ppa_rate_usd_kwh * ((1 + (escalation_pct / 100)) ** (year - 1)));
 const annual_ppa_payment = (production_kwh * ppa_rate);
-const utility_cost = (production_kwh * us_micro_utility_rate_usd_kwh);
+const utility_cost = (production_kwh * utility_rate_usd_kwh);
 const annual_savings = (utility_cost - annual_ppa_payment);
 const numericOutputs = [production_kwh, annual_ppa_payment, annual_savings];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -127,8 +127,8 @@ document.getElementById('out_production_kwh').textContent = fmtNum(production_kw
 document.getElementById('out_annual_ppa_payment').textContent = fmtUsd(annual_ppa_payment * 1);
 document.getElementById('out_annual_savings').textContent = fmtUsd(annual_savings * 1);
 document.getElementById('worked').textContent =
-  "year1_production_kwh = us_micro_system_kw_dc * us_micro_annual_production_kwh_per_kw; production_kwh = year1_production_kwh * (1 - us_micro_degradation_pct/100) ** (us_micro_year - 1); ppa_rate = us_micro_ppa_rate_usd_kwh * (1 + us_micro_escalation_pct/100) ** (us_micro_year - 1); annual_ppa_payment = production_kwh * ppa_rate; utility_cost = production_kwh * us_micro_utility_rate_usd_kwh; annual_savings = utility_cost - annual_ppa_payment" + '  |  ' +
-  ["us_micro_system_kw_dc = " + us_micro_system_kw_dc, "us_micro_annual_production_kwh_per_kw = " + us_micro_annual_production_kwh_per_kw, "us_micro_ppa_rate_usd_kwh = " + us_micro_ppa_rate_usd_kwh, "us_micro_utility_rate_usd_kwh = " + us_micro_utility_rate_usd_kwh, "us_micro_escalation_pct = " + us_micro_escalation_pct, "us_micro_year = " + us_micro_year, "us_micro_degradation_pct = " + us_micro_degradation_pct].join('; ');
+  "year1_production_kwh = system_kw_dc * annual_production_kwh_per_kw; production_kwh = year1_production_kwh * (1 - degradation_pct/100) ** (year - 1); ppa_rate = ppa_rate_usd_kwh * (1 + escalation_pct/100) ** (year - 1); annual_ppa_payment = production_kwh * ppa_rate; utility_cost = production_kwh * utility_rate_usd_kwh; annual_savings = utility_cost - annual_ppa_payment" + '  |  ' +
+  ["system_kw_dc = " + system_kw_dc, "annual_production_kwh_per_kw = " + annual_production_kwh_per_kw, "ppa_rate_usd_kwh = " + ppa_rate_usd_kwh, "utility_rate_usd_kwh = " + utility_rate_usd_kwh, "escalation_pct = " + escalation_pct, "year = " + year, "degradation_pct = " + degradation_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

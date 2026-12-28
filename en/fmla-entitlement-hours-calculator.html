@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Convert the 12-week FMLA entitlement into hours and subtract continuous and intermittent leave already used to find the hours and weeks remaining.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_weeks_entitled">Weeks of FMLA entitlement</label><input id="saas_micro_weeks_entitled" name="saas_micro_weeks_entitled" type="number" step="any" value="12"></div>
-<div class="field"><label for="saas_micro_avg_hours_per_week">Average scheduled hours per week</label><input id="saas_micro_avg_hours_per_week" name="saas_micro_avg_hours_per_week" type="number" step="any" value="40"></div>
-<div class="field"><label for="saas_micro_leave_weeks_used">Full weeks of leave already used</label><input id="saas_micro_leave_weeks_used" name="saas_micro_leave_weeks_used" type="number" step="any" value="5"></div>
-<div class="field"><label for="saas_micro_intermittent_hours_used">Intermittent hours already used</label><input id="saas_micro_intermittent_hours_used" name="saas_micro_intermittent_hours_used" type="number" step="any" value="30"></div>
+<div class="field"><label for="weeks_entitled">Weeks of FMLA entitlement</label><input id="weeks_entitled" name="weeks_entitled" type="number" step="any" value="12"></div>
+<div class="field"><label for="avg_hours_per_week">Average scheduled hours per week</label><input id="avg_hours_per_week" name="avg_hours_per_week" type="number" step="any" value="40"></div>
+<div class="field"><label for="leave_weeks_used">Full weeks of leave already used</label><input id="leave_weeks_used" name="leave_weeks_used" type="number" step="any" value="5"></div>
+<div class="field"><label for="intermittent_hours_used">Intermittent hours already used</label><input id="intermittent_hours_used" name="intermittent_hours_used" type="number" step="any" value="30"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total entitlement hours</span><strong id="out_total_entitlement_hours">-</strong></div>
 <div class="outrow"><span>Leave hours used</span><strong id="out_used_hours">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">total_entitlement_hours = saas_micro_weeks_entitled * saas_micro_avg_hours_per_week; used_hours = saas_micro_leave_weeks_used * saas_micro_avg_hours_per_week + saas_micro_intermittent_hours_used; remaining_hours = max(0, total_entitlement_hours - used_hours); remaining_weeks = remaining_hours / max(1, saas_micro_avg_hours_per_week)  |  saas_micro_weeks_entitled = 12; saas_micro_avg_hours_per_week = 40; saas_micro_leave_weeks_used = 5; saas_micro_intermittent_hours_used = 30</p>
+<p class="formula" id="worked">total_entitlement_hours = weeks_entitled * avg_hours_per_week; used_hours = leave_weeks_used * avg_hours_per_week + intermittent_hours_used; remaining_hours = max(0, total_entitlement_hours - used_hours); remaining_weeks = remaining_hours / max(1, avg_hours_per_week)  |  weeks_entitled = 12; avg_hours_per_week = 40; leave_weeks_used = 5; intermittent_hours_used = 30</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,16 +99,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_weeks_entitled = parseFloat(document.getElementById('saas_micro_weeks_entitled').value);
-const saas_micro_avg_hours_per_week = parseFloat(document.getElementById('saas_micro_avg_hours_per_week').value);
-const saas_micro_leave_weeks_used = parseFloat(document.getElementById('saas_micro_leave_weeks_used').value);
-const saas_micro_intermittent_hours_used = parseFloat(document.getElementById('saas_micro_intermittent_hours_used').value);
+const weeks_entitled = parseFloat(document.getElementById('weeks_entitled').value);
+const avg_hours_per_week = parseFloat(document.getElementById('avg_hours_per_week').value);
+const leave_weeks_used = parseFloat(document.getElementById('leave_weeks_used').value);
+const intermittent_hours_used = parseFloat(document.getElementById('intermittent_hours_used').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_weeks_entitled) || !isFinite(saas_micro_avg_hours_per_week) || !isFinite(saas_micro_leave_weeks_used) || !isFinite(saas_micro_intermittent_hours_used)) { msg.textContent = 'Enter a number in every field.'; return; }
-const total_entitlement_hours = (saas_micro_weeks_entitled * saas_micro_avg_hours_per_week);
-const used_hours = ((saas_micro_leave_weeks_used * saas_micro_avg_hours_per_week) + saas_micro_intermittent_hours_used);
+if (!isFinite(weeks_entitled) || !isFinite(avg_hours_per_week) || !isFinite(leave_weeks_used) || !isFinite(intermittent_hours_used)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_entitlement_hours = (weeks_entitled * avg_hours_per_week);
+const used_hours = ((leave_weeks_used * avg_hours_per_week) + intermittent_hours_used);
 const remaining_hours = Math.max(0, (total_entitlement_hours - used_hours));
-const remaining_weeks = (remaining_hours / Math.max(1, saas_micro_avg_hours_per_week));
+const remaining_weeks = (remaining_hours / Math.max(1, avg_hours_per_week));
 const numericOutputs = [total_entitlement_hours, used_hours, remaining_weeks];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -119,8 +119,8 @@ document.getElementById('out_total_entitlement_hours').textContent = fmtNum(tota
 document.getElementById('out_used_hours').textContent = fmtNum(used_hours * 1);
 document.getElementById('out_remaining_weeks').textContent = fmtNum2(remaining_weeks * 1);
 document.getElementById('worked').textContent =
-  "total_entitlement_hours = saas_micro_weeks_entitled * saas_micro_avg_hours_per_week; used_hours = saas_micro_leave_weeks_used * saas_micro_avg_hours_per_week + saas_micro_intermittent_hours_used; remaining_hours = max(0, total_entitlement_hours - used_hours); remaining_weeks = remaining_hours / max(1, saas_micro_avg_hours_per_week)" + '  |  ' +
-  ["saas_micro_weeks_entitled = " + saas_micro_weeks_entitled, "saas_micro_avg_hours_per_week = " + saas_micro_avg_hours_per_week, "saas_micro_leave_weeks_used = " + saas_micro_leave_weeks_used, "saas_micro_intermittent_hours_used = " + saas_micro_intermittent_hours_used].join('; ');
+  "total_entitlement_hours = weeks_entitled * avg_hours_per_week; used_hours = leave_weeks_used * avg_hours_per_week + intermittent_hours_used; remaining_hours = max(0, total_entitlement_hours - used_hours); remaining_weeks = remaining_hours / max(1, avg_hours_per_week)" + '  |  ' +
+  ["weeks_entitled = " + weeks_entitled, "avg_hours_per_week = " + avg_hours_per_week, "leave_weeks_used = " + leave_weeks_used, "intermittent_hours_used = " + intermittent_hours_used].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

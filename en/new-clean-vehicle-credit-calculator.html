@@ -58,14 +58,14 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Split the new clean vehicle credit into critical minerals and battery component halves, apply the AGI limit and $7,500 cap and see the discount on price.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_vehicle_price">Vehicle purchase price (USD)</label><input id="single_low_vehicle_price" name="single_low_vehicle_price" type="number" step="any" value="22000"></div>
-<div class="field"><label for="single_low_critical_minerals_met">Critical minerals requirement met</label><select id="single_low_critical_minerals_met" name="single_low_critical_minerals_met"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
-<div class="field"><label for="single_low_battery_components_met">Battery components requirement met</label><select id="single_low_battery_components_met" name="single_low_battery_components_met"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
-<div class="field"><label for="single_low_minerals_credit">Critical minerals credit half (USD)</label><input id="single_low_minerals_credit" name="single_low_minerals_credit" type="number" step="any" value="1500"></div>
-<div class="field"><label for="single_low_components_credit">Battery components credit half (USD)</label><input id="single_low_components_credit" name="single_low_components_credit" type="number" step="any" value="1500"></div>
-<div class="field"><label for="single_low_max_credit">Maximum new vehicle credit (USD)</label><input id="single_low_max_credit" name="single_low_max_credit" type="number" step="any" value="7500"></div>
-<div class="field"><label for="single_low_agi">Modified adjusted gross income (USD)</label><input id="single_low_agi" name="single_low_agi" type="number" step="any" value="80000"></div>
-<div class="field"><label for="single_low_agi_limit">AGI limit for the credit (USD)</label><input id="single_low_agi_limit" name="single_low_agi_limit" type="number" step="any" value="120000"></div>
+<div class="field"><label for="vehicle_price">Vehicle purchase price (USD)</label><input id="vehicle_price" name="vehicle_price" type="number" step="any" value="22000"></div>
+<div class="field"><label for="critical_minerals_met">Critical minerals requirement met</label><select id="critical_minerals_met" name="critical_minerals_met"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="field"><label for="battery_components_met">Battery components requirement met</label><select id="battery_components_met" name="battery_components_met"><option value="yes" selected>yes</option><option value="no">no</option></select></div>
+<div class="field"><label for="minerals_credit">Critical minerals credit half (USD)</label><input id="minerals_credit" name="minerals_credit" type="number" step="any" value="1500"></div>
+<div class="field"><label for="components_credit">Battery components credit half (USD)</label><input id="components_credit" name="components_credit" type="number" step="any" value="1500"></div>
+<div class="field"><label for="max_credit">Maximum new vehicle credit (USD)</label><input id="max_credit" name="max_credit" type="number" step="any" value="7500"></div>
+<div class="field"><label for="agi">Modified adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="80000"></div>
+<div class="field"><label for="agi_limit">AGI limit for the credit (USD)</label><input id="agi_limit" name="agi_limit" type="number" step="any" value="120000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Base vehicle credit</span><strong id="out_base_credit">-</strong></div>
 <div class="outrow"><span>Allowed clean vehicle credit</span><strong id="out_allowed_credit">-</strong></div>
@@ -74,7 +74,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">minerals_ok = 1 if single_low_critical_minerals_met == &quot;yes&quot; else 0; components_ok = 1 if single_low_battery_components_met == &quot;yes&quot; else 0; base_credit = minerals_ok * single_low_minerals_credit + components_ok * single_low_components_credit; agi_ok = 1 if single_low_agi &lt;= single_low_agi_limit else 0; allowed_credit = min(base_credit, single_low_max_credit) if agi_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, single_low_vehicle_price) * 100  |  single_low_vehicle_price = 22000; single_low_critical_minerals_met = yes; single_low_battery_components_met = yes; single_low_minerals_credit = 1500; single_low_components_credit = 1500; single_low_max_credit = 7500; single_low_agi = 80000; single_low_agi_limit = 120000</p>
+<p class="formula" id="worked">minerals_ok = 1 if critical_minerals_met == &quot;yes&quot; else 0; components_ok = 1 if battery_components_met == &quot;yes&quot; else 0; base_credit = minerals_ok * minerals_credit + components_ok * components_credit; agi_ok = 1 if agi &lt;= agi_limit else 0; allowed_credit = min(base_credit, max_credit) if agi_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, vehicle_price) * 100  |  vehicle_price = 22000; critical_minerals_met = yes; battery_components_met = yes; minerals_credit = 1500; components_credit = 1500; max_credit = 7500; agi = 80000; agi_limit = 120000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -104,22 +104,22 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_vehicle_price = parseFloat(document.getElementById('single_low_vehicle_price').value);
-const single_low_critical_minerals_met = document.getElementById('single_low_critical_minerals_met').value;
-const single_low_battery_components_met = document.getElementById('single_low_battery_components_met').value;
-const single_low_minerals_credit = parseFloat(document.getElementById('single_low_minerals_credit').value);
-const single_low_components_credit = parseFloat(document.getElementById('single_low_components_credit').value);
-const single_low_max_credit = parseFloat(document.getElementById('single_low_max_credit').value);
-const single_low_agi = parseFloat(document.getElementById('single_low_agi').value);
-const single_low_agi_limit = parseFloat(document.getElementById('single_low_agi_limit').value);
+const vehicle_price = parseFloat(document.getElementById('vehicle_price').value);
+const critical_minerals_met = document.getElementById('critical_minerals_met').value;
+const battery_components_met = document.getElementById('battery_components_met').value;
+const minerals_credit = parseFloat(document.getElementById('minerals_credit').value);
+const components_credit = parseFloat(document.getElementById('components_credit').value);
+const max_credit = parseFloat(document.getElementById('max_credit').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const agi_limit = parseFloat(document.getElementById('agi_limit').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_vehicle_price) || !isFinite(single_low_minerals_credit) || !isFinite(single_low_components_credit) || !isFinite(single_low_max_credit) || !isFinite(single_low_agi) || !isFinite(single_low_agi_limit)) { msg.textContent = 'Enter a number in every field.'; return; }
-const minerals_ok = ((single_low_critical_minerals_met === "yes") ? 1 : 0);
-const components_ok = ((single_low_battery_components_met === "yes") ? 1 : 0);
-const base_credit = ((minerals_ok * single_low_minerals_credit) + (components_ok * single_low_components_credit));
-const agi_ok = ((single_low_agi <= single_low_agi_limit) ? 1 : 0);
-const allowed_credit = ((agi_ok === 1) ? Math.min(base_credit, single_low_max_credit) : 0);
-const effective_discount_pct = ((allowed_credit / Math.max(1, single_low_vehicle_price)) * 100);
+if (!isFinite(vehicle_price) || !isFinite(minerals_credit) || !isFinite(components_credit) || !isFinite(max_credit) || !isFinite(agi) || !isFinite(agi_limit)) { msg.textContent = 'Enter a number in every field.'; return; }
+const minerals_ok = ((critical_minerals_met === "yes") ? 1 : 0);
+const components_ok = ((battery_components_met === "yes") ? 1 : 0);
+const base_credit = ((minerals_ok * minerals_credit) + (components_ok * components_credit));
+const agi_ok = ((agi <= agi_limit) ? 1 : 0);
+const allowed_credit = ((agi_ok === 1) ? Math.min(base_credit, max_credit) : 0);
+const effective_discount_pct = ((allowed_credit / Math.max(1, vehicle_price)) * 100);
 const numericOutputs = [base_credit, allowed_credit, effective_discount_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -130,8 +130,8 @@ document.getElementById('out_base_credit').textContent = fmtUsd(base_credit * 1)
 document.getElementById('out_allowed_credit').textContent = fmtUsd(allowed_credit * 1);
 document.getElementById('out_effective_discount_pct').textContent = fmtPct(effective_discount_pct * 1);
 document.getElementById('worked').textContent =
-  "minerals_ok = 1 if single_low_critical_minerals_met == \"yes\" else 0; components_ok = 1 if single_low_battery_components_met == \"yes\" else 0; base_credit = minerals_ok * single_low_minerals_credit + components_ok * single_low_components_credit; agi_ok = 1 if single_low_agi <= single_low_agi_limit else 0; allowed_credit = min(base_credit, single_low_max_credit) if agi_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, single_low_vehicle_price) * 100" + '  |  ' +
-  ["single_low_vehicle_price = " + single_low_vehicle_price, "single_low_critical_minerals_met = " + single_low_critical_minerals_met, "single_low_battery_components_met = " + single_low_battery_components_met, "single_low_minerals_credit = " + single_low_minerals_credit, "single_low_components_credit = " + single_low_components_credit, "single_low_max_credit = " + single_low_max_credit, "single_low_agi = " + single_low_agi, "single_low_agi_limit = " + single_low_agi_limit].join('; ');
+  "minerals_ok = 1 if critical_minerals_met == \"yes\" else 0; components_ok = 1 if battery_components_met == \"yes\" else 0; base_credit = minerals_ok * minerals_credit + components_ok * components_credit; agi_ok = 1 if agi <= agi_limit else 0; allowed_credit = min(base_credit, max_credit) if agi_ok == 1 else 0; effective_discount_pct = allowed_credit / max(1, vehicle_price) * 100" + '  |  ' +
+  ["vehicle_price = " + vehicle_price, "critical_minerals_met = " + critical_minerals_met, "battery_components_met = " + battery_components_met, "minerals_credit = " + minerals_credit, "components_credit = " + components_credit, "max_credit = " + max_credit, "agi = " + agi, "agi_limit = " + agi_limit].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

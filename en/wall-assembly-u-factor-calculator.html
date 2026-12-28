@@ -58,14 +58,14 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Combine continuous insulation, sheathing, films and cavity paths by framing fraction into an effective R-value, overall U-factor and winter heat loss.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_insulation_r_value">Continuous insulation R-value</label><input id="us_micro_insulation_r_value" name="us_micro_insulation_r_value" type="number" step="any" value="30"></div>
-<div class="field"><label for="us_micro_sheathing_r_value">Sheathing R-value</label><input id="us_micro_sheathing_r_value" name="us_micro_sheathing_r_value" type="number" step="any" value="3.5"></div>
-<div class="field"><label for="us_micro_interior_film_r">Interior film R-value</label><input id="us_micro_interior_film_r" name="us_micro_interior_film_r" type="number" step="any" value="0.68"></div>
-<div class="field"><label for="us_micro_exterior_film_r">Exterior film R-value</label><input id="us_micro_exterior_film_r" name="us_micro_exterior_film_r" type="number" step="any" value="0.17"></div>
-<div class="field"><label for="us_micro_framing_fraction_pct">Framing fraction (%)</label><input id="us_micro_framing_fraction_pct" name="us_micro_framing_fraction_pct" type="number" step="any" value="25"></div>
-<div class="field"><label for="us_micro_cavity_r_value">Cavity insulation R-value</label><input id="us_micro_cavity_r_value" name="us_micro_cavity_r_value" type="number" step="any" value="13"></div>
-<div class="field"><label for="us_micro_wall_area_sqft">Wall area (sq ft)</label><input id="us_micro_wall_area_sqft" name="us_micro_wall_area_sqft" type="number" step="any" value="525.0"></div>
-<div class="field"><label for="us_micro_delta_t_f">Indoor-outdoor temperature difference (F)</label><input id="us_micro_delta_t_f" name="us_micro_delta_t_f" type="number" step="any" value="40"></div>
+<div class="field"><label for="insulation_r_value">Continuous insulation R-value</label><input id="insulation_r_value" name="insulation_r_value" type="number" step="any" value="30"></div>
+<div class="field"><label for="sheathing_r_value">Sheathing R-value</label><input id="sheathing_r_value" name="sheathing_r_value" type="number" step="any" value="3.5"></div>
+<div class="field"><label for="interior_film_r">Interior film R-value</label><input id="interior_film_r" name="interior_film_r" type="number" step="any" value="0.68"></div>
+<div class="field"><label for="exterior_film_r">Exterior film R-value</label><input id="exterior_film_r" name="exterior_film_r" type="number" step="any" value="0.17"></div>
+<div class="field"><label for="framing_fraction_pct">Framing fraction (%)</label><input id="framing_fraction_pct" name="framing_fraction_pct" type="number" step="any" value="25"></div>
+<div class="field"><label for="cavity_r_value">Cavity insulation R-value</label><input id="cavity_r_value" name="cavity_r_value" type="number" step="any" value="13"></div>
+<div class="field"><label for="wall_area_sqft">Wall area (sq ft)</label><input id="wall_area_sqft" name="wall_area_sqft" type="number" step="any" value="525.0"></div>
+<div class="field"><label for="delta_t_f">Indoor-outdoor temperature difference (F)</label><input id="delta_t_f" name="delta_t_f" type="number" step="any" value="40"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Effective R-value</span><strong id="out_r_effective">-</strong></div>
 <div class="outrow"><span>Overall U-factor</span><strong id="out_u_overall">-</strong></div>
@@ -74,7 +74,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">r_continuous = us_micro_insulation_r_value + us_micro_sheathing_r_value + us_micro_interior_film_r + us_micro_exterior_film_r; r_cavity_total = us_micro_cavity_r_value + us_micro_sheathing_r_value + us_micro_interior_film_r + us_micro_exterior_film_r; u_overall = us_micro_framing_fraction_pct/100 * (1 / r_continuous) + (1 - us_micro_framing_fraction_pct/100) * (1 / r_cavity_total); r_effective = 1 / u_overall; heat_loss_btuh = u_overall * us_micro_wall_area_sqft * us_micro_delta_t_f  |  us_micro_insulation_r_value = 30; us_micro_sheathing_r_value = 3.5; us_micro_interior_film_r = 0.68; us_micro_exterior_film_r = 0.17; us_micro_framing_fraction_pct = 25; us_micro_cavity_r_value = 13; us_micro_wall_area_sqft = 525.0; us_micro_delta_t_f = 40</p>
+<p class="formula" id="worked">r_continuous = insulation_r_value + sheathing_r_value + interior_film_r + exterior_film_r; r_cavity_total = cavity_r_value + sheathing_r_value + interior_film_r + exterior_film_r; u_overall = framing_fraction_pct/100 * (1 / r_continuous) + (1 - framing_fraction_pct/100) * (1 / r_cavity_total); r_effective = 1 / u_overall; heat_loss_btuh = u_overall * wall_area_sqft * delta_t_f  |  insulation_r_value = 30; sheathing_r_value = 3.5; interior_film_r = 0.68; exterior_film_r = 0.17; framing_fraction_pct = 25; cavity_r_value = 13; wall_area_sqft = 525.0; delta_t_f = 40</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -103,21 +103,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_insulation_r_value = parseFloat(document.getElementById('us_micro_insulation_r_value').value);
-const us_micro_sheathing_r_value = parseFloat(document.getElementById('us_micro_sheathing_r_value').value);
-const us_micro_interior_film_r = parseFloat(document.getElementById('us_micro_interior_film_r').value);
-const us_micro_exterior_film_r = parseFloat(document.getElementById('us_micro_exterior_film_r').value);
-const us_micro_framing_fraction_pct = parseFloat(document.getElementById('us_micro_framing_fraction_pct').value);
-const us_micro_cavity_r_value = parseFloat(document.getElementById('us_micro_cavity_r_value').value);
-const us_micro_wall_area_sqft = parseFloat(document.getElementById('us_micro_wall_area_sqft').value);
-const us_micro_delta_t_f = parseFloat(document.getElementById('us_micro_delta_t_f').value);
+const insulation_r_value = parseFloat(document.getElementById('insulation_r_value').value);
+const sheathing_r_value = parseFloat(document.getElementById('sheathing_r_value').value);
+const interior_film_r = parseFloat(document.getElementById('interior_film_r').value);
+const exterior_film_r = parseFloat(document.getElementById('exterior_film_r').value);
+const framing_fraction_pct = parseFloat(document.getElementById('framing_fraction_pct').value);
+const cavity_r_value = parseFloat(document.getElementById('cavity_r_value').value);
+const wall_area_sqft = parseFloat(document.getElementById('wall_area_sqft').value);
+const delta_t_f = parseFloat(document.getElementById('delta_t_f').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_insulation_r_value) || !isFinite(us_micro_sheathing_r_value) || !isFinite(us_micro_interior_film_r) || !isFinite(us_micro_exterior_film_r) || !isFinite(us_micro_framing_fraction_pct) || !isFinite(us_micro_cavity_r_value) || !isFinite(us_micro_wall_area_sqft) || !isFinite(us_micro_delta_t_f)) { msg.textContent = 'Enter a number in every field.'; return; }
-const r_continuous = (((us_micro_insulation_r_value + us_micro_sheathing_r_value) + us_micro_interior_film_r) + us_micro_exterior_film_r);
-const r_cavity_total = (((us_micro_cavity_r_value + us_micro_sheathing_r_value) + us_micro_interior_film_r) + us_micro_exterior_film_r);
-const u_overall = (((us_micro_framing_fraction_pct / 100) * (1 / r_continuous)) + ((1 - (us_micro_framing_fraction_pct / 100)) * (1 / r_cavity_total)));
+if (!isFinite(insulation_r_value) || !isFinite(sheathing_r_value) || !isFinite(interior_film_r) || !isFinite(exterior_film_r) || !isFinite(framing_fraction_pct) || !isFinite(cavity_r_value) || !isFinite(wall_area_sqft) || !isFinite(delta_t_f)) { msg.textContent = 'Enter a number in every field.'; return; }
+const r_continuous = (((insulation_r_value + sheathing_r_value) + interior_film_r) + exterior_film_r);
+const r_cavity_total = (((cavity_r_value + sheathing_r_value) + interior_film_r) + exterior_film_r);
+const u_overall = (((framing_fraction_pct / 100) * (1 / r_continuous)) + ((1 - (framing_fraction_pct / 100)) * (1 / r_cavity_total)));
 const r_effective = (1 / u_overall);
-const heat_loss_btuh = ((u_overall * us_micro_wall_area_sqft) * us_micro_delta_t_f);
+const heat_loss_btuh = ((u_overall * wall_area_sqft) * delta_t_f);
 const numericOutputs = [r_effective, u_overall, heat_loss_btuh];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -128,8 +128,8 @@ document.getElementById('out_r_effective').textContent = fmtNum2(r_effective * 1
 document.getElementById('out_u_overall').textContent = fmtNum2(u_overall * 1);
 document.getElementById('out_heat_loss_btuh').textContent = fmtNum(heat_loss_btuh * 1);
 document.getElementById('worked').textContent =
-  "r_continuous = us_micro_insulation_r_value + us_micro_sheathing_r_value + us_micro_interior_film_r + us_micro_exterior_film_r; r_cavity_total = us_micro_cavity_r_value + us_micro_sheathing_r_value + us_micro_interior_film_r + us_micro_exterior_film_r; u_overall = us_micro_framing_fraction_pct/100 * (1 / r_continuous) + (1 - us_micro_framing_fraction_pct/100) * (1 / r_cavity_total); r_effective = 1 / u_overall; heat_loss_btuh = u_overall * us_micro_wall_area_sqft * us_micro_delta_t_f" + '  |  ' +
-  ["us_micro_insulation_r_value = " + us_micro_insulation_r_value, "us_micro_sheathing_r_value = " + us_micro_sheathing_r_value, "us_micro_interior_film_r = " + us_micro_interior_film_r, "us_micro_exterior_film_r = " + us_micro_exterior_film_r, "us_micro_framing_fraction_pct = " + us_micro_framing_fraction_pct, "us_micro_cavity_r_value = " + us_micro_cavity_r_value, "us_micro_wall_area_sqft = " + us_micro_wall_area_sqft, "us_micro_delta_t_f = " + us_micro_delta_t_f].join('; ');
+  "r_continuous = insulation_r_value + sheathing_r_value + interior_film_r + exterior_film_r; r_cavity_total = cavity_r_value + sheathing_r_value + interior_film_r + exterior_film_r; u_overall = framing_fraction_pct/100 * (1 / r_continuous) + (1 - framing_fraction_pct/100) * (1 / r_cavity_total); r_effective = 1 / u_overall; heat_loss_btuh = u_overall * wall_area_sqft * delta_t_f" + '  |  ' +
+  ["insulation_r_value = " + insulation_r_value, "sheathing_r_value = " + sheathing_r_value, "interior_film_r = " + interior_film_r, "exterior_film_r = " + exterior_film_r, "framing_fraction_pct = " + framing_fraction_pct, "cavity_r_value = " + cavity_r_value, "wall_area_sqft = " + wall_area_sqft, "delta_t_f = " + delta_t_f].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

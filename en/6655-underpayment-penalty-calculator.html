@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the IRC 6655 underpayment penalty from the underpayment amount, days outstanding, the adjusted federal short-term rate and the number of periods.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_underpayment_amount">Underpayment amount (USD)</label><input id="saas_micro_underpayment_amount" name="saas_micro_underpayment_amount" type="number" step="any" value="98000"></div>
-<div class="field"><label for="saas_micro_days_outstanding">Days the underpayment was outstanding</label><input id="saas_micro_days_outstanding" name="saas_micro_days_outstanding" type="number" step="any" value="90"></div>
-<div class="field"><label for="saas_micro_federal_short_term_rate_pct">Federal short-term rate (%)</label><input id="saas_micro_federal_short_term_rate_pct" name="saas_micro_federal_short_term_rate_pct" type="number" step="any" value="4.5"></div>
-<div class="field"><label for="saas_micro_corporate_adjustment_pct">Corporate rate adjustment (%)</label><input id="saas_micro_corporate_adjustment_pct" name="saas_micro_corporate_adjustment_pct" type="number" step="any" value="3"></div>
-<div class="field"><label for="saas_micro_underpayment_periods">Number of underpayment periods</label><input id="saas_micro_underpayment_periods" name="saas_micro_underpayment_periods" type="number" step="any" value="4"></div>
-<div class="field"><label for="saas_micro_annual_required">Required annual payment (USD)</label><input id="saas_micro_annual_required" name="saas_micro_annual_required" type="number" step="any" value="392000"></div>
+<div class="field"><label for="underpayment_amount">Underpayment amount (USD)</label><input id="underpayment_amount" name="underpayment_amount" type="number" step="any" value="98000"></div>
+<div class="field"><label for="days_outstanding">Days the underpayment was outstanding</label><input id="days_outstanding" name="days_outstanding" type="number" step="any" value="90"></div>
+<div class="field"><label for="federal_short_term_rate_pct">Federal short-term rate (%)</label><input id="federal_short_term_rate_pct" name="federal_short_term_rate_pct" type="number" step="any" value="4.5"></div>
+<div class="field"><label for="corporate_adjustment_pct">Corporate rate adjustment (%)</label><input id="corporate_adjustment_pct" name="corporate_adjustment_pct" type="number" step="any" value="3"></div>
+<div class="field"><label for="underpayment_periods">Number of underpayment periods</label><input id="underpayment_periods" name="underpayment_periods" type="number" step="any" value="4"></div>
+<div class="field"><label for="annual_required">Required annual payment (USD)</label><input id="annual_required" name="annual_required" type="number" step="any" value="392000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Adjusted underpayment rate</span><strong id="out_penalty_rate_pct">-</strong></div>
 <div class="outrow"><span>Total underpayment penalty</span><strong id="out_total_penalty">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">rate = saas_micro_federal_short_term_rate_pct + saas_micro_corporate_adjustment_pct; total_penalty = saas_micro_underpayment_amount * rate/100 * saas_micro_days_outstanding / 365 * saas_micro_underpayment_periods / 4; penalty_pct_of_required = total_penalty / max(1, saas_micro_annual_required) * 100  |  saas_micro_underpayment_amount = 98000; saas_micro_days_outstanding = 90; saas_micro_federal_short_term_rate_pct = 4.5; saas_micro_corporate_adjustment_pct = 3; saas_micro_underpayment_periods = 4; saas_micro_annual_required = 392000</p>
+<p class="formula" id="worked">rate = federal_short_term_rate_pct + corporate_adjustment_pct; total_penalty = underpayment_amount * rate/100 * days_outstanding / 365 * underpayment_periods / 4; penalty_pct_of_required = total_penalty / max(1, annual_required) * 100  |  underpayment_amount = 98000; days_outstanding = 90; federal_short_term_rate_pct = 4.5; corporate_adjustment_pct = 3; underpayment_periods = 4; annual_required = 392000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,17 +101,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_underpayment_amount = parseFloat(document.getElementById('saas_micro_underpayment_amount').value);
-const saas_micro_days_outstanding = parseFloat(document.getElementById('saas_micro_days_outstanding').value);
-const saas_micro_federal_short_term_rate_pct = parseFloat(document.getElementById('saas_micro_federal_short_term_rate_pct').value);
-const saas_micro_corporate_adjustment_pct = parseFloat(document.getElementById('saas_micro_corporate_adjustment_pct').value);
-const saas_micro_underpayment_periods = parseFloat(document.getElementById('saas_micro_underpayment_periods').value);
-const saas_micro_annual_required = parseFloat(document.getElementById('saas_micro_annual_required').value);
+const underpayment_amount = parseFloat(document.getElementById('underpayment_amount').value);
+const days_outstanding = parseFloat(document.getElementById('days_outstanding').value);
+const federal_short_term_rate_pct = parseFloat(document.getElementById('federal_short_term_rate_pct').value);
+const corporate_adjustment_pct = parseFloat(document.getElementById('corporate_adjustment_pct').value);
+const underpayment_periods = parseFloat(document.getElementById('underpayment_periods').value);
+const annual_required = parseFloat(document.getElementById('annual_required').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_underpayment_amount) || !isFinite(saas_micro_days_outstanding) || !isFinite(saas_micro_federal_short_term_rate_pct) || !isFinite(saas_micro_corporate_adjustment_pct) || !isFinite(saas_micro_underpayment_periods) || !isFinite(saas_micro_annual_required)) { msg.textContent = 'Enter a number in every field.'; return; }
-const rate = (saas_micro_federal_short_term_rate_pct + saas_micro_corporate_adjustment_pct);
-const total_penalty = ((((((saas_micro_underpayment_amount * rate) / 100) * saas_micro_days_outstanding) / 365) * saas_micro_underpayment_periods) / 4);
-const penalty_pct_of_required = ((total_penalty / Math.max(1, saas_micro_annual_required)) * 100);
+if (!isFinite(underpayment_amount) || !isFinite(days_outstanding) || !isFinite(federal_short_term_rate_pct) || !isFinite(corporate_adjustment_pct) || !isFinite(underpayment_periods) || !isFinite(annual_required)) { msg.textContent = 'Enter a number in every field.'; return; }
+const rate = (federal_short_term_rate_pct + corporate_adjustment_pct);
+const total_penalty = ((((((underpayment_amount * rate) / 100) * days_outstanding) / 365) * underpayment_periods) / 4);
+const penalty_pct_of_required = ((total_penalty / Math.max(1, annual_required)) * 100);
 const penalty_rate_pct = rate;
 const numericOutputs = [penalty_rate_pct, total_penalty, penalty_pct_of_required];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -123,8 +123,8 @@ document.getElementById('out_penalty_rate_pct').textContent = fmtPct(penalty_rat
 document.getElementById('out_total_penalty').textContent = fmtUsd(total_penalty * 1);
 document.getElementById('out_penalty_pct_of_required').textContent = fmtPct(penalty_pct_of_required * 1);
 document.getElementById('worked').textContent =
-  "rate = saas_micro_federal_short_term_rate_pct + saas_micro_corporate_adjustment_pct; total_penalty = saas_micro_underpayment_amount * rate/100 * saas_micro_days_outstanding / 365 * saas_micro_underpayment_periods / 4; penalty_pct_of_required = total_penalty / max(1, saas_micro_annual_required) * 100" + '  |  ' +
-  ["saas_micro_underpayment_amount = " + saas_micro_underpayment_amount, "saas_micro_days_outstanding = " + saas_micro_days_outstanding, "saas_micro_federal_short_term_rate_pct = " + saas_micro_federal_short_term_rate_pct, "saas_micro_corporate_adjustment_pct = " + saas_micro_corporate_adjustment_pct, "saas_micro_underpayment_periods = " + saas_micro_underpayment_periods, "saas_micro_annual_required = " + saas_micro_annual_required].join('; ');
+  "rate = federal_short_term_rate_pct + corporate_adjustment_pct; total_penalty = underpayment_amount * rate/100 * days_outstanding / 365 * underpayment_periods / 4; penalty_pct_of_required = total_penalty / max(1, annual_required) * 100" + '  |  ' +
+  ["underpayment_amount = " + underpayment_amount, "days_outstanding = " + days_outstanding, "federal_short_term_rate_pct = " + federal_short_term_rate_pct, "corporate_adjustment_pct = " + corporate_adjustment_pct, "underpayment_periods = " + underpayment_periods, "annual_required = " + annual_required].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

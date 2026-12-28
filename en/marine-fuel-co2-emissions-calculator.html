@@ -58,14 +58,14 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Aggregate CO2 emissions from HFO, MDO and LNG consumed on a voyage, plus total fuel cost and CO2 emissions per nautical mile sailed.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_hfo_tons">HFO consumed (tons)</label><input id="us_micro_hfo_tons" name="us_micro_hfo_tons" type="number" step="any" value="9000"></div>
-<div class="field"><label for="us_micro_mdo_tons">MDO consumed (tons)</label><input id="us_micro_mdo_tons" name="us_micro_mdo_tons" type="number" step="any" value="2000"></div>
-<div class="field"><label for="us_micro_lng_tons">LNG consumed (tons)</label><input id="us_micro_lng_tons" name="us_micro_lng_tons" type="number" step="any" value="1000"></div>
-<div class="field"><label for="us_micro_hfo_cf">HFO carbon factor</label><input id="us_micro_hfo_cf" name="us_micro_hfo_cf" type="number" step="any" value="3.114"></div>
-<div class="field"><label for="us_micro_mdo_cf">MDO carbon factor</label><input id="us_micro_mdo_cf" name="us_micro_mdo_cf" type="number" step="any" value="3.206"></div>
-<div class="field"><label for="us_micro_lng_cf">LNG carbon factor</label><input id="us_micro_lng_cf" name="us_micro_lng_cf" type="number" step="any" value="2.75"></div>
-<div class="field"><label for="us_micro_fuel_price_per_ton">Fuel price per ton (USD)</label><input id="us_micro_fuel_price_per_ton" name="us_micro_fuel_price_per_ton" type="number" step="any" value="600"></div>
-<div class="field"><label for="us_micro_voyage_distance_nm">Voyage distance (nm)</label><input id="us_micro_voyage_distance_nm" name="us_micro_voyage_distance_nm" type="number" step="any" value="90000"></div>
+<div class="field"><label for="hfo_tons">HFO consumed (tons)</label><input id="hfo_tons" name="hfo_tons" type="number" step="any" value="9000"></div>
+<div class="field"><label for="mdo_tons">MDO consumed (tons)</label><input id="mdo_tons" name="mdo_tons" type="number" step="any" value="2000"></div>
+<div class="field"><label for="lng_tons">LNG consumed (tons)</label><input id="lng_tons" name="lng_tons" type="number" step="any" value="1000"></div>
+<div class="field"><label for="hfo_cf">HFO carbon factor</label><input id="hfo_cf" name="hfo_cf" type="number" step="any" value="3.114"></div>
+<div class="field"><label for="mdo_cf">MDO carbon factor</label><input id="mdo_cf" name="mdo_cf" type="number" step="any" value="3.206"></div>
+<div class="field"><label for="lng_cf">LNG carbon factor</label><input id="lng_cf" name="lng_cf" type="number" step="any" value="2.75"></div>
+<div class="field"><label for="fuel_price_per_ton">Fuel price per ton (USD)</label><input id="fuel_price_per_ton" name="fuel_price_per_ton" type="number" step="any" value="600"></div>
+<div class="field"><label for="voyage_distance_nm">Voyage distance (nm)</label><input id="voyage_distance_nm" name="voyage_distance_nm" type="number" step="any" value="90000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total CO2 emissions (t)</span><strong id="out_total_emissions_tonnes">-</strong></div>
 <div class="outrow"><span>Total fuel cost</span><strong id="out_fuel_cost">-</strong></div>
@@ -74,7 +74,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">hfo_emissions = us_micro_hfo_tons * us_micro_hfo_cf; mdo_emissions = us_micro_mdo_tons * us_micro_mdo_cf; lng_emissions = us_micro_lng_tons * us_micro_lng_cf; total_emissions_tonnes = hfo_emissions + mdo_emissions + lng_emissions; total_fuel_tons = us_micro_hfo_tons + us_micro_mdo_tons + us_micro_lng_tons; fuel_cost = total_fuel_tons * us_micro_fuel_price_per_ton; emissions_per_nm = total_emissions_tonnes / max(1, us_micro_voyage_distance_nm)  |  us_micro_hfo_tons = 9000; us_micro_mdo_tons = 2000; us_micro_lng_tons = 1000; us_micro_hfo_cf = 3.114; us_micro_mdo_cf = 3.206; us_micro_lng_cf = 2.75; us_micro_fuel_price_per_ton = 600; us_micro_voyage_distance_nm = 90000</p>
+<p class="formula" id="worked">hfo_emissions = hfo_tons * hfo_cf; mdo_emissions = mdo_tons * mdo_cf; lng_emissions = lng_tons * lng_cf; total_emissions_tonnes = hfo_emissions + mdo_emissions + lng_emissions; total_fuel_tons = hfo_tons + mdo_tons + lng_tons; fuel_cost = total_fuel_tons * fuel_price_per_ton; emissions_per_nm = total_emissions_tonnes / max(1, voyage_distance_nm)  |  hfo_tons = 9000; mdo_tons = 2000; lng_tons = 1000; hfo_cf = 3.114; mdo_cf = 3.206; lng_cf = 2.75; fuel_price_per_ton = 600; voyage_distance_nm = 90000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -103,23 +103,23 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_hfo_tons = parseFloat(document.getElementById('us_micro_hfo_tons').value);
-const us_micro_mdo_tons = parseFloat(document.getElementById('us_micro_mdo_tons').value);
-const us_micro_lng_tons = parseFloat(document.getElementById('us_micro_lng_tons').value);
-const us_micro_hfo_cf = parseFloat(document.getElementById('us_micro_hfo_cf').value);
-const us_micro_mdo_cf = parseFloat(document.getElementById('us_micro_mdo_cf').value);
-const us_micro_lng_cf = parseFloat(document.getElementById('us_micro_lng_cf').value);
-const us_micro_fuel_price_per_ton = parseFloat(document.getElementById('us_micro_fuel_price_per_ton').value);
-const us_micro_voyage_distance_nm = parseFloat(document.getElementById('us_micro_voyage_distance_nm').value);
+const hfo_tons = parseFloat(document.getElementById('hfo_tons').value);
+const mdo_tons = parseFloat(document.getElementById('mdo_tons').value);
+const lng_tons = parseFloat(document.getElementById('lng_tons').value);
+const hfo_cf = parseFloat(document.getElementById('hfo_cf').value);
+const mdo_cf = parseFloat(document.getElementById('mdo_cf').value);
+const lng_cf = parseFloat(document.getElementById('lng_cf').value);
+const fuel_price_per_ton = parseFloat(document.getElementById('fuel_price_per_ton').value);
+const voyage_distance_nm = parseFloat(document.getElementById('voyage_distance_nm').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_hfo_tons) || !isFinite(us_micro_mdo_tons) || !isFinite(us_micro_lng_tons) || !isFinite(us_micro_hfo_cf) || !isFinite(us_micro_mdo_cf) || !isFinite(us_micro_lng_cf) || !isFinite(us_micro_fuel_price_per_ton) || !isFinite(us_micro_voyage_distance_nm)) { msg.textContent = 'Enter a number in every field.'; return; }
-const hfo_emissions = (us_micro_hfo_tons * us_micro_hfo_cf);
-const mdo_emissions = (us_micro_mdo_tons * us_micro_mdo_cf);
-const lng_emissions = (us_micro_lng_tons * us_micro_lng_cf);
+if (!isFinite(hfo_tons) || !isFinite(mdo_tons) || !isFinite(lng_tons) || !isFinite(hfo_cf) || !isFinite(mdo_cf) || !isFinite(lng_cf) || !isFinite(fuel_price_per_ton) || !isFinite(voyage_distance_nm)) { msg.textContent = 'Enter a number in every field.'; return; }
+const hfo_emissions = (hfo_tons * hfo_cf);
+const mdo_emissions = (mdo_tons * mdo_cf);
+const lng_emissions = (lng_tons * lng_cf);
 const total_emissions_tonnes = ((hfo_emissions + mdo_emissions) + lng_emissions);
-const total_fuel_tons = ((us_micro_hfo_tons + us_micro_mdo_tons) + us_micro_lng_tons);
-const fuel_cost = (total_fuel_tons * us_micro_fuel_price_per_ton);
-const emissions_per_nm = (total_emissions_tonnes / Math.max(1, us_micro_voyage_distance_nm));
+const total_fuel_tons = ((hfo_tons + mdo_tons) + lng_tons);
+const fuel_cost = (total_fuel_tons * fuel_price_per_ton);
+const emissions_per_nm = (total_emissions_tonnes / Math.max(1, voyage_distance_nm));
 const numericOutputs = [total_emissions_tonnes, fuel_cost, emissions_per_nm];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -130,8 +130,8 @@ document.getElementById('out_total_emissions_tonnes').textContent = fmtNum2(tota
 document.getElementById('out_fuel_cost').textContent = fmtUsd(fuel_cost * 1);
 document.getElementById('out_emissions_per_nm').textContent = fmtNum2(emissions_per_nm * 1);
 document.getElementById('worked').textContent =
-  "hfo_emissions = us_micro_hfo_tons * us_micro_hfo_cf; mdo_emissions = us_micro_mdo_tons * us_micro_mdo_cf; lng_emissions = us_micro_lng_tons * us_micro_lng_cf; total_emissions_tonnes = hfo_emissions + mdo_emissions + lng_emissions; total_fuel_tons = us_micro_hfo_tons + us_micro_mdo_tons + us_micro_lng_tons; fuel_cost = total_fuel_tons * us_micro_fuel_price_per_ton; emissions_per_nm = total_emissions_tonnes / max(1, us_micro_voyage_distance_nm)" + '  |  ' +
-  ["us_micro_hfo_tons = " + us_micro_hfo_tons, "us_micro_mdo_tons = " + us_micro_mdo_tons, "us_micro_lng_tons = " + us_micro_lng_tons, "us_micro_hfo_cf = " + us_micro_hfo_cf, "us_micro_mdo_cf = " + us_micro_mdo_cf, "us_micro_lng_cf = " + us_micro_lng_cf, "us_micro_fuel_price_per_ton = " + us_micro_fuel_price_per_ton, "us_micro_voyage_distance_nm = " + us_micro_voyage_distance_nm].join('; ');
+  "hfo_emissions = hfo_tons * hfo_cf; mdo_emissions = mdo_tons * mdo_cf; lng_emissions = lng_tons * lng_cf; total_emissions_tonnes = hfo_emissions + mdo_emissions + lng_emissions; total_fuel_tons = hfo_tons + mdo_tons + lng_tons; fuel_cost = total_fuel_tons * fuel_price_per_ton; emissions_per_nm = total_emissions_tonnes / max(1, voyage_distance_nm)" + '  |  ' +
+  ["hfo_tons = " + hfo_tons, "mdo_tons = " + mdo_tons, "lng_tons = " + lng_tons, "hfo_cf = " + hfo_cf, "mdo_cf = " + mdo_cf, "lng_cf = " + lng_cf, "fuel_price_per_ton = " + fuel_price_per_ton, "voyage_distance_nm = " + voyage_distance_nm].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

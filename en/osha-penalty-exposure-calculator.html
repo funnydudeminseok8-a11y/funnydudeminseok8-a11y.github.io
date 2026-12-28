@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate OSHA penalty exposure from serious, other-than-serious and willful violations at per-instance maximums, with willful totals and average penalty.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_violations_serious">Serious violations</label><input id="saas_micro_violations_serious" name="saas_micro_violations_serious" type="number" step="any" value="2"></div>
-<div class="field"><label for="saas_micro_violations_other">Other-than-serious violations</label><input id="saas_micro_violations_other" name="saas_micro_violations_other" type="number" step="any" value="3"></div>
-<div class="field"><label for="saas_micro_violations_willful">Willful violations</label><input id="saas_micro_violations_willful" name="saas_micro_violations_willful" type="number" step="any" value="0"></div>
-<div class="field"><label for="saas_micro_per_instance">Instances per violation</label><input id="saas_micro_per_instance" name="saas_micro_per_instance" type="number" step="any" value="2"></div>
-<div class="field"><label for="saas_micro_penalty_serious_usd">Maximum penalty per serious violation (USD)</label><input id="saas_micro_penalty_serious_usd" name="saas_micro_penalty_serious_usd" type="number" step="any" value="8090"></div>
-<div class="field"><label for="saas_micro_penalty_other_usd">Maximum penalty per other violation (USD)</label><input id="saas_micro_penalty_other_usd" name="saas_micro_penalty_other_usd" type="number" step="any" value="8090"></div>
-<div class="field"><label for="saas_micro_penalty_willful_usd">Maximum penalty per willful violation (USD)</label><input id="saas_micro_penalty_willful_usd" name="saas_micro_penalty_willful_usd" type="number" step="any" value="81100"></div>
+<div class="field"><label for="violations_serious">Serious violations</label><input id="violations_serious" name="violations_serious" type="number" step="any" value="2"></div>
+<div class="field"><label for="violations_other">Other-than-serious violations</label><input id="violations_other" name="violations_other" type="number" step="any" value="3"></div>
+<div class="field"><label for="violations_willful">Willful violations</label><input id="violations_willful" name="violations_willful" type="number" step="any" value="0"></div>
+<div class="field"><label for="per_instance">Instances per violation</label><input id="per_instance" name="per_instance" type="number" step="any" value="2"></div>
+<div class="field"><label for="penalty_serious_usd">Maximum penalty per serious violation (USD)</label><input id="penalty_serious_usd" name="penalty_serious_usd" type="number" step="any" value="8090"></div>
+<div class="field"><label for="penalty_other_usd">Maximum penalty per other violation (USD)</label><input id="penalty_other_usd" name="penalty_other_usd" type="number" step="any" value="8090"></div>
+<div class="field"><label for="penalty_willful_usd">Maximum penalty per willful violation (USD)</label><input id="penalty_willful_usd" name="penalty_willful_usd" type="number" step="any" value="81100"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total penalty exposure</span><strong id="out_total_penalty">-</strong></div>
 <div class="outrow"><span>Willful violation penalties</span><strong id="out_willful_total">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">serious_total = saas_micro_violations_serious * saas_micro_per_instance * saas_micro_penalty_serious_usd; other_total = saas_micro_violations_other * saas_micro_per_instance * saas_micro_penalty_other_usd; willful_total = saas_micro_violations_willful * saas_micro_per_instance * saas_micro_penalty_willful_usd; total_penalty = serious_total + other_total + willful_total; avg_penalty = total_penalty / max(1, saas_micro_violations_serious + saas_micro_violations_other + saas_micro_violations_willful)  |  saas_micro_violations_serious = 2; saas_micro_violations_other = 3; saas_micro_violations_willful = 0; saas_micro_per_instance = 2; saas_micro_penalty_serious_usd = 8090; saas_micro_penalty_other_usd = 8090; saas_micro_penalty_willful_usd = 81100</p>
+<p class="formula" id="worked">serious_total = violations_serious * per_instance * penalty_serious_usd; other_total = violations_other * per_instance * penalty_other_usd; willful_total = violations_willful * per_instance * penalty_willful_usd; total_penalty = serious_total + other_total + willful_total; avg_penalty = total_penalty / max(1, violations_serious + violations_other + violations_willful)  |  violations_serious = 2; violations_other = 3; violations_willful = 0; per_instance = 2; penalty_serious_usd = 8090; penalty_other_usd = 8090; penalty_willful_usd = 81100</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -103,20 +103,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_violations_serious = parseFloat(document.getElementById('saas_micro_violations_serious').value);
-const saas_micro_violations_other = parseFloat(document.getElementById('saas_micro_violations_other').value);
-const saas_micro_violations_willful = parseFloat(document.getElementById('saas_micro_violations_willful').value);
-const saas_micro_per_instance = parseFloat(document.getElementById('saas_micro_per_instance').value);
-const saas_micro_penalty_serious_usd = parseFloat(document.getElementById('saas_micro_penalty_serious_usd').value);
-const saas_micro_penalty_other_usd = parseFloat(document.getElementById('saas_micro_penalty_other_usd').value);
-const saas_micro_penalty_willful_usd = parseFloat(document.getElementById('saas_micro_penalty_willful_usd').value);
+const violations_serious = parseFloat(document.getElementById('violations_serious').value);
+const violations_other = parseFloat(document.getElementById('violations_other').value);
+const violations_willful = parseFloat(document.getElementById('violations_willful').value);
+const per_instance = parseFloat(document.getElementById('per_instance').value);
+const penalty_serious_usd = parseFloat(document.getElementById('penalty_serious_usd').value);
+const penalty_other_usd = parseFloat(document.getElementById('penalty_other_usd').value);
+const penalty_willful_usd = parseFloat(document.getElementById('penalty_willful_usd').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_violations_serious) || !isFinite(saas_micro_violations_other) || !isFinite(saas_micro_violations_willful) || !isFinite(saas_micro_per_instance) || !isFinite(saas_micro_penalty_serious_usd) || !isFinite(saas_micro_penalty_other_usd) || !isFinite(saas_micro_penalty_willful_usd)) { msg.textContent = 'Enter a number in every field.'; return; }
-const serious_total = ((saas_micro_violations_serious * saas_micro_per_instance) * saas_micro_penalty_serious_usd);
-const other_total = ((saas_micro_violations_other * saas_micro_per_instance) * saas_micro_penalty_other_usd);
-const willful_total = ((saas_micro_violations_willful * saas_micro_per_instance) * saas_micro_penalty_willful_usd);
+if (!isFinite(violations_serious) || !isFinite(violations_other) || !isFinite(violations_willful) || !isFinite(per_instance) || !isFinite(penalty_serious_usd) || !isFinite(penalty_other_usd) || !isFinite(penalty_willful_usd)) { msg.textContent = 'Enter a number in every field.'; return; }
+const serious_total = ((violations_serious * per_instance) * penalty_serious_usd);
+const other_total = ((violations_other * per_instance) * penalty_other_usd);
+const willful_total = ((violations_willful * per_instance) * penalty_willful_usd);
 const total_penalty = ((serious_total + other_total) + willful_total);
-const avg_penalty = (total_penalty / Math.max(1, ((saas_micro_violations_serious + saas_micro_violations_other) + saas_micro_violations_willful)));
+const avg_penalty = (total_penalty / Math.max(1, ((violations_serious + violations_other) + violations_willful)));
 const numericOutputs = [total_penalty, willful_total, avg_penalty];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -127,8 +127,8 @@ document.getElementById('out_total_penalty').textContent = fmtUsd(total_penalty 
 document.getElementById('out_willful_total').textContent = fmtUsd(willful_total * 1);
 document.getElementById('out_avg_penalty').textContent = fmtUsd(avg_penalty * 1);
 document.getElementById('worked').textContent =
-  "serious_total = saas_micro_violations_serious * saas_micro_per_instance * saas_micro_penalty_serious_usd; other_total = saas_micro_violations_other * saas_micro_per_instance * saas_micro_penalty_other_usd; willful_total = saas_micro_violations_willful * saas_micro_per_instance * saas_micro_penalty_willful_usd; total_penalty = serious_total + other_total + willful_total; avg_penalty = total_penalty / max(1, saas_micro_violations_serious + saas_micro_violations_other + saas_micro_violations_willful)" + '  |  ' +
-  ["saas_micro_violations_serious = " + saas_micro_violations_serious, "saas_micro_violations_other = " + saas_micro_violations_other, "saas_micro_violations_willful = " + saas_micro_violations_willful, "saas_micro_per_instance = " + saas_micro_per_instance, "saas_micro_penalty_serious_usd = " + saas_micro_penalty_serious_usd, "saas_micro_penalty_other_usd = " + saas_micro_penalty_other_usd, "saas_micro_penalty_willful_usd = " + saas_micro_penalty_willful_usd].join('; ');
+  "serious_total = violations_serious * per_instance * penalty_serious_usd; other_total = violations_other * per_instance * penalty_other_usd; willful_total = violations_willful * per_instance * penalty_willful_usd; total_penalty = serious_total + other_total + willful_total; avg_penalty = total_penalty / max(1, violations_serious + violations_other + violations_willful)" + '  |  ' +
+  ["violations_serious = " + violations_serious, "violations_other = " + violations_other, "violations_willful = " + violations_willful, "per_instance = " + per_instance, "penalty_serious_usd = " + penalty_serious_usd, "penalty_other_usd = " + penalty_other_usd, "penalty_willful_usd = " + penalty_willful_usd].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

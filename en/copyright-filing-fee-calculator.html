@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare single-work copyright registration fees with group registration for a collection and see the recommended fee, savings and average fee per work.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="agency_enterprise_single_registration_fee">Single-work registration fee (USD)</label><input id="agency_enterprise_single_registration_fee" name="agency_enterprise_single_registration_fee" type="number" step="any" value="648.0"></div>
-<div class="field"><label for="agency_enterprise_group_registration_fee">Group registration fee (USD)</label><input id="agency_enterprise_group_registration_fee" name="agency_enterprise_group_registration_fee" type="number" step="any" value="1220"></div>
-<div class="field"><label for="agency_enterprise_works_count">Number of works</label><input id="agency_enterprise_works_count" name="agency_enterprise_works_count" type="number" step="any" value="6"></div>
-<div class="field"><label for="agency_enterprise_group_min_works">Minimum works for group registration</label><input id="agency_enterprise_group_min_works" name="agency_enterprise_group_min_works" type="number" step="any" value="2"></div>
-<div class="field"><label for="agency_enterprise_group_max_works">Maximum works for group registration</label><input id="agency_enterprise_group_max_works" name="agency_enterprise_group_max_works" type="number" step="any" value="10"></div>
-<div class="field"><label for="agency_enterprise_paper_surcharge">Paper application surcharge (USD)</label><input id="agency_enterprise_paper_surcharge" name="agency_enterprise_paper_surcharge" type="number" step="any" value="0"></div>
+<div class="field"><label for="single_registration_fee">Single-work registration fee (USD)</label><input id="single_registration_fee" name="single_registration_fee" type="number" step="any" value="648.0"></div>
+<div class="field"><label for="group_registration_fee">Group registration fee (USD)</label><input id="group_registration_fee" name="group_registration_fee" type="number" step="any" value="1220"></div>
+<div class="field"><label for="works_count">Number of works</label><input id="works_count" name="works_count" type="number" step="any" value="6"></div>
+<div class="field"><label for="group_min_works">Minimum works for group registration</label><input id="group_min_works" name="group_min_works" type="number" step="any" value="2"></div>
+<div class="field"><label for="group_max_works">Maximum works for group registration</label><input id="group_max_works" name="group_max_works" type="number" step="any" value="10"></div>
+<div class="field"><label for="paper_surcharge">Paper application surcharge (USD)</label><input id="paper_surcharge" name="paper_surcharge" type="number" step="any" value="0"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Recommended filing fee</span><strong id="out_total_fee">-</strong></div>
 <div class="outrow"><span>Savings with group registration</span><strong id="out_savings">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">group_eligible = 1 if agency_enterprise_works_count &gt;= agency_enterprise_group_min_works and agency_enterprise_works_count &lt;= agency_enterprise_group_max_works else 0; separate_cost = agency_enterprise_works_count * agency_enterprise_single_registration_fee + agency_enterprise_paper_surcharge; group_cost = agency_enterprise_group_registration_fee + agency_enterprise_paper_surcharge if group_eligible == 1 else separate_cost; total_fee = min(separate_cost, group_cost); savings = separate_cost - total_fee; avg_cost_per_work = total_fee / max(1, agency_enterprise_works_count)  |  agency_enterprise_single_registration_fee = 648.0; agency_enterprise_group_registration_fee = 1220; agency_enterprise_works_count = 6; agency_enterprise_group_min_works = 2; agency_enterprise_group_max_works = 10; agency_enterprise_paper_surcharge = 0</p>
+<p class="formula" id="worked">group_eligible = 1 if works_count &gt;= group_min_works and works_count &lt;= group_max_works else 0; separate_cost = works_count * single_registration_fee + paper_surcharge; group_cost = group_registration_fee + paper_surcharge if group_eligible == 1 else separate_cost; total_fee = min(separate_cost, group_cost); savings = separate_cost - total_fee; avg_cost_per_work = total_fee / max(1, works_count)  |  single_registration_fee = 648.0; group_registration_fee = 1220; works_count = 6; group_min_works = 2; group_max_works = 10; paper_surcharge = 0</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,20 +101,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const agency_enterprise_single_registration_fee = parseFloat(document.getElementById('agency_enterprise_single_registration_fee').value);
-const agency_enterprise_group_registration_fee = parseFloat(document.getElementById('agency_enterprise_group_registration_fee').value);
-const agency_enterprise_works_count = parseFloat(document.getElementById('agency_enterprise_works_count').value);
-const agency_enterprise_group_min_works = parseFloat(document.getElementById('agency_enterprise_group_min_works').value);
-const agency_enterprise_group_max_works = parseFloat(document.getElementById('agency_enterprise_group_max_works').value);
-const agency_enterprise_paper_surcharge = parseFloat(document.getElementById('agency_enterprise_paper_surcharge').value);
+const single_registration_fee = parseFloat(document.getElementById('single_registration_fee').value);
+const group_registration_fee = parseFloat(document.getElementById('group_registration_fee').value);
+const works_count = parseFloat(document.getElementById('works_count').value);
+const group_min_works = parseFloat(document.getElementById('group_min_works').value);
+const group_max_works = parseFloat(document.getElementById('group_max_works').value);
+const paper_surcharge = parseFloat(document.getElementById('paper_surcharge').value);
 const msg = document.getElementById('msg');
-if (!isFinite(agency_enterprise_single_registration_fee) || !isFinite(agency_enterprise_group_registration_fee) || !isFinite(agency_enterprise_works_count) || !isFinite(agency_enterprise_group_min_works) || !isFinite(agency_enterprise_group_max_works) || !isFinite(agency_enterprise_paper_surcharge)) { msg.textContent = 'Enter a number in every field.'; return; }
-const group_eligible = (((agency_enterprise_works_count >= agency_enterprise_group_min_works) && (agency_enterprise_works_count <= agency_enterprise_group_max_works)) ? 1 : 0);
-const separate_cost = ((agency_enterprise_works_count * agency_enterprise_single_registration_fee) + agency_enterprise_paper_surcharge);
-const group_cost = ((group_eligible === 1) ? (agency_enterprise_group_registration_fee + agency_enterprise_paper_surcharge) : separate_cost);
+if (!isFinite(single_registration_fee) || !isFinite(group_registration_fee) || !isFinite(works_count) || !isFinite(group_min_works) || !isFinite(group_max_works) || !isFinite(paper_surcharge)) { msg.textContent = 'Enter a number in every field.'; return; }
+const group_eligible = (((works_count >= group_min_works) && (works_count <= group_max_works)) ? 1 : 0);
+const separate_cost = ((works_count * single_registration_fee) + paper_surcharge);
+const group_cost = ((group_eligible === 1) ? (group_registration_fee + paper_surcharge) : separate_cost);
 const total_fee = Math.min(separate_cost, group_cost);
 const savings = (separate_cost - total_fee);
-const avg_cost_per_work = (total_fee / Math.max(1, agency_enterprise_works_count));
+const avg_cost_per_work = (total_fee / Math.max(1, works_count));
 const numericOutputs = [total_fee, savings, avg_cost_per_work];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_total_fee').textContent = fmtUsd(total_fee * 1);
 document.getElementById('out_savings').textContent = fmtUsd(savings * 1);
 document.getElementById('out_avg_cost_per_work').textContent = fmtNum2(avg_cost_per_work * 1);
 document.getElementById('worked').textContent =
-  "group_eligible = 1 if agency_enterprise_works_count >= agency_enterprise_group_min_works and agency_enterprise_works_count <= agency_enterprise_group_max_works else 0; separate_cost = agency_enterprise_works_count * agency_enterprise_single_registration_fee + agency_enterprise_paper_surcharge; group_cost = agency_enterprise_group_registration_fee + agency_enterprise_paper_surcharge if group_eligible == 1 else separate_cost; total_fee = min(separate_cost, group_cost); savings = separate_cost - total_fee; avg_cost_per_work = total_fee / max(1, agency_enterprise_works_count)" + '  |  ' +
-  ["agency_enterprise_single_registration_fee = " + agency_enterprise_single_registration_fee, "agency_enterprise_group_registration_fee = " + agency_enterprise_group_registration_fee, "agency_enterprise_works_count = " + agency_enterprise_works_count, "agency_enterprise_group_min_works = " + agency_enterprise_group_min_works, "agency_enterprise_group_max_works = " + agency_enterprise_group_max_works, "agency_enterprise_paper_surcharge = " + agency_enterprise_paper_surcharge].join('; ');
+  "group_eligible = 1 if works_count >= group_min_works and works_count <= group_max_works else 0; separate_cost = works_count * single_registration_fee + paper_surcharge; group_cost = group_registration_fee + paper_surcharge if group_eligible == 1 else separate_cost; total_fee = min(separate_cost, group_cost); savings = separate_cost - total_fee; avg_cost_per_work = total_fee / max(1, works_count)" + '  |  ' +
+  ["single_registration_fee = " + single_registration_fee, "group_registration_fee = " + group_registration_fee, "works_count = " + works_count, "group_min_works = " + group_min_works, "group_max_works = " + group_max_works, "paper_surcharge = " + paper_surcharge].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

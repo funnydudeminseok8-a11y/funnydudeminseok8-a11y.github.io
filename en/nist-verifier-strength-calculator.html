@@ -58,10 +58,10 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the minimum and maximum password entropy bits allowed by a verifier's length and character set policy, and its annual attempt budget at a rate limit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_min_length">Minimum accepted length</label><input id="saas_micro_min_length" name="saas_micro_min_length" type="number" step="any" value="8"></div>
-<div class="field"><label for="saas_micro_max_length">Maximum accepted length</label><input id="saas_micro_max_length" name="saas_micro_max_length" type="number" step="any" value="64"></div>
-<div class="field"><label for="saas_micro_allowed_chars">Allowed character set size</label><input id="saas_micro_allowed_chars" name="saas_micro_allowed_chars" type="number" step="any" value="94"></div>
-<div class="field"><label for="saas_micro_rate_limit_attempts_per_hour">Verifier rate limit (attempts/hour)</label><input id="saas_micro_rate_limit_attempts_per_hour" name="saas_micro_rate_limit_attempts_per_hour" type="number" step="any" value="100"></div>
+<div class="field"><label for="min_length">Minimum accepted length</label><input id="min_length" name="min_length" type="number" step="any" value="8"></div>
+<div class="field"><label for="max_length">Maximum accepted length</label><input id="max_length" name="max_length" type="number" step="any" value="64"></div>
+<div class="field"><label for="allowed_chars">Allowed character set size</label><input id="allowed_chars" name="allowed_chars" type="number" step="any" value="94"></div>
+<div class="field"><label for="rate_limit_attempts_per_hour">Verifier rate limit (attempts/hour)</label><input id="rate_limit_attempts_per_hour" name="rate_limit_attempts_per_hour" type="number" step="any" value="100"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Minimum entropy (bits)</span><strong id="out_min_entropy_bits">-</strong></div>
 <div class="outrow"><span>Maximum entropy (bits)</span><strong id="out_max_entropy_bits">-</strong></div>
@@ -70,7 +70,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">bits_per_char = log2(saas_micro_allowed_chars); min_entropy_bits = saas_micro_min_length * bits_per_char; max_entropy_bits = saas_micro_max_length * bits_per_char; attempts_per_year = saas_micro_rate_limit_attempts_per_hour * 8760  |  saas_micro_min_length = 8; saas_micro_max_length = 64; saas_micro_allowed_chars = 94; saas_micro_rate_limit_attempts_per_hour = 100</p>
+<p class="formula" id="worked">bits_per_char = log2(allowed_chars); min_entropy_bits = min_length * bits_per_char; max_entropy_bits = max_length * bits_per_char; attempts_per_year = rate_limit_attempts_per_hour * 8760  |  min_length = 8; max_length = 64; allowed_chars = 94; rate_limit_attempts_per_hour = 100</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -99,16 +99,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_min_length = parseFloat(document.getElementById('saas_micro_min_length').value);
-const saas_micro_max_length = parseFloat(document.getElementById('saas_micro_max_length').value);
-const saas_micro_allowed_chars = parseFloat(document.getElementById('saas_micro_allowed_chars').value);
-const saas_micro_rate_limit_attempts_per_hour = parseFloat(document.getElementById('saas_micro_rate_limit_attempts_per_hour').value);
+const min_length = parseFloat(document.getElementById('min_length').value);
+const max_length = parseFloat(document.getElementById('max_length').value);
+const allowed_chars = parseFloat(document.getElementById('allowed_chars').value);
+const rate_limit_attempts_per_hour = parseFloat(document.getElementById('rate_limit_attempts_per_hour').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_min_length) || !isFinite(saas_micro_max_length) || !isFinite(saas_micro_allowed_chars) || !isFinite(saas_micro_rate_limit_attempts_per_hour)) { msg.textContent = 'Enter a number in every field.'; return; }
-const bits_per_char = Math.log2(saas_micro_allowed_chars);
-const min_entropy_bits = (saas_micro_min_length * bits_per_char);
-const max_entropy_bits = (saas_micro_max_length * bits_per_char);
-const attempts_per_year = (saas_micro_rate_limit_attempts_per_hour * 8760);
+if (!isFinite(min_length) || !isFinite(max_length) || !isFinite(allowed_chars) || !isFinite(rate_limit_attempts_per_hour)) { msg.textContent = 'Enter a number in every field.'; return; }
+const bits_per_char = Math.log2(allowed_chars);
+const min_entropy_bits = (min_length * bits_per_char);
+const max_entropy_bits = (max_length * bits_per_char);
+const attempts_per_year = (rate_limit_attempts_per_hour * 8760);
 const numericOutputs = [min_entropy_bits, max_entropy_bits, attempts_per_year];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -119,8 +119,8 @@ document.getElementById('out_min_entropy_bits').textContent = fmtNum2(min_entrop
 document.getElementById('out_max_entropy_bits').textContent = fmtNum2(max_entropy_bits * 1);
 document.getElementById('out_attempts_per_year').textContent = fmtNum2(attempts_per_year * 1);
 document.getElementById('worked').textContent =
-  "bits_per_char = log2(saas_micro_allowed_chars); min_entropy_bits = saas_micro_min_length * bits_per_char; max_entropy_bits = saas_micro_max_length * bits_per_char; attempts_per_year = saas_micro_rate_limit_attempts_per_hour * 8760" + '  |  ' +
-  ["saas_micro_min_length = " + saas_micro_min_length, "saas_micro_max_length = " + saas_micro_max_length, "saas_micro_allowed_chars = " + saas_micro_allowed_chars, "saas_micro_rate_limit_attempts_per_hour = " + saas_micro_rate_limit_attempts_per_hour].join('; ');
+  "bits_per_char = log2(allowed_chars); min_entropy_bits = min_length * bits_per_char; max_entropy_bits = max_length * bits_per_char; attempts_per_year = rate_limit_attempts_per_hour * 8760" + '  |  ' +
+  ["min_length = " + min_length, "max_length = " + max_length, "allowed_chars = " + allowed_chars, "rate_limit_attempts_per_hour = " + rate_limit_attempts_per_hour].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

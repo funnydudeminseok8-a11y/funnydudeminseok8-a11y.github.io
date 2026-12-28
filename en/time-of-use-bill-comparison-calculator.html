@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare a time-of-use electricity bill, with EV charging shifted to off-peak, against a flat-rate bill and see the monthly savings and shifted kWh value.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_peak_kwh">Peak-period kWh</label><input id="us_micro_peak_kwh" name="us_micro_peak_kwh" type="number" step="any" value="400"></div>
-<div class="field"><label for="us_micro_peak_rate_usd_kwh">Peak rate per kWh (USD)</label><input id="us_micro_peak_rate_usd_kwh" name="us_micro_peak_rate_usd_kwh" type="number" step="any" value="0.28"></div>
-<div class="field"><label for="us_micro_offpeak_kwh">Off-peak kWh</label><input id="us_micro_offpeak_kwh" name="us_micro_offpeak_kwh" type="number" step="any" value="800"></div>
-<div class="field"><label for="us_micro_offpeak_rate_usd_kwh">Off-peak rate per kWh (USD)</label><input id="us_micro_offpeak_rate_usd_kwh" name="us_micro_offpeak_rate_usd_kwh" type="number" step="any" value="0.11"></div>
-<div class="field"><label for="us_micro_flat_rate_usd_kwh">Flat rate per kWh (USD)</label><input id="us_micro_flat_rate_usd_kwh" name="us_micro_flat_rate_usd_kwh" type="number" step="any" value="0.16"></div>
-<div class="field"><label for="us_micro_fixed_charge_usd">Fixed monthly charge (USD)</label><input id="us_micro_fixed_charge_usd" name="us_micro_fixed_charge_usd" type="number" step="any" value="15"></div>
-<div class="field"><label for="us_micro_ev_shift_kwh">EV charging shifted to off-peak (kWh)</label><input id="us_micro_ev_shift_kwh" name="us_micro_ev_shift_kwh" type="number" step="any" value="150"></div>
+<div class="field"><label for="peak_kwh">Peak-period kWh</label><input id="peak_kwh" name="peak_kwh" type="number" step="any" value="400"></div>
+<div class="field"><label for="peak_rate_usd_kwh">Peak rate per kWh (USD)</label><input id="peak_rate_usd_kwh" name="peak_rate_usd_kwh" type="number" step="any" value="0.28"></div>
+<div class="field"><label for="offpeak_kwh">Off-peak kWh</label><input id="offpeak_kwh" name="offpeak_kwh" type="number" step="any" value="800"></div>
+<div class="field"><label for="offpeak_rate_usd_kwh">Off-peak rate per kWh (USD)</label><input id="offpeak_rate_usd_kwh" name="offpeak_rate_usd_kwh" type="number" step="any" value="0.11"></div>
+<div class="field"><label for="flat_rate_usd_kwh">Flat rate per kWh (USD)</label><input id="flat_rate_usd_kwh" name="flat_rate_usd_kwh" type="number" step="any" value="0.16"></div>
+<div class="field"><label for="fixed_charge_usd">Fixed monthly charge (USD)</label><input id="fixed_charge_usd" name="fixed_charge_usd" type="number" step="any" value="15"></div>
+<div class="field"><label for="ev_shift_kwh">EV charging shifted to off-peak (kWh)</label><input id="ev_shift_kwh" name="ev_shift_kwh" type="number" step="any" value="150"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Time-of-use bill</span><strong id="out_tou_bill">-</strong></div>
 <div class="outrow"><span>Flat-rate bill</span><strong id="out_flat_bill">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">tou_energy_cost = (us_micro_peak_kwh - us_micro_ev_shift_kwh) * us_micro_peak_rate_usd_kwh + (us_micro_offpeak_kwh + us_micro_ev_shift_kwh) * us_micro_offpeak_rate_usd_kwh; flat_bill = (us_micro_peak_kwh + us_micro_offpeak_kwh) * us_micro_flat_rate_usd_kwh + us_micro_fixed_charge_usd; tou_bill = tou_energy_cost + us_micro_fixed_charge_usd; monthly_savings = flat_bill - tou_bill; shift_savings = us_micro_ev_shift_kwh * (us_micro_peak_rate_usd_kwh - us_micro_offpeak_rate_usd_kwh)  |  us_micro_peak_kwh = 400; us_micro_peak_rate_usd_kwh = 0.28; us_micro_offpeak_kwh = 800; us_micro_offpeak_rate_usd_kwh = 0.11; us_micro_flat_rate_usd_kwh = 0.16; us_micro_fixed_charge_usd = 15; us_micro_ev_shift_kwh = 150</p>
+<p class="formula" id="worked">tou_energy_cost = (peak_kwh - ev_shift_kwh) * peak_rate_usd_kwh + (offpeak_kwh + ev_shift_kwh) * offpeak_rate_usd_kwh; flat_bill = (peak_kwh + offpeak_kwh) * flat_rate_usd_kwh + fixed_charge_usd; tou_bill = tou_energy_cost + fixed_charge_usd; monthly_savings = flat_bill - tou_bill; shift_savings = ev_shift_kwh * (peak_rate_usd_kwh - offpeak_rate_usd_kwh)  |  peak_kwh = 400; peak_rate_usd_kwh = 0.28; offpeak_kwh = 800; offpeak_rate_usd_kwh = 0.11; flat_rate_usd_kwh = 0.16; fixed_charge_usd = 15; ev_shift_kwh = 150</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,20 +102,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_peak_kwh = parseFloat(document.getElementById('us_micro_peak_kwh').value);
-const us_micro_peak_rate_usd_kwh = parseFloat(document.getElementById('us_micro_peak_rate_usd_kwh').value);
-const us_micro_offpeak_kwh = parseFloat(document.getElementById('us_micro_offpeak_kwh').value);
-const us_micro_offpeak_rate_usd_kwh = parseFloat(document.getElementById('us_micro_offpeak_rate_usd_kwh').value);
-const us_micro_flat_rate_usd_kwh = parseFloat(document.getElementById('us_micro_flat_rate_usd_kwh').value);
-const us_micro_fixed_charge_usd = parseFloat(document.getElementById('us_micro_fixed_charge_usd').value);
-const us_micro_ev_shift_kwh = parseFloat(document.getElementById('us_micro_ev_shift_kwh').value);
+const peak_kwh = parseFloat(document.getElementById('peak_kwh').value);
+const peak_rate_usd_kwh = parseFloat(document.getElementById('peak_rate_usd_kwh').value);
+const offpeak_kwh = parseFloat(document.getElementById('offpeak_kwh').value);
+const offpeak_rate_usd_kwh = parseFloat(document.getElementById('offpeak_rate_usd_kwh').value);
+const flat_rate_usd_kwh = parseFloat(document.getElementById('flat_rate_usd_kwh').value);
+const fixed_charge_usd = parseFloat(document.getElementById('fixed_charge_usd').value);
+const ev_shift_kwh = parseFloat(document.getElementById('ev_shift_kwh').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_peak_kwh) || !isFinite(us_micro_peak_rate_usd_kwh) || !isFinite(us_micro_offpeak_kwh) || !isFinite(us_micro_offpeak_rate_usd_kwh) || !isFinite(us_micro_flat_rate_usd_kwh) || !isFinite(us_micro_fixed_charge_usd) || !isFinite(us_micro_ev_shift_kwh)) { msg.textContent = 'Enter a number in every field.'; return; }
-const tou_energy_cost = (((us_micro_peak_kwh - us_micro_ev_shift_kwh) * us_micro_peak_rate_usd_kwh) + ((us_micro_offpeak_kwh + us_micro_ev_shift_kwh) * us_micro_offpeak_rate_usd_kwh));
-const flat_bill = (((us_micro_peak_kwh + us_micro_offpeak_kwh) * us_micro_flat_rate_usd_kwh) + us_micro_fixed_charge_usd);
-const tou_bill = (tou_energy_cost + us_micro_fixed_charge_usd);
+if (!isFinite(peak_kwh) || !isFinite(peak_rate_usd_kwh) || !isFinite(offpeak_kwh) || !isFinite(offpeak_rate_usd_kwh) || !isFinite(flat_rate_usd_kwh) || !isFinite(fixed_charge_usd) || !isFinite(ev_shift_kwh)) { msg.textContent = 'Enter a number in every field.'; return; }
+const tou_energy_cost = (((peak_kwh - ev_shift_kwh) * peak_rate_usd_kwh) + ((offpeak_kwh + ev_shift_kwh) * offpeak_rate_usd_kwh));
+const flat_bill = (((peak_kwh + offpeak_kwh) * flat_rate_usd_kwh) + fixed_charge_usd);
+const tou_bill = (tou_energy_cost + fixed_charge_usd);
 const monthly_savings = (flat_bill - tou_bill);
-const shift_savings = (us_micro_ev_shift_kwh * (us_micro_peak_rate_usd_kwh - us_micro_offpeak_rate_usd_kwh));
+const shift_savings = (ev_shift_kwh * (peak_rate_usd_kwh - offpeak_rate_usd_kwh));
 const numericOutputs = [tou_bill, flat_bill, monthly_savings];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -126,8 +126,8 @@ document.getElementById('out_tou_bill').textContent = fmtUsd(tou_bill * 1);
 document.getElementById('out_flat_bill').textContent = fmtUsd(flat_bill * 1);
 document.getElementById('out_monthly_savings').textContent = fmtUsd(monthly_savings * 1);
 document.getElementById('worked').textContent =
-  "tou_energy_cost = (us_micro_peak_kwh - us_micro_ev_shift_kwh) * us_micro_peak_rate_usd_kwh + (us_micro_offpeak_kwh + us_micro_ev_shift_kwh) * us_micro_offpeak_rate_usd_kwh; flat_bill = (us_micro_peak_kwh + us_micro_offpeak_kwh) * us_micro_flat_rate_usd_kwh + us_micro_fixed_charge_usd; tou_bill = tou_energy_cost + us_micro_fixed_charge_usd; monthly_savings = flat_bill - tou_bill; shift_savings = us_micro_ev_shift_kwh * (us_micro_peak_rate_usd_kwh - us_micro_offpeak_rate_usd_kwh)" + '  |  ' +
-  ["us_micro_peak_kwh = " + us_micro_peak_kwh, "us_micro_peak_rate_usd_kwh = " + us_micro_peak_rate_usd_kwh, "us_micro_offpeak_kwh = " + us_micro_offpeak_kwh, "us_micro_offpeak_rate_usd_kwh = " + us_micro_offpeak_rate_usd_kwh, "us_micro_flat_rate_usd_kwh = " + us_micro_flat_rate_usd_kwh, "us_micro_fixed_charge_usd = " + us_micro_fixed_charge_usd, "us_micro_ev_shift_kwh = " + us_micro_ev_shift_kwh].join('; ');
+  "tou_energy_cost = (peak_kwh - ev_shift_kwh) * peak_rate_usd_kwh + (offpeak_kwh + ev_shift_kwh) * offpeak_rate_usd_kwh; flat_bill = (peak_kwh + offpeak_kwh) * flat_rate_usd_kwh + fixed_charge_usd; tou_bill = tou_energy_cost + fixed_charge_usd; monthly_savings = flat_bill - tou_bill; shift_savings = ev_shift_kwh * (peak_rate_usd_kwh - offpeak_rate_usd_kwh)" + '  |  ' +
+  ["peak_kwh = " + peak_kwh, "peak_rate_usd_kwh = " + peak_rate_usd_kwh, "offpeak_kwh = " + offpeak_kwh, "offpeak_rate_usd_kwh = " + offpeak_rate_usd_kwh, "flat_rate_usd_kwh = " + flat_rate_usd_kwh, "fixed_charge_usd = " + fixed_charge_usd, "ev_shift_kwh = " + ev_shift_kwh].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

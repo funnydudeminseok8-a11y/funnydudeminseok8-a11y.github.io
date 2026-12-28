@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare actual heat transfer with the thermodynamic maximum to get effectiveness, NTU from UA and the counter-flow effectiveness for a given capacity ratio.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_actual_heat_transfer_kw">Actual heat transfer (kW)</label><input id="us_micro_actual_heat_transfer_kw" name="us_micro_actual_heat_transfer_kw" type="number" step="any" value="120"></div>
-<div class="field"><label for="us_micro_max_possible_kw">Maximum possible heat transfer (kW)</label><input id="us_micro_max_possible_kw" name="us_micro_max_possible_kw" type="number" step="any" value="150"></div>
-<div class="field"><label for="us_micro_c_min_kw_per_k">Minimum heat capacity rate (kW/K)</label><input id="us_micro_c_min_kw_per_k" name="us_micro_c_min_kw_per_k" type="number" step="any" value="3.5"></div>
-<div class="field"><label for="us_micro_capacity_ratio">Heat capacity ratio</label><input id="us_micro_capacity_ratio" name="us_micro_capacity_ratio" type="number" step="any" value="0.6"></div>
-<div class="field"><label for="us_micro_overall_u_w_m2k">Overall heat transfer coefficient (W/m2K)</label><input id="us_micro_overall_u_w_m2k" name="us_micro_overall_u_w_m2k" type="number" step="any" value="800"></div>
-<div class="field"><label for="us_micro_area_m2">Heat transfer area (m2)</label><input id="us_micro_area_m2" name="us_micro_area_m2" type="number" step="any" value="18"></div>
+<div class="field"><label for="actual_heat_transfer_kw">Actual heat transfer (kW)</label><input id="actual_heat_transfer_kw" name="actual_heat_transfer_kw" type="number" step="any" value="120"></div>
+<div class="field"><label for="max_possible_kw">Maximum possible heat transfer (kW)</label><input id="max_possible_kw" name="max_possible_kw" type="number" step="any" value="150"></div>
+<div class="field"><label for="c_min_kw_per_k">Minimum heat capacity rate (kW/K)</label><input id="c_min_kw_per_k" name="c_min_kw_per_k" type="number" step="any" value="3.5"></div>
+<div class="field"><label for="capacity_ratio">Heat capacity ratio</label><input id="capacity_ratio" name="capacity_ratio" type="number" step="any" value="0.6"></div>
+<div class="field"><label for="overall_u_w_m2k">Overall heat transfer coefficient (W/m2K)</label><input id="overall_u_w_m2k" name="overall_u_w_m2k" type="number" step="any" value="800"></div>
+<div class="field"><label for="area_m2">Heat transfer area (m2)</label><input id="area_m2" name="area_m2" type="number" step="any" value="18"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Effectiveness</span><strong id="out_effectiveness">-</strong></div>
 <div class="outrow"><span>NTU from UA</span><strong id="out_ntu_from_ua">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">effectiveness = us_micro_actual_heat_transfer_kw / max(1, us_micro_max_possible_kw) * 100; ntu_from_ua = us_micro_overall_u_w_m2k * us_micro_area_m2 / 1000 / us_micro_c_min_kw_per_k; cr = us_micro_capacity_ratio; counterflow_eff = (1 - exp(-ntu_from_ua * (1 - cr))) / (1 - cr * exp(-ntu_from_ua * (1 - cr))) * 100  |  us_micro_actual_heat_transfer_kw = 120; us_micro_max_possible_kw = 150; us_micro_c_min_kw_per_k = 3.5; us_micro_capacity_ratio = 0.6; us_micro_overall_u_w_m2k = 800; us_micro_area_m2 = 18</p>
+<p class="formula" id="worked">effectiveness = actual_heat_transfer_kw / max(1, max_possible_kw) * 100; ntu_from_ua = overall_u_w_m2k * area_m2 / 1000 / c_min_kw_per_k; cr = capacity_ratio; counterflow_eff = (1 - exp(-ntu_from_ua * (1 - cr))) / (1 - cr * exp(-ntu_from_ua * (1 - cr))) * 100  |  actual_heat_transfer_kw = 120; max_possible_kw = 150; c_min_kw_per_k = 3.5; capacity_ratio = 0.6; overall_u_w_m2k = 800; area_m2 = 18</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,17 +101,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_actual_heat_transfer_kw = parseFloat(document.getElementById('us_micro_actual_heat_transfer_kw').value);
-const us_micro_max_possible_kw = parseFloat(document.getElementById('us_micro_max_possible_kw').value);
-const us_micro_c_min_kw_per_k = parseFloat(document.getElementById('us_micro_c_min_kw_per_k').value);
-const us_micro_capacity_ratio = parseFloat(document.getElementById('us_micro_capacity_ratio').value);
-const us_micro_overall_u_w_m2k = parseFloat(document.getElementById('us_micro_overall_u_w_m2k').value);
-const us_micro_area_m2 = parseFloat(document.getElementById('us_micro_area_m2').value);
+const actual_heat_transfer_kw = parseFloat(document.getElementById('actual_heat_transfer_kw').value);
+const max_possible_kw = parseFloat(document.getElementById('max_possible_kw').value);
+const c_min_kw_per_k = parseFloat(document.getElementById('c_min_kw_per_k').value);
+const capacity_ratio = parseFloat(document.getElementById('capacity_ratio').value);
+const overall_u_w_m2k = parseFloat(document.getElementById('overall_u_w_m2k').value);
+const area_m2 = parseFloat(document.getElementById('area_m2').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_actual_heat_transfer_kw) || !isFinite(us_micro_max_possible_kw) || !isFinite(us_micro_c_min_kw_per_k) || !isFinite(us_micro_capacity_ratio) || !isFinite(us_micro_overall_u_w_m2k) || !isFinite(us_micro_area_m2)) { msg.textContent = 'Enter a number in every field.'; return; }
-const effectiveness = ((us_micro_actual_heat_transfer_kw / Math.max(1, us_micro_max_possible_kw)) * 100);
-const ntu_from_ua = (((us_micro_overall_u_w_m2k * us_micro_area_m2) / 1000) / us_micro_c_min_kw_per_k);
-const cr = us_micro_capacity_ratio;
+if (!isFinite(actual_heat_transfer_kw) || !isFinite(max_possible_kw) || !isFinite(c_min_kw_per_k) || !isFinite(capacity_ratio) || !isFinite(overall_u_w_m2k) || !isFinite(area_m2)) { msg.textContent = 'Enter a number in every field.'; return; }
+const effectiveness = ((actual_heat_transfer_kw / Math.max(1, max_possible_kw)) * 100);
+const ntu_from_ua = (((overall_u_w_m2k * area_m2) / 1000) / c_min_kw_per_k);
+const cr = capacity_ratio;
 const counterflow_eff = (((1 - Math.exp(((-ntu_from_ua) * (1 - cr)))) / (1 - (cr * Math.exp(((-ntu_from_ua) * (1 - cr)))))) * 100);
 const numericOutputs = [effectiveness, ntu_from_ua, counterflow_eff];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -123,8 +123,8 @@ document.getElementById('out_effectiveness').textContent = fmtPct(effectiveness 
 document.getElementById('out_ntu_from_ua').textContent = fmtNum2(ntu_from_ua * 1);
 document.getElementById('out_counterflow_eff').textContent = fmtPct(counterflow_eff * 1);
 document.getElementById('worked').textContent =
-  "effectiveness = us_micro_actual_heat_transfer_kw / max(1, us_micro_max_possible_kw) * 100; ntu_from_ua = us_micro_overall_u_w_m2k * us_micro_area_m2 / 1000 / us_micro_c_min_kw_per_k; cr = us_micro_capacity_ratio; counterflow_eff = (1 - exp(-ntu_from_ua * (1 - cr))) / (1 - cr * exp(-ntu_from_ua * (1 - cr))) * 100" + '  |  ' +
-  ["us_micro_actual_heat_transfer_kw = " + us_micro_actual_heat_transfer_kw, "us_micro_max_possible_kw = " + us_micro_max_possible_kw, "us_micro_c_min_kw_per_k = " + us_micro_c_min_kw_per_k, "us_micro_capacity_ratio = " + us_micro_capacity_ratio, "us_micro_overall_u_w_m2k = " + us_micro_overall_u_w_m2k, "us_micro_area_m2 = " + us_micro_area_m2].join('; ');
+  "effectiveness = actual_heat_transfer_kw / max(1, max_possible_kw) * 100; ntu_from_ua = overall_u_w_m2k * area_m2 / 1000 / c_min_kw_per_k; cr = capacity_ratio; counterflow_eff = (1 - exp(-ntu_from_ua * (1 - cr))) / (1 - cr * exp(-ntu_from_ua * (1 - cr))) * 100" + '  |  ' +
+  ["actual_heat_transfer_kw = " + actual_heat_transfer_kw, "max_possible_kw = " + max_possible_kw, "c_min_kw_per_k = " + c_min_kw_per_k, "capacity_ratio = " + capacity_ratio, "overall_u_w_m2k = " + overall_u_w_m2k, "area_m2 = " + area_m2].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

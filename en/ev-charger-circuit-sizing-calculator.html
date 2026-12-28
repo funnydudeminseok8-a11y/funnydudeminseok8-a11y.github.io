@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Size an EV charger circuit: minimum and standard breaker rating from charger current, wire ampacity check and voltage drop over the conductor run.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_charger_current_a">Charger current (A)</label><input id="us_micro_charger_current_a" name="us_micro_charger_current_a" type="number" step="any" value="48"></div>
-<div class="field"><label for="us_micro_breaker_multiplier_pct">Breaker sizing factor (%)</label><input id="us_micro_breaker_multiplier_pct" name="us_micro_breaker_multiplier_pct" type="number" step="any" value="125"></div>
-<div class="field"><label for="us_micro_wire_ampacity_a">Wire ampacity (A)</label><input id="us_micro_wire_ampacity_a" name="us_micro_wire_ampacity_a" type="number" step="any" value="60"></div>
-<div class="field"><label for="us_micro_distance_ft">Circuit length (ft)</label><input id="us_micro_distance_ft" name="us_micro_distance_ft" type="number" step="any" value="50"></div>
-<div class="field"><label for="us_micro_voltage_drop_limit_pct">Maximum voltage drop (%)</label><input id="us_micro_voltage_drop_limit_pct" name="us_micro_voltage_drop_limit_pct" type="number" step="any" value="3"></div>
-<div class="field"><label for="us_micro_supply_voltage_v">Supply voltage (V)</label><input id="us_micro_supply_voltage_v" name="us_micro_supply_voltage_v" type="number" step="any" value="240"></div>
-<div class="field"><label for="us_micro_conductor_resistance_ohm_1000ft">Conductor resistance (ohm/1,000 ft)</label><input id="us_micro_conductor_resistance_ohm_1000ft" name="us_micro_conductor_resistance_ohm_1000ft" type="number" step="any" value="0.16"></div>
+<div class="field"><label for="charger_current_a">Charger current (A)</label><input id="charger_current_a" name="charger_current_a" type="number" step="any" value="48"></div>
+<div class="field"><label for="breaker_multiplier_pct">Breaker sizing factor (%)</label><input id="breaker_multiplier_pct" name="breaker_multiplier_pct" type="number" step="any" value="125"></div>
+<div class="field"><label for="wire_ampacity_a">Wire ampacity (A)</label><input id="wire_ampacity_a" name="wire_ampacity_a" type="number" step="any" value="60"></div>
+<div class="field"><label for="distance_ft">Circuit length (ft)</label><input id="distance_ft" name="distance_ft" type="number" step="any" value="50"></div>
+<div class="field"><label for="voltage_drop_limit_pct">Maximum voltage drop (%)</label><input id="voltage_drop_limit_pct" name="voltage_drop_limit_pct" type="number" step="any" value="3"></div>
+<div class="field"><label for="supply_voltage_v">Supply voltage (V)</label><input id="supply_voltage_v" name="supply_voltage_v" type="number" step="any" value="240"></div>
+<div class="field"><label for="conductor_resistance_ohm_1000ft">Conductor resistance (ohm/1,000 ft)</label><input id="conductor_resistance_ohm_1000ft" name="conductor_resistance_ohm_1000ft" type="number" step="any" value="0.16"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Minimum breaker size (A)</span><strong id="out_minimum_breaker_a">-</strong></div>
 <div class="outrow"><span>Standard breaker size (A)</span><strong id="out_standard_breaker_a">-</strong></div>
@@ -75,7 +75,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">minimum_breaker_a = us_micro_charger_current_a * us_micro_breaker_multiplier_pct/100; standard_breaker_a = ceil(minimum_breaker_a / 5) * 5; breaker_ok = &quot;Yes&quot; if us_micro_wire_ampacity_a &gt;= minimum_breaker_a else &quot;No&quot;; voltage_drop_pct = 2 * us_micro_charger_current_a * us_micro_distance_ft * us_micro_conductor_resistance_ohm_1000ft / 1000 / max(1, us_micro_supply_voltage_v) * 100; voltage_drop_ok = &quot;Yes&quot; if voltage_drop_pct &lt;= us_micro_voltage_drop_limit_pct else &quot;No&quot;  |  us_micro_charger_current_a = 48; us_micro_breaker_multiplier_pct = 125; us_micro_wire_ampacity_a = 60; us_micro_distance_ft = 50; us_micro_voltage_drop_limit_pct = 3; us_micro_supply_voltage_v = 240; us_micro_conductor_resistance_ohm_1000ft = 0.16</p>
+<p class="formula" id="worked">minimum_breaker_a = charger_current_a * breaker_multiplier_pct/100; standard_breaker_a = ceil(minimum_breaker_a / 5) * 5; breaker_ok = &quot;Yes&quot; if wire_ampacity_a &gt;= minimum_breaker_a else &quot;No&quot;; voltage_drop_pct = 2 * charger_current_a * distance_ft * conductor_resistance_ohm_1000ft / 1000 / max(1, supply_voltage_v) * 100; voltage_drop_ok = &quot;Yes&quot; if voltage_drop_pct &lt;= voltage_drop_limit_pct else &quot;No&quot;  |  charger_current_a = 48; breaker_multiplier_pct = 125; wire_ampacity_a = 60; distance_ft = 50; voltage_drop_limit_pct = 3; supply_voltage_v = 240; conductor_resistance_ohm_1000ft = 0.16</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -104,20 +104,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_charger_current_a = parseFloat(document.getElementById('us_micro_charger_current_a').value);
-const us_micro_breaker_multiplier_pct = parseFloat(document.getElementById('us_micro_breaker_multiplier_pct').value);
-const us_micro_wire_ampacity_a = parseFloat(document.getElementById('us_micro_wire_ampacity_a').value);
-const us_micro_distance_ft = parseFloat(document.getElementById('us_micro_distance_ft').value);
-const us_micro_voltage_drop_limit_pct = parseFloat(document.getElementById('us_micro_voltage_drop_limit_pct').value);
-const us_micro_supply_voltage_v = parseFloat(document.getElementById('us_micro_supply_voltage_v').value);
-const us_micro_conductor_resistance_ohm_1000ft = parseFloat(document.getElementById('us_micro_conductor_resistance_ohm_1000ft').value);
+const charger_current_a = parseFloat(document.getElementById('charger_current_a').value);
+const breaker_multiplier_pct = parseFloat(document.getElementById('breaker_multiplier_pct').value);
+const wire_ampacity_a = parseFloat(document.getElementById('wire_ampacity_a').value);
+const distance_ft = parseFloat(document.getElementById('distance_ft').value);
+const voltage_drop_limit_pct = parseFloat(document.getElementById('voltage_drop_limit_pct').value);
+const supply_voltage_v = parseFloat(document.getElementById('supply_voltage_v').value);
+const conductor_resistance_ohm_1000ft = parseFloat(document.getElementById('conductor_resistance_ohm_1000ft').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_charger_current_a) || !isFinite(us_micro_breaker_multiplier_pct) || !isFinite(us_micro_wire_ampacity_a) || !isFinite(us_micro_distance_ft) || !isFinite(us_micro_voltage_drop_limit_pct) || !isFinite(us_micro_supply_voltage_v) || !isFinite(us_micro_conductor_resistance_ohm_1000ft)) { msg.textContent = 'Enter a number in every field.'; return; }
-const minimum_breaker_a = ((us_micro_charger_current_a * us_micro_breaker_multiplier_pct) / 100);
+if (!isFinite(charger_current_a) || !isFinite(breaker_multiplier_pct) || !isFinite(wire_ampacity_a) || !isFinite(distance_ft) || !isFinite(voltage_drop_limit_pct) || !isFinite(supply_voltage_v) || !isFinite(conductor_resistance_ohm_1000ft)) { msg.textContent = 'Enter a number in every field.'; return; }
+const minimum_breaker_a = ((charger_current_a * breaker_multiplier_pct) / 100);
 const standard_breaker_a = (Math.ceil((minimum_breaker_a / 5)) * 5);
-const breaker_ok = ((us_micro_wire_ampacity_a >= minimum_breaker_a) ? "Yes" : "No");
-const voltage_drop_pct = ((((((2 * us_micro_charger_current_a) * us_micro_distance_ft) * us_micro_conductor_resistance_ohm_1000ft) / 1000) / Math.max(1, us_micro_supply_voltage_v)) * 100);
-const voltage_drop_ok = ((voltage_drop_pct <= us_micro_voltage_drop_limit_pct) ? "Yes" : "No");
+const breaker_ok = ((wire_ampacity_a >= minimum_breaker_a) ? "Yes" : "No");
+const voltage_drop_pct = ((((((2 * charger_current_a) * distance_ft) * conductor_resistance_ohm_1000ft) / 1000) / Math.max(1, supply_voltage_v)) * 100);
+const voltage_drop_ok = ((voltage_drop_pct <= voltage_drop_limit_pct) ? "Yes" : "No");
 const numericOutputs = [minimum_breaker_a, standard_breaker_a, voltage_drop_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -130,8 +130,8 @@ document.getElementById('out_voltage_drop_pct').textContent = fmtPct(voltage_dro
 document.getElementById('out_breaker_ok').textContent = String(breaker_ok);
 document.getElementById('out_voltage_drop_ok').textContent = String(voltage_drop_ok);
 document.getElementById('worked').textContent =
-  "minimum_breaker_a = us_micro_charger_current_a * us_micro_breaker_multiplier_pct/100; standard_breaker_a = ceil(minimum_breaker_a / 5) * 5; breaker_ok = \"Yes\" if us_micro_wire_ampacity_a >= minimum_breaker_a else \"No\"; voltage_drop_pct = 2 * us_micro_charger_current_a * us_micro_distance_ft * us_micro_conductor_resistance_ohm_1000ft / 1000 / max(1, us_micro_supply_voltage_v) * 100; voltage_drop_ok = \"Yes\" if voltage_drop_pct <= us_micro_voltage_drop_limit_pct else \"No\"" + '  |  ' +
-  ["us_micro_charger_current_a = " + us_micro_charger_current_a, "us_micro_breaker_multiplier_pct = " + us_micro_breaker_multiplier_pct, "us_micro_wire_ampacity_a = " + us_micro_wire_ampacity_a, "us_micro_distance_ft = " + us_micro_distance_ft, "us_micro_voltage_drop_limit_pct = " + us_micro_voltage_drop_limit_pct, "us_micro_supply_voltage_v = " + us_micro_supply_voltage_v, "us_micro_conductor_resistance_ohm_1000ft = " + us_micro_conductor_resistance_ohm_1000ft].join('; ');
+  "minimum_breaker_a = charger_current_a * breaker_multiplier_pct/100; standard_breaker_a = ceil(minimum_breaker_a / 5) * 5; breaker_ok = \"Yes\" if wire_ampacity_a >= minimum_breaker_a else \"No\"; voltage_drop_pct = 2 * charger_current_a * distance_ft * conductor_resistance_ohm_1000ft / 1000 / max(1, supply_voltage_v) * 100; voltage_drop_ok = \"Yes\" if voltage_drop_pct <= voltage_drop_limit_pct else \"No\"" + '  |  ' +
+  ["charger_current_a = " + charger_current_a, "breaker_multiplier_pct = " + breaker_multiplier_pct, "wire_ampacity_a = " + wire_ampacity_a, "distance_ft = " + distance_ft, "voltage_drop_limit_pct = " + voltage_drop_limit_pct, "supply_voltage_v = " + supply_voltage_v, "conductor_resistance_ohm_1000ft = " + conductor_resistance_ohm_1000ft].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

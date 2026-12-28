@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the copyright expiration year for a life-plus-70 or anonymous work, the years remaining and whether the work is in the public domain.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="agency_enterprise_death_year">Author death year (0 if unknown)</label><input id="agency_enterprise_death_year" name="agency_enterprise_death_year" type="number" step="any" value="2050"></div>
-<div class="field"><label for="agency_enterprise_work_creation_year">Year the work was created</label><input id="agency_enterprise_work_creation_year" name="agency_enterprise_work_creation_year" type="number" step="any" value="2000"></div>
-<div class="field"><label for="agency_enterprise_term_after_death">Years after death</label><input id="agency_enterprise_term_after_death" name="agency_enterprise_term_after_death" type="number" step="any" value="70"></div>
-<div class="field"><label for="agency_enterprise_anonymous_term">Years for anonymous or pseudonymous works</label><input id="agency_enterprise_anonymous_term" name="agency_enterprise_anonymous_term" type="number" step="any" value="95"></div>
-<div class="field"><label for="agency_enterprise_current_year">Current year</label><input id="agency_enterprise_current_year" name="agency_enterprise_current_year" type="number" step="any" value="2027"></div>
+<div class="field"><label for="death_year">Author death year (0 if unknown)</label><input id="death_year" name="death_year" type="number" step="any" value="2050"></div>
+<div class="field"><label for="work_creation_year">Year the work was created</label><input id="work_creation_year" name="work_creation_year" type="number" step="any" value="2000"></div>
+<div class="field"><label for="term_after_death">Years after death</label><input id="term_after_death" name="term_after_death" type="number" step="any" value="70"></div>
+<div class="field"><label for="anonymous_term">Years for anonymous or pseudonymous works</label><input id="anonymous_term" name="anonymous_term" type="number" step="any" value="95"></div>
+<div class="field"><label for="current_year">Current year</label><input id="current_year" name="current_year" type="number" step="any" value="2027"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Copyright expiration year</span><strong id="out_expiration_year">-</strong></div>
 <div class="outrow"><span>Years until expiration</span><strong id="out_remaining_years">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">expiration_year = agency_enterprise_death_year + agency_enterprise_term_after_death if agency_enterprise_death_year &gt; 0 else agency_enterprise_work_creation_year + agency_enterprise_anonymous_term; remaining_years = max(0, expiration_year - agency_enterprise_current_year); public_domain = &quot;Yes&quot; if agency_enterprise_current_year &gt; expiration_year else &quot;No&quot;  |  agency_enterprise_death_year = 2050; agency_enterprise_work_creation_year = 2000; agency_enterprise_term_after_death = 70; agency_enterprise_anonymous_term = 95; agency_enterprise_current_year = 2027</p>
+<p class="formula" id="worked">expiration_year = death_year + term_after_death if death_year &gt; 0 else work_creation_year + anonymous_term; remaining_years = max(0, expiration_year - current_year); public_domain = &quot;Yes&quot; if current_year &gt; expiration_year else &quot;No&quot;  |  death_year = 2050; work_creation_year = 2000; term_after_death = 70; anonymous_term = 95; current_year = 2027</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,16 +100,16 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const agency_enterprise_death_year = parseFloat(document.getElementById('agency_enterprise_death_year').value);
-const agency_enterprise_work_creation_year = parseFloat(document.getElementById('agency_enterprise_work_creation_year').value);
-const agency_enterprise_term_after_death = parseFloat(document.getElementById('agency_enterprise_term_after_death').value);
-const agency_enterprise_anonymous_term = parseFloat(document.getElementById('agency_enterprise_anonymous_term').value);
-const agency_enterprise_current_year = parseFloat(document.getElementById('agency_enterprise_current_year').value);
+const death_year = parseFloat(document.getElementById('death_year').value);
+const work_creation_year = parseFloat(document.getElementById('work_creation_year').value);
+const term_after_death = parseFloat(document.getElementById('term_after_death').value);
+const anonymous_term = parseFloat(document.getElementById('anonymous_term').value);
+const current_year = parseFloat(document.getElementById('current_year').value);
 const msg = document.getElementById('msg');
-if (!isFinite(agency_enterprise_death_year) || !isFinite(agency_enterprise_work_creation_year) || !isFinite(agency_enterprise_term_after_death) || !isFinite(agency_enterprise_anonymous_term) || !isFinite(agency_enterprise_current_year)) { msg.textContent = 'Enter a number in every field.'; return; }
-const expiration_year = ((agency_enterprise_death_year > 0) ? (agency_enterprise_death_year + agency_enterprise_term_after_death) : (agency_enterprise_work_creation_year + agency_enterprise_anonymous_term));
-const remaining_years = Math.max(0, (expiration_year - agency_enterprise_current_year));
-const public_domain = ((agency_enterprise_current_year > expiration_year) ? "Yes" : "No");
+if (!isFinite(death_year) || !isFinite(work_creation_year) || !isFinite(term_after_death) || !isFinite(anonymous_term) || !isFinite(current_year)) { msg.textContent = 'Enter a number in every field.'; return; }
+const expiration_year = ((death_year > 0) ? (death_year + term_after_death) : (work_creation_year + anonymous_term));
+const remaining_years = Math.max(0, (expiration_year - current_year));
+const public_domain = ((current_year > expiration_year) ? "Yes" : "No");
 const numericOutputs = [expiration_year, remaining_years];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -120,8 +120,8 @@ document.getElementById('out_expiration_year').textContent = fmtNum(expiration_y
 document.getElementById('out_remaining_years').textContent = fmtNum(remaining_years * 1);
 document.getElementById('out_public_domain').textContent = String(public_domain);
 document.getElementById('worked').textContent =
-  "expiration_year = agency_enterprise_death_year + agency_enterprise_term_after_death if agency_enterprise_death_year > 0 else agency_enterprise_work_creation_year + agency_enterprise_anonymous_term; remaining_years = max(0, expiration_year - agency_enterprise_current_year); public_domain = \"Yes\" if agency_enterprise_current_year > expiration_year else \"No\"" + '  |  ' +
-  ["agency_enterprise_death_year = " + agency_enterprise_death_year, "agency_enterprise_work_creation_year = " + agency_enterprise_work_creation_year, "agency_enterprise_term_after_death = " + agency_enterprise_term_after_death, "agency_enterprise_anonymous_term = " + agency_enterprise_anonymous_term, "agency_enterprise_current_year = " + agency_enterprise_current_year].join('; ');
+  "expiration_year = death_year + term_after_death if death_year > 0 else work_creation_year + anonymous_term; remaining_years = max(0, expiration_year - current_year); public_domain = \"Yes\" if current_year > expiration_year else \"No\"" + '  |  ' +
+  ["death_year = " + death_year, "work_creation_year = " + work_creation_year, "term_after_death = " + term_after_death, "anonymous_term = " + anonymous_term, "current_year = " + current_year].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

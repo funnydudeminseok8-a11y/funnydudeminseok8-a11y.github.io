@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare sprinkler supply static and residual pressure and available flow with the required demand, and estimate how long a storage tank covers the flow.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_required_flow_gpm">Required flow (gpm)</label><input id="us_micro_required_flow_gpm" name="us_micro_required_flow_gpm" type="number" step="any" value="550"></div>
-<div class="field"><label for="us_micro_required_pressure_psi">Required pressure (psi)</label><input id="us_micro_required_pressure_psi" name="us_micro_required_pressure_psi" type="number" step="any" value="60"></div>
-<div class="field"><label for="us_micro_tank_capacity_gallons">Tank capacity (gallons)</label><input id="us_micro_tank_capacity_gallons" name="us_micro_tank_capacity_gallons" type="number" step="any" value="60000"></div>
-<div class="field"><label for="us_micro_static_pressure_psi">Static pressure (psi)</label><input id="us_micro_static_pressure_psi" name="us_micro_static_pressure_psi" type="number" step="any" value="80"></div>
-<div class="field"><label for="us_micro_residual_pressure_psi">Residual pressure at test flow (psi)</label><input id="us_micro_residual_pressure_psi" name="us_micro_residual_pressure_psi" type="number" step="any" value="55"></div>
-<div class="field"><label for="us_micro_test_flow_gpm">Available test flow (gpm)</label><input id="us_micro_test_flow_gpm" name="us_micro_test_flow_gpm" type="number" step="any" value="1000"></div>
-<div class="field"><label for="us_micro_gravity_head_ft">Gravity head above the supply (ft)</label><input id="us_micro_gravity_head_ft" name="us_micro_gravity_head_ft" type="number" step="any" value="30"></div>
+<div class="field"><label for="required_flow_gpm">Required flow (gpm)</label><input id="required_flow_gpm" name="required_flow_gpm" type="number" step="any" value="550"></div>
+<div class="field"><label for="required_pressure_psi">Required pressure (psi)</label><input id="required_pressure_psi" name="required_pressure_psi" type="number" step="any" value="60"></div>
+<div class="field"><label for="tank_capacity_gallons">Tank capacity (gallons)</label><input id="tank_capacity_gallons" name="tank_capacity_gallons" type="number" step="any" value="60000"></div>
+<div class="field"><label for="static_pressure_psi">Static pressure (psi)</label><input id="static_pressure_psi" name="static_pressure_psi" type="number" step="any" value="80"></div>
+<div class="field"><label for="residual_pressure_psi">Residual pressure at test flow (psi)</label><input id="residual_pressure_psi" name="residual_pressure_psi" type="number" step="any" value="55"></div>
+<div class="field"><label for="test_flow_gpm">Available test flow (gpm)</label><input id="test_flow_gpm" name="test_flow_gpm" type="number" step="any" value="1000"></div>
+<div class="field"><label for="gravity_head_ft">Gravity head above the supply (ft)</label><input id="gravity_head_ft" name="gravity_head_ft" type="number" step="any" value="30"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Pressure margin (psi)</span><strong id="out_pressure_margin_psi">-</strong></div>
 <div class="outrow"><span>Flow margin (gpm)</span><strong id="out_flow_margin_gpm">-</strong></div>
@@ -74,7 +74,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">pressure_margin_psi = us_micro_residual_pressure_psi - us_micro_required_pressure_psi; flow_margin_gpm = us_micro_test_flow_gpm - us_micro_required_flow_gpm; tank_duration_minutes = us_micro_tank_capacity_gallons / max(1, us_micro_required_flow_gpm); gravity_pressure_psi = us_micro_gravity_head_ft * 0.433; total_available_pressure_psi = us_micro_static_pressure_psi + gravity_pressure_psi  |  us_micro_required_flow_gpm = 550; us_micro_required_pressure_psi = 60; us_micro_tank_capacity_gallons = 60000; us_micro_static_pressure_psi = 80; us_micro_residual_pressure_psi = 55; us_micro_test_flow_gpm = 1000; us_micro_gravity_head_ft = 30</p>
+<p class="formula" id="worked">pressure_margin_psi = residual_pressure_psi - required_pressure_psi; flow_margin_gpm = test_flow_gpm - required_flow_gpm; tank_duration_minutes = tank_capacity_gallons / max(1, required_flow_gpm); gravity_pressure_psi = gravity_head_ft * 0.433; total_available_pressure_psi = static_pressure_psi + gravity_pressure_psi  |  required_flow_gpm = 550; required_pressure_psi = 60; tank_capacity_gallons = 60000; static_pressure_psi = 80; residual_pressure_psi = 55; test_flow_gpm = 1000; gravity_head_ft = 30</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -103,20 +103,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_required_flow_gpm = parseFloat(document.getElementById('us_micro_required_flow_gpm').value);
-const us_micro_required_pressure_psi = parseFloat(document.getElementById('us_micro_required_pressure_psi').value);
-const us_micro_tank_capacity_gallons = parseFloat(document.getElementById('us_micro_tank_capacity_gallons').value);
-const us_micro_static_pressure_psi = parseFloat(document.getElementById('us_micro_static_pressure_psi').value);
-const us_micro_residual_pressure_psi = parseFloat(document.getElementById('us_micro_residual_pressure_psi').value);
-const us_micro_test_flow_gpm = parseFloat(document.getElementById('us_micro_test_flow_gpm').value);
-const us_micro_gravity_head_ft = parseFloat(document.getElementById('us_micro_gravity_head_ft').value);
+const required_flow_gpm = parseFloat(document.getElementById('required_flow_gpm').value);
+const required_pressure_psi = parseFloat(document.getElementById('required_pressure_psi').value);
+const tank_capacity_gallons = parseFloat(document.getElementById('tank_capacity_gallons').value);
+const static_pressure_psi = parseFloat(document.getElementById('static_pressure_psi').value);
+const residual_pressure_psi = parseFloat(document.getElementById('residual_pressure_psi').value);
+const test_flow_gpm = parseFloat(document.getElementById('test_flow_gpm').value);
+const gravity_head_ft = parseFloat(document.getElementById('gravity_head_ft').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_required_flow_gpm) || !isFinite(us_micro_required_pressure_psi) || !isFinite(us_micro_tank_capacity_gallons) || !isFinite(us_micro_static_pressure_psi) || !isFinite(us_micro_residual_pressure_psi) || !isFinite(us_micro_test_flow_gpm) || !isFinite(us_micro_gravity_head_ft)) { msg.textContent = 'Enter a number in every field.'; return; }
-const pressure_margin_psi = (us_micro_residual_pressure_psi - us_micro_required_pressure_psi);
-const flow_margin_gpm = (us_micro_test_flow_gpm - us_micro_required_flow_gpm);
-const tank_duration_minutes = (us_micro_tank_capacity_gallons / Math.max(1, us_micro_required_flow_gpm));
-const gravity_pressure_psi = (us_micro_gravity_head_ft * 0.433);
-const total_available_pressure_psi = (us_micro_static_pressure_psi + gravity_pressure_psi);
+if (!isFinite(required_flow_gpm) || !isFinite(required_pressure_psi) || !isFinite(tank_capacity_gallons) || !isFinite(static_pressure_psi) || !isFinite(residual_pressure_psi) || !isFinite(test_flow_gpm) || !isFinite(gravity_head_ft)) { msg.textContent = 'Enter a number in every field.'; return; }
+const pressure_margin_psi = (residual_pressure_psi - required_pressure_psi);
+const flow_margin_gpm = (test_flow_gpm - required_flow_gpm);
+const tank_duration_minutes = (tank_capacity_gallons / Math.max(1, required_flow_gpm));
+const gravity_pressure_psi = (gravity_head_ft * 0.433);
+const total_available_pressure_psi = (static_pressure_psi + gravity_pressure_psi);
 const numericOutputs = [pressure_margin_psi, flow_margin_gpm, tank_duration_minutes];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -128,8 +128,8 @@ document.getElementById('out_flow_margin_gpm').textContent = fmtNum2(flow_margin
 document.getElementById('out_tank_duration_minutes').textContent = fmtNum2(tank_duration_minutes * 1);
 document.getElementById('out_total_available_pressure_psi').textContent = fmtNum2(total_available_pressure_psi * 1);
 document.getElementById('worked').textContent =
-  "pressure_margin_psi = us_micro_residual_pressure_psi - us_micro_required_pressure_psi; flow_margin_gpm = us_micro_test_flow_gpm - us_micro_required_flow_gpm; tank_duration_minutes = us_micro_tank_capacity_gallons / max(1, us_micro_required_flow_gpm); gravity_pressure_psi = us_micro_gravity_head_ft * 0.433; total_available_pressure_psi = us_micro_static_pressure_psi + gravity_pressure_psi" + '  |  ' +
-  ["us_micro_required_flow_gpm = " + us_micro_required_flow_gpm, "us_micro_required_pressure_psi = " + us_micro_required_pressure_psi, "us_micro_tank_capacity_gallons = " + us_micro_tank_capacity_gallons, "us_micro_static_pressure_psi = " + us_micro_static_pressure_psi, "us_micro_residual_pressure_psi = " + us_micro_residual_pressure_psi, "us_micro_test_flow_gpm = " + us_micro_test_flow_gpm, "us_micro_gravity_head_ft = " + us_micro_gravity_head_ft].join('; ');
+  "pressure_margin_psi = residual_pressure_psi - required_pressure_psi; flow_margin_gpm = test_flow_gpm - required_flow_gpm; tank_duration_minutes = tank_capacity_gallons / max(1, required_flow_gpm); gravity_pressure_psi = gravity_head_ft * 0.433; total_available_pressure_psi = static_pressure_psi + gravity_pressure_psi" + '  |  ' +
+  ["required_flow_gpm = " + required_flow_gpm, "required_pressure_psi = " + required_pressure_psi, "tank_capacity_gallons = " + tank_capacity_gallons, "static_pressure_psi = " + static_pressure_psi, "residual_pressure_psi = " + residual_pressure_psi, "test_flow_gpm = " + test_flow_gpm, "gravity_head_ft = " + gravity_head_ft].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

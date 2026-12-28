@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate annual lawn irrigation gallons from area and watering depth, apply an evaporation loss factor and value the savings from a smart controller.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_lawn_area_sqft">Lawn area (sq ft)</label><input id="us_micro_lawn_area_sqft" name="us_micro_lawn_area_sqft" type="number" step="any" value="1750"></div>
-<div class="field"><label for="us_micro_weekly_watering_in">Weekly watering depth (in)</label><input id="us_micro_weekly_watering_in" name="us_micro_weekly_watering_in" type="number" step="any" value="1"></div>
-<div class="field"><label for="us_micro_weeks_per_year">Watering weeks per year</label><input id="us_micro_weeks_per_year" name="us_micro_weeks_per_year" type="number" step="any" value="30"></div>
-<div class="field"><label for="us_micro_evaporation_pct">Evaporation and over-spray loss (%)</label><input id="us_micro_evaporation_pct" name="us_micro_evaporation_pct" type="number" step="any" value="30"></div>
-<div class="field"><label for="us_micro_controller_savings_pct">Smart controller savings (%)</label><input id="us_micro_controller_savings_pct" name="us_micro_controller_savings_pct" type="number" step="any" value="20"></div>
-<div class="field"><label for="us_micro_water_rate_usd_kgal">Water rate per 1,000 gallons (USD)</label><input id="us_micro_water_rate_usd_kgal" name="us_micro_water_rate_usd_kgal" type="number" step="any" value="8"></div>
+<div class="field"><label for="lawn_area_sqft">Lawn area (sq ft)</label><input id="lawn_area_sqft" name="lawn_area_sqft" type="number" step="any" value="1750"></div>
+<div class="field"><label for="weekly_watering_in">Weekly watering depth (in)</label><input id="weekly_watering_in" name="weekly_watering_in" type="number" step="any" value="1"></div>
+<div class="field"><label for="weeks_per_year">Watering weeks per year</label><input id="weeks_per_year" name="weeks_per_year" type="number" step="any" value="30"></div>
+<div class="field"><label for="evaporation_pct">Evaporation and over-spray loss (%)</label><input id="evaporation_pct" name="evaporation_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="controller_savings_pct">Smart controller savings (%)</label><input id="controller_savings_pct" name="controller_savings_pct" type="number" step="any" value="20"></div>
+<div class="field"><label for="water_rate_usd_kgal">Water rate per 1,000 gallons (USD)</label><input id="water_rate_usd_kgal" name="water_rate_usd_kgal" type="number" step="any" value="8"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Annual irrigation water (gallons)</span><strong id="out_annual_gallons">-</strong></div>
 <div class="outrow"><span>Water budget after evaporation loss</span><strong id="out_water_budget_gallons">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">weekly_gallons = us_micro_lawn_area_sqft * us_micro_weekly_watering_in * 0.623; annual_gallons = weekly_gallons * us_micro_weeks_per_year; water_budget_gallons = annual_gallons * (1 - us_micro_evaporation_pct/100); smart_controller_gallons = water_budget_gallons * (1 - us_micro_controller_savings_pct/100); annual_savings = (annual_gallons - smart_controller_gallons) / 1000 * us_micro_water_rate_usd_kgal  |  us_micro_lawn_area_sqft = 1750; us_micro_weekly_watering_in = 1; us_micro_weeks_per_year = 30; us_micro_evaporation_pct = 30; us_micro_controller_savings_pct = 20; us_micro_water_rate_usd_kgal = 8</p>
+<p class="formula" id="worked">weekly_gallons = lawn_area_sqft * weekly_watering_in * 0.623; annual_gallons = weekly_gallons * weeks_per_year; water_budget_gallons = annual_gallons * (1 - evaporation_pct/100); smart_controller_gallons = water_budget_gallons * (1 - controller_savings_pct/100); annual_savings = (annual_gallons - smart_controller_gallons) / 1000 * water_rate_usd_kgal  |  lawn_area_sqft = 1750; weekly_watering_in = 1; weeks_per_year = 30; evaporation_pct = 30; controller_savings_pct = 20; water_rate_usd_kgal = 8</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_lawn_area_sqft = parseFloat(document.getElementById('us_micro_lawn_area_sqft').value);
-const us_micro_weekly_watering_in = parseFloat(document.getElementById('us_micro_weekly_watering_in').value);
-const us_micro_weeks_per_year = parseFloat(document.getElementById('us_micro_weeks_per_year').value);
-const us_micro_evaporation_pct = parseFloat(document.getElementById('us_micro_evaporation_pct').value);
-const us_micro_controller_savings_pct = parseFloat(document.getElementById('us_micro_controller_savings_pct').value);
-const us_micro_water_rate_usd_kgal = parseFloat(document.getElementById('us_micro_water_rate_usd_kgal').value);
+const lawn_area_sqft = parseFloat(document.getElementById('lawn_area_sqft').value);
+const weekly_watering_in = parseFloat(document.getElementById('weekly_watering_in').value);
+const weeks_per_year = parseFloat(document.getElementById('weeks_per_year').value);
+const evaporation_pct = parseFloat(document.getElementById('evaporation_pct').value);
+const controller_savings_pct = parseFloat(document.getElementById('controller_savings_pct').value);
+const water_rate_usd_kgal = parseFloat(document.getElementById('water_rate_usd_kgal').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_lawn_area_sqft) || !isFinite(us_micro_weekly_watering_in) || !isFinite(us_micro_weeks_per_year) || !isFinite(us_micro_evaporation_pct) || !isFinite(us_micro_controller_savings_pct) || !isFinite(us_micro_water_rate_usd_kgal)) { msg.textContent = 'Enter a number in every field.'; return; }
-const weekly_gallons = ((us_micro_lawn_area_sqft * us_micro_weekly_watering_in) * 0.623);
-const annual_gallons = (weekly_gallons * us_micro_weeks_per_year);
-const water_budget_gallons = (annual_gallons * (1 - (us_micro_evaporation_pct / 100)));
-const smart_controller_gallons = (water_budget_gallons * (1 - (us_micro_controller_savings_pct / 100)));
-const annual_savings = (((annual_gallons - smart_controller_gallons) / 1000) * us_micro_water_rate_usd_kgal);
+if (!isFinite(lawn_area_sqft) || !isFinite(weekly_watering_in) || !isFinite(weeks_per_year) || !isFinite(evaporation_pct) || !isFinite(controller_savings_pct) || !isFinite(water_rate_usd_kgal)) { msg.textContent = 'Enter a number in every field.'; return; }
+const weekly_gallons = ((lawn_area_sqft * weekly_watering_in) * 0.623);
+const annual_gallons = (weekly_gallons * weeks_per_year);
+const water_budget_gallons = (annual_gallons * (1 - (evaporation_pct / 100)));
+const smart_controller_gallons = (water_budget_gallons * (1 - (controller_savings_pct / 100)));
+const annual_savings = (((annual_gallons - smart_controller_gallons) / 1000) * water_rate_usd_kgal);
 const numericOutputs = [annual_gallons, water_budget_gallons, annual_savings];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_annual_gallons').textContent = fmtNum(annual_gallon
 document.getElementById('out_water_budget_gallons').textContent = fmtNum(water_budget_gallons * 1);
 document.getElementById('out_annual_savings').textContent = fmtUsd(annual_savings * 1);
 document.getElementById('worked').textContent =
-  "weekly_gallons = us_micro_lawn_area_sqft * us_micro_weekly_watering_in * 0.623; annual_gallons = weekly_gallons * us_micro_weeks_per_year; water_budget_gallons = annual_gallons * (1 - us_micro_evaporation_pct/100); smart_controller_gallons = water_budget_gallons * (1 - us_micro_controller_savings_pct/100); annual_savings = (annual_gallons - smart_controller_gallons) / 1000 * us_micro_water_rate_usd_kgal" + '  |  ' +
-  ["us_micro_lawn_area_sqft = " + us_micro_lawn_area_sqft, "us_micro_weekly_watering_in = " + us_micro_weekly_watering_in, "us_micro_weeks_per_year = " + us_micro_weeks_per_year, "us_micro_evaporation_pct = " + us_micro_evaporation_pct, "us_micro_controller_savings_pct = " + us_micro_controller_savings_pct, "us_micro_water_rate_usd_kgal = " + us_micro_water_rate_usd_kgal].join('; ');
+  "weekly_gallons = lawn_area_sqft * weekly_watering_in * 0.623; annual_gallons = weekly_gallons * weeks_per_year; water_budget_gallons = annual_gallons * (1 - evaporation_pct/100); smart_controller_gallons = water_budget_gallons * (1 - controller_savings_pct/100); annual_savings = (annual_gallons - smart_controller_gallons) / 1000 * water_rate_usd_kgal" + '  |  ' +
+  ["lawn_area_sqft = " + lawn_area_sqft, "weekly_watering_in = " + weekly_watering_in, "weeks_per_year = " + weeks_per_year, "evaporation_pct = " + evaporation_pct, "controller_savings_pct = " + controller_savings_pct, "water_rate_usd_kgal = " + water_rate_usd_kgal].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

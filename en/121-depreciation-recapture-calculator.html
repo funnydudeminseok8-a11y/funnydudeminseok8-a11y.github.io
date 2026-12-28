@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Separate post-1997 depreciation recapture from the IRC 121 home sale exclusion and estimate the tax on the recaptured depreciation at your chosen rate.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_sale_price">Sale price (USD)</label><input id="single_low_sale_price" name="single_low_sale_price" type="number" step="any" value="280000"></div>
-<div class="field"><label for="single_low_selling_expenses">Selling expenses (USD)</label><input id="single_low_selling_expenses" name="single_low_selling_expenses" type="number" step="any" value="16800"></div>
-<div class="field"><label for="single_low_adjusted_basis">Adjusted basis (USD)</label><input id="single_low_adjusted_basis" name="single_low_adjusted_basis" type="number" step="any" value="128000"></div>
-<div class="field"><label for="single_low_accumulated_depreciation">Accumulated depreciation (USD)</label><input id="single_low_accumulated_depreciation" name="single_low_accumulated_depreciation" type="number" step="any" value="24000"></div>
-<div class="field"><label for="single_low_exclusion_limit">IRC 121 exclusion limit (USD)</label><input id="single_low_exclusion_limit" name="single_low_exclusion_limit" type="number" step="any" value="200000"></div>
-<div class="field"><label for="single_low_recapture_rate_pct">Depreciation recapture tax rate (%)</label><input id="single_low_recapture_rate_pct" name="single_low_recapture_rate_pct" type="number" step="any" value="25"></div>
+<div class="field"><label for="sale_price">Sale price (USD)</label><input id="sale_price" name="sale_price" type="number" step="any" value="280000"></div>
+<div class="field"><label for="selling_expenses">Selling expenses (USD)</label><input id="selling_expenses" name="selling_expenses" type="number" step="any" value="16800"></div>
+<div class="field"><label for="adjusted_basis">Adjusted basis (USD)</label><input id="adjusted_basis" name="adjusted_basis" type="number" step="any" value="128000"></div>
+<div class="field"><label for="accumulated_depreciation">Accumulated depreciation (USD)</label><input id="accumulated_depreciation" name="accumulated_depreciation" type="number" step="any" value="24000"></div>
+<div class="field"><label for="exclusion_limit">IRC 121 exclusion limit (USD)</label><input id="exclusion_limit" name="exclusion_limit" type="number" step="any" value="200000"></div>
+<div class="field"><label for="recapture_rate_pct">Depreciation recapture tax rate (%)</label><input id="recapture_rate_pct" name="recapture_rate_pct" type="number" step="any" value="25"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Realized gain</span><strong id="out_realized_gain">-</strong></div>
 <div class="outrow"><span>Gain excluded under 121</span><strong id="out_excluded">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">realized_gain = max(0, single_low_sale_price - single_low_selling_expenses - single_low_adjusted_basis); non_recaptured_max = max(0, realized_gain - single_low_accumulated_depreciation); excluded = min(non_recaptured_max, single_low_exclusion_limit); recaptured_depreciation = min(single_low_accumulated_depreciation, realized_gain); recapture_tax = recaptured_depreciation * single_low_recapture_rate_pct/100  |  single_low_sale_price = 280000; single_low_selling_expenses = 16800; single_low_adjusted_basis = 128000; single_low_accumulated_depreciation = 24000; single_low_exclusion_limit = 200000; single_low_recapture_rate_pct = 25</p>
+<p class="formula" id="worked">realized_gain = max(0, sale_price - selling_expenses - adjusted_basis); non_recaptured_max = max(0, realized_gain - accumulated_depreciation); excluded = min(non_recaptured_max, exclusion_limit); recaptured_depreciation = min(accumulated_depreciation, realized_gain); recapture_tax = recaptured_depreciation * recapture_rate_pct/100  |  sale_price = 280000; selling_expenses = 16800; adjusted_basis = 128000; accumulated_depreciation = 24000; exclusion_limit = 200000; recapture_rate_pct = 25</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_sale_price = parseFloat(document.getElementById('single_low_sale_price').value);
-const single_low_selling_expenses = parseFloat(document.getElementById('single_low_selling_expenses').value);
-const single_low_adjusted_basis = parseFloat(document.getElementById('single_low_adjusted_basis').value);
-const single_low_accumulated_depreciation = parseFloat(document.getElementById('single_low_accumulated_depreciation').value);
-const single_low_exclusion_limit = parseFloat(document.getElementById('single_low_exclusion_limit').value);
-const single_low_recapture_rate_pct = parseFloat(document.getElementById('single_low_recapture_rate_pct').value);
+const sale_price = parseFloat(document.getElementById('sale_price').value);
+const selling_expenses = parseFloat(document.getElementById('selling_expenses').value);
+const adjusted_basis = parseFloat(document.getElementById('adjusted_basis').value);
+const accumulated_depreciation = parseFloat(document.getElementById('accumulated_depreciation').value);
+const exclusion_limit = parseFloat(document.getElementById('exclusion_limit').value);
+const recapture_rate_pct = parseFloat(document.getElementById('recapture_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_sale_price) || !isFinite(single_low_selling_expenses) || !isFinite(single_low_adjusted_basis) || !isFinite(single_low_accumulated_depreciation) || !isFinite(single_low_exclusion_limit) || !isFinite(single_low_recapture_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const realized_gain = Math.max(0, ((single_low_sale_price - single_low_selling_expenses) - single_low_adjusted_basis));
-const non_recaptured_max = Math.max(0, (realized_gain - single_low_accumulated_depreciation));
-const excluded = Math.min(non_recaptured_max, single_low_exclusion_limit);
-const recaptured_depreciation = Math.min(single_low_accumulated_depreciation, realized_gain);
-const recapture_tax = ((recaptured_depreciation * single_low_recapture_rate_pct) / 100);
+if (!isFinite(sale_price) || !isFinite(selling_expenses) || !isFinite(adjusted_basis) || !isFinite(accumulated_depreciation) || !isFinite(exclusion_limit) || !isFinite(recapture_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const realized_gain = Math.max(0, ((sale_price - selling_expenses) - adjusted_basis));
+const non_recaptured_max = Math.max(0, (realized_gain - accumulated_depreciation));
+const excluded = Math.min(non_recaptured_max, exclusion_limit);
+const recaptured_depreciation = Math.min(accumulated_depreciation, realized_gain);
+const recapture_tax = ((recaptured_depreciation * recapture_rate_pct) / 100);
 const numericOutputs = [realized_gain, excluded, recapture_tax];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_realized_gain').textContent = fmtUsd(realized_gain 
 document.getElementById('out_excluded').textContent = fmtUsd(excluded * 1);
 document.getElementById('out_recapture_tax').textContent = fmtUsd(recapture_tax * 1);
 document.getElementById('worked').textContent =
-  "realized_gain = max(0, single_low_sale_price - single_low_selling_expenses - single_low_adjusted_basis); non_recaptured_max = max(0, realized_gain - single_low_accumulated_depreciation); excluded = min(non_recaptured_max, single_low_exclusion_limit); recaptured_depreciation = min(single_low_accumulated_depreciation, realized_gain); recapture_tax = recaptured_depreciation * single_low_recapture_rate_pct/100" + '  |  ' +
-  ["single_low_sale_price = " + single_low_sale_price, "single_low_selling_expenses = " + single_low_selling_expenses, "single_low_adjusted_basis = " + single_low_adjusted_basis, "single_low_accumulated_depreciation = " + single_low_accumulated_depreciation, "single_low_exclusion_limit = " + single_low_exclusion_limit, "single_low_recapture_rate_pct = " + single_low_recapture_rate_pct].join('; ');
+  "realized_gain = max(0, sale_price - selling_expenses - adjusted_basis); non_recaptured_max = max(0, realized_gain - accumulated_depreciation); excluded = min(non_recaptured_max, exclusion_limit); recaptured_depreciation = min(accumulated_depreciation, realized_gain); recapture_tax = recaptured_depreciation * recapture_rate_pct/100" + '  |  ' +
+  ["sale_price = " + sale_price, "selling_expenses = " + selling_expenses, "adjusted_basis = " + adjusted_basis, "accumulated_depreciation = " + accumulated_depreciation, "exclusion_limit = " + exclusion_limit, "recapture_rate_pct = " + recapture_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

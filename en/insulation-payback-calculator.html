@@ -58,16 +58,16 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare heat loss before and after an insulation upgrade, value annual fuel savings from heating hours and efficiency, and get simple payback after rebates.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_installed_cost">Installed insulation cost (USD)</label><input id="us_micro_installed_cost" name="us_micro_installed_cost" type="number" step="any" value="1580"></div>
-<div class="field"><label for="us_micro_area_sqft">Insulated area (sq ft)</label><input id="us_micro_area_sqft" name="us_micro_area_sqft" type="number" step="any" value="525.0"></div>
-<div class="field"><label for="us_micro_existing_u">Existing U-value</label><input id="us_micro_existing_u" name="us_micro_existing_u" type="number" step="any" value="0.12"></div>
-<div class="field"><label for="us_micro_new_u">Upgraded U-value</label><input id="us_micro_new_u" name="us_micro_new_u" type="number" step="any" value="0.05"></div>
-<div class="field"><label for="us_micro_indoor_temp_f">Indoor temperature (F)</label><input id="us_micro_indoor_temp_f" name="us_micro_indoor_temp_f" type="number" step="any" value="70"></div>
-<div class="field"><label for="us_micro_outdoor_temp_f">Outdoor design temperature (F)</label><input id="us_micro_outdoor_temp_f" name="us_micro_outdoor_temp_f" type="number" step="any" value="25"></div>
-<div class="field"><label for="us_micro_heating_hours">Heating season hours</label><input id="us_micro_heating_hours" name="us_micro_heating_hours" type="number" step="any" value="4000"></div>
-<div class="field"><label for="us_micro_fuel_cost_per_mmbtu">Fuel cost per MMBtu (USD)</label><input id="us_micro_fuel_cost_per_mmbtu" name="us_micro_fuel_cost_per_mmbtu" type="number" step="any" value="14"></div>
-<div class="field"><label for="us_micro_efficiency_pct">Heating system efficiency (%)</label><input id="us_micro_efficiency_pct" name="us_micro_efficiency_pct" type="number" step="any" value="85"></div>
-<div class="field"><label for="us_micro_rebate_amount">Utility rebate (USD)</label><input id="us_micro_rebate_amount" name="us_micro_rebate_amount" type="number" step="any" value="175.0"></div>
+<div class="field"><label for="installed_cost">Installed insulation cost (USD)</label><input id="installed_cost" name="installed_cost" type="number" step="any" value="1580"></div>
+<div class="field"><label for="area_sqft">Insulated area (sq ft)</label><input id="area_sqft" name="area_sqft" type="number" step="any" value="525.0"></div>
+<div class="field"><label for="existing_u">Existing U-value</label><input id="existing_u" name="existing_u" type="number" step="any" value="0.12"></div>
+<div class="field"><label for="new_u">Upgraded U-value</label><input id="new_u" name="new_u" type="number" step="any" value="0.05"></div>
+<div class="field"><label for="indoor_temp_f">Indoor temperature (F)</label><input id="indoor_temp_f" name="indoor_temp_f" type="number" step="any" value="70"></div>
+<div class="field"><label for="outdoor_temp_f">Outdoor design temperature (F)</label><input id="outdoor_temp_f" name="outdoor_temp_f" type="number" step="any" value="25"></div>
+<div class="field"><label for="heating_hours">Heating season hours</label><input id="heating_hours" name="heating_hours" type="number" step="any" value="4000"></div>
+<div class="field"><label for="fuel_cost_per_mmbtu">Fuel cost per MMBtu (USD)</label><input id="fuel_cost_per_mmbtu" name="fuel_cost_per_mmbtu" type="number" step="any" value="14"></div>
+<div class="field"><label for="efficiency_pct">Heating system efficiency (%)</label><input id="efficiency_pct" name="efficiency_pct" type="number" step="any" value="85"></div>
+<div class="field"><label for="rebate_amount">Utility rebate (USD)</label><input id="rebate_amount" name="rebate_amount" type="number" step="any" value="175.0"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Annual fuel savings</span><strong id="out_annual_savings_usd">-</strong></div>
 <div class="outrow"><span>Net cost after rebate</span><strong id="out_net_cost">-</strong></div>
@@ -76,7 +76,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">existing_loss_btuh = us_micro_area_sqft * us_micro_existing_u * (us_micro_indoor_temp_f - us_micro_outdoor_temp_f); new_loss_btuh = us_micro_area_sqft * us_micro_new_u * (us_micro_indoor_temp_f - us_micro_outdoor_temp_f); annual_savings_btu = (existing_loss_btuh - new_loss_btuh) * us_micro_heating_hours; annual_savings_mmbtu = annual_savings_btu / 1000000; annual_savings_usd = annual_savings_mmbtu / (us_micro_efficiency_pct/100) * us_micro_fuel_cost_per_mmbtu; net_cost = max(0, us_micro_installed_cost - us_micro_rebate_amount); payback_years = net_cost / max(1, annual_savings_usd)  |  us_micro_installed_cost = 1580; us_micro_area_sqft = 525.0; us_micro_existing_u = 0.12; us_micro_new_u = 0.05; us_micro_indoor_temp_f = 70; us_micro_outdoor_temp_f = 25; us_micro_heating_hours = 4000; us_micro_fuel_cost_per_mmbtu = 14; us_micro_efficiency_pct = 85; us_micro_rebate_amount = 175.0</p>
+<p class="formula" id="worked">existing_loss_btuh = area_sqft * existing_u * (indoor_temp_f - outdoor_temp_f); new_loss_btuh = area_sqft * new_u * (indoor_temp_f - outdoor_temp_f); annual_savings_btu = (existing_loss_btuh - new_loss_btuh) * heating_hours; annual_savings_mmbtu = annual_savings_btu / 1000000; annual_savings_usd = annual_savings_mmbtu / (efficiency_pct/100) * fuel_cost_per_mmbtu; net_cost = max(0, installed_cost - rebate_amount); payback_years = net_cost / max(1, annual_savings_usd)  |  installed_cost = 1580; area_sqft = 525.0; existing_u = 0.12; new_u = 0.05; indoor_temp_f = 70; outdoor_temp_f = 25; heating_hours = 4000; fuel_cost_per_mmbtu = 14; efficiency_pct = 85; rebate_amount = 175.0</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -105,24 +105,24 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_installed_cost = parseFloat(document.getElementById('us_micro_installed_cost').value);
-const us_micro_area_sqft = parseFloat(document.getElementById('us_micro_area_sqft').value);
-const us_micro_existing_u = parseFloat(document.getElementById('us_micro_existing_u').value);
-const us_micro_new_u = parseFloat(document.getElementById('us_micro_new_u').value);
-const us_micro_indoor_temp_f = parseFloat(document.getElementById('us_micro_indoor_temp_f').value);
-const us_micro_outdoor_temp_f = parseFloat(document.getElementById('us_micro_outdoor_temp_f').value);
-const us_micro_heating_hours = parseFloat(document.getElementById('us_micro_heating_hours').value);
-const us_micro_fuel_cost_per_mmbtu = parseFloat(document.getElementById('us_micro_fuel_cost_per_mmbtu').value);
-const us_micro_efficiency_pct = parseFloat(document.getElementById('us_micro_efficiency_pct').value);
-const us_micro_rebate_amount = parseFloat(document.getElementById('us_micro_rebate_amount').value);
+const installed_cost = parseFloat(document.getElementById('installed_cost').value);
+const area_sqft = parseFloat(document.getElementById('area_sqft').value);
+const existing_u = parseFloat(document.getElementById('existing_u').value);
+const new_u = parseFloat(document.getElementById('new_u').value);
+const indoor_temp_f = parseFloat(document.getElementById('indoor_temp_f').value);
+const outdoor_temp_f = parseFloat(document.getElementById('outdoor_temp_f').value);
+const heating_hours = parseFloat(document.getElementById('heating_hours').value);
+const fuel_cost_per_mmbtu = parseFloat(document.getElementById('fuel_cost_per_mmbtu').value);
+const efficiency_pct = parseFloat(document.getElementById('efficiency_pct').value);
+const rebate_amount = parseFloat(document.getElementById('rebate_amount').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_installed_cost) || !isFinite(us_micro_area_sqft) || !isFinite(us_micro_existing_u) || !isFinite(us_micro_new_u) || !isFinite(us_micro_indoor_temp_f) || !isFinite(us_micro_outdoor_temp_f) || !isFinite(us_micro_heating_hours) || !isFinite(us_micro_fuel_cost_per_mmbtu) || !isFinite(us_micro_efficiency_pct) || !isFinite(us_micro_rebate_amount)) { msg.textContent = 'Enter a number in every field.'; return; }
-const existing_loss_btuh = ((us_micro_area_sqft * us_micro_existing_u) * (us_micro_indoor_temp_f - us_micro_outdoor_temp_f));
-const new_loss_btuh = ((us_micro_area_sqft * us_micro_new_u) * (us_micro_indoor_temp_f - us_micro_outdoor_temp_f));
-const annual_savings_btu = ((existing_loss_btuh - new_loss_btuh) * us_micro_heating_hours);
+if (!isFinite(installed_cost) || !isFinite(area_sqft) || !isFinite(existing_u) || !isFinite(new_u) || !isFinite(indoor_temp_f) || !isFinite(outdoor_temp_f) || !isFinite(heating_hours) || !isFinite(fuel_cost_per_mmbtu) || !isFinite(efficiency_pct) || !isFinite(rebate_amount)) { msg.textContent = 'Enter a number in every field.'; return; }
+const existing_loss_btuh = ((area_sqft * existing_u) * (indoor_temp_f - outdoor_temp_f));
+const new_loss_btuh = ((area_sqft * new_u) * (indoor_temp_f - outdoor_temp_f));
+const annual_savings_btu = ((existing_loss_btuh - new_loss_btuh) * heating_hours);
 const annual_savings_mmbtu = (annual_savings_btu / 1000000);
-const annual_savings_usd = ((annual_savings_mmbtu / (us_micro_efficiency_pct / 100)) * us_micro_fuel_cost_per_mmbtu);
-const net_cost = Math.max(0, (us_micro_installed_cost - us_micro_rebate_amount));
+const annual_savings_usd = ((annual_savings_mmbtu / (efficiency_pct / 100)) * fuel_cost_per_mmbtu);
+const net_cost = Math.max(0, (installed_cost - rebate_amount));
 const payback_years = (net_cost / Math.max(1, annual_savings_usd));
 const numericOutputs = [annual_savings_usd, net_cost, payback_years];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -134,8 +134,8 @@ document.getElementById('out_annual_savings_usd').textContent = fmtUsd(annual_sa
 document.getElementById('out_net_cost').textContent = fmtUsd(net_cost * 1);
 document.getElementById('out_payback_years').textContent = fmtNum2(payback_years * 1);
 document.getElementById('worked').textContent =
-  "existing_loss_btuh = us_micro_area_sqft * us_micro_existing_u * (us_micro_indoor_temp_f - us_micro_outdoor_temp_f); new_loss_btuh = us_micro_area_sqft * us_micro_new_u * (us_micro_indoor_temp_f - us_micro_outdoor_temp_f); annual_savings_btu = (existing_loss_btuh - new_loss_btuh) * us_micro_heating_hours; annual_savings_mmbtu = annual_savings_btu / 1000000; annual_savings_usd = annual_savings_mmbtu / (us_micro_efficiency_pct/100) * us_micro_fuel_cost_per_mmbtu; net_cost = max(0, us_micro_installed_cost - us_micro_rebate_amount); payback_years = net_cost / max(1, annual_savings_usd)" + '  |  ' +
-  ["us_micro_installed_cost = " + us_micro_installed_cost, "us_micro_area_sqft = " + us_micro_area_sqft, "us_micro_existing_u = " + us_micro_existing_u, "us_micro_new_u = " + us_micro_new_u, "us_micro_indoor_temp_f = " + us_micro_indoor_temp_f, "us_micro_outdoor_temp_f = " + us_micro_outdoor_temp_f, "us_micro_heating_hours = " + us_micro_heating_hours, "us_micro_fuel_cost_per_mmbtu = " + us_micro_fuel_cost_per_mmbtu, "us_micro_efficiency_pct = " + us_micro_efficiency_pct, "us_micro_rebate_amount = " + us_micro_rebate_amount].join('; ');
+  "existing_loss_btuh = area_sqft * existing_u * (indoor_temp_f - outdoor_temp_f); new_loss_btuh = area_sqft * new_u * (indoor_temp_f - outdoor_temp_f); annual_savings_btu = (existing_loss_btuh - new_loss_btuh) * heating_hours; annual_savings_mmbtu = annual_savings_btu / 1000000; annual_savings_usd = annual_savings_mmbtu / (efficiency_pct/100) * fuel_cost_per_mmbtu; net_cost = max(0, installed_cost - rebate_amount); payback_years = net_cost / max(1, annual_savings_usd)" + '  |  ' +
+  ["installed_cost = " + installed_cost, "area_sqft = " + area_sqft, "existing_u = " + existing_u, "new_u = " + new_u, "indoor_temp_f = " + indoor_temp_f, "outdoor_temp_f = " + outdoor_temp_f, "heating_hours = " + heating_hours, "fuel_cost_per_mmbtu = " + fuel_cost_per_mmbtu, "efficiency_pct = " + efficiency_pct, "rebate_amount = " + rebate_amount].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

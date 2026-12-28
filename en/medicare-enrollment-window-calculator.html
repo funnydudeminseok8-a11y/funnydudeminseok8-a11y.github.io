@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Map the Medicare Initial Enrollment Period and Special Enrollment Period window, check whether an enrollment month falls inside and report months late.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_iep_start_month">Initial Enrollment Period start month</label><input id="single_low_iep_start_month" name="single_low_iep_start_month" type="number" step="any" value="1"></div>
-<div class="field"><label for="single_low_iep_length_months">Initial Enrollment Period length in months</label><input id="single_low_iep_length_months" name="single_low_iep_length_months" type="number" step="any" value="7"></div>
-<div class="field"><label for="single_low_enrollment_month">Enrollment month number</label><input id="single_low_enrollment_month" name="single_low_enrollment_month" type="number" step="any" value="9"></div>
-<div class="field"><label for="single_low_ghp_coverage_end_month">Employer coverage end month</label><input id="single_low_ghp_coverage_end_month" name="single_low_ghp_coverage_end_month" type="number" step="any" value="6"></div>
-<div class="field"><label for="single_low_sep_length_months">Special Enrollment Period length in months</label><input id="single_low_sep_length_months" name="single_low_sep_length_months" type="number" step="any" value="8"></div>
+<div class="field"><label for="iep_start_month">Initial Enrollment Period start month</label><input id="iep_start_month" name="iep_start_month" type="number" step="any" value="1"></div>
+<div class="field"><label for="iep_length_months">Initial Enrollment Period length in months</label><input id="iep_length_months" name="iep_length_months" type="number" step="any" value="7"></div>
+<div class="field"><label for="enrollment_month">Enrollment month number</label><input id="enrollment_month" name="enrollment_month" type="number" step="any" value="9"></div>
+<div class="field"><label for="ghp_coverage_end_month">Employer coverage end month</label><input id="ghp_coverage_end_month" name="ghp_coverage_end_month" type="number" step="any" value="6"></div>
+<div class="field"><label for="sep_length_months">Special Enrollment Period length in months</label><input id="sep_length_months" name="sep_length_months" type="number" step="any" value="8"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Initial Enrollment Period end month</span><strong id="out_iep_end_month">-</strong></div>
 <div class="outrow"><span>Inside the Initial Enrollment Period</span><strong id="out_inside_iep">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">iep_end_month = single_low_iep_start_month + single_low_iep_length_months - 1; inside_iep = &quot;Yes&quot; if single_low_iep_start_month &lt;= single_low_enrollment_month &lt;= iep_end_month else &quot;No&quot;; sep_end = single_low_ghp_coverage_end_month + single_low_sep_length_months; late_months = max(0, single_low_enrollment_month - max(iep_end_month, sep_end))  |  single_low_iep_start_month = 1; single_low_iep_length_months = 7; single_low_enrollment_month = 9; single_low_ghp_coverage_end_month = 6; single_low_sep_length_months = 8</p>
+<p class="formula" id="worked">iep_end_month = iep_start_month + iep_length_months - 1; inside_iep = &quot;Yes&quot; if iep_start_month &lt;= enrollment_month &lt;= iep_end_month else &quot;No&quot;; sep_end = ghp_coverage_end_month + sep_length_months; late_months = max(0, enrollment_month - max(iep_end_month, sep_end))  |  iep_start_month = 1; iep_length_months = 7; enrollment_month = 9; ghp_coverage_end_month = 6; sep_length_months = 8</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,17 +100,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_iep_start_month = parseFloat(document.getElementById('single_low_iep_start_month').value);
-const single_low_iep_length_months = parseFloat(document.getElementById('single_low_iep_length_months').value);
-const single_low_enrollment_month = parseFloat(document.getElementById('single_low_enrollment_month').value);
-const single_low_ghp_coverage_end_month = parseFloat(document.getElementById('single_low_ghp_coverage_end_month').value);
-const single_low_sep_length_months = parseFloat(document.getElementById('single_low_sep_length_months').value);
+const iep_start_month = parseFloat(document.getElementById('iep_start_month').value);
+const iep_length_months = parseFloat(document.getElementById('iep_length_months').value);
+const enrollment_month = parseFloat(document.getElementById('enrollment_month').value);
+const ghp_coverage_end_month = parseFloat(document.getElementById('ghp_coverage_end_month').value);
+const sep_length_months = parseFloat(document.getElementById('sep_length_months').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_iep_start_month) || !isFinite(single_low_iep_length_months) || !isFinite(single_low_enrollment_month) || !isFinite(single_low_ghp_coverage_end_month) || !isFinite(single_low_sep_length_months)) { msg.textContent = 'Enter a number in every field.'; return; }
-const iep_end_month = ((single_low_iep_start_month + single_low_iep_length_months) - 1);
-const inside_iep = ((single_low_iep_start_month <= single_low_enrollment_month && single_low_enrollment_month <= iep_end_month) ? "Yes" : "No");
-const sep_end = (single_low_ghp_coverage_end_month + single_low_sep_length_months);
-const late_months = Math.max(0, (single_low_enrollment_month - Math.max(iep_end_month, sep_end)));
+if (!isFinite(iep_start_month) || !isFinite(iep_length_months) || !isFinite(enrollment_month) || !isFinite(ghp_coverage_end_month) || !isFinite(sep_length_months)) { msg.textContent = 'Enter a number in every field.'; return; }
+const iep_end_month = ((iep_start_month + iep_length_months) - 1);
+const inside_iep = ((iep_start_month <= enrollment_month && enrollment_month <= iep_end_month) ? "Yes" : "No");
+const sep_end = (ghp_coverage_end_month + sep_length_months);
+const late_months = Math.max(0, (enrollment_month - Math.max(iep_end_month, sep_end)));
 const numericOutputs = [iep_end_month, late_months];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -121,8 +121,8 @@ document.getElementById('out_iep_end_month').textContent = fmtNum(iep_end_month 
 document.getElementById('out_inside_iep').textContent = String(inside_iep);
 document.getElementById('out_late_months').textContent = fmtNum(late_months * 1);
 document.getElementById('worked').textContent =
-  "iep_end_month = single_low_iep_start_month + single_low_iep_length_months - 1; inside_iep = \"Yes\" if single_low_iep_start_month <= single_low_enrollment_month <= iep_end_month else \"No\"; sep_end = single_low_ghp_coverage_end_month + single_low_sep_length_months; late_months = max(0, single_low_enrollment_month - max(iep_end_month, sep_end))" + '  |  ' +
-  ["single_low_iep_start_month = " + single_low_iep_start_month, "single_low_iep_length_months = " + single_low_iep_length_months, "single_low_enrollment_month = " + single_low_enrollment_month, "single_low_ghp_coverage_end_month = " + single_low_ghp_coverage_end_month, "single_low_sep_length_months = " + single_low_sep_length_months].join('; ');
+  "iep_end_month = iep_start_month + iep_length_months - 1; inside_iep = \"Yes\" if iep_start_month <= enrollment_month <= iep_end_month else \"No\"; sep_end = ghp_coverage_end_month + sep_length_months; late_months = max(0, enrollment_month - max(iep_end_month, sep_end))" + '  |  ' +
+  ["iep_start_month = " + iep_start_month, "iep_length_months = " + iep_length_months, "enrollment_month = " + enrollment_month, "ghp_coverage_end_month = " + ghp_coverage_end_month, "sep_length_months = " + sep_length_months].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

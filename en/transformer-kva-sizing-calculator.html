@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Convert a connected load to demand kVA, add a future growth allowance, apply the loading limit and round up to a standard transformer kVA size.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_connected_load_kw">Connected load (kW)</label><input id="us_micro_connected_load_kw" name="us_micro_connected_load_kw" type="number" step="any" value="800"></div>
-<div class="field"><label for="us_micro_power_factor">Power factor</label><input id="us_micro_power_factor" name="us_micro_power_factor" type="number" step="any" value="0.9"></div>
-<div class="field"><label for="us_micro_demand_factor">Demand factor</label><input id="us_micro_demand_factor" name="us_micro_demand_factor" type="number" step="any" value="0.8"></div>
-<div class="field"><label for="us_micro_future_growth_pct">Future growth allowance (%)</label><input id="us_micro_future_growth_pct" name="us_micro_future_growth_pct" type="number" step="any" value="20"></div>
-<div class="field"><label for="us_micro_allowed_loading_pct">Maximum allowed loading (%)</label><input id="us_micro_allowed_loading_pct" name="us_micro_allowed_loading_pct" type="number" step="any" value="80"></div>
-<div class="field"><label for="us_micro_standard_kva_floor">Standard transformer size step (kVA)</label><input id="us_micro_standard_kva_floor" name="us_micro_standard_kva_floor" type="number" step="any" value="1000"></div>
+<div class="field"><label for="connected_load_kw">Connected load (kW)</label><input id="connected_load_kw" name="connected_load_kw" type="number" step="any" value="800"></div>
+<div class="field"><label for="power_factor">Power factor</label><input id="power_factor" name="power_factor" type="number" step="any" value="0.9"></div>
+<div class="field"><label for="demand_factor">Demand factor</label><input id="demand_factor" name="demand_factor" type="number" step="any" value="0.8"></div>
+<div class="field"><label for="future_growth_pct">Future growth allowance (%)</label><input id="future_growth_pct" name="future_growth_pct" type="number" step="any" value="20"></div>
+<div class="field"><label for="allowed_loading_pct">Maximum allowed loading (%)</label><input id="allowed_loading_pct" name="allowed_loading_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="standard_kva_floor">Standard transformer size step (kVA)</label><input id="standard_kva_floor" name="standard_kva_floor" type="number" step="any" value="1000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Demand kVA</span><strong id="out_demand_kva">-</strong></div>
 <div class="outrow"><span>Minimum transformer kVA</span><strong id="out_minimum_kva">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">demand_kw = us_micro_connected_load_kw * us_micro_demand_factor; demand_kva = demand_kw / us_micro_power_factor; design_kva = demand_kva * (1 + us_micro_future_growth_pct/100); minimum_kva = design_kva / (us_micro_allowed_loading_pct/100); recommended_kva = ceil(minimum_kva / us_micro_standard_kva_floor) * us_micro_standard_kva_floor  |  us_micro_connected_load_kw = 800; us_micro_power_factor = 0.9; us_micro_demand_factor = 0.8; us_micro_future_growth_pct = 20; us_micro_allowed_loading_pct = 80; us_micro_standard_kva_floor = 1000</p>
+<p class="formula" id="worked">demand_kw = connected_load_kw * demand_factor; demand_kva = demand_kw / power_factor; design_kva = demand_kva * (1 + future_growth_pct/100); minimum_kva = design_kva / (allowed_loading_pct/100); recommended_kva = ceil(minimum_kva / standard_kva_floor) * standard_kva_floor  |  connected_load_kw = 800; power_factor = 0.9; demand_factor = 0.8; future_growth_pct = 20; allowed_loading_pct = 80; standard_kva_floor = 1000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_connected_load_kw = parseFloat(document.getElementById('us_micro_connected_load_kw').value);
-const us_micro_power_factor = parseFloat(document.getElementById('us_micro_power_factor').value);
-const us_micro_demand_factor = parseFloat(document.getElementById('us_micro_demand_factor').value);
-const us_micro_future_growth_pct = parseFloat(document.getElementById('us_micro_future_growth_pct').value);
-const us_micro_allowed_loading_pct = parseFloat(document.getElementById('us_micro_allowed_loading_pct').value);
-const us_micro_standard_kva_floor = parseFloat(document.getElementById('us_micro_standard_kva_floor').value);
+const connected_load_kw = parseFloat(document.getElementById('connected_load_kw').value);
+const power_factor = parseFloat(document.getElementById('power_factor').value);
+const demand_factor = parseFloat(document.getElementById('demand_factor').value);
+const future_growth_pct = parseFloat(document.getElementById('future_growth_pct').value);
+const allowed_loading_pct = parseFloat(document.getElementById('allowed_loading_pct').value);
+const standard_kva_floor = parseFloat(document.getElementById('standard_kva_floor').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_connected_load_kw) || !isFinite(us_micro_power_factor) || !isFinite(us_micro_demand_factor) || !isFinite(us_micro_future_growth_pct) || !isFinite(us_micro_allowed_loading_pct) || !isFinite(us_micro_standard_kva_floor)) { msg.textContent = 'Enter a number in every field.'; return; }
-const demand_kw = (us_micro_connected_load_kw * us_micro_demand_factor);
-const demand_kva = (demand_kw / us_micro_power_factor);
-const design_kva = (demand_kva * (1 + (us_micro_future_growth_pct / 100)));
-const minimum_kva = (design_kva / (us_micro_allowed_loading_pct / 100));
-const recommended_kva = (Math.ceil((minimum_kva / us_micro_standard_kva_floor)) * us_micro_standard_kva_floor);
+if (!isFinite(connected_load_kw) || !isFinite(power_factor) || !isFinite(demand_factor) || !isFinite(future_growth_pct) || !isFinite(allowed_loading_pct) || !isFinite(standard_kva_floor)) { msg.textContent = 'Enter a number in every field.'; return; }
+const demand_kw = (connected_load_kw * demand_factor);
+const demand_kva = (demand_kw / power_factor);
+const design_kva = (demand_kva * (1 + (future_growth_pct / 100)));
+const minimum_kva = (design_kva / (allowed_loading_pct / 100));
+const recommended_kva = (Math.ceil((minimum_kva / standard_kva_floor)) * standard_kva_floor);
 const numericOutputs = [demand_kva, minimum_kva, recommended_kva];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_demand_kva').textContent = fmtNum2(demand_kva * 1);
 document.getElementById('out_minimum_kva').textContent = fmtNum2(minimum_kva * 1);
 document.getElementById('out_recommended_kva').textContent = fmtNum(recommended_kva * 1);
 document.getElementById('worked').textContent =
-  "demand_kw = us_micro_connected_load_kw * us_micro_demand_factor; demand_kva = demand_kw / us_micro_power_factor; design_kva = demand_kva * (1 + us_micro_future_growth_pct/100); minimum_kva = design_kva / (us_micro_allowed_loading_pct/100); recommended_kva = ceil(minimum_kva / us_micro_standard_kva_floor) * us_micro_standard_kva_floor" + '  |  ' +
-  ["us_micro_connected_load_kw = " + us_micro_connected_load_kw, "us_micro_power_factor = " + us_micro_power_factor, "us_micro_demand_factor = " + us_micro_demand_factor, "us_micro_future_growth_pct = " + us_micro_future_growth_pct, "us_micro_allowed_loading_pct = " + us_micro_allowed_loading_pct, "us_micro_standard_kva_floor = " + us_micro_standard_kva_floor].join('; ');
+  "demand_kw = connected_load_kw * demand_factor; demand_kva = demand_kw / power_factor; design_kva = demand_kva * (1 + future_growth_pct/100); minimum_kva = design_kva / (allowed_loading_pct/100); recommended_kva = ceil(minimum_kva / standard_kva_floor) * standard_kva_floor" + '  |  ' +
+  ["connected_load_kw = " + connected_load_kw, "power_factor = " + power_factor, "demand_factor = " + demand_factor, "future_growth_pct = " + future_growth_pct, "allowed_loading_pct = " + allowed_loading_pct, "standard_kva_floor = " + standard_kva_floor].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

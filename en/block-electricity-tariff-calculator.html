@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Work out a tiered block electricity bill: apply baseline and two higher-tier rates to monthly kWh, add the fixed charge and see the average cost per kWh.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_monthly_kwh">Monthly electricity use (kWh)</label><input id="us_micro_monthly_kwh" name="us_micro_monthly_kwh" type="number" step="any" value="1200"></div>
-<div class="field"><label for="us_micro_baseline_kwh">Baseline tier allowance (kWh)</label><input id="us_micro_baseline_kwh" name="us_micro_baseline_kwh" type="number" step="any" value="500"></div>
-<div class="field"><label for="us_micro_baseline_rate_usd_kwh">Baseline tier rate per kWh (USD)</label><input id="us_micro_baseline_rate_usd_kwh" name="us_micro_baseline_rate_usd_kwh" type="number" step="any" value="0.09"></div>
-<div class="field"><label for="us_micro_tier2_kwh">Tier 2 allowance (kWh)</label><input id="us_micro_tier2_kwh" name="us_micro_tier2_kwh" type="number" step="any" value="400"></div>
-<div class="field"><label for="us_micro_tier2_rate_usd_kwh">Tier 2 rate per kWh (USD)</label><input id="us_micro_tier2_rate_usd_kwh" name="us_micro_tier2_rate_usd_kwh" type="number" step="any" value="0.13"></div>
-<div class="field"><label for="us_micro_tier3_rate_usd_kwh">Tier 3 rate per kWh (USD)</label><input id="us_micro_tier3_rate_usd_kwh" name="us_micro_tier3_rate_usd_kwh" type="number" step="any" value="0.19"></div>
-<div class="field"><label for="us_micro_fixed_charge_usd">Fixed monthly charge (USD)</label><input id="us_micro_fixed_charge_usd" name="us_micro_fixed_charge_usd" type="number" step="any" value="15"></div>
+<div class="field"><label for="monthly_kwh">Monthly electricity use (kWh)</label><input id="monthly_kwh" name="monthly_kwh" type="number" step="any" value="1200"></div>
+<div class="field"><label for="baseline_kwh">Baseline tier allowance (kWh)</label><input id="baseline_kwh" name="baseline_kwh" type="number" step="any" value="500"></div>
+<div class="field"><label for="baseline_rate_usd_kwh">Baseline tier rate per kWh (USD)</label><input id="baseline_rate_usd_kwh" name="baseline_rate_usd_kwh" type="number" step="any" value="0.09"></div>
+<div class="field"><label for="tier2_kwh">Tier 2 allowance (kWh)</label><input id="tier2_kwh" name="tier2_kwh" type="number" step="any" value="400"></div>
+<div class="field"><label for="tier2_rate_usd_kwh">Tier 2 rate per kWh (USD)</label><input id="tier2_rate_usd_kwh" name="tier2_rate_usd_kwh" type="number" step="any" value="0.13"></div>
+<div class="field"><label for="tier3_rate_usd_kwh">Tier 3 rate per kWh (USD)</label><input id="tier3_rate_usd_kwh" name="tier3_rate_usd_kwh" type="number" step="any" value="0.19"></div>
+<div class="field"><label for="fixed_charge_usd">Fixed monthly charge (USD)</label><input id="fixed_charge_usd" name="fixed_charge_usd" type="number" step="any" value="15"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Energy charge</span><strong id="out_energy_charge">-</strong></div>
 <div class="outrow"><span>Total monthly bill</span><strong id="out_total_bill">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">tier1_used = min(us_micro_monthly_kwh, us_micro_baseline_kwh); tier2_used = min(max(0, us_micro_monthly_kwh - us_micro_baseline_kwh), us_micro_tier2_kwh); tier3_used = max(0, us_micro_monthly_kwh - us_micro_baseline_kwh - us_micro_tier2_kwh); energy_charge = tier1_used * us_micro_baseline_rate_usd_kwh + tier2_used * us_micro_tier2_rate_usd_kwh + tier3_used * us_micro_tier3_rate_usd_kwh; total_bill = energy_charge + us_micro_fixed_charge_usd; average_rate = total_bill / max(1, us_micro_monthly_kwh)  |  us_micro_monthly_kwh = 1200; us_micro_baseline_kwh = 500; us_micro_baseline_rate_usd_kwh = 0.09; us_micro_tier2_kwh = 400; us_micro_tier2_rate_usd_kwh = 0.13; us_micro_tier3_rate_usd_kwh = 0.19; us_micro_fixed_charge_usd = 15</p>
+<p class="formula" id="worked">tier1_used = min(monthly_kwh, baseline_kwh); tier2_used = min(max(0, monthly_kwh - baseline_kwh), tier2_kwh); tier3_used = max(0, monthly_kwh - baseline_kwh - tier2_kwh); energy_charge = tier1_used * baseline_rate_usd_kwh + tier2_used * tier2_rate_usd_kwh + tier3_used * tier3_rate_usd_kwh; total_bill = energy_charge + fixed_charge_usd; average_rate = total_bill / max(1, monthly_kwh)  |  monthly_kwh = 1200; baseline_kwh = 500; baseline_rate_usd_kwh = 0.09; tier2_kwh = 400; tier2_rate_usd_kwh = 0.13; tier3_rate_usd_kwh = 0.19; fixed_charge_usd = 15</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,21 +102,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_monthly_kwh = parseFloat(document.getElementById('us_micro_monthly_kwh').value);
-const us_micro_baseline_kwh = parseFloat(document.getElementById('us_micro_baseline_kwh').value);
-const us_micro_baseline_rate_usd_kwh = parseFloat(document.getElementById('us_micro_baseline_rate_usd_kwh').value);
-const us_micro_tier2_kwh = parseFloat(document.getElementById('us_micro_tier2_kwh').value);
-const us_micro_tier2_rate_usd_kwh = parseFloat(document.getElementById('us_micro_tier2_rate_usd_kwh').value);
-const us_micro_tier3_rate_usd_kwh = parseFloat(document.getElementById('us_micro_tier3_rate_usd_kwh').value);
-const us_micro_fixed_charge_usd = parseFloat(document.getElementById('us_micro_fixed_charge_usd').value);
+const monthly_kwh = parseFloat(document.getElementById('monthly_kwh').value);
+const baseline_kwh = parseFloat(document.getElementById('baseline_kwh').value);
+const baseline_rate_usd_kwh = parseFloat(document.getElementById('baseline_rate_usd_kwh').value);
+const tier2_kwh = parseFloat(document.getElementById('tier2_kwh').value);
+const tier2_rate_usd_kwh = parseFloat(document.getElementById('tier2_rate_usd_kwh').value);
+const tier3_rate_usd_kwh = parseFloat(document.getElementById('tier3_rate_usd_kwh').value);
+const fixed_charge_usd = parseFloat(document.getElementById('fixed_charge_usd').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_monthly_kwh) || !isFinite(us_micro_baseline_kwh) || !isFinite(us_micro_baseline_rate_usd_kwh) || !isFinite(us_micro_tier2_kwh) || !isFinite(us_micro_tier2_rate_usd_kwh) || !isFinite(us_micro_tier3_rate_usd_kwh) || !isFinite(us_micro_fixed_charge_usd)) { msg.textContent = 'Enter a number in every field.'; return; }
-const tier1_used = Math.min(us_micro_monthly_kwh, us_micro_baseline_kwh);
-const tier2_used = Math.min(Math.max(0, (us_micro_monthly_kwh - us_micro_baseline_kwh)), us_micro_tier2_kwh);
-const tier3_used = Math.max(0, ((us_micro_monthly_kwh - us_micro_baseline_kwh) - us_micro_tier2_kwh));
-const energy_charge = (((tier1_used * us_micro_baseline_rate_usd_kwh) + (tier2_used * us_micro_tier2_rate_usd_kwh)) + (tier3_used * us_micro_tier3_rate_usd_kwh));
-const total_bill = (energy_charge + us_micro_fixed_charge_usd);
-const average_rate = (total_bill / Math.max(1, us_micro_monthly_kwh));
+if (!isFinite(monthly_kwh) || !isFinite(baseline_kwh) || !isFinite(baseline_rate_usd_kwh) || !isFinite(tier2_kwh) || !isFinite(tier2_rate_usd_kwh) || !isFinite(tier3_rate_usd_kwh) || !isFinite(fixed_charge_usd)) { msg.textContent = 'Enter a number in every field.'; return; }
+const tier1_used = Math.min(monthly_kwh, baseline_kwh);
+const tier2_used = Math.min(Math.max(0, (monthly_kwh - baseline_kwh)), tier2_kwh);
+const tier3_used = Math.max(0, ((monthly_kwh - baseline_kwh) - tier2_kwh));
+const energy_charge = (((tier1_used * baseline_rate_usd_kwh) + (tier2_used * tier2_rate_usd_kwh)) + (tier3_used * tier3_rate_usd_kwh));
+const total_bill = (energy_charge + fixed_charge_usd);
+const average_rate = (total_bill / Math.max(1, monthly_kwh));
 const numericOutputs = [energy_charge, total_bill, average_rate];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -127,8 +127,8 @@ document.getElementById('out_energy_charge').textContent = fmtUsd(energy_charge 
 document.getElementById('out_total_bill').textContent = fmtUsd(total_bill * 1);
 document.getElementById('out_average_rate').textContent = fmtNum2(average_rate * 1);
 document.getElementById('worked').textContent =
-  "tier1_used = min(us_micro_monthly_kwh, us_micro_baseline_kwh); tier2_used = min(max(0, us_micro_monthly_kwh - us_micro_baseline_kwh), us_micro_tier2_kwh); tier3_used = max(0, us_micro_monthly_kwh - us_micro_baseline_kwh - us_micro_tier2_kwh); energy_charge = tier1_used * us_micro_baseline_rate_usd_kwh + tier2_used * us_micro_tier2_rate_usd_kwh + tier3_used * us_micro_tier3_rate_usd_kwh; total_bill = energy_charge + us_micro_fixed_charge_usd; average_rate = total_bill / max(1, us_micro_monthly_kwh)" + '  |  ' +
-  ["us_micro_monthly_kwh = " + us_micro_monthly_kwh, "us_micro_baseline_kwh = " + us_micro_baseline_kwh, "us_micro_baseline_rate_usd_kwh = " + us_micro_baseline_rate_usd_kwh, "us_micro_tier2_kwh = " + us_micro_tier2_kwh, "us_micro_tier2_rate_usd_kwh = " + us_micro_tier2_rate_usd_kwh, "us_micro_tier3_rate_usd_kwh = " + us_micro_tier3_rate_usd_kwh, "us_micro_fixed_charge_usd = " + us_micro_fixed_charge_usd].join('; ');
+  "tier1_used = min(monthly_kwh, baseline_kwh); tier2_used = min(max(0, monthly_kwh - baseline_kwh), tier2_kwh); tier3_used = max(0, monthly_kwh - baseline_kwh - tier2_kwh); energy_charge = tier1_used * baseline_rate_usd_kwh + tier2_used * tier2_rate_usd_kwh + tier3_used * tier3_rate_usd_kwh; total_bill = energy_charge + fixed_charge_usd; average_rate = total_bill / max(1, monthly_kwh)" + '  |  ' +
+  ["monthly_kwh = " + monthly_kwh, "baseline_kwh = " + baseline_kwh, "baseline_rate_usd_kwh = " + baseline_rate_usd_kwh, "tier2_kwh = " + tier2_kwh, "tier2_rate_usd_kwh = " + tier2_rate_usd_kwh, "tier3_rate_usd_kwh = " + tier3_rate_usd_kwh, "fixed_charge_usd = " + fixed_charge_usd].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Track a GDPR data subject access request against the one-month response deadline and the extension for complex requests, showing days taken and days left.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_received_day">Day the request was received</label><input id="saas_micro_received_day" name="saas_micro_received_day" type="number" step="any" value="1"></div>
-<div class="field"><label for="saas_micro_response_day">Day of the response</label><input id="saas_micro_response_day" name="saas_micro_response_day" type="number" step="any" value="25"></div>
-<div class="field"><label for="saas_micro_standard_days">Standard response period in days</label><input id="saas_micro_standard_days" name="saas_micro_standard_days" type="number" step="any" value="30"></div>
-<div class="field"><label for="saas_micro_extension_days">Extended period in days</label><input id="saas_micro_extension_days" name="saas_micro_extension_days" type="number" step="any" value="90"></div>
-<div class="field"><label for="saas_micro_complexity">Request complexity</label><select id="saas_micro_complexity" name="saas_micro_complexity"><option value="normal" selected>normal</option><option value="complex">complex</option></select></div>
+<div class="field"><label for="received_day">Day the request was received</label><input id="received_day" name="received_day" type="number" step="any" value="1"></div>
+<div class="field"><label for="response_day">Day of the response</label><input id="response_day" name="response_day" type="number" step="any" value="25"></div>
+<div class="field"><label for="standard_days">Standard response period in days</label><input id="standard_days" name="standard_days" type="number" step="any" value="30"></div>
+<div class="field"><label for="extension_days">Extended period in days</label><input id="extension_days" name="extension_days" type="number" step="any" value="90"></div>
+<div class="field"><label for="complexity">Request complexity</label><select id="complexity" name="complexity"><option value="normal" selected>normal</option><option value="complex">complex</option></select></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Allowed response days</span><strong id="out_allowed_days">-</strong></div>
 <div class="outrow"><span>Days taken to respond</span><strong id="out_elapsed_days">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">allowed_days = saas_micro_standard_days + (saas_micro_extension_days - saas_micro_standard_days if saas_micro_complexity == &quot;complex&quot; else 0); elapsed_days = saas_micro_response_day - saas_micro_received_day; days_remaining = allowed_days - elapsed_days  |  saas_micro_received_day = 1; saas_micro_response_day = 25; saas_micro_standard_days = 30; saas_micro_extension_days = 90; saas_micro_complexity = normal</p>
+<p class="formula" id="worked">allowed_days = standard_days + (extension_days - standard_days if complexity == &quot;complex&quot; else 0); elapsed_days = response_day - received_day; days_remaining = allowed_days - elapsed_days  |  received_day = 1; response_day = 25; standard_days = 30; extension_days = 90; complexity = normal</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,15 +100,15 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_received_day = parseFloat(document.getElementById('saas_micro_received_day').value);
-const saas_micro_response_day = parseFloat(document.getElementById('saas_micro_response_day').value);
-const saas_micro_standard_days = parseFloat(document.getElementById('saas_micro_standard_days').value);
-const saas_micro_extension_days = parseFloat(document.getElementById('saas_micro_extension_days').value);
-const saas_micro_complexity = document.getElementById('saas_micro_complexity').value;
+const received_day = parseFloat(document.getElementById('received_day').value);
+const response_day = parseFloat(document.getElementById('response_day').value);
+const standard_days = parseFloat(document.getElementById('standard_days').value);
+const extension_days = parseFloat(document.getElementById('extension_days').value);
+const complexity = document.getElementById('complexity').value;
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_received_day) || !isFinite(saas_micro_response_day) || !isFinite(saas_micro_standard_days) || !isFinite(saas_micro_extension_days)) { msg.textContent = 'Enter a number in every field.'; return; }
-const allowed_days = (saas_micro_standard_days + ((saas_micro_complexity === "complex") ? (saas_micro_extension_days - saas_micro_standard_days) : 0));
-const elapsed_days = (saas_micro_response_day - saas_micro_received_day);
+if (!isFinite(received_day) || !isFinite(response_day) || !isFinite(standard_days) || !isFinite(extension_days)) { msg.textContent = 'Enter a number in every field.'; return; }
+const allowed_days = (standard_days + ((complexity === "complex") ? (extension_days - standard_days) : 0));
+const elapsed_days = (response_day - received_day);
 const days_remaining = (allowed_days - elapsed_days);
 const numericOutputs = [allowed_days, elapsed_days, days_remaining];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -120,8 +120,8 @@ document.getElementById('out_allowed_days').textContent = fmtNum(allowed_days * 
 document.getElementById('out_elapsed_days').textContent = fmtNum(elapsed_days * 1);
 document.getElementById('out_days_remaining').textContent = fmtNum2(days_remaining * 1);
 document.getElementById('worked').textContent =
-  "allowed_days = saas_micro_standard_days + (saas_micro_extension_days - saas_micro_standard_days if saas_micro_complexity == \"complex\" else 0); elapsed_days = saas_micro_response_day - saas_micro_received_day; days_remaining = allowed_days - elapsed_days" + '  |  ' +
-  ["saas_micro_received_day = " + saas_micro_received_day, "saas_micro_response_day = " + saas_micro_response_day, "saas_micro_standard_days = " + saas_micro_standard_days, "saas_micro_extension_days = " + saas_micro_extension_days, "saas_micro_complexity = " + saas_micro_complexity].join('; ');
+  "allowed_days = standard_days + (extension_days - standard_days if complexity == \"complex\" else 0); elapsed_days = response_day - received_day; days_remaining = allowed_days - elapsed_days" + '  |  ' +
+  ["received_day = " + received_day, "response_day = " + response_day, "standard_days = " + standard_days, "extension_days = " + extension_days, "complexity = " + complexity].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

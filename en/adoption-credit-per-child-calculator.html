@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Cap qualified adoption expenses per child, prorate the credit over the MAGI phase-out range and multiply by the children adopted to find the allowed credit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_qualified_expenses">Qualified adoption expenses per child (USD)</label><input id="single_low_qualified_expenses" name="single_low_qualified_expenses" type="number" step="any" value="8000"></div>
-<div class="field"><label for="single_low_max_credit_per_child">Maximum credit per child (USD)</label><input id="single_low_max_credit_per_child" name="single_low_max_credit_per_child" type="number" step="any" value="6910"></div>
-<div class="field"><label for="single_low_agi">Modified adjusted gross income (USD)</label><input id="single_low_agi" name="single_low_agi" type="number" step="any" value="96000"></div>
-<div class="field"><label for="single_low_phaseout_start">MAGI phase-out start (USD)</label><input id="single_low_phaseout_start" name="single_low_phaseout_start" type="number" step="any" value="104000"></div>
-<div class="field"><label for="single_low_phaseout_range">MAGI phase-out range (USD)</label><input id="single_low_phaseout_range" name="single_low_phaseout_range" type="number" step="any" value="16000"></div>
-<div class="field"><label for="single_low_children_adopted">Children adopted</label><input id="single_low_children_adopted" name="single_low_children_adopted" type="number" step="any" value="1"></div>
+<div class="field"><label for="qualified_expenses">Qualified adoption expenses per child (USD)</label><input id="qualified_expenses" name="qualified_expenses" type="number" step="any" value="8000"></div>
+<div class="field"><label for="max_credit_per_child">Maximum credit per child (USD)</label><input id="max_credit_per_child" name="max_credit_per_child" type="number" step="any" value="6910"></div>
+<div class="field"><label for="agi">Modified adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="96000"></div>
+<div class="field"><label for="phaseout_start">MAGI phase-out start (USD)</label><input id="phaseout_start" name="phaseout_start" type="number" step="any" value="104000"></div>
+<div class="field"><label for="phaseout_range">MAGI phase-out range (USD)</label><input id="phaseout_range" name="phaseout_range" type="number" step="any" value="16000"></div>
+<div class="field"><label for="children_adopted">Children adopted</label><input id="children_adopted" name="children_adopted" type="number" step="any" value="1"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Tentative credit per child</span><strong id="out_tentative_credit">-</strong></div>
 <div class="outrow"><span>Phase-out reduction</span><strong id="out_phaseout_reduction">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">tentative_credit = min(single_low_qualified_expenses, single_low_max_credit_per_child); excess_agi = max(0, single_low_agi - single_low_phaseout_start); phaseout_ratio = min(1, excess_agi / max(1, single_low_phaseout_range)); phaseout_reduction = tentative_credit * phaseout_ratio; allowed_credit = max(0, tentative_credit - phaseout_reduction) * single_low_children_adopted; effective_pct = allowed_credit / max(1, single_low_qualified_expenses * single_low_children_adopted) * 100  |  single_low_qualified_expenses = 8000; single_low_max_credit_per_child = 6910; single_low_agi = 96000; single_low_phaseout_start = 104000; single_low_phaseout_range = 16000; single_low_children_adopted = 1</p>
+<p class="formula" id="worked">tentative_credit = min(qualified_expenses, max_credit_per_child); excess_agi = max(0, agi - phaseout_start); phaseout_ratio = min(1, excess_agi / max(1, phaseout_range)); phaseout_reduction = tentative_credit * phaseout_ratio; allowed_credit = max(0, tentative_credit - phaseout_reduction) * children_adopted; effective_pct = allowed_credit / max(1, qualified_expenses * children_adopted) * 100  |  qualified_expenses = 8000; max_credit_per_child = 6910; agi = 96000; phaseout_start = 104000; phaseout_range = 16000; children_adopted = 1</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,20 +101,20 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_qualified_expenses = parseFloat(document.getElementById('single_low_qualified_expenses').value);
-const single_low_max_credit_per_child = parseFloat(document.getElementById('single_low_max_credit_per_child').value);
-const single_low_agi = parseFloat(document.getElementById('single_low_agi').value);
-const single_low_phaseout_start = parseFloat(document.getElementById('single_low_phaseout_start').value);
-const single_low_phaseout_range = parseFloat(document.getElementById('single_low_phaseout_range').value);
-const single_low_children_adopted = parseFloat(document.getElementById('single_low_children_adopted').value);
+const qualified_expenses = parseFloat(document.getElementById('qualified_expenses').value);
+const max_credit_per_child = parseFloat(document.getElementById('max_credit_per_child').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const phaseout_start = parseFloat(document.getElementById('phaseout_start').value);
+const phaseout_range = parseFloat(document.getElementById('phaseout_range').value);
+const children_adopted = parseFloat(document.getElementById('children_adopted').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_qualified_expenses) || !isFinite(single_low_max_credit_per_child) || !isFinite(single_low_agi) || !isFinite(single_low_phaseout_start) || !isFinite(single_low_phaseout_range) || !isFinite(single_low_children_adopted)) { msg.textContent = 'Enter a number in every field.'; return; }
-const tentative_credit = Math.min(single_low_qualified_expenses, single_low_max_credit_per_child);
-const excess_agi = Math.max(0, (single_low_agi - single_low_phaseout_start));
-const phaseout_ratio = Math.min(1, (excess_agi / Math.max(1, single_low_phaseout_range)));
+if (!isFinite(qualified_expenses) || !isFinite(max_credit_per_child) || !isFinite(agi) || !isFinite(phaseout_start) || !isFinite(phaseout_range) || !isFinite(children_adopted)) { msg.textContent = 'Enter a number in every field.'; return; }
+const tentative_credit = Math.min(qualified_expenses, max_credit_per_child);
+const excess_agi = Math.max(0, (agi - phaseout_start));
+const phaseout_ratio = Math.min(1, (excess_agi / Math.max(1, phaseout_range)));
 const phaseout_reduction = (tentative_credit * phaseout_ratio);
-const allowed_credit = (Math.max(0, (tentative_credit - phaseout_reduction)) * single_low_children_adopted);
-const effective_pct = ((allowed_credit / Math.max(1, (single_low_qualified_expenses * single_low_children_adopted))) * 100);
+const allowed_credit = (Math.max(0, (tentative_credit - phaseout_reduction)) * children_adopted);
+const effective_pct = ((allowed_credit / Math.max(1, (qualified_expenses * children_adopted))) * 100);
 const numericOutputs = [tentative_credit, phaseout_reduction, allowed_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_tentative_credit').textContent = fmtUsd(tentative_c
 document.getElementById('out_phaseout_reduction').textContent = fmtUsd(phaseout_reduction * 1);
 document.getElementById('out_allowed_credit').textContent = fmtUsd(allowed_credit * 1);
 document.getElementById('worked').textContent =
-  "tentative_credit = min(single_low_qualified_expenses, single_low_max_credit_per_child); excess_agi = max(0, single_low_agi - single_low_phaseout_start); phaseout_ratio = min(1, excess_agi / max(1, single_low_phaseout_range)); phaseout_reduction = tentative_credit * phaseout_ratio; allowed_credit = max(0, tentative_credit - phaseout_reduction) * single_low_children_adopted; effective_pct = allowed_credit / max(1, single_low_qualified_expenses * single_low_children_adopted) * 100" + '  |  ' +
-  ["single_low_qualified_expenses = " + single_low_qualified_expenses, "single_low_max_credit_per_child = " + single_low_max_credit_per_child, "single_low_agi = " + single_low_agi, "single_low_phaseout_start = " + single_low_phaseout_start, "single_low_phaseout_range = " + single_low_phaseout_range, "single_low_children_adopted = " + single_low_children_adopted].join('; ');
+  "tentative_credit = min(qualified_expenses, max_credit_per_child); excess_agi = max(0, agi - phaseout_start); phaseout_ratio = min(1, excess_agi / max(1, phaseout_range)); phaseout_reduction = tentative_credit * phaseout_ratio; allowed_credit = max(0, tentative_credit - phaseout_reduction) * children_adopted; effective_pct = allowed_credit / max(1, qualified_expenses * children_adopted) * 100" + '  |  ' +
+  ["qualified_expenses = " + qualified_expenses, "max_credit_per_child = " + max_credit_per_child, "agi = " + agi, "phaseout_start = " + phaseout_start, "phaseout_range = " + phaseout_range, "children_adopted = " + children_adopted].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

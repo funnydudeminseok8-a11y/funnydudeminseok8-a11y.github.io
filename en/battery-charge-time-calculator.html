@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Find battery charge time from capacity, start and target state of charge, charger power, efficiency, the maximum C-rate and a taper factor.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_battery_capacity_kwh">Battery capacity (kWh)</label><input id="us_micro_battery_capacity_kwh" name="us_micro_battery_capacity_kwh" type="number" step="any" value="20"></div>
-<div class="field"><label for="us_micro_state_of_charge_start_pct">Starting state of charge (%)</label><input id="us_micro_state_of_charge_start_pct" name="us_micro_state_of_charge_start_pct" type="number" step="any" value="20"></div>
-<div class="field"><label for="us_micro_target_soc_pct">Target state of charge (%)</label><input id="us_micro_target_soc_pct" name="us_micro_target_soc_pct" type="number" step="any" value="90"></div>
-<div class="field"><label for="us_micro_charger_power_kw">Charger power (kW)</label><input id="us_micro_charger_power_kw" name="us_micro_charger_power_kw" type="number" step="any" value="7.2"></div>
-<div class="field"><label for="us_micro_charge_efficiency_pct">Charge efficiency (%)</label><input id="us_micro_charge_efficiency_pct" name="us_micro_charge_efficiency_pct" type="number" step="any" value="92"></div>
-<div class="field"><label for="us_micro_max_charge_rate_c">Maximum charge rate (C)</label><input id="us_micro_max_charge_rate_c" name="us_micro_max_charge_rate_c" type="number" step="any" value="0.5"></div>
-<div class="field"><label for="us_micro_taper_factor_pct">Taper efficiency factor (%)</label><input id="us_micro_taper_factor_pct" name="us_micro_taper_factor_pct" type="number" step="any" value="85"></div>
+<div class="field"><label for="battery_capacity_kwh">Battery capacity (kWh)</label><input id="battery_capacity_kwh" name="battery_capacity_kwh" type="number" step="any" value="20"></div>
+<div class="field"><label for="state_of_charge_start_pct">Starting state of charge (%)</label><input id="state_of_charge_start_pct" name="state_of_charge_start_pct" type="number" step="any" value="20"></div>
+<div class="field"><label for="target_soc_pct">Target state of charge (%)</label><input id="target_soc_pct" name="target_soc_pct" type="number" step="any" value="90"></div>
+<div class="field"><label for="charger_power_kw">Charger power (kW)</label><input id="charger_power_kw" name="charger_power_kw" type="number" step="any" value="7.2"></div>
+<div class="field"><label for="charge_efficiency_pct">Charge efficiency (%)</label><input id="charge_efficiency_pct" name="charge_efficiency_pct" type="number" step="any" value="92"></div>
+<div class="field"><label for="max_charge_rate_c">Maximum charge rate (C)</label><input id="max_charge_rate_c" name="max_charge_rate_c" type="number" step="any" value="0.5"></div>
+<div class="field"><label for="taper_factor_pct">Taper efficiency factor (%)</label><input id="taper_factor_pct" name="taper_factor_pct" type="number" step="any" value="85"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Energy needed (kWh)</span><strong id="out_energy_needed_kwh">-</strong></div>
 <div class="outrow"><span>Charger-limited power (kW)</span><strong id="out_charger_limited_kw">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">energy_needed_kwh = us_micro_battery_capacity_kwh * (us_micro_target_soc_pct - us_micro_state_of_charge_start_pct) / 100; charger_limited_kw = min(us_micro_charger_power_kw, us_micro_battery_capacity_kwh * us_micro_max_charge_rate_c); charge_time_hours = energy_needed_kwh / max(0.1, charger_limited_kw * us_micro_charge_efficiency_pct/100); tapered_time_hours = charge_time_hours / (us_micro_taper_factor_pct/100)  |  us_micro_battery_capacity_kwh = 20; us_micro_state_of_charge_start_pct = 20; us_micro_target_soc_pct = 90; us_micro_charger_power_kw = 7.2; us_micro_charge_efficiency_pct = 92; us_micro_max_charge_rate_c = 0.5; us_micro_taper_factor_pct = 85</p>
+<p class="formula" id="worked">energy_needed_kwh = battery_capacity_kwh * (target_soc_pct - state_of_charge_start_pct) / 100; charger_limited_kw = min(charger_power_kw, battery_capacity_kwh * max_charge_rate_c); charge_time_hours = energy_needed_kwh / max(0.1, charger_limited_kw * charge_efficiency_pct/100); tapered_time_hours = charge_time_hours / (taper_factor_pct/100)  |  battery_capacity_kwh = 20; state_of_charge_start_pct = 20; target_soc_pct = 90; charger_power_kw = 7.2; charge_efficiency_pct = 92; max_charge_rate_c = 0.5; taper_factor_pct = 85</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_battery_capacity_kwh = parseFloat(document.getElementById('us_micro_battery_capacity_kwh').value);
-const us_micro_state_of_charge_start_pct = parseFloat(document.getElementById('us_micro_state_of_charge_start_pct').value);
-const us_micro_target_soc_pct = parseFloat(document.getElementById('us_micro_target_soc_pct').value);
-const us_micro_charger_power_kw = parseFloat(document.getElementById('us_micro_charger_power_kw').value);
-const us_micro_charge_efficiency_pct = parseFloat(document.getElementById('us_micro_charge_efficiency_pct').value);
-const us_micro_max_charge_rate_c = parseFloat(document.getElementById('us_micro_max_charge_rate_c').value);
-const us_micro_taper_factor_pct = parseFloat(document.getElementById('us_micro_taper_factor_pct').value);
+const battery_capacity_kwh = parseFloat(document.getElementById('battery_capacity_kwh').value);
+const state_of_charge_start_pct = parseFloat(document.getElementById('state_of_charge_start_pct').value);
+const target_soc_pct = parseFloat(document.getElementById('target_soc_pct').value);
+const charger_power_kw = parseFloat(document.getElementById('charger_power_kw').value);
+const charge_efficiency_pct = parseFloat(document.getElementById('charge_efficiency_pct').value);
+const max_charge_rate_c = parseFloat(document.getElementById('max_charge_rate_c').value);
+const taper_factor_pct = parseFloat(document.getElementById('taper_factor_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_battery_capacity_kwh) || !isFinite(us_micro_state_of_charge_start_pct) || !isFinite(us_micro_target_soc_pct) || !isFinite(us_micro_charger_power_kw) || !isFinite(us_micro_charge_efficiency_pct) || !isFinite(us_micro_max_charge_rate_c) || !isFinite(us_micro_taper_factor_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const energy_needed_kwh = ((us_micro_battery_capacity_kwh * (us_micro_target_soc_pct - us_micro_state_of_charge_start_pct)) / 100);
-const charger_limited_kw = Math.min(us_micro_charger_power_kw, (us_micro_battery_capacity_kwh * us_micro_max_charge_rate_c));
-const charge_time_hours = (energy_needed_kwh / Math.max(0.1, ((charger_limited_kw * us_micro_charge_efficiency_pct) / 100)));
-const tapered_time_hours = (charge_time_hours / (us_micro_taper_factor_pct / 100));
+if (!isFinite(battery_capacity_kwh) || !isFinite(state_of_charge_start_pct) || !isFinite(target_soc_pct) || !isFinite(charger_power_kw) || !isFinite(charge_efficiency_pct) || !isFinite(max_charge_rate_c) || !isFinite(taper_factor_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const energy_needed_kwh = ((battery_capacity_kwh * (target_soc_pct - state_of_charge_start_pct)) / 100);
+const charger_limited_kw = Math.min(charger_power_kw, (battery_capacity_kwh * max_charge_rate_c));
+const charge_time_hours = (energy_needed_kwh / Math.max(0.1, ((charger_limited_kw * charge_efficiency_pct) / 100)));
+const tapered_time_hours = (charge_time_hours / (taper_factor_pct / 100));
 const numericOutputs = [energy_needed_kwh, charger_limited_kw, tapered_time_hours];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_energy_needed_kwh').textContent = fmtNum2(energy_ne
 document.getElementById('out_charger_limited_kw').textContent = fmtNum2(charger_limited_kw * 1);
 document.getElementById('out_tapered_time_hours').textContent = fmtNum2(tapered_time_hours * 1);
 document.getElementById('worked').textContent =
-  "energy_needed_kwh = us_micro_battery_capacity_kwh * (us_micro_target_soc_pct - us_micro_state_of_charge_start_pct) / 100; charger_limited_kw = min(us_micro_charger_power_kw, us_micro_battery_capacity_kwh * us_micro_max_charge_rate_c); charge_time_hours = energy_needed_kwh / max(0.1, charger_limited_kw * us_micro_charge_efficiency_pct/100); tapered_time_hours = charge_time_hours / (us_micro_taper_factor_pct/100)" + '  |  ' +
-  ["us_micro_battery_capacity_kwh = " + us_micro_battery_capacity_kwh, "us_micro_state_of_charge_start_pct = " + us_micro_state_of_charge_start_pct, "us_micro_target_soc_pct = " + us_micro_target_soc_pct, "us_micro_charger_power_kw = " + us_micro_charger_power_kw, "us_micro_charge_efficiency_pct = " + us_micro_charge_efficiency_pct, "us_micro_max_charge_rate_c = " + us_micro_max_charge_rate_c, "us_micro_taper_factor_pct = " + us_micro_taper_factor_pct].join('; ');
+  "energy_needed_kwh = battery_capacity_kwh * (target_soc_pct - state_of_charge_start_pct) / 100; charger_limited_kw = min(charger_power_kw, battery_capacity_kwh * max_charge_rate_c); charge_time_hours = energy_needed_kwh / max(0.1, charger_limited_kw * charge_efficiency_pct/100); tapered_time_hours = charge_time_hours / (taper_factor_pct/100)" + '  |  ' +
+  ["battery_capacity_kwh = " + battery_capacity_kwh, "state_of_charge_start_pct = " + state_of_charge_start_pct, "target_soc_pct = " + target_soc_pct, "charger_power_kw = " + charger_power_kw, "charge_efficiency_pct = " + charge_efficiency_pct, "max_charge_rate_c = " + max_charge_rate_c, "taper_factor_pct = " + taper_factor_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

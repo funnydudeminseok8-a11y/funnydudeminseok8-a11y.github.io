@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Estimate annual boiler fuel use in MMBtu, annual fuel cost and fuel cost per 1,000 lb of steam from steam output, enthalpy rise, blowdown and efficiency.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_steam_output_klb_hr">Steam output (1,000 lb/h)</label><input id="us_micro_steam_output_klb_hr" name="us_micro_steam_output_klb_hr" type="number" step="any" value="50"></div>
-<div class="field"><label for="us_micro_operating_hours">Operating hours per year</label><input id="us_micro_operating_hours" name="us_micro_operating_hours" type="number" step="any" value="7000"></div>
-<div class="field"><label for="us_micro_boiler_efficiency_pct">Boiler efficiency (%)</label><input id="us_micro_boiler_efficiency_pct" name="us_micro_boiler_efficiency_pct" type="number" step="any" value="82"></div>
-<div class="field"><label for="us_micro_enthalpy_added_btu_lb">Enthalpy added per lb of steam (BTU)</label><input id="us_micro_enthalpy_added_btu_lb" name="us_micro_enthalpy_added_btu_lb" type="number" step="any" value="1100"></div>
-<div class="field"><label for="us_micro_fuel_cost_per_mmbtu">Fuel cost per MMBtu (USD)</label><input id="us_micro_fuel_cost_per_mmbtu" name="us_micro_fuel_cost_per_mmbtu" type="number" step="any" value="8"></div>
-<div class="field"><label for="us_micro_blowdown_pct">Blowdown percentage (%)</label><input id="us_micro_blowdown_pct" name="us_micro_blowdown_pct" type="number" step="any" value="4"></div>
+<div class="field"><label for="steam_output_klb_hr">Steam output (1,000 lb/h)</label><input id="steam_output_klb_hr" name="steam_output_klb_hr" type="number" step="any" value="50"></div>
+<div class="field"><label for="operating_hours">Operating hours per year</label><input id="operating_hours" name="operating_hours" type="number" step="any" value="7000"></div>
+<div class="field"><label for="boiler_efficiency_pct">Boiler efficiency (%)</label><input id="boiler_efficiency_pct" name="boiler_efficiency_pct" type="number" step="any" value="82"></div>
+<div class="field"><label for="enthalpy_added_btu_lb">Enthalpy added per lb of steam (BTU)</label><input id="enthalpy_added_btu_lb" name="enthalpy_added_btu_lb" type="number" step="any" value="1100"></div>
+<div class="field"><label for="fuel_cost_per_mmbtu">Fuel cost per MMBtu (USD)</label><input id="fuel_cost_per_mmbtu" name="fuel_cost_per_mmbtu" type="number" step="any" value="8"></div>
+<div class="field"><label for="blowdown_pct">Blowdown percentage (%)</label><input id="blowdown_pct" name="blowdown_pct" type="number" step="any" value="4"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Annual fuel use (MMBtu)</span><strong id="out_fuel_mmbtu">-</strong></div>
 <div class="outrow"><span>Annual fuel cost</span><strong id="out_annual_fuel_cost">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">annual_steam_lb = us_micro_steam_output_klb_hr * 1000 * us_micro_operating_hours; heat_input_btu = annual_steam_lb * us_micro_enthalpy_added_btu_lb * (1 + us_micro_blowdown_pct/100); fuel_mmbtu = heat_input_btu / (us_micro_boiler_efficiency_pct/100) / 1000000; annual_fuel_cost = fuel_mmbtu * us_micro_fuel_cost_per_mmbtu; cost_per_klb_steam = annual_fuel_cost / max(1, annual_steam_lb / 1000)  |  us_micro_steam_output_klb_hr = 50; us_micro_operating_hours = 7000; us_micro_boiler_efficiency_pct = 82; us_micro_enthalpy_added_btu_lb = 1100; us_micro_fuel_cost_per_mmbtu = 8; us_micro_blowdown_pct = 4</p>
+<p class="formula" id="worked">annual_steam_lb = steam_output_klb_hr * 1000 * operating_hours; heat_input_btu = annual_steam_lb * enthalpy_added_btu_lb * (1 + blowdown_pct/100); fuel_mmbtu = heat_input_btu / (boiler_efficiency_pct/100) / 1000000; annual_fuel_cost = fuel_mmbtu * fuel_cost_per_mmbtu; cost_per_klb_steam = annual_fuel_cost / max(1, annual_steam_lb / 1000)  |  steam_output_klb_hr = 50; operating_hours = 7000; boiler_efficiency_pct = 82; enthalpy_added_btu_lb = 1100; fuel_cost_per_mmbtu = 8; blowdown_pct = 4</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_steam_output_klb_hr = parseFloat(document.getElementById('us_micro_steam_output_klb_hr').value);
-const us_micro_operating_hours = parseFloat(document.getElementById('us_micro_operating_hours').value);
-const us_micro_boiler_efficiency_pct = parseFloat(document.getElementById('us_micro_boiler_efficiency_pct').value);
-const us_micro_enthalpy_added_btu_lb = parseFloat(document.getElementById('us_micro_enthalpy_added_btu_lb').value);
-const us_micro_fuel_cost_per_mmbtu = parseFloat(document.getElementById('us_micro_fuel_cost_per_mmbtu').value);
-const us_micro_blowdown_pct = parseFloat(document.getElementById('us_micro_blowdown_pct').value);
+const steam_output_klb_hr = parseFloat(document.getElementById('steam_output_klb_hr').value);
+const operating_hours = parseFloat(document.getElementById('operating_hours').value);
+const boiler_efficiency_pct = parseFloat(document.getElementById('boiler_efficiency_pct').value);
+const enthalpy_added_btu_lb = parseFloat(document.getElementById('enthalpy_added_btu_lb').value);
+const fuel_cost_per_mmbtu = parseFloat(document.getElementById('fuel_cost_per_mmbtu').value);
+const blowdown_pct = parseFloat(document.getElementById('blowdown_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_steam_output_klb_hr) || !isFinite(us_micro_operating_hours) || !isFinite(us_micro_boiler_efficiency_pct) || !isFinite(us_micro_enthalpy_added_btu_lb) || !isFinite(us_micro_fuel_cost_per_mmbtu) || !isFinite(us_micro_blowdown_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const annual_steam_lb = ((us_micro_steam_output_klb_hr * 1000) * us_micro_operating_hours);
-const heat_input_btu = ((annual_steam_lb * us_micro_enthalpy_added_btu_lb) * (1 + (us_micro_blowdown_pct / 100)));
-const fuel_mmbtu = ((heat_input_btu / (us_micro_boiler_efficiency_pct / 100)) / 1000000);
-const annual_fuel_cost = (fuel_mmbtu * us_micro_fuel_cost_per_mmbtu);
+if (!isFinite(steam_output_klb_hr) || !isFinite(operating_hours) || !isFinite(boiler_efficiency_pct) || !isFinite(enthalpy_added_btu_lb) || !isFinite(fuel_cost_per_mmbtu) || !isFinite(blowdown_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const annual_steam_lb = ((steam_output_klb_hr * 1000) * operating_hours);
+const heat_input_btu = ((annual_steam_lb * enthalpy_added_btu_lb) * (1 + (blowdown_pct / 100)));
+const fuel_mmbtu = ((heat_input_btu / (boiler_efficiency_pct / 100)) / 1000000);
+const annual_fuel_cost = (fuel_mmbtu * fuel_cost_per_mmbtu);
 const cost_per_klb_steam = (annual_fuel_cost / Math.max(1, (annual_steam_lb / 1000)));
 const numericOutputs = [fuel_mmbtu, annual_fuel_cost, cost_per_klb_steam];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
@@ -124,8 +124,8 @@ document.getElementById('out_fuel_mmbtu').textContent = fmtNum(fuel_mmbtu * 1);
 document.getElementById('out_annual_fuel_cost').textContent = fmtUsd(annual_fuel_cost * 1);
 document.getElementById('out_cost_per_klb_steam').textContent = fmtUsd(cost_per_klb_steam * 1);
 document.getElementById('worked').textContent =
-  "annual_steam_lb = us_micro_steam_output_klb_hr * 1000 * us_micro_operating_hours; heat_input_btu = annual_steam_lb * us_micro_enthalpy_added_btu_lb * (1 + us_micro_blowdown_pct/100); fuel_mmbtu = heat_input_btu / (us_micro_boiler_efficiency_pct/100) / 1000000; annual_fuel_cost = fuel_mmbtu * us_micro_fuel_cost_per_mmbtu; cost_per_klb_steam = annual_fuel_cost / max(1, annual_steam_lb / 1000)" + '  |  ' +
-  ["us_micro_steam_output_klb_hr = " + us_micro_steam_output_klb_hr, "us_micro_operating_hours = " + us_micro_operating_hours, "us_micro_boiler_efficiency_pct = " + us_micro_boiler_efficiency_pct, "us_micro_enthalpy_added_btu_lb = " + us_micro_enthalpy_added_btu_lb, "us_micro_fuel_cost_per_mmbtu = " + us_micro_fuel_cost_per_mmbtu, "us_micro_blowdown_pct = " + us_micro_blowdown_pct].join('; ');
+  "annual_steam_lb = steam_output_klb_hr * 1000 * operating_hours; heat_input_btu = annual_steam_lb * enthalpy_added_btu_lb * (1 + blowdown_pct/100); fuel_mmbtu = heat_input_btu / (boiler_efficiency_pct/100) / 1000000; annual_fuel_cost = fuel_mmbtu * fuel_cost_per_mmbtu; cost_per_klb_steam = annual_fuel_cost / max(1, annual_steam_lb / 1000)" + '  |  ' +
+  ["steam_output_klb_hr = " + steam_output_klb_hr, "operating_hours = " + operating_hours, "boiler_efficiency_pct = " + boiler_efficiency_pct, "enthalpy_added_btu_lb = " + enthalpy_added_btu_lb, "fuel_cost_per_mmbtu = " + fuel_cost_per_mmbtu, "blowdown_pct = " + blowdown_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

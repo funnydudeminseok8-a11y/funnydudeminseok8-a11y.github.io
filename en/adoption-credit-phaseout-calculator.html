@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compute the adoption credit phase-out fraction over the MAGI range, limit the credit by tax liability and show the tax liability remaining after the credit.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="single_low_magi">Modified adjusted gross income (USD)</label><input id="single_low_magi" name="single_low_magi" type="number" step="any" value="112000"></div>
-<div class="field"><label for="single_low_phaseout_start">MAGI phase-out start (USD)</label><input id="single_low_phaseout_start" name="single_low_phaseout_start" type="number" step="any" value="104000"></div>
-<div class="field"><label for="single_low_phaseout_end">MAGI phase-out end (USD)</label><input id="single_low_phaseout_end" name="single_low_phaseout_end" type="number" step="any" value="120000"></div>
-<div class="field"><label for="single_low_max_credit">Maximum adoption credit (USD)</label><input id="single_low_max_credit" name="single_low_max_credit" type="number" step="any" value="17280"></div>
-<div class="field"><label for="single_low_tax_liability">Tax liability (USD)</label><input id="single_low_tax_liability" name="single_low_tax_liability" type="number" step="any" value="4000"></div>
-<div class="field"><label for="single_low_qualified_expenses">Qualified adoption expenses (USD)</label><input id="single_low_qualified_expenses" name="single_low_qualified_expenses" type="number" step="any" value="6910"></div>
+<div class="field"><label for="magi">Modified adjusted gross income (USD)</label><input id="magi" name="magi" type="number" step="any" value="112000"></div>
+<div class="field"><label for="phaseout_start">MAGI phase-out start (USD)</label><input id="phaseout_start" name="phaseout_start" type="number" step="any" value="104000"></div>
+<div class="field"><label for="phaseout_end">MAGI phase-out end (USD)</label><input id="phaseout_end" name="phaseout_end" type="number" step="any" value="120000"></div>
+<div class="field"><label for="max_credit">Maximum adoption credit (USD)</label><input id="max_credit" name="max_credit" type="number" step="any" value="17280"></div>
+<div class="field"><label for="tax_liability">Tax liability (USD)</label><input id="tax_liability" name="tax_liability" type="number" step="any" value="4000"></div>
+<div class="field"><label for="qualified_expenses">Qualified adoption expenses (USD)</label><input id="qualified_expenses" name="qualified_expenses" type="number" step="any" value="6910"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Phase-out fraction</span><strong id="out_phaseout_fraction">-</strong></div>
 <div class="outrow"><span>Credit before tax liability limit</span><strong id="out_credit_before_limit">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">phaseout_fraction = min(1, max(0, single_low_magi - single_low_phaseout_start) / max(1, single_low_phaseout_end - single_low_phaseout_start)); credit_before_limit = min(single_low_max_credit, single_low_qualified_expenses) * (1 - phaseout_fraction); allowed_credit = min(credit_before_limit, single_low_tax_liability); tax_liability_left = max(0, single_low_tax_liability - allowed_credit)  |  single_low_magi = 112000; single_low_phaseout_start = 104000; single_low_phaseout_end = 120000; single_low_max_credit = 17280; single_low_tax_liability = 4000; single_low_qualified_expenses = 6910</p>
+<p class="formula" id="worked">phaseout_fraction = min(1, max(0, magi - phaseout_start) / max(1, phaseout_end - phaseout_start)); credit_before_limit = min(max_credit, qualified_expenses) * (1 - phaseout_fraction); allowed_credit = min(credit_before_limit, tax_liability); tax_liability_left = max(0, tax_liability - allowed_credit)  |  magi = 112000; phaseout_start = 104000; phaseout_end = 120000; max_credit = 17280; tax_liability = 4000; qualified_expenses = 6910</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,18 +101,18 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const single_low_magi = parseFloat(document.getElementById('single_low_magi').value);
-const single_low_phaseout_start = parseFloat(document.getElementById('single_low_phaseout_start').value);
-const single_low_phaseout_end = parseFloat(document.getElementById('single_low_phaseout_end').value);
-const single_low_max_credit = parseFloat(document.getElementById('single_low_max_credit').value);
-const single_low_tax_liability = parseFloat(document.getElementById('single_low_tax_liability').value);
-const single_low_qualified_expenses = parseFloat(document.getElementById('single_low_qualified_expenses').value);
+const magi = parseFloat(document.getElementById('magi').value);
+const phaseout_start = parseFloat(document.getElementById('phaseout_start').value);
+const phaseout_end = parseFloat(document.getElementById('phaseout_end').value);
+const max_credit = parseFloat(document.getElementById('max_credit').value);
+const tax_liability = parseFloat(document.getElementById('tax_liability').value);
+const qualified_expenses = parseFloat(document.getElementById('qualified_expenses').value);
 const msg = document.getElementById('msg');
-if (!isFinite(single_low_magi) || !isFinite(single_low_phaseout_start) || !isFinite(single_low_phaseout_end) || !isFinite(single_low_max_credit) || !isFinite(single_low_tax_liability) || !isFinite(single_low_qualified_expenses)) { msg.textContent = 'Enter a number in every field.'; return; }
-const phaseout_fraction = Math.min(1, (Math.max(0, (single_low_magi - single_low_phaseout_start)) / Math.max(1, (single_low_phaseout_end - single_low_phaseout_start))));
-const credit_before_limit = (Math.min(single_low_max_credit, single_low_qualified_expenses) * (1 - phaseout_fraction));
-const allowed_credit = Math.min(credit_before_limit, single_low_tax_liability);
-const tax_liability_left = Math.max(0, (single_low_tax_liability - allowed_credit));
+if (!isFinite(magi) || !isFinite(phaseout_start) || !isFinite(phaseout_end) || !isFinite(max_credit) || !isFinite(tax_liability) || !isFinite(qualified_expenses)) { msg.textContent = 'Enter a number in every field.'; return; }
+const phaseout_fraction = Math.min(1, (Math.max(0, (magi - phaseout_start)) / Math.max(1, (phaseout_end - phaseout_start))));
+const credit_before_limit = (Math.min(max_credit, qualified_expenses) * (1 - phaseout_fraction));
+const allowed_credit = Math.min(credit_before_limit, tax_liability);
+const tax_liability_left = Math.max(0, (tax_liability - allowed_credit));
 const numericOutputs = [phaseout_fraction, credit_before_limit, allowed_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -123,8 +123,8 @@ document.getElementById('out_phaseout_fraction').textContent = fmtPct(phaseout_f
 document.getElementById('out_credit_before_limit').textContent = fmtUsd(credit_before_limit * 1);
 document.getElementById('out_allowed_credit').textContent = fmtUsd(allowed_credit * 1);
 document.getElementById('worked').textContent =
-  "phaseout_fraction = min(1, max(0, single_low_magi - single_low_phaseout_start) / max(1, single_low_phaseout_end - single_low_phaseout_start)); credit_before_limit = min(single_low_max_credit, single_low_qualified_expenses) * (1 - phaseout_fraction); allowed_credit = min(credit_before_limit, single_low_tax_liability); tax_liability_left = max(0, single_low_tax_liability - allowed_credit)" + '  |  ' +
-  ["single_low_magi = " + single_low_magi, "single_low_phaseout_start = " + single_low_phaseout_start, "single_low_phaseout_end = " + single_low_phaseout_end, "single_low_max_credit = " + single_low_max_credit, "single_low_tax_liability = " + single_low_tax_liability, "single_low_qualified_expenses = " + single_low_qualified_expenses].join('; ');
+  "phaseout_fraction = min(1, max(0, magi - phaseout_start) / max(1, phaseout_end - phaseout_start)); credit_before_limit = min(max_credit, qualified_expenses) * (1 - phaseout_fraction); allowed_credit = min(credit_before_limit, tax_liability); tax_liability_left = max(0, tax_liability - allowed_credit)" + '  |  ' +
+  ["magi = " + magi, "phaseout_start = " + phaseout_start, "phaseout_end = " + phaseout_end, "max_credit = " + max_credit, "tax_liability = " + tax_liability, "qualified_expenses = " + qualified_expenses].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

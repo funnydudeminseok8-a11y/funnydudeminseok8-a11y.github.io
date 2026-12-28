@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Compare the fair-market-value deduction for long-term appreciated stock with the basis-only deduction for short-term stock and show tax saved at your rate.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_fmv">Fair market value of stock (USD)</label><input id="saas_micro_fmv" name="saas_micro_fmv" type="number" step="any" value="73500"></div>
-<div class="field"><label for="saas_micro_basis">Cost basis of stock (USD)</label><input id="saas_micro_basis" name="saas_micro_basis" type="number" step="any" value="19600"></div>
-<div class="field"><label for="saas_micro_agi">Adjusted gross income (USD)</label><input id="saas_micro_agi" name="saas_micro_agi" type="number" step="any" value="245000"></div>
-<div class="field"><label for="saas_micro_stock_cap_pct">Appreciated stock AGI limit (%)</label><input id="saas_micro_stock_cap_pct" name="saas_micro_stock_cap_pct" type="number" step="any" value="30"></div>
-<div class="field"><label for="saas_micro_holding_months">Holding period in months</label><input id="saas_micro_holding_months" name="saas_micro_holding_months" type="number" step="any" value="18"></div>
-<div class="field"><label for="saas_micro_marginal_rate_pct">Marginal tax rate (%)</label><input id="saas_micro_marginal_rate_pct" name="saas_micro_marginal_rate_pct" type="number" step="any" value="37"></div>
+<div class="field"><label for="fmv">Fair market value of stock (USD)</label><input id="fmv" name="fmv" type="number" step="any" value="73500"></div>
+<div class="field"><label for="basis">Cost basis of stock (USD)</label><input id="basis" name="basis" type="number" step="any" value="19600"></div>
+<div class="field"><label for="agi">Adjusted gross income (USD)</label><input id="agi" name="agi" type="number" step="any" value="245000"></div>
+<div class="field"><label for="stock_cap_pct">Appreciated stock AGI limit (%)</label><input id="stock_cap_pct" name="stock_cap_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="holding_months">Holding period in months</label><input id="holding_months" name="holding_months" type="number" step="any" value="18"></div>
+<div class="field"><label for="marginal_rate_pct">Marginal tax rate (%)</label><input id="marginal_rate_pct" name="marginal_rate_pct" type="number" step="any" value="37"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Charitable deduction</span><strong id="out_deduction">-</strong></div>
 <div class="outrow"><span>Appreciation excluded from income</span><strong id="out_forgone_appreciation">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">long_term = 1 if saas_micro_holding_months &gt; 12 else 0; cap = saas_micro_agi * saas_micro_stock_cap_pct/100; deduction = min(saas_micro_fmv, cap) if long_term == 1 else min(saas_micro_basis, saas_micro_agi * 50/100); forgone_appreciation = max(0, saas_micro_fmv - saas_micro_basis) if long_term == 1 else 0; tax_saved = deduction * saas_micro_marginal_rate_pct/100  |  saas_micro_fmv = 73500; saas_micro_basis = 19600; saas_micro_agi = 245000; saas_micro_stock_cap_pct = 30; saas_micro_holding_months = 18; saas_micro_marginal_rate_pct = 37</p>
+<p class="formula" id="worked">long_term = 1 if holding_months &gt; 12 else 0; cap = agi * stock_cap_pct/100; deduction = min(fmv, cap) if long_term == 1 else min(basis, agi * 50/100); forgone_appreciation = max(0, fmv - basis) if long_term == 1 else 0; tax_saved = deduction * marginal_rate_pct/100  |  fmv = 73500; basis = 19600; agi = 245000; stock_cap_pct = 30; holding_months = 18; marginal_rate_pct = 37</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_fmv = parseFloat(document.getElementById('saas_micro_fmv').value);
-const saas_micro_basis = parseFloat(document.getElementById('saas_micro_basis').value);
-const saas_micro_agi = parseFloat(document.getElementById('saas_micro_agi').value);
-const saas_micro_stock_cap_pct = parseFloat(document.getElementById('saas_micro_stock_cap_pct').value);
-const saas_micro_holding_months = parseFloat(document.getElementById('saas_micro_holding_months').value);
-const saas_micro_marginal_rate_pct = parseFloat(document.getElementById('saas_micro_marginal_rate_pct').value);
+const fmv = parseFloat(document.getElementById('fmv').value);
+const basis = parseFloat(document.getElementById('basis').value);
+const agi = parseFloat(document.getElementById('agi').value);
+const stock_cap_pct = parseFloat(document.getElementById('stock_cap_pct').value);
+const holding_months = parseFloat(document.getElementById('holding_months').value);
+const marginal_rate_pct = parseFloat(document.getElementById('marginal_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_fmv) || !isFinite(saas_micro_basis) || !isFinite(saas_micro_agi) || !isFinite(saas_micro_stock_cap_pct) || !isFinite(saas_micro_holding_months) || !isFinite(saas_micro_marginal_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const long_term = ((saas_micro_holding_months > 12) ? 1 : 0);
-const cap = ((saas_micro_agi * saas_micro_stock_cap_pct) / 100);
-const deduction = ((long_term === 1) ? Math.min(saas_micro_fmv, cap) : Math.min(saas_micro_basis, ((saas_micro_agi * 50) / 100)));
-const forgone_appreciation = ((long_term === 1) ? Math.max(0, (saas_micro_fmv - saas_micro_basis)) : 0);
-const tax_saved = ((deduction * saas_micro_marginal_rate_pct) / 100);
+if (!isFinite(fmv) || !isFinite(basis) || !isFinite(agi) || !isFinite(stock_cap_pct) || !isFinite(holding_months) || !isFinite(marginal_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const long_term = ((holding_months > 12) ? 1 : 0);
+const cap = ((agi * stock_cap_pct) / 100);
+const deduction = ((long_term === 1) ? Math.min(fmv, cap) : Math.min(basis, ((agi * 50) / 100)));
+const forgone_appreciation = ((long_term === 1) ? Math.max(0, (fmv - basis)) : 0);
+const tax_saved = ((deduction * marginal_rate_pct) / 100);
 const numericOutputs = [deduction, forgone_appreciation, tax_saved];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_deduction').textContent = fmtUsd(deduction * 1);
 document.getElementById('out_forgone_appreciation').textContent = fmtUsd(forgone_appreciation * 1);
 document.getElementById('out_tax_saved').textContent = fmtUsd(tax_saved * 1);
 document.getElementById('worked').textContent =
-  "long_term = 1 if saas_micro_holding_months > 12 else 0; cap = saas_micro_agi * saas_micro_stock_cap_pct/100; deduction = min(saas_micro_fmv, cap) if long_term == 1 else min(saas_micro_basis, saas_micro_agi * 50/100); forgone_appreciation = max(0, saas_micro_fmv - saas_micro_basis) if long_term == 1 else 0; tax_saved = deduction * saas_micro_marginal_rate_pct/100" + '  |  ' +
-  ["saas_micro_fmv = " + saas_micro_fmv, "saas_micro_basis = " + saas_micro_basis, "saas_micro_agi = " + saas_micro_agi, "saas_micro_stock_cap_pct = " + saas_micro_stock_cap_pct, "saas_micro_holding_months = " + saas_micro_holding_months, "saas_micro_marginal_rate_pct = " + saas_micro_marginal_rate_pct].join('; ');
+  "long_term = 1 if holding_months > 12 else 0; cap = agi * stock_cap_pct/100; deduction = min(fmv, cap) if long_term == 1 else min(basis, agi * 50/100); forgone_appreciation = max(0, fmv - basis) if long_term == 1 else 0; tax_saved = deduction * marginal_rate_pct/100" + '  |  ' +
+  ["fmv = " + fmv, "basis = " + basis, "agi = " + agi, "stock_cap_pct = " + stock_cap_pct, "holding_months = " + holding_months, "marginal_rate_pct = " + marginal_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

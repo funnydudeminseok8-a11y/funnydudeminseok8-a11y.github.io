@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Apply the 25C credit rate to general and heat pump home energy expenses, enforce per-category caps and the $3,200 overall annual cap, and see unused cap.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="mfj_high_qualifying_expenses">Total qualifying expenses (USD)</label><input id="mfj_high_qualifying_expenses" name="mfj_high_qualifying_expenses" type="number" step="any" value="64800"></div>
-<div class="field"><label for="mfj_high_heat_pump_expenses">Heat pump expenses included (USD)</label><input id="mfj_high_heat_pump_expenses" name="mfj_high_heat_pump_expenses" type="number" step="any" value="32400"></div>
-<div class="field"><label for="mfj_high_general_cap">General category cap (USD)</label><input id="mfj_high_general_cap" name="mfj_high_general_cap" type="number" step="any" value="13000"></div>
-<div class="field"><label for="mfj_high_heat_pump_cap">Heat pump category cap (USD)</label><input id="mfj_high_heat_pump_cap" name="mfj_high_heat_pump_cap" type="number" step="any" value="21600"></div>
-<div class="field"><label for="mfj_high_overall_cap">Overall annual cap (USD)</label><input id="mfj_high_overall_cap" name="mfj_high_overall_cap" type="number" step="any" value="34600"></div>
-<div class="field"><label for="mfj_high_credit_rate_pct">Credit rate (%)</label><input id="mfj_high_credit_rate_pct" name="mfj_high_credit_rate_pct" type="number" step="any" value="30"></div>
+<div class="field"><label for="qualifying_expenses">Total qualifying expenses (USD)</label><input id="qualifying_expenses" name="qualifying_expenses" type="number" step="any" value="64800"></div>
+<div class="field"><label for="heat_pump_expenses">Heat pump expenses included (USD)</label><input id="heat_pump_expenses" name="heat_pump_expenses" type="number" step="any" value="32400"></div>
+<div class="field"><label for="general_cap">General category cap (USD)</label><input id="general_cap" name="general_cap" type="number" step="any" value="13000"></div>
+<div class="field"><label for="heat_pump_cap">Heat pump category cap (USD)</label><input id="heat_pump_cap" name="heat_pump_cap" type="number" step="any" value="21600"></div>
+<div class="field"><label for="overall_cap">Overall annual cap (USD)</label><input id="overall_cap" name="overall_cap" type="number" step="any" value="34600"></div>
+<div class="field"><label for="credit_rate_pct">Credit rate (%)</label><input id="credit_rate_pct" name="credit_rate_pct" type="number" step="any" value="30"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>General category credit</span><strong id="out_general_credit">-</strong></div>
 <div class="outrow"><span>Heat pump credit</span><strong id="out_heat_pump_credit">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">general_expenses = max(0, mfj_high_qualifying_expenses - mfj_high_heat_pump_expenses); general_credit = min(general_expenses * mfj_high_credit_rate_pct/100, mfj_high_general_cap); heat_pump_credit = min(mfj_high_heat_pump_expenses * mfj_high_credit_rate_pct/100, mfj_high_heat_pump_cap); total_credit = min(general_credit + heat_pump_credit, mfj_high_overall_cap); unused_cap = max(0, mfj_high_overall_cap - total_credit)  |  mfj_high_qualifying_expenses = 64800; mfj_high_heat_pump_expenses = 32400; mfj_high_general_cap = 13000; mfj_high_heat_pump_cap = 21600; mfj_high_overall_cap = 34600; mfj_high_credit_rate_pct = 30</p>
+<p class="formula" id="worked">general_expenses = max(0, qualifying_expenses - heat_pump_expenses); general_credit = min(general_expenses * credit_rate_pct/100, general_cap); heat_pump_credit = min(heat_pump_expenses * credit_rate_pct/100, heat_pump_cap); total_credit = min(general_credit + heat_pump_credit, overall_cap); unused_cap = max(0, overall_cap - total_credit)  |  qualifying_expenses = 64800; heat_pump_expenses = 32400; general_cap = 13000; heat_pump_cap = 21600; overall_cap = 34600; credit_rate_pct = 30</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const mfj_high_qualifying_expenses = parseFloat(document.getElementById('mfj_high_qualifying_expenses').value);
-const mfj_high_heat_pump_expenses = parseFloat(document.getElementById('mfj_high_heat_pump_expenses').value);
-const mfj_high_general_cap = parseFloat(document.getElementById('mfj_high_general_cap').value);
-const mfj_high_heat_pump_cap = parseFloat(document.getElementById('mfj_high_heat_pump_cap').value);
-const mfj_high_overall_cap = parseFloat(document.getElementById('mfj_high_overall_cap').value);
-const mfj_high_credit_rate_pct = parseFloat(document.getElementById('mfj_high_credit_rate_pct').value);
+const qualifying_expenses = parseFloat(document.getElementById('qualifying_expenses').value);
+const heat_pump_expenses = parseFloat(document.getElementById('heat_pump_expenses').value);
+const general_cap = parseFloat(document.getElementById('general_cap').value);
+const heat_pump_cap = parseFloat(document.getElementById('heat_pump_cap').value);
+const overall_cap = parseFloat(document.getElementById('overall_cap').value);
+const credit_rate_pct = parseFloat(document.getElementById('credit_rate_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(mfj_high_qualifying_expenses) || !isFinite(mfj_high_heat_pump_expenses) || !isFinite(mfj_high_general_cap) || !isFinite(mfj_high_heat_pump_cap) || !isFinite(mfj_high_overall_cap) || !isFinite(mfj_high_credit_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const general_expenses = Math.max(0, (mfj_high_qualifying_expenses - mfj_high_heat_pump_expenses));
-const general_credit = Math.min(((general_expenses * mfj_high_credit_rate_pct) / 100), mfj_high_general_cap);
-const heat_pump_credit = Math.min(((mfj_high_heat_pump_expenses * mfj_high_credit_rate_pct) / 100), mfj_high_heat_pump_cap);
-const total_credit = Math.min((general_credit + heat_pump_credit), mfj_high_overall_cap);
-const unused_cap = Math.max(0, (mfj_high_overall_cap - total_credit));
+if (!isFinite(qualifying_expenses) || !isFinite(heat_pump_expenses) || !isFinite(general_cap) || !isFinite(heat_pump_cap) || !isFinite(overall_cap) || !isFinite(credit_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const general_expenses = Math.max(0, (qualifying_expenses - heat_pump_expenses));
+const general_credit = Math.min(((general_expenses * credit_rate_pct) / 100), general_cap);
+const heat_pump_credit = Math.min(((heat_pump_expenses * credit_rate_pct) / 100), heat_pump_cap);
+const total_credit = Math.min((general_credit + heat_pump_credit), overall_cap);
+const unused_cap = Math.max(0, (overall_cap - total_credit));
 const numericOutputs = [general_credit, heat_pump_credit, total_credit];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_general_credit').textContent = fmtUsd(general_credi
 document.getElementById('out_heat_pump_credit').textContent = fmtUsd(heat_pump_credit * 1);
 document.getElementById('out_total_credit').textContent = fmtUsd(total_credit * 1);
 document.getElementById('worked').textContent =
-  "general_expenses = max(0, mfj_high_qualifying_expenses - mfj_high_heat_pump_expenses); general_credit = min(general_expenses * mfj_high_credit_rate_pct/100, mfj_high_general_cap); heat_pump_credit = min(mfj_high_heat_pump_expenses * mfj_high_credit_rate_pct/100, mfj_high_heat_pump_cap); total_credit = min(general_credit + heat_pump_credit, mfj_high_overall_cap); unused_cap = max(0, mfj_high_overall_cap - total_credit)" + '  |  ' +
-  ["mfj_high_qualifying_expenses = " + mfj_high_qualifying_expenses, "mfj_high_heat_pump_expenses = " + mfj_high_heat_pump_expenses, "mfj_high_general_cap = " + mfj_high_general_cap, "mfj_high_heat_pump_cap = " + mfj_high_heat_pump_cap, "mfj_high_overall_cap = " + mfj_high_overall_cap, "mfj_high_credit_rate_pct = " + mfj_high_credit_rate_pct].join('; ');
+  "general_expenses = max(0, qualifying_expenses - heat_pump_expenses); general_credit = min(general_expenses * credit_rate_pct/100, general_cap); heat_pump_credit = min(heat_pump_expenses * credit_rate_pct/100, heat_pump_cap); total_credit = min(general_credit + heat_pump_credit, overall_cap); unused_cap = max(0, overall_cap - total_credit)" + '  |  ' +
+  ["qualifying_expenses = " + qualifying_expenses, "heat_pump_expenses = " + heat_pump_expenses, "general_cap = " + general_cap, "heat_pump_cap = " + heat_pump_cap, "overall_cap = " + overall_cap, "credit_rate_pct = " + credit_rate_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

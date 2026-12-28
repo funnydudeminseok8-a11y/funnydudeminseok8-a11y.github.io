@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Combine the FDII and GILTI deductions under Section 250, apply the taxable income cap and report the corporate tax saved and effective deduction rate.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="saas_micro_fdii">Foreign-derived intangible income (USD)</label><input id="saas_micro_fdii" name="saas_micro_fdii" type="number" step="any" value="588000"></div>
-<div class="field"><label for="saas_micro_gilti">GILTI inclusion (USD)</label><input id="saas_micro_gilti" name="saas_micro_gilti" type="number" step="any" value="441000"></div>
-<div class="field"><label for="saas_micro_fdii_deduction_pct">FDII deduction percentage (%)</label><input id="saas_micro_fdii_deduction_pct" name="saas_micro_fdii_deduction_pct" type="number" step="any" value="37.5"></div>
-<div class="field"><label for="saas_micro_gilti_deduction_pct">GILTI deduction percentage (%)</label><input id="saas_micro_gilti_deduction_pct" name="saas_micro_gilti_deduction_pct" type="number" step="any" value="50"></div>
-<div class="field"><label for="saas_micro_corporate_tax_rate_pct">Corporate tax rate (%)</label><input id="saas_micro_corporate_tax_rate_pct" name="saas_micro_corporate_tax_rate_pct" type="number" step="any" value="21"></div>
-<div class="field"><label for="saas_micro_taxable_income_cap">Taxable income cap for the deduction (USD)</label><input id="saas_micro_taxable_income_cap" name="saas_micro_taxable_income_cap" type="number" step="any" value="735000"></div>
+<div class="field"><label for="fdii">Foreign-derived intangible income (USD)</label><input id="fdii" name="fdii" type="number" step="any" value="588000"></div>
+<div class="field"><label for="gilti">GILTI inclusion (USD)</label><input id="gilti" name="gilti" type="number" step="any" value="441000"></div>
+<div class="field"><label for="fdii_deduction_pct">FDII deduction percentage (%)</label><input id="fdii_deduction_pct" name="fdii_deduction_pct" type="number" step="any" value="37.5"></div>
+<div class="field"><label for="gilti_deduction_pct">GILTI deduction percentage (%)</label><input id="gilti_deduction_pct" name="gilti_deduction_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="corporate_tax_rate_pct">Corporate tax rate (%)</label><input id="corporate_tax_rate_pct" name="corporate_tax_rate_pct" type="number" step="any" value="21"></div>
+<div class="field"><label for="taxable_income_cap">Taxable income cap for the deduction (USD)</label><input id="taxable_income_cap" name="taxable_income_cap" type="number" step="any" value="735000"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Total Section 250 deduction</span><strong id="out_total_deduction">-</strong></div>
 <div class="outrow"><span>Corporate tax saved</span><strong id="out_tax_saving">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">gilti_ded = saas_micro_gilti * saas_micro_gilti_deduction_pct/100; fdii_ded = saas_micro_fdii * saas_micro_fdii_deduction_pct/100; total_deduction = min(saas_micro_taxable_income_cap, gilti_ded + fdii_ded); tax_saving = total_deduction * saas_micro_corporate_tax_rate_pct/100; effective_deduction_rate = total_deduction / max(1, saas_micro_fdii + saas_micro_gilti) * 100  |  saas_micro_fdii = 588000; saas_micro_gilti = 441000; saas_micro_fdii_deduction_pct = 37.5; saas_micro_gilti_deduction_pct = 50; saas_micro_corporate_tax_rate_pct = 21; saas_micro_taxable_income_cap = 735000</p>
+<p class="formula" id="worked">gilti_ded = gilti * gilti_deduction_pct/100; fdii_ded = fdii * fdii_deduction_pct/100; total_deduction = min(taxable_income_cap, gilti_ded + fdii_ded); tax_saving = total_deduction * corporate_tax_rate_pct/100; effective_deduction_rate = total_deduction / max(1, fdii + gilti) * 100  |  fdii = 588000; gilti = 441000; fdii_deduction_pct = 37.5; gilti_deduction_pct = 50; corporate_tax_rate_pct = 21; taxable_income_cap = 735000</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,19 +102,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const saas_micro_fdii = parseFloat(document.getElementById('saas_micro_fdii').value);
-const saas_micro_gilti = parseFloat(document.getElementById('saas_micro_gilti').value);
-const saas_micro_fdii_deduction_pct = parseFloat(document.getElementById('saas_micro_fdii_deduction_pct').value);
-const saas_micro_gilti_deduction_pct = parseFloat(document.getElementById('saas_micro_gilti_deduction_pct').value);
-const saas_micro_corporate_tax_rate_pct = parseFloat(document.getElementById('saas_micro_corporate_tax_rate_pct').value);
-const saas_micro_taxable_income_cap = parseFloat(document.getElementById('saas_micro_taxable_income_cap').value);
+const fdii = parseFloat(document.getElementById('fdii').value);
+const gilti = parseFloat(document.getElementById('gilti').value);
+const fdii_deduction_pct = parseFloat(document.getElementById('fdii_deduction_pct').value);
+const gilti_deduction_pct = parseFloat(document.getElementById('gilti_deduction_pct').value);
+const corporate_tax_rate_pct = parseFloat(document.getElementById('corporate_tax_rate_pct').value);
+const taxable_income_cap = parseFloat(document.getElementById('taxable_income_cap').value);
 const msg = document.getElementById('msg');
-if (!isFinite(saas_micro_fdii) || !isFinite(saas_micro_gilti) || !isFinite(saas_micro_fdii_deduction_pct) || !isFinite(saas_micro_gilti_deduction_pct) || !isFinite(saas_micro_corporate_tax_rate_pct) || !isFinite(saas_micro_taxable_income_cap)) { msg.textContent = 'Enter a number in every field.'; return; }
-const gilti_ded = ((saas_micro_gilti * saas_micro_gilti_deduction_pct) / 100);
-const fdii_ded = ((saas_micro_fdii * saas_micro_fdii_deduction_pct) / 100);
-const total_deduction = Math.min(saas_micro_taxable_income_cap, (gilti_ded + fdii_ded));
-const tax_saving = ((total_deduction * saas_micro_corporate_tax_rate_pct) / 100);
-const effective_deduction_rate = ((total_deduction / Math.max(1, (saas_micro_fdii + saas_micro_gilti))) * 100);
+if (!isFinite(fdii) || !isFinite(gilti) || !isFinite(fdii_deduction_pct) || !isFinite(gilti_deduction_pct) || !isFinite(corporate_tax_rate_pct) || !isFinite(taxable_income_cap)) { msg.textContent = 'Enter a number in every field.'; return; }
+const gilti_ded = ((gilti * gilti_deduction_pct) / 100);
+const fdii_ded = ((fdii * fdii_deduction_pct) / 100);
+const total_deduction = Math.min(taxable_income_cap, (gilti_ded + fdii_ded));
+const tax_saving = ((total_deduction * corporate_tax_rate_pct) / 100);
+const effective_deduction_rate = ((total_deduction / Math.max(1, (fdii + gilti))) * 100);
 const numericOutputs = [total_deduction, tax_saving, effective_deduction_rate];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -125,8 +125,8 @@ document.getElementById('out_total_deduction').textContent = fmtUsd(total_deduct
 document.getElementById('out_tax_saving').textContent = fmtUsd(tax_saving * 1);
 document.getElementById('out_effective_deduction_rate').textContent = fmtPct(effective_deduction_rate * 1);
 document.getElementById('worked').textContent =
-  "gilti_ded = saas_micro_gilti * saas_micro_gilti_deduction_pct/100; fdii_ded = saas_micro_fdii * saas_micro_fdii_deduction_pct/100; total_deduction = min(saas_micro_taxable_income_cap, gilti_ded + fdii_ded); tax_saving = total_deduction * saas_micro_corporate_tax_rate_pct/100; effective_deduction_rate = total_deduction / max(1, saas_micro_fdii + saas_micro_gilti) * 100" + '  |  ' +
-  ["saas_micro_fdii = " + saas_micro_fdii, "saas_micro_gilti = " + saas_micro_gilti, "saas_micro_fdii_deduction_pct = " + saas_micro_fdii_deduction_pct, "saas_micro_gilti_deduction_pct = " + saas_micro_gilti_deduction_pct, "saas_micro_corporate_tax_rate_pct = " + saas_micro_corporate_tax_rate_pct, "saas_micro_taxable_income_cap = " + saas_micro_taxable_income_cap].join('; ');
+  "gilti_ded = gilti * gilti_deduction_pct/100; fdii_ded = fdii * fdii_deduction_pct/100; total_deduction = min(taxable_income_cap, gilti_ded + fdii_ded); tax_saving = total_deduction * corporate_tax_rate_pct/100; effective_deduction_rate = total_deduction / max(1, fdii + gilti) * 100" + '  |  ' +
+  ["fdii = " + fdii, "gilti = " + gilti, "fdii_deduction_pct = " + fdii_deduction_pct, "gilti_deduction_pct = " + gilti_deduction_pct, "corporate_tax_rate_pct = " + corporate_tax_rate_pct, "taxable_income_cap = " + taxable_income_cap].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

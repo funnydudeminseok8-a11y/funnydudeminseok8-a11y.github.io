@@ -58,13 +58,13 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Calculate feeder current before and after power factor correction, the I-squared-R line loss saving in kW and the annual energy cost saving.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_real_power_kw">Real power (kW)</label><input id="us_micro_real_power_kw" name="us_micro_real_power_kw" type="number" step="any" value="500"></div>
-<div class="field"><label for="us_micro_present_pf">Present power factor</label><input id="us_micro_present_pf" name="us_micro_present_pf" type="number" step="any" value="0.75"></div>
-<div class="field"><label for="us_micro_target_pf">Target power factor</label><input id="us_micro_target_pf" name="us_micro_target_pf" type="number" step="any" value="0.95"></div>
-<div class="field"><label for="us_micro_conductor_resistance_ohm">Feeder resistance (ohm)</label><input id="us_micro_conductor_resistance_ohm" name="us_micro_conductor_resistance_ohm" type="number" step="any" value="0.02"></div>
-<div class="field"><label for="us_micro_voltage_v">Line voltage (V)</label><input id="us_micro_voltage_v" name="us_micro_voltage_v" type="number" step="any" value="400"></div>
-<div class="field"><label for="us_micro_hours_per_year">Operating hours per year</label><input id="us_micro_hours_per_year" name="us_micro_hours_per_year" type="number" step="any" value="6000"></div>
-<div class="field"><label for="us_micro_energy_rate_usd_kwh">Energy rate per kWh (USD)</label><input id="us_micro_energy_rate_usd_kwh" name="us_micro_energy_rate_usd_kwh" type="number" step="any" value="0.12"></div>
+<div class="field"><label for="real_power_kw">Real power (kW)</label><input id="real_power_kw" name="real_power_kw" type="number" step="any" value="500"></div>
+<div class="field"><label for="present_pf">Present power factor</label><input id="present_pf" name="present_pf" type="number" step="any" value="0.75"></div>
+<div class="field"><label for="target_pf">Target power factor</label><input id="target_pf" name="target_pf" type="number" step="any" value="0.95"></div>
+<div class="field"><label for="conductor_resistance_ohm">Feeder resistance (ohm)</label><input id="conductor_resistance_ohm" name="conductor_resistance_ohm" type="number" step="any" value="0.02"></div>
+<div class="field"><label for="voltage_v">Line voltage (V)</label><input id="voltage_v" name="voltage_v" type="number" step="any" value="400"></div>
+<div class="field"><label for="hours_per_year">Operating hours per year</label><input id="hours_per_year" name="hours_per_year" type="number" step="any" value="6000"></div>
+<div class="field"><label for="energy_rate_usd_kwh">Energy rate per kWh (USD)</label><input id="energy_rate_usd_kwh" name="energy_rate_usd_kwh" type="number" step="any" value="0.12"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Present line current (A)</span><strong id="out_present_current_a">-</strong></div>
 <div class="outrow"><span>Line loss saving (kW)</span><strong id="out_loss_saving_kw">-</strong></div>
@@ -73,7 +73,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">present_current_a = us_micro_real_power_kw * 1000 / (sqrt(3) * us_micro_voltage_v * us_micro_present_pf); target_current_a = us_micro_real_power_kw * 1000 / (sqrt(3) * us_micro_voltage_v * us_micro_target_pf); present_loss_kw = 3 * present_current_a ** 2 * us_micro_conductor_resistance_ohm / 1000; target_loss_kw = 3 * target_current_a ** 2 * us_micro_conductor_resistance_ohm / 1000; loss_saving_kw = present_loss_kw - target_loss_kw; annual_savings = loss_saving_kw * us_micro_hours_per_year * us_micro_energy_rate_usd_kwh  |  us_micro_real_power_kw = 500; us_micro_present_pf = 0.75; us_micro_target_pf = 0.95; us_micro_conductor_resistance_ohm = 0.02; us_micro_voltage_v = 400; us_micro_hours_per_year = 6000; us_micro_energy_rate_usd_kwh = 0.12</p>
+<p class="formula" id="worked">present_current_a = real_power_kw * 1000 / (sqrt(3) * voltage_v * present_pf); target_current_a = real_power_kw * 1000 / (sqrt(3) * voltage_v * target_pf); present_loss_kw = 3 * present_current_a ** 2 * conductor_resistance_ohm / 1000; target_loss_kw = 3 * target_current_a ** 2 * conductor_resistance_ohm / 1000; loss_saving_kw = present_loss_kw - target_loss_kw; annual_savings = loss_saving_kw * hours_per_year * energy_rate_usd_kwh  |  real_power_kw = 500; present_pf = 0.75; target_pf = 0.95; conductor_resistance_ohm = 0.02; voltage_v = 400; hours_per_year = 6000; energy_rate_usd_kwh = 0.12</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -102,21 +102,21 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_real_power_kw = parseFloat(document.getElementById('us_micro_real_power_kw').value);
-const us_micro_present_pf = parseFloat(document.getElementById('us_micro_present_pf').value);
-const us_micro_target_pf = parseFloat(document.getElementById('us_micro_target_pf').value);
-const us_micro_conductor_resistance_ohm = parseFloat(document.getElementById('us_micro_conductor_resistance_ohm').value);
-const us_micro_voltage_v = parseFloat(document.getElementById('us_micro_voltage_v').value);
-const us_micro_hours_per_year = parseFloat(document.getElementById('us_micro_hours_per_year').value);
-const us_micro_energy_rate_usd_kwh = parseFloat(document.getElementById('us_micro_energy_rate_usd_kwh').value);
+const real_power_kw = parseFloat(document.getElementById('real_power_kw').value);
+const present_pf = parseFloat(document.getElementById('present_pf').value);
+const target_pf = parseFloat(document.getElementById('target_pf').value);
+const conductor_resistance_ohm = parseFloat(document.getElementById('conductor_resistance_ohm').value);
+const voltage_v = parseFloat(document.getElementById('voltage_v').value);
+const hours_per_year = parseFloat(document.getElementById('hours_per_year').value);
+const energy_rate_usd_kwh = parseFloat(document.getElementById('energy_rate_usd_kwh').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_real_power_kw) || !isFinite(us_micro_present_pf) || !isFinite(us_micro_target_pf) || !isFinite(us_micro_conductor_resistance_ohm) || !isFinite(us_micro_voltage_v) || !isFinite(us_micro_hours_per_year) || !isFinite(us_micro_energy_rate_usd_kwh)) { msg.textContent = 'Enter a number in every field.'; return; }
-const present_current_a = ((us_micro_real_power_kw * 1000) / ((Math.sqrt(3) * us_micro_voltage_v) * us_micro_present_pf));
-const target_current_a = ((us_micro_real_power_kw * 1000) / ((Math.sqrt(3) * us_micro_voltage_v) * us_micro_target_pf));
-const present_loss_kw = (((3 * (present_current_a ** 2)) * us_micro_conductor_resistance_ohm) / 1000);
-const target_loss_kw = (((3 * (target_current_a ** 2)) * us_micro_conductor_resistance_ohm) / 1000);
+if (!isFinite(real_power_kw) || !isFinite(present_pf) || !isFinite(target_pf) || !isFinite(conductor_resistance_ohm) || !isFinite(voltage_v) || !isFinite(hours_per_year) || !isFinite(energy_rate_usd_kwh)) { msg.textContent = 'Enter a number in every field.'; return; }
+const present_current_a = ((real_power_kw * 1000) / ((Math.sqrt(3) * voltage_v) * present_pf));
+const target_current_a = ((real_power_kw * 1000) / ((Math.sqrt(3) * voltage_v) * target_pf));
+const present_loss_kw = (((3 * (present_current_a ** 2)) * conductor_resistance_ohm) / 1000);
+const target_loss_kw = (((3 * (target_current_a ** 2)) * conductor_resistance_ohm) / 1000);
 const loss_saving_kw = (present_loss_kw - target_loss_kw);
-const annual_savings = ((loss_saving_kw * us_micro_hours_per_year) * us_micro_energy_rate_usd_kwh);
+const annual_savings = ((loss_saving_kw * hours_per_year) * energy_rate_usd_kwh);
 const numericOutputs = [present_current_a, loss_saving_kw, annual_savings];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -127,8 +127,8 @@ document.getElementById('out_present_current_a').textContent = fmtNum2(present_c
 document.getElementById('out_loss_saving_kw').textContent = fmtNum2(loss_saving_kw * 1);
 document.getElementById('out_annual_savings').textContent = fmtUsd(annual_savings * 1);
 document.getElementById('worked').textContent =
-  "present_current_a = us_micro_real_power_kw * 1000 / (sqrt(3) * us_micro_voltage_v * us_micro_present_pf); target_current_a = us_micro_real_power_kw * 1000 / (sqrt(3) * us_micro_voltage_v * us_micro_target_pf); present_loss_kw = 3 * present_current_a ** 2 * us_micro_conductor_resistance_ohm / 1000; target_loss_kw = 3 * target_current_a ** 2 * us_micro_conductor_resistance_ohm / 1000; loss_saving_kw = present_loss_kw - target_loss_kw; annual_savings = loss_saving_kw * us_micro_hours_per_year * us_micro_energy_rate_usd_kwh" + '  |  ' +
-  ["us_micro_real_power_kw = " + us_micro_real_power_kw, "us_micro_present_pf = " + us_micro_present_pf, "us_micro_target_pf = " + us_micro_target_pf, "us_micro_conductor_resistance_ohm = " + us_micro_conductor_resistance_ohm, "us_micro_voltage_v = " + us_micro_voltage_v, "us_micro_hours_per_year = " + us_micro_hours_per_year, "us_micro_energy_rate_usd_kwh = " + us_micro_energy_rate_usd_kwh].join('; ');
+  "present_current_a = real_power_kw * 1000 / (sqrt(3) * voltage_v * present_pf); target_current_a = real_power_kw * 1000 / (sqrt(3) * voltage_v * target_pf); present_loss_kw = 3 * present_current_a ** 2 * conductor_resistance_ohm / 1000; target_loss_kw = 3 * target_current_a ** 2 * conductor_resistance_ohm / 1000; loss_saving_kw = present_loss_kw - target_loss_kw; annual_savings = loss_saving_kw * hours_per_year * energy_rate_usd_kwh" + '  |  ' +
+  ["real_power_kw = " + real_power_kw, "present_pf = " + present_pf, "target_pf = " + target_pf, "conductor_resistance_ohm = " + conductor_resistance_ohm, "voltage_v = " + voltage_v, "hours_per_year = " + hours_per_year, "energy_rate_usd_kwh = " + energy_rate_usd_kwh].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

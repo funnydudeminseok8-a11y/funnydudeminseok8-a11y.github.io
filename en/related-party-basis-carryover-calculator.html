@@ -58,12 +58,12 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Carry a disallowed related-party loss into the buyer's basis, then compute the gain and built-in loss recovered when the buyer later resells the property.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="agriculture_enterprise_original_basis">Seller adjusted basis (USD)</label><input id="agriculture_enterprise_original_basis" name="agriculture_enterprise_original_basis" type="number" step="any" value="6080000"></div>
-<div class="field"><label for="agriculture_enterprise_disallowed_loss">Disallowed loss on the related sale (USD)</label><input id="agriculture_enterprise_disallowed_loss" name="agriculture_enterprise_disallowed_loss" type="number" step="any" value="1400000"></div>
-<div class="field"><label for="agriculture_enterprise_later_sale_price">Price on the buyer&#x27;s later sale (USD)</label><input id="agriculture_enterprise_later_sale_price" name="agriculture_enterprise_later_sale_price" type="number" step="any" value="5380000"></div>
-<div class="field"><label for="agriculture_enterprise_later_resale_costs">Costs of the later sale (USD)</label><input id="agriculture_enterprise_later_resale_costs" name="agriculture_enterprise_later_resale_costs" type="number" step="any" value="234000"></div>
-<div class="field"><label for="agriculture_enterprise_ownership_pct">Ownership percentage at the first sale (%)</label><input id="agriculture_enterprise_ownership_pct" name="agriculture_enterprise_ownership_pct" type="number" step="any" value="65"></div>
-<div class="field"><label for="agriculture_enterprise_threshold_pct">Related-party ownership threshold (%)</label><input id="agriculture_enterprise_threshold_pct" name="agriculture_enterprise_threshold_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="original_basis">Seller adjusted basis (USD)</label><input id="original_basis" name="original_basis" type="number" step="any" value="6080000"></div>
+<div class="field"><label for="disallowed_loss">Disallowed loss on the related sale (USD)</label><input id="disallowed_loss" name="disallowed_loss" type="number" step="any" value="1400000"></div>
+<div class="field"><label for="later_sale_price">Price on the buyer&#x27;s later sale (USD)</label><input id="later_sale_price" name="later_sale_price" type="number" step="any" value="5380000"></div>
+<div class="field"><label for="later_resale_costs">Costs of the later sale (USD)</label><input id="later_resale_costs" name="later_resale_costs" type="number" step="any" value="234000"></div>
+<div class="field"><label for="ownership_pct">Ownership percentage at the first sale (%)</label><input id="ownership_pct" name="ownership_pct" type="number" step="any" value="65"></div>
+<div class="field"><label for="threshold_pct">Related-party ownership threshold (%)</label><input id="threshold_pct" name="threshold_pct" type="number" step="any" value="50"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Buyer basis after carryover</span><strong id="out_carryover_basis">-</strong></div>
 <div class="outrow"><span>Gain on the later sale</span><strong id="out_recognized_gain">-</strong></div>
@@ -72,7 +72,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">related = 1 if agriculture_enterprise_ownership_pct &gt; agriculture_enterprise_threshold_pct else 0; carryover_basis = agriculture_enterprise_original_basis if related == 1 else max(0, agriculture_enterprise_original_basis - agriculture_enterprise_disallowed_loss); realized = agriculture_enterprise_later_sale_price - agriculture_enterprise_later_resale_costs; recognized_gain = max(0, realized - carryover_basis); built_in_loss_recovered = min(agriculture_enterprise_disallowed_loss, max(0, realized - (agriculture_enterprise_original_basis - agriculture_enterprise_disallowed_loss)))  |  agriculture_enterprise_original_basis = 6080000; agriculture_enterprise_disallowed_loss = 1400000; agriculture_enterprise_later_sale_price = 5380000; agriculture_enterprise_later_resale_costs = 234000; agriculture_enterprise_ownership_pct = 65; agriculture_enterprise_threshold_pct = 50</p>
+<p class="formula" id="worked">related = 1 if ownership_pct &gt; threshold_pct else 0; carryover_basis = original_basis if related == 1 else max(0, original_basis - disallowed_loss); realized = later_sale_price - later_resale_costs; recognized_gain = max(0, realized - carryover_basis); built_in_loss_recovered = min(disallowed_loss, max(0, realized - (original_basis - disallowed_loss)))  |  original_basis = 6080000; disallowed_loss = 1400000; later_sale_price = 5380000; later_resale_costs = 234000; ownership_pct = 65; threshold_pct = 50</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -101,19 +101,19 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const agriculture_enterprise_original_basis = parseFloat(document.getElementById('agriculture_enterprise_original_basis').value);
-const agriculture_enterprise_disallowed_loss = parseFloat(document.getElementById('agriculture_enterprise_disallowed_loss').value);
-const agriculture_enterprise_later_sale_price = parseFloat(document.getElementById('agriculture_enterprise_later_sale_price').value);
-const agriculture_enterprise_later_resale_costs = parseFloat(document.getElementById('agriculture_enterprise_later_resale_costs').value);
-const agriculture_enterprise_ownership_pct = parseFloat(document.getElementById('agriculture_enterprise_ownership_pct').value);
-const agriculture_enterprise_threshold_pct = parseFloat(document.getElementById('agriculture_enterprise_threshold_pct').value);
+const original_basis = parseFloat(document.getElementById('original_basis').value);
+const disallowed_loss = parseFloat(document.getElementById('disallowed_loss').value);
+const later_sale_price = parseFloat(document.getElementById('later_sale_price').value);
+const later_resale_costs = parseFloat(document.getElementById('later_resale_costs').value);
+const ownership_pct = parseFloat(document.getElementById('ownership_pct').value);
+const threshold_pct = parseFloat(document.getElementById('threshold_pct').value);
 const msg = document.getElementById('msg');
-if (!isFinite(agriculture_enterprise_original_basis) || !isFinite(agriculture_enterprise_disallowed_loss) || !isFinite(agriculture_enterprise_later_sale_price) || !isFinite(agriculture_enterprise_later_resale_costs) || !isFinite(agriculture_enterprise_ownership_pct) || !isFinite(agriculture_enterprise_threshold_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
-const related = ((agriculture_enterprise_ownership_pct > agriculture_enterprise_threshold_pct) ? 1 : 0);
-const carryover_basis = ((related === 1) ? agriculture_enterprise_original_basis : Math.max(0, (agriculture_enterprise_original_basis - agriculture_enterprise_disallowed_loss)));
-const realized = (agriculture_enterprise_later_sale_price - agriculture_enterprise_later_resale_costs);
+if (!isFinite(original_basis) || !isFinite(disallowed_loss) || !isFinite(later_sale_price) || !isFinite(later_resale_costs) || !isFinite(ownership_pct) || !isFinite(threshold_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const related = ((ownership_pct > threshold_pct) ? 1 : 0);
+const carryover_basis = ((related === 1) ? original_basis : Math.max(0, (original_basis - disallowed_loss)));
+const realized = (later_sale_price - later_resale_costs);
 const recognized_gain = Math.max(0, (realized - carryover_basis));
-const built_in_loss_recovered = Math.min(agriculture_enterprise_disallowed_loss, Math.max(0, (realized - (agriculture_enterprise_original_basis - agriculture_enterprise_disallowed_loss))));
+const built_in_loss_recovered = Math.min(disallowed_loss, Math.max(0, (realized - (original_basis - disallowed_loss))));
 const numericOutputs = [carryover_basis, recognized_gain, built_in_loss_recovered];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -124,8 +124,8 @@ document.getElementById('out_carryover_basis').textContent = fmtUsd(carryover_ba
 document.getElementById('out_recognized_gain').textContent = fmtUsd(recognized_gain * 1);
 document.getElementById('out_built_in_loss_recovered').textContent = fmtUsd(built_in_loss_recovered * 1);
 document.getElementById('worked').textContent =
-  "related = 1 if agriculture_enterprise_ownership_pct > agriculture_enterprise_threshold_pct else 0; carryover_basis = agriculture_enterprise_original_basis if related == 1 else max(0, agriculture_enterprise_original_basis - agriculture_enterprise_disallowed_loss); realized = agriculture_enterprise_later_sale_price - agriculture_enterprise_later_resale_costs; recognized_gain = max(0, realized - carryover_basis); built_in_loss_recovered = min(agriculture_enterprise_disallowed_loss, max(0, realized - (agriculture_enterprise_original_basis - agriculture_enterprise_disallowed_loss)))" + '  |  ' +
-  ["agriculture_enterprise_original_basis = " + agriculture_enterprise_original_basis, "agriculture_enterprise_disallowed_loss = " + agriculture_enterprise_disallowed_loss, "agriculture_enterprise_later_sale_price = " + agriculture_enterprise_later_sale_price, "agriculture_enterprise_later_resale_costs = " + agriculture_enterprise_later_resale_costs, "agriculture_enterprise_ownership_pct = " + agriculture_enterprise_ownership_pct, "agriculture_enterprise_threshold_pct = " + agriculture_enterprise_threshold_pct].join('; ');
+  "related = 1 if ownership_pct > threshold_pct else 0; carryover_basis = original_basis if related == 1 else max(0, original_basis - disallowed_loss); realized = later_sale_price - later_resale_costs; recognized_gain = max(0, realized - carryover_basis); built_in_loss_recovered = min(disallowed_loss, max(0, realized - (original_basis - disallowed_loss)))" + '  |  ' +
+  ["original_basis = " + original_basis, "disallowed_loss = " + disallowed_loss, "later_sale_price = " + later_sale_price, "later_resale_costs = " + later_resale_costs, "ownership_pct = " + ownership_pct, "threshold_pct = " + threshold_pct].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();

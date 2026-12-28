@@ -58,11 +58,11 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 <p>Size a breaker from continuous and noncontinuous load, round up to a standard breaker rating and check the design load against derated conductor ampacity.</p>
 <p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
 <div class="card">
-<div class="field"><label for="us_micro_continuous_load_a">Continuous load (A)</label><input id="us_micro_continuous_load_a" name="us_micro_continuous_load_a" type="number" step="any" value="80"></div>
-<div class="field"><label for="us_micro_noncontinuous_load_a">Noncontinuous load (A)</label><input id="us_micro_noncontinuous_load_a" name="us_micro_noncontinuous_load_a" type="number" step="any" value="40"></div>
-<div class="field"><label for="us_micro_continuous_factor_pct">Continuous load factor (%)</label><input id="us_micro_continuous_factor_pct" name="us_micro_continuous_factor_pct" type="number" step="any" value="125"></div>
-<div class="field"><label for="us_micro_derated_ampacity_a">Derated conductor ampacity (A)</label><input id="us_micro_derated_ampacity_a" name="us_micro_derated_ampacity_a" type="number" step="any" value="140"></div>
-<div class="field"><label for="us_micro_breaker_standard_step">Standard breaker size step (A)</label><input id="us_micro_breaker_standard_step" name="us_micro_breaker_standard_step" type="number" step="any" value="25"></div>
+<div class="field"><label for="continuous_load_a">Continuous load (A)</label><input id="continuous_load_a" name="continuous_load_a" type="number" step="any" value="80"></div>
+<div class="field"><label for="noncontinuous_load_a">Noncontinuous load (A)</label><input id="noncontinuous_load_a" name="noncontinuous_load_a" type="number" step="any" value="40"></div>
+<div class="field"><label for="continuous_factor_pct">Continuous load factor (%)</label><input id="continuous_factor_pct" name="continuous_factor_pct" type="number" step="any" value="125"></div>
+<div class="field"><label for="derated_ampacity_a">Derated conductor ampacity (A)</label><input id="derated_ampacity_a" name="derated_ampacity_a" type="number" step="any" value="140"></div>
+<div class="field"><label for="breaker_standard_step">Standard breaker size step (A)</label><input id="breaker_standard_step" name="breaker_standard_step" type="number" step="any" value="25"></div>
 <div class="result" aria-live="polite">
 <div class="outrow"><span>Design load (A)</span><strong id="out_design_load_a">-</strong></div>
 <div class="outrow"><span>Recommended breaker size (A)</span><strong id="out_recommended_breaker_a">-</strong></div>
@@ -71,7 +71,7 @@ p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding
 </div>
 </div>
 <h2>How it works</h2>
-<p class="formula" id="worked">design_load_a = us_micro_continuous_load_a * us_micro_continuous_factor_pct/100 + us_micro_noncontinuous_load_a; recommended_breaker_a = ceil(design_load_a / us_micro_breaker_standard_step) * us_micro_breaker_standard_step; ampacity_ok = &quot;Yes&quot; if us_micro_derated_ampacity_a &gt;= design_load_a and recommended_breaker_a &lt;= us_micro_derated_ampacity_a else &quot;No&quot;; utilization_pct = design_load_a / max(1, us_micro_derated_ampacity_a) * 100  |  us_micro_continuous_load_a = 80; us_micro_noncontinuous_load_a = 40; us_micro_continuous_factor_pct = 125; us_micro_derated_ampacity_a = 140; us_micro_breaker_standard_step = 25</p>
+<p class="formula" id="worked">design_load_a = continuous_load_a * continuous_factor_pct/100 + noncontinuous_load_a; recommended_breaker_a = ceil(design_load_a / breaker_standard_step) * breaker_standard_step; ampacity_ok = &quot;Yes&quot; if derated_ampacity_a &gt;= design_load_a and recommended_breaker_a &lt;= derated_ampacity_a else &quot;No&quot;; utilization_pct = design_load_a / max(1, derated_ampacity_a) * 100  |  continuous_load_a = 80; noncontinuous_load_a = 40; continuous_factor_pct = 125; derated_ampacity_a = 140; breaker_standard_step = 25</p>
 <p>Each result above comes only from the values you enter and the formula shown. Nothing is
 sent anywhere; the calculation runs in your browser.</p>
 
@@ -100,17 +100,17 @@ function fmtDays(v){return String(v);}
 function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
 
 function calc(){
-const us_micro_continuous_load_a = parseFloat(document.getElementById('us_micro_continuous_load_a').value);
-const us_micro_noncontinuous_load_a = parseFloat(document.getElementById('us_micro_noncontinuous_load_a').value);
-const us_micro_continuous_factor_pct = parseFloat(document.getElementById('us_micro_continuous_factor_pct').value);
-const us_micro_derated_ampacity_a = parseFloat(document.getElementById('us_micro_derated_ampacity_a').value);
-const us_micro_breaker_standard_step = parseFloat(document.getElementById('us_micro_breaker_standard_step').value);
+const continuous_load_a = parseFloat(document.getElementById('continuous_load_a').value);
+const noncontinuous_load_a = parseFloat(document.getElementById('noncontinuous_load_a').value);
+const continuous_factor_pct = parseFloat(document.getElementById('continuous_factor_pct').value);
+const derated_ampacity_a = parseFloat(document.getElementById('derated_ampacity_a').value);
+const breaker_standard_step = parseFloat(document.getElementById('breaker_standard_step').value);
 const msg = document.getElementById('msg');
-if (!isFinite(us_micro_continuous_load_a) || !isFinite(us_micro_noncontinuous_load_a) || !isFinite(us_micro_continuous_factor_pct) || !isFinite(us_micro_derated_ampacity_a) || !isFinite(us_micro_breaker_standard_step)) { msg.textContent = 'Enter a number in every field.'; return; }
-const design_load_a = (((us_micro_continuous_load_a * us_micro_continuous_factor_pct) / 100) + us_micro_noncontinuous_load_a);
-const recommended_breaker_a = (Math.ceil((design_load_a / us_micro_breaker_standard_step)) * us_micro_breaker_standard_step);
-const ampacity_ok = (((us_micro_derated_ampacity_a >= design_load_a) && (recommended_breaker_a <= us_micro_derated_ampacity_a)) ? "Yes" : "No");
-const utilization_pct = ((design_load_a / Math.max(1, us_micro_derated_ampacity_a)) * 100);
+if (!isFinite(continuous_load_a) || !isFinite(noncontinuous_load_a) || !isFinite(continuous_factor_pct) || !isFinite(derated_ampacity_a) || !isFinite(breaker_standard_step)) { msg.textContent = 'Enter a number in every field.'; return; }
+const design_load_a = (((continuous_load_a * continuous_factor_pct) / 100) + noncontinuous_load_a);
+const recommended_breaker_a = (Math.ceil((design_load_a / breaker_standard_step)) * breaker_standard_step);
+const ampacity_ok = (((derated_ampacity_a >= design_load_a) && (recommended_breaker_a <= derated_ampacity_a)) ? "Yes" : "No");
+const utilization_pct = ((design_load_a / Math.max(1, derated_ampacity_a)) * 100);
 const numericOutputs = [design_load_a, recommended_breaker_a, utilization_pct];
 if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
   msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
@@ -121,8 +121,8 @@ document.getElementById('out_design_load_a').textContent = fmtNum2(design_load_a
 document.getElementById('out_recommended_breaker_a').textContent = fmtNum(recommended_breaker_a * 1);
 document.getElementById('out_utilization_pct').textContent = fmtPct(utilization_pct * 1);
 document.getElementById('worked').textContent =
-  "design_load_a = us_micro_continuous_load_a * us_micro_continuous_factor_pct/100 + us_micro_noncontinuous_load_a; recommended_breaker_a = ceil(design_load_a / us_micro_breaker_standard_step) * us_micro_breaker_standard_step; ampacity_ok = \"Yes\" if us_micro_derated_ampacity_a >= design_load_a and recommended_breaker_a <= us_micro_derated_ampacity_a else \"No\"; utilization_pct = design_load_a / max(1, us_micro_derated_ampacity_a) * 100" + '  |  ' +
-  ["us_micro_continuous_load_a = " + us_micro_continuous_load_a, "us_micro_noncontinuous_load_a = " + us_micro_noncontinuous_load_a, "us_micro_continuous_factor_pct = " + us_micro_continuous_factor_pct, "us_micro_derated_ampacity_a = " + us_micro_derated_ampacity_a, "us_micro_breaker_standard_step = " + us_micro_breaker_standard_step].join('; ');
+  "design_load_a = continuous_load_a * continuous_factor_pct/100 + noncontinuous_load_a; recommended_breaker_a = ceil(design_load_a / breaker_standard_step) * breaker_standard_step; ampacity_ok = \"Yes\" if derated_ampacity_a >= design_load_a and recommended_breaker_a <= derated_ampacity_a else \"No\"; utilization_pct = design_load_a / max(1, derated_ampacity_a) * 100" + '  |  ' +
+  ["continuous_load_a = " + continuous_load_a, "noncontinuous_load_a = " + noncontinuous_load_a, "continuous_factor_pct = " + continuous_factor_pct, "derated_ampacity_a = " + derated_ampacity_a, "breaker_standard_step = " + breaker_standard_step].join('; ');
 }
 document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
 calc();
