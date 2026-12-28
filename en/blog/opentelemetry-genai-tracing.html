@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTelemetry GenAI Tracing: Models, Tokens and Tool Calls</title>
+<meta name="description" content="Use the OpenTelemetry GenAI semantic conventions so model, operation, token, and tool fields keep the same names across services.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/opentelemetry-genai-tracing.html">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/opentelemetry-genai-tracing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="OpenTelemetry GenAI Tracing: Models, Tokens and Tool Calls">
+<meta property="og:description" content="Use the OpenTelemetry GenAI semantic conventions so model, operation, token, and tool fields keep the same names across services.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/opentelemetry-genai-tracing.html">
+<meta property="article:published_time" content="2026-12-28">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:section" content="Observability">
+<meta property="article:tag" content="Observability">
+<meta property="article:tag" content="OpenTelemetry">
+<meta property="article:tag" content="AI Agents">
+<meta property="article:tag" content="LLM">
+<meta property="article:tag" content="Tracing">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFD166">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#222222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8;--radius:20px;
+    --brand:#ff6b6b;--brand2:#3cc9a7;--soft:#fff0d6;--sun:#ffd166;--peach:#ffa07a;--mint:#3cc9a7;--lav:#9b7ede;--orange:#ff8c42}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#222222;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff6b6b,#ffd166);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#7a6552;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#9a8773;font-weight:600}
+  .topnav a[aria-current="page"]{color:#d9480f}
+  .crumbs{font-size:13px;color:#9a8773;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#7a6552;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0c4 0%,#ffd166 48%,#ffa07a 100%);
+    color:#222222;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(255,140,66,.6)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);color:#5a4433}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900;color:#222222}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#5a4433;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#5a4433;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(190,120,50,.45)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#2b2622}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#222222}
+  .article-body a{color:#d9480f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#b83a08}
+  .article-body strong{color:#222222}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#fff4d6;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#3b2e22}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#2b2320;color:#ffeeda;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff1d6;padding:1px 5px;border-radius:6px}
+  .article-body pre code{background:none;padding:0}
+  .article-body table{width:100%;border-collapse:collapse;margin:0 0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .article-body th{background:#ffeecb;color:#222222}
+  .summary-box{margin:0 0 24px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe7d2);
+    border:1px solid #ffd9a8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;color:#3b2e22}
+  .summary-box p{margin:0 0 8px;padding:0}
+  .summary-box p:last-child{margin-bottom:0}
+  .sb-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#ff6b6b;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  .article-body p>em{color:#6f5f51}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#8a7767}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#fff7e9;border:1px solid #ffe2bd;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#ffc88f;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a08b76;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#222222}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#8a7767;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#d9480f;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#fff3d9,#e9fbf4);border:1px solid #ffe0b3;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#6f5f51}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#ef5a5a}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#7a6552;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "OpenTelemetry GenAI Tracing: Models, Tokens and Tool Calls",
+  "description": "Use the OpenTelemetry GenAI semantic conventions so model, operation, token, and tool fields keep the same names across services.",
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "inLanguage": "en",
+  "articleSection": "Observability",
+  "keywords": "Observability, OpenTelemetry, AI Agents, LLM, Tracing",
+  "wordCount": 1246,
+  "author": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://funnydudeminseok8-a11y.github.io/en/blog/opentelemetry-genai-tracing.html"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Life Tools Blog",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/blog/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Life Tools</a>
+    <span aria-hidden="true">›</span>
+    <a href="index.html">Blog</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">OpenTelemetry GenAI Tracing: Models, Tokens and Tool Calls</span>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">Dec 28, 2026</span>
+      <span class="pill">7 min read</span>
+    </div>
+    <h1>OpenTelemetry GenAI Tracing: Models, Tokens and Tool Calls</h1>
+    <p class="dek">Use the OpenTelemetry GenAI semantic conventions so model, operation, token, and tool fields keep the same names across services.</p>
+    <div class="htags"><span class="htag">Observability</span><span class="htag">OpenTelemetry</span><span class="htag">AI Agents</span><span class="htag">LLM</span><span class="htag">Tracing</span></div>
+  </header>
+
+  <article class="paper">
+    <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Use the OpenTelemetry GenAI semantic conventions so model, operation, token, and tool fields keep the same names across services.</p>
+  <p><span class="sb-label">Worked example</span> The trace total from chat spans is 70 + 50 + 80 = 200 input tokens.</p>
+  <p><span class="sb-label">Watch out</span> Adding every row gives 150 + 70 + 50 + 50 + 80 = 400, which counts the same tokens twice.</p>
+</div>
+<p>A GenAI feature can look healthy in a dashboard while one request uses far more tokens than the rest. OpenTelemetry GenAI tracing gives that request a named span, a model label, token counts, and child spans for tool work, so an operator can find the expensive call and see what happened inside it.</p>
+<h2>Start with the current home of the conventions</h2>
+<p>The older OpenTelemetry page for GenAI semantic conventions now says the material has moved. Check that before copying attribute names from an old bookmark or library README. The general semantic conventions index, checked as version 1.46.0, explains the shared naming scheme: common attributes give meaning to telemetry data, and common names make correlation across a codebase, libraries, and platforms easier.</p>
+<p>The GenAI material now lives in the OpenTelemetry GenAI semantic conventions repository. Its status is Development, so pin the version your instrumentation follows and expect names to change as it matures.</p>
+<p>Avoid mixing names from different convention generations in one dashboard, since split fields can understate usage.</p>
+<h2>What a client inference span records</h2>
+<p>The client inference conventions define spans, events, and metrics for calls to a generative AI model or service. The main span, <code>gen_ai.client.inference</code>, represents a logical client call that generates a response or requests a tool call. It should cover the operation as the caller sees it, including automatic retries, until the response is fully received or the operation fails or is cancelled.</p>
+<p>Span naming uses <code>{gen_ai.operation.name} {gen_ai.request.model}</code> when both are available, with the operation name alone as fallback. Keep requested model and <code>gen_ai.response.model</code> as separate attributes. A difference between them is useful evidence in a cost or quality review.</p>
+<p><code>gen_ai.operation.name</code> is required, with examples such as <code>chat</code> and <code>generate_content</code>. <code>gen_ai.provider.name</code> is also required. Grouping by provider, operation, and model shows which feature called which model and with what token profile.</p>
+<p>Token usage sits on the span as <code>gen_ai.usage.input_tokens</code> and <code>gen_ai.usage.output_tokens</code>. Cache and reasoning attributes, when present, describe subsets or special parts of usage, so keep them separate from headline totals.</p>
+<h2>Metrics answer a different question than spans</h2>
+<p>Spans explain one request. Metrics describe many requests over time. Client inference metrics include operation duration, input tokens per operation, output tokens per operation, time to first chunk, and time per output chunk. Usage counters track input, output, cache read, cache write, and reasoning tokens over time.</p>
+<p>Use spans for one expensive conversation and metrics for token rate, duration, and streaming delay across the service. The documentation recommends inference token metrics for aggregate usage because metrics are not affected by trace sampling. Per-operation histograms show distribution and outliers, and the documentation warns against using them for totals or cost calculations.</p>
+<h2>Worked example: add tokens without double counting</h2>
+<p>Consider a hypothetical support assistant. A coordinator agent delegates part of the work to a specialist. Three chat spans report 70, 50, and 80 input tokens. The coordinator agent span reports 150 input tokens for its own calls, and the specialist agent span reports 50.</p>
+<table><tr><th>Span in the hypothetical trace</th><th>Input tokens reported</th></tr><tr><td>Coordinator agent</td><td>150</td></tr><tr><td>First chat</td><td>70</td></tr><tr><td>Specialist agent</td><td>50</td></tr><tr><td>Specialist chat</td><td>50</td></tr><tr><td>Final chat</td><td>80</td></tr></table>
+<p>The trace total from chat spans is 70 + 50 + 80 = 200 input tokens. A per-agent view uses agent spans: 150 for the coordinator and 50 for the specialist, also 200 in total. Adding every row gives 150 + 70 + 50 + 50 + 80 = 400, which counts the same tokens twice.</p>
+<p>Filter by operation name before summing span token attributes, and break results down by service name when several services report the same kind of span. For one trace, sum <code>gen_ai.usage.input_tokens</code> where <code>gen_ai.operation.name</code> is an inference operation, grouped by service namespace and service name. For a monthly total, prefer usage counters grouped by service, provider, and model.</p>
+<h2>Tool calls belong in the same trace</h2>
+<p>Many GenAI requests call a search tool, read a record, run a command, or hand work to another agent. The execute tool conventions define <code>gen_ai.execute_tool</code> for tool executions by GenAI agents, frameworks, or applications, with <code>gen_ai.execute_tool.duration</code> for duration and an exception event for failures.</p>
+<p>Tool spans under the requesting span show whether time went to generation, a lookup, or a retry loop. Content capture needs restraint: instructions, inputs, outputs, tool arguments, and tool results are sensitive and often large, and should stay off by default. Start with names, durations, status, model, provider, and token counts.</p>
+<h2>A small rollout checklist</h2>
+<p>Begin with one service. Confirm span name, operation, provider, models, and token counts on a few traces, compare usage counters, then add tool spans. Record which operation names count toward totals, which labels define a cost group, and who may enable content capture. See <a href="separating-generation-from-verification-ai-workflows.html">separating generation from verification in AI workflows</a> and the <a href="high-utility-developer-cheat-sheet-page.html">high-utility developer cheat sheet page</a>.</p>
+<h2>FAQ</h2>
+<h2>Which field names the model in a trace?</h2>
+<p>Use <code>gen_ai.request.model</code> for the model your request asked for and <code>gen_ai.response.model</code> for the model name returned in the response. Keeping both makes routing changes visible.</p>
+<h2>Why did my token total double after adding agent spans?</h2>
+<p>Agent spans and inference spans can report the same tokens. Filter by operation name and sum one layer, such as chat spans for a trace total or agent spans for a per-agent view.</p>
+<h2>Should prompts and outputs be stored on spans?</h2>
+<p>Leave content capture off by default. Instructions, inputs, and outputs are sensitive and often large, with opt-in capture for teams that have access control and retention rules in place.</p>
+<h2>Are the GenAI conventions stable?</h2>
+<p>The checked GenAI documentation shows Development status. Pin the version your instrumentation follows and recheck names and requirement levels on upgrade.</p>
+<h2>Sources</h2>
+<ul><li>OpenTelemetry, "Moved: Generative AI semantic conventions" (the earlier GenAI semantic conventions page now says the material has moved). <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">https://opentelemetry.io/docs/specs/semconv/gen-ai/</a> — checked 2026-12-28 KST.</li><li>OpenTelemetry, "OpenTelemetry semantic conventions 1.46.0" (a common set of semantic attributes providing meaning to data and a common naming scheme standardized across a codebase, libraries, and platforms; Generative AI moved to the OpenTelemetry GenAI semantic conventions repository). <a href="https://opentelemetry.io/docs/specs/semconv/">https://opentelemetry.io/docs/specs/semconv/</a> — checked 2026-12-28 KST.</li><li>OpenTelemetry GenAI semantic conventions, "Semantic conventions for generative AI client inference" (document status Development; span gen_ai.client.inference; metrics gen_ai.client.inference.duration, operation input/output tokens, time to first chunk, time per output chunk; usage counters for input, output, cache read, cache write, and reasoning tokens). <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md">https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-inference.md</a> — checked 2026-12-28 KST.</li><li>OpenTelemetry GenAI semantic conventions, "Span gen_ai.client.inference" (span name {gen_ai.operation.name} {gen_ai.request.model} first, then {gen_ai.operation.name}; gen_ai.operation.name and gen_ai.provider.name Required; gen_ai.usage.input_tokens and gen_ai.usage.output_tokens; gen_ai.response.model; content attributes are Opt-In). <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.client.inference.md">https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.client.inference.md</a> — checked 2026-12-28 KST.</li><li>OpenTelemetry GenAI semantic conventions, "Semantic conventions for generative AI tool execution" (span gen_ai.execute_tool; metric gen_ai.execute_tool.duration; event gen_ai.execute_tool.exception). <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md">https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md</a> — checked 2026-12-28 KST.</li><li>OpenTelemetry GenAI semantic conventions, "How to aggregate token usage" and "Design choices behind token metrics" (use inference token metrics whenever possible because they are not affected by trace sampling; do not sum gen_ai.usage.* over all spans without filtering by operation name because agent and inference spans can report the same tokens; chat-span total 200 versus 400 when summing every span; usage counters for volume, spending rate, and cost; operation histograms for per-operation distributions and percentiles rather than totals). <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md">https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md</a> and <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/non-normative/token-metrics-design.md">https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/non-normative/token-metrics-design.md</a> — checked 2026-12-28 KST.</li></ul>
+<blockquote><p><strong>Try it:</strong> the <a href="https://funnydudeminseok8-a11y.github.io/en/tokens-per-word-cost-calculator.html">tokens per word and API cost calculator</a> estimates tokens, API cost, and context usage from a sample and a target word count.</p></blockquote>
+    </div>
+<nav class="pager" aria-label="More articles"><a class="pcard prev" href="nat-gateway-costs-hourly-per-gb.html"><span>← Previous article</span><b>NAT Gateway Costs: Hourly Fees Plus Per-GB Processing</b></a><a class="pcard next" href="ai-agent-eval-golden-sets.html"><span>Next article →</span><b>Golden Sets and Regression Gates for AI Agents</b></a></nav>
+    <p class="backrow">
+      <a href="index.html">← All articles</a>
+      <a href="../index.html">Browse 1410 free browser tools →</a>
+    </p>
+  </article>
+
+  <section class="cta">
+    <div>
+      <h2>Every tool is free and runs in your browser</h2>
+      <p>No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+    </div>
+    <a class="btn" href="../index.html">Open the tool hub →</a>
+  </section>
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="../../assets/monetize.js" defer></script>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 1410 free browser tools &amp; practical notes · updated 2026-12-28
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>
