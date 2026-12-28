@@ -1,10 +1,169 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-27T21:38:06+00:00",
+ "generated_at": "2026-12-28T21:44:00+00:00",
  "site": "https://funnydudeminseok8-a11y.github.io",
  "source_note": "공개 RSS의 제목·링크만 수집합니다. 본문은 저장하지 않으며, 저작권은 각 원문에 있습니다.",
  "count": 60,
  "items": [
+  {
+   "id": "6e8c64b531f7",
+   "title": "내년 中企 스마트공장 지원 문턱 낮춘다…사후관리 기간도 5년으로",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5FNWRybzRoZjVIQkN4dWlyQmJ3UGVlM0ktaGFkS3pfRjFGSkhSTTNVUHBjOGVIdlhuMVZxamtyNGJyMGV1RWhOU1NFeHhtZW05RVRMV3pYQWZKNmZx?oc=5",
+   "source": "뉴스1",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-28T21:15:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "d3b7a5ede5cf",
+   "title": "“2027년 K뷰티 지원사업, 한 번에 확인하세요”",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBfbmlLeWF4WjE1WTN0dldweTQtRVRVY3BKcndlMUhyaHctTGFkX3U4SmVER19uUm54MDF5TjJlT0VVbXE0eW00cHJrNlJrOV9vTXJHclpycjlIQjRXSmxKWTk5akx1Z2o1clAw?oc=5",
+   "source": "주간신문씨엠엔",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-28T14:49:53+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "477dbb94fd5b",
+   "title": "중소벤처기업부, 2027년 소상공인 지원사업·융자 통합 공고- 경영안전망 강화 및 정책자금 공급 확대에 중점",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nMDJWTHVFUHh4WS1nU1VLUEJ4NDl5aEtQYVR5TjExTEJJaFltemZlbzl4MHNIT21fMzUyTlZyYlQteF9mdEhYRUQzcVVvTHRNY0Y3dzB6WU5wMnlL?oc=5",
+   "source": "누리일보",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-28T08:30:48+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "공고"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "4f3100b06335",
+   "title": "창업지원 521개 사업 공고…창업자, 지원 가능 사업부터 확인해야",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1xSk41MVZsS3dsWldJd1RwYk9XTHo0WHNtZmo3SW00TmpZc3FHSzRDOUNKTjZtMWJ5RUxSeHIwRUluS2Q0dEFadG5KdTVmeUZTallGSGgzRFc2QlFwS2lBYWI4OG90OUk?oc=5",
+   "source": "씨원뉴스",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-28T08:22:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "창업",
+   "keywords": [
+    "지원",
+    "공고"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "0a1fc789ff0c",
+   "title": "지원사업은 넘치는데…‘중구난방’ 소상공인 정책의 현주소",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwQ09UejdfQ0Y1QWM1bjM4WFRteXMzZDNVeVZOVXVMRUFjTUlOelYxRjlJQjZLSFZNczBWWTB3b3NRTElfOXdnTjJGeDJENl9jYjIxTmNTOGVKMGc?oc=5",
+   "source": "에너지경제신문",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-28T08:00:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "76ded7b0def9",
+   "title": "강화군 창업·일자리센터, 2027년 자격증 취득 지원사업 수강생 모집",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80alZMenkzd3d3UnNzdGhBeXQ4WkRGZ3NCU283UzhzRnNYYm1RLXVvTE1DZDlQTU5IUTJsQ2NWMC1Da3doQVRLQjZPd3RBeHFDelhhZ2F5QnJEeFQ3NFRJOXREaV9Jcm1HdjJvVmh3?oc=5",
+   "source": "국제뉴스",
+   "feed": "구글뉴스 · 창업 지원 모집",
+   "published": "2026-12-28T07:10:31+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "모집",
+    "지원"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "801483d72691",
+   "title": "홈앤쇼핑, ′2027 중소기업 상품 오픈소싱 공모전′ 개최",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE84US1lQXYyOUdpeTZBNHZSN05QcDFuUkdNb3NiV1Q1amdFNVRNRDc3NzVOYmtjRFFjS0xTYVZHeWxFMDBzVkJYOG9tR1pVVkYweVczbzJYLWplTFQx0gFTQVVfeXFMT180WVNaXy02cjFYakFhMHZpWGZKVUc2NkdteU5ZOHZOLWNOa3hkMUMwUFo5czhqeWRXSFdyNXpDUHVNRVR1Z2dRbkJsc1FvZVlKLXM?oc=5",
+   "source": "KPI뉴스",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-28T03:05:09+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "355d5d555826",
+   "title": "독일 전기차 보조금 5월 신청 개시… 소득·자녀 따라 최대 6,000유로 소급 지원",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBRRm9Ibjd3Qkh3NHJ0aTBPeXdDcjdXdXp6OFVsX0MtdWtZZkZ1X3lQc2FaM0M0SENEZlBDVkJHa28zMmY2SVFWQnRSUVdiLWIzOU1IQzAxQTBydU9ZMVE?oc=5",
+   "source": "다나와 자동차",
+   "feed": "구글뉴스 · 보조금 신청",
+   "published": "2026-12-28T01:53:08+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "신청"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "501c38508e6e",
+   "title": "홈앤쇼핑, 중소기업 상품 오픈소싱 공모전 개최",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5nZkZMNEU2TFJIOS1VWE11dm9yT0djYVdYMGRHQXpzU2k5YldxTE94b2xSU3d0U2pQLUJIaDM2S0RHdUxnd0pnUkZ1YlA1UQ?oc=5",
+   "source": "전자신문",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-28T01:41:22+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "b06b4cf81e1c",
+   "title": "2027 창업지원 통합공고, 총정리",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBsd0xEdzFWXzM5ZmdYQ0daUTRFcWZaa2hHUEtTM3BzXzJkUFV2Nmg4cUduY21vSzVVX21NT29LTzh6R2ozTi05ejFKRDk1bEJVclE?oc=5",
+   "source": "브런치",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-28T00:00:09+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "창업",
+   "keywords": [
+    "지원",
+    "공고"
+   ],
+   "is_new": true
+  },
+  {
+   "id": "8d00095d602e",
+   "title": "완제품 없어도 홈쇼핑 진출 도전...홈앤쇼핑, 중소기업 공모전 개최",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBqRldMMmF2UWhrb2pQMmp3aHpIcmMxRTQtTTEyQ3FFZlFPZ1RlbjhXRHRsRTJPWTVLUzE2al8tTEdCWlB2YkZOem8xMmdvQmNYbnhQWDd6eXZ4M0czaDd5SFpLeWNyaVRTalk5TERtUdIBckFVX3lxTFBDeUUteS1Xa1d2T0swaXdSdlVHeEJmRW9Qb3RKcjJZenk1UmdiWnNYbEFjdkpTX095TnB6amdoYzhnQXlDQW9vb0NtM0lSaEM2bENZU3gwN05QZzU4ek9hT0Y5RWRiQ1ZabkhqUkItRFpwZw?oc=5",
+   "source": "팝콘뉴스",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-27T23:59:05+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모"
+   ],
+   "is_new": true
+  },
   {
    "id": "5b32842cc5fb",
    "title": "LH, 건설문화 혁신 우수사례 12건 발굴…공모에 100건 접수",
@@ -18,7 +177,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "4abdb7a4af76",
@@ -33,7 +192,7 @@
     "공모",
     "접수"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "9db09c810f5d",
@@ -48,7 +207,7 @@
     "지원",
     "신청"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "b824d350b6c1",
@@ -63,7 +222,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "626ee66c6cdf",
@@ -78,23 +237,7 @@
     "지원",
     "공고"
    ],
-   "is_new": true
-  },
-  {
-   "id": "4a6952492291",
-   "title": "2023년 데이터이용권(바우처) 지원사업 수요기업 모집 공고",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE83VWQ5TjBQQ1hqaFJYbzhSNG9YRERlY2VZMzRMN3FPT0piRmFqU0hhRUN6YlR6RWVnM0s3UzRXWXhxT1IxRllLS2VqN05SbnhPRzRocDlBQU1JVHJDNEQ2NVMzRlBCLVlZV3BlNEloeWQ2cDZaM2hIT2ZXZw?oc=5",
-   "source": "서울Pn",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-26T07:19:06+00:00",
-   "first_seen": "2026-12-27T21:38:06+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "모집",
-    "지원",
-    "공고"
-   ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "1374b1e99f38",
@@ -110,7 +253,7 @@
     "신청",
     "공고"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "e7ab6f45e700",
@@ -124,7 +267,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "b0afe4dc1ffa",
@@ -138,7 +281,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "c908be2645fa",
@@ -152,35 +295,7 @@
    "keywords": [
     "지원"
    ],
-   "is_new": true
-  },
-  {
-   "id": "701af211f052",
-   "title": "[지원사업] 파견 연구인력, '정규직 전환' 판단은 누가 하나",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOEdROFM4YThoSzE0NGU4dEdmclo3b0RMZzRsdy1FMzFqdVVqQlJobkx1WnJ5M295YWVJNURhUzdzQ3BLSW1yVGVpUGVrWHJHcnJhdVdmeDdKRmVQOXpJMmxJb0xzMnNUVnJKVVFVSHZuVDBBRGZSTUF1c1c0M0JlVnlZTlY1bDBaU1ZuYWxCVnkySkNObktMb0Z3c1k0UQ?oc=5",
-   "source": "willawip.com",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-26T00:00:00+00:00",
-   "first_seen": "2026-12-27T21:38:06+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": true
-  },
-  {
-   "id": "3f2d43a30a91",
-   "title": "[지원사업] 연구인력파견 지원사업, 비용·인원 조건은 어떻게 되나요?",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNemdrV3d5cG4wbjZLNlNpNWt5MlNsUVg4ZWNTWTVhblN2V3I1bHZUNkU3SWZrdHdZR0lGUWFnMFlKYXVtcV9SV3dwYmVuOEkxcy1iSnN3cTBLY20yYkNiWTVyWE50TDFVOVNQUjladXRoc080MGxZNVhPdGFXMGNOcmUyQ2Q4cHhiM3c?oc=5",
-   "source": "willawip.com",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-26T00:00:00+00:00",
-   "first_seen": "2026-12-27T21:38:06+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": true
+   "is_new": false
   },
   {
    "id": "25c43d82cf8d",
@@ -209,6 +324,22 @@
    "keywords": [
     "공모",
     "접수"
+   ],
+   "is_new": false
+  },
+  {
+   "id": "983e0f911b90",
+   "title": "[정부지원사업] 고용노동부, 건설업 안전보건 상생협력사업 공고… 내년 1월 6일까지 신청",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBTend6VnZSVk1ld1U3dXdBR0ItMlRra09CYkdnckZBN0JxeHFMRTRCSnJSR2kxdG5BSWRncGRpVzdSNFRRczlEbVRyU2cxT2kwR2Y2bV9JaWZwM21GSVFDaFVyWWZ2d054OG5rUmsteHZkQ3QxV1E?oc=5",
+   "source": "CEO Economy",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-25T06:25:29+00:00",
+   "first_seen": "2026-12-25T21:41:55+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "신청",
+    "공고"
    ],
    "is_new": false
   },
@@ -306,36 +437,6 @@
    "is_new": false
   },
   {
-   "id": "bf2ee104dbc1",
-   "title": "[지원사업 공고] 12월 25일 새 정부 지원사업 공고 16건… 수출 7건·기술 4건",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5LUTlYd01UQzB4clZ5ZGF6VGJyMDZqSkZUWmYxS2ZZeEpuaXpuY0sydlZwQzluUUVnUkdZMVdkNUlQMERjNUt1bmhHc3BuSXJMRWlzV3l4cV9pQVpkN1dpOWVR?oc=5",
-   "source": "CEO Economy",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-25T03:31:42+00:00",
-   "first_seen": "2026-12-25T21:41:55+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원",
-    "공고"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "11f1f93cd7b5",
-   "title": "폭스바겐, 첫 전기차 ID.4 사연 모집 'ID. For Dream’ 오너 스토리 공모전",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcS1vc1dfemFSWlA3SGVxT0V4NFpjZThxME1CdFViYlBBMmJ2NlhlWDBXamstMXFiam1aV0Q2WEZVdHVFNnYza0dFUWxtU05xYWgtR3lQQXZhSzVsVFVFLTQwMHNKd0xNMlFBWkdMd1NicWNfOWtnRGI4MWZ6blF2YUUxYTVDMTBNeWl1d29NQXJpM0FDSlNMSXF4NE83VUhDXzdXWEJR?oc=5",
-   "source": "다나와 자동차",
-   "feed": "구글뉴스 · 공모전 모집",
-   "published": "2026-12-25T03:27:56+00:00",
-   "first_seen": "2026-12-25T21:41:55+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모",
-    "모집"
-   ],
-   "is_new": false
-  },
-  {
    "id": "81661ec8260d",
    "title": "현대차, ‘2025 캐스퍼 굿즈 디자인 공모전’ 745개 작품 접수 당선작 공개",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPU3RNMWtNbnA0TExlZ01ybl9QUFZUSERabmhZNUE4eVhmZUZudzRHajZ3b211RGhSek9iZzktUVh3OHlJT0ZiTWc3bm5mQV9qREs4aFBiaVFhalFGc182Qk5jdTBndkVaYW9QM3hhS2RuaEtEMVlsZTFXZTdkRmtmdjRJRV9nX3Z2eVBoV3cyMzhGVkt5RDJtZExMc196QQ?oc=5",
@@ -351,34 +452,36 @@
    "is_new": false
   },
   {
-   "id": "820a4cc32b72",
-   "title": "내년 창업지원 4조6943억 원 '역대 최대'…112개 기관 521개 사업 통합공고",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE82eTZiQS1PblFEZGRvX055c1ZBSUZ5Yk1hU0N4YlhuVG5ZYlZvWV9sNHJYR19pdHpGUHRGQ3RKRDRSUjZtUno4Vk12b3Bzd0FrTmVaZ0NMVVFEcWpZRi16aHZ2M3g5aVB2SDh3?oc=5",
-   "source": "ISSUE ON (이슈온)",
+   "id": "530aa28d84f2",
+   "title": "[지원사업] 공동효과형 하반기 공고, 신청 일정부터 체크하세요",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNS1RUUEhDU25IQU01MDRFMDlWTHFtZnFHQlFKa0s0S2x1bFJHTDNXU0pNak5BWllGX3J5V3BROUxBb2VVM1h1akdhRHJreVlLLUlfdlJVaW1nVUFFd2hTZ0VDMUFfNVVVS0N4MDFxVjdTTnZqWDRLMC1YRGd0YUhOY0xrR09IRFlKV1R3?oc=5",
+   "source": "willawip.com",
    "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-24T22:39:12+00:00",
-   "first_seen": "2026-12-25T21:41:55+00:00",
-   "category": "창업",
-   "keywords": [
-    "지원",
-    "공고"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "4300e3dcdc25",
-   "title": "2027 중소기업 R&D 지원사업 총정리, 접수 일정",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5QRFlVY2hyVU5PbHhoOUw1Q2xXcjFOZFQxSkxMaXJKbE50U2tXX3ZZdEgyY0w2VzJaNWRacDBIbHlCWWd6UW1aX3haNkNFdw?oc=5",
-   "source": "브런치",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-24T19:00:07+00:00",
-   "first_seen": "2026-12-25T21:41:55+00:00",
+   "published": "2026-12-25T00:00:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
    "category": "지원사업",
    "keywords": [
     "지원",
-    "접수"
+    "신청",
+    "공고"
    ],
-   "is_new": false
+   "is_new": true
+  },
+  {
+   "id": "2cbb5a6b060f",
+   "title": "[제도] 중소기업 연구인력지원사업(파견) 6월 공고 신청 절차와 마감 시각",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVTVTN2lLWm4wMzBDSE5JSVpVcW1vU0xrdEJMem9Zdlp4ZWpoSUE2elRXeFVsWGJWOGl4T3BmNUFtUk9mTXpjbEh5b1U4MTlWUzlVWklqWTkxaklMS05wWmtUbk55OHVTMFlkZm5LRTQ4WGpnQWoweVI1MFVTUnhlOTFRTWJZeDNIcjVRSTNSUGJOSFNFV0Q4ZDFBSUc?oc=5",
+   "source": "willawip.com",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-25T00:00:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "신청",
+    "공고"
+   ],
+   "is_new": true
   },
   {
    "id": "f79a8d726fa9",
@@ -393,20 +496,6 @@
     "공모",
     "모집",
     "참가"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "6c05d2787e34",
-   "title": "“의료기기·화장품 지원사업, 이제 한 번에 확인하세요”",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBCRnlkN0xiOFlLNGFURGZxUUZwN3NXSVMyaGtyWllPS2FJQWgzclMtR2VPcWJGLUJnM1hZajFyVnBvS3BVQ3J1dVk1OFMtVWZ0c3dPYXpyR3hva1hLRzhadE1vY2UyVVU?oc=5",
-   "source": "메드월드뉴스",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-24T14:08:42+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원"
    ],
    "is_new": false
   },
@@ -426,20 +515,6 @@
    "is_new": false
   },
   {
-   "id": "5fd87962c588",
-   "title": "현대자동차, ‘제10회 현대키즈모터쇼’ 공모전 개최",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9DUWtZWWc4cldma3JPNUc0dWNFOU1RX1FhYl9yaXpTTnhsa2p4Zk9zb21YNG1Uc2lzZGpsSDhCSTJKRG9IWmxGWjRwNlhzNTBsZU0yNUUtcDh3clNURHB4Mm9B?oc=5",
-   "source": "다나와 자동차",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-12-24T12:02:20+00:00",
-   "first_seen": "2026-12-25T21:41:55+00:00",
-   "category": "공모전",
-   "keywords": [
-    "공모"
-   ],
-   "is_new": false
-  },
-  {
    "id": "43ea831494df",
    "title": "중기부, '모두의 창업 프로젝트' 멘토기관 모집…내년 1월14일 마감",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ocm9HWWMxZDFPV29qaTlQTVMtWDB2NVFUaVRPVTE4d0t6bmhqek9iSjFsS094OFBBa01aZzd6ZW9wNTl0U2tHWDJUWnd5UU00ZW8yR0xZTXg5RVdGb25mMm5VNmswcnMw?oc=5",
@@ -452,6 +527,37 @@
     "모집"
    ],
    "is_new": false
+  },
+  {
+   "id": "b41913ee8b7b",
+   "title": "‘제3회 OLMO 발달장애 회화공모전’​ 작품 접수‥9월 18일까지",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5JOVhxSTRLMEhCNHlWNU9SakdaTnJ5aWtPZ1lXY0h3MDdmbnFYVHlMTFFjOWJWM01GS2lzVXVnREhmbHM3Rnd2V1BKM3lfUDZGbm15YVk5U0dlaTJ4RFZxVUpxT1pxYS1tNDNyeVpR0gFyQVVfeXFMT08xY190RGNXbTROdjRUZU9oMVdjNHJrN0FXWGEtTVZBNWRLUWdhTGdLZ0p2SlZQdVQwT3NXMEhmci1URGJmU09qWU40NE5kU0ozMXg5S0xuZ2RVbDFndlhSY3JwaHFnVXpaQjRuVzRYNUF3?oc=5",
+   "source": "에이블뉴스",
+   "feed": "구글뉴스 · 공모전 접수",
+   "published": "2026-12-24T08:44:00+00:00",
+   "first_seen": "2026-12-21T21:46:25+00:00",
+   "category": "공모전",
+   "keywords": [
+    "공모",
+    "접수"
+   ],
+   "is_new": false
+  },
+  {
+   "id": "0a54c4d96860",
+   "title": "장애인기업종합지원센터, ‘제2회 장애인 창업 준비 아카데미’ 참가자 모집",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE81VFZpWVVGamhOQVRrczJ0U2I0MlhTQ1FkUWtRZ29aeXJPOUl0cUc1dklKeUpEaEE1N0NTUHNnS3lvRkZUeDlOcHM1Ry0tSWVVSDFZVUNGMUV0ZW0xbmE5VUFOUEFLVGsyZjJueE5n0gFyQVVfeXFMTXA3TW4wbHJTZlJmSDBkRExUM2dJcEwtRWRCcXBFRDE4OFJoSWl3dDVUcjgxbVFNUzdqTUV1SUpkblRtOVkyaVgxS29kRno1QXdHYnhRUUFxSTc1OVlnU1djMWhSVld1UkFVd2I1YlQtclBn?oc=5",
+   "source": "에이블뉴스",
+   "feed": "구글뉴스 · 창업 지원 모집",
+   "published": "2026-12-24T08:44:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "창업",
+   "keywords": [
+    "모집",
+    "지원",
+    "참가"
+   ],
+   "is_new": true
   },
   {
    "id": "56dd9afe7d16",
@@ -496,22 +602,22 @@
     "모집",
     "지원"
    ],
-   "is_new": true
+   "is_new": false
   },
   {
-   "id": "0d2473427f51",
-   "title": "현대자동차그룹, 미래 모빌리티 혁신 위한 ‘미래기술공모과제’ 접수 시작",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE13Y1BwWmNWOUxOWTkxdFNxOEFpWUx2dzBoYWViXzlFQ0kweE5Hb1AyN3NNdm5mcWxyMFI5Mlk5R0M4SDFOUzZCblUtUEJhMkpkcFlNR0taZ0JPcE1DRUE?oc=5",
+   "id": "edac8fbe979b",
+   "title": "폭스바겐, 첫 전기차 ID.4 사연 모집 'ID. For Dream’ 오너 스토리 공모전",
+   "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9mZ0hSTDZoZkw4dVZOcE5DUWFpSHZXVm9JNGZrNG5lck02X0VCUVc4STlKcXZ2elhGS0Rwa0pIeDlrdktXRGVfN09tLVc?oc=5",
    "source": "다나와 자동차",
-   "feed": "구글뉴스 · 공모전 접수",
-   "published": "2026-12-24T06:58:55+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
+   "feed": "구글뉴스 · 공모전 모집",
+   "published": "2026-12-24T05:16:15+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
    "category": "공모전",
    "keywords": [
     "공모",
-    "접수"
+    "모집"
    ],
-   "is_new": false
+   "is_new": true
   },
   {
    "id": "234f9fb7bd23",
@@ -559,6 +665,21 @@
    "is_new": false
   },
   {
+   "id": "cbc76a935cb5",
+   "title": "진흥원, 2027년 화장품·의료기기 15개 지원사업 사전공고 공개",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93aldrVUl0NjFZMWhsd29uTjZHRmUta0ZsZXJwZVFwakZlSEhOOGdqaFdoenR5OHRZTDJINmRFUFZYM0xCTVpKbnBWQ1NGNHhxd0o2M2RwMW1GM2EwRVotU0FwNm5aOWFP?oc=5",
+   "source": "장업신문",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-24T02:01:35+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원",
+    "공고"
+   ],
+   "is_new": true
+  },
+  {
    "id": "4ac774340475",
    "title": "정부, 내년 역대 최대 창업지원... 4조6943억원",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE81a3RFNEMzcWdVWHlfeDZBSzh3eV9fYmoyOV9vbDFpdVlGaEIyV28zdmNHX01FTnJUTDh2R3c5UG13MU5sMGZKMjNlRjdDTGJXVl9MS1hWTEFSSnJnY0Q3WXRPQWMyaThnZVHSAW5BVV95cUxOM0ZUd1gxNVpLa1dLNklFZUNnb0UyVDBnUGdxVElqanhTNnJ1VFF6RUN4djktSFItZEZnRDlNX3R2bmdBaUFqR2RfYndSR0NweUZyN29XaFBFQUgwNnRrRjdlblRaNWRKeGpKZ1ZxQQ?oc=5",
@@ -567,20 +688,6 @@
    "published": "2026-12-24T01:53:59+00:00",
    "first_seen": "2026-12-24T21:43:09+00:00",
    "category": "창업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "b0d88eb796d5",
-   "title": "중기부, 2027년 창업지원 4조 6,943억 역대 최대…사업화·융자에 화력 집중",
-   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBUOVdUb0lxalRTY003Ti1lZTFGeERpWDN6Z1RrM21EdVZYRTc4a1NTTENLNEx6OEthVUJvajhIWktpMzBDa2RNcXlPRzQtM1pNM05CVG5PcDlObkxVNzZqYTB3U2I?oc=5",
-   "source": "위런치",
-   "feed": "구글뉴스 · 창업 지원 모집",
-   "published": "2026-12-24T01:33:30+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
-   "category": "지원사업",
    "keywords": [
     "지원"
    ],
@@ -599,6 +706,20 @@
     "지원"
    ],
    "is_new": false
+  },
+  {
+   "id": "655afa8a0627",
+   "title": "“2027년 지원사업, 한 번에 확인하세요”",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE12SlJKamhzNndwamNLSjRZbDhsYmdJR0pJU1JLVmpWdWRMY2ZwM3BfNWVxSG5ZbXdDVTVMa2tTVWdHQzBmYVZPbnh1RTRmVG1LVHN0cmZkdnVsUGhDTjRGV0FtMmIzUjdDaXlJ?oc=5",
+   "source": "재활뉴스",
+   "feed": "구글뉴스 · 지원사업 공고",
+   "published": "2026-12-24T01:01:37+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "지원사업",
+   "keywords": [
+    "지원"
+   ],
+   "is_new": true
   },
   {
    "id": "a264a0599049",
@@ -656,21 +777,6 @@
    "keywords": [
     "모집",
     "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "74995d32001b",
-   "title": "라이트재단, 에볼라 대비·대응 진단기술 연구지원사업 공고",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSm5LSWVuTGhxYS1aX01EZm9SRFV0RjNoeXFOMFQzcFBTNUpQTDJYaHBnQVBCVDlBQjVwUHFVV0ZWSkJPMXYzUU9pTWRfU2hoUklleWllZ1dJaXdXT0FKZXZ2NmxxOTF2amo0YmR5NmlWeVB4UXRsWVl1YnhiU0kzekJZbFRPci1LcnhCYnNnVEN0Wm9SaW9MUGpjUlpfSVE?oc=5",
-   "source": "약업닷컴",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-24T00:05:35+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원",
-    "공고"
    ],
    "is_new": false
   },
@@ -751,21 +857,6 @@
    "is_new": false
   },
   {
-   "id": "896b2d8c7ecd",
-   "title": "[지원사업] 전담은행 투자지원, 충청·강원권은 왜 또 공고됐나",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMW5WWXhjZmdmaTk5NG5ITFdXUlJVaWF3cmZBemJNa1oyck9OeVhJRFdfVkhtZFo5ZzJObTlBZmp2SG5wQW5OaTNuaWFUcld5cnBWYzRpYy1IeG9hZ0VnZkZpUU9ZdlhmYUNZc0dXcUFHMUZWVDlpNko3Q2pYUXNlZXdNZXBVS2oxdEpWaG82bUJ3Snd4MkV5Sms3SzFhQ1NjTy1aTA?oc=5",
-   "source": "willawip.com",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-24T00:00:00+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원",
-    "공고"
-   ],
-   "is_new": false
-  },
-  {
    "id": "5fb022bcd35a",
    "title": "중기부, 내년 창업 지원 예산 4조6943억원…역대 최대",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZEZHSXFHRmltSTBqQVF5V0RDYTU4RmJ1SGRkYWNiLUlYNnRvZUV1MWpJVl94enN5clJKUFdwN1FWME5GTnVOMHJCY1h3VEFkOFA2Y2FvNElwZUo0Slp6MVVJYVVYdw?oc=5",
@@ -780,6 +871,20 @@
    "is_new": false
   },
   {
+   "id": "c27488e9b1e7",
+   "title": "내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1YQTROc3VtbzV2dnZxb1l2Rlg3NWlFdUJxT0FoRmhaRUpid3RzTEtPbTFYV1hTUXp2R0ZFc3l2NkRrTlBEd2Nid1lJN0d3QzNVZ2tRamFB?oc=5",
+   "source": "인천타임스",
+   "feed": "구글뉴스 · 창업 지원 모집",
+   "published": "2026-12-23T22:21:00+00:00",
+   "first_seen": "2026-12-28T21:44:00+00:00",
+   "category": "창업",
+   "keywords": [
+    "지원"
+   ],
+   "is_new": true
+  },
+  {
    "id": "8e6df64b3521",
    "title": "2027년 중앙부처 및 지방정부 창업지원사업 통합공고",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9DejRLcGVTRWZkaHRMYXlJNi1OZ29kdy1OUF9FWS1LeHJrNXk2ZDhXakFoa2YzTDBEYkFTOWdRU003dlRhVkgwX2VlMnZjUEhVYnNlMGd3VUJEVWFG?oc=5",
@@ -791,107 +896,6 @@
    "keywords": [
     "지원",
     "공고"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "3c6ebbae6d6c",
-   "title": "내년 창업지원 역대 최대 4.7조원…어떤 지원 받을 수 있나",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFAwdW5waGFYLWpoY2toZjBMckU2X1hBTlV6MjlJNnJzMHA4aXFSNm14dGhVUElJM3hxb1owdXp0cmxrQUdQTkx6aUdoUHNMbXhaTVViZXE2Ul8zTkRfSlVVOVlDdzFjd29vVDVN?oc=5",
-   "source": "솔루션뉴스",
-   "feed": "구글뉴스 · 창업 지원 모집",
-   "published": "2026-12-23T21:15:00+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
-   "category": "창업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "c4227bd10125",
-   "title": "구리시, 2027년 소규모 공동주택 보조금 지원사업 신청 접수",
-   "link": "https://news.google.com/rss/articles/CBMiP0FVX3lxTE9XWGtwc1FhSEdpYzNVVlZaNWNtV3lVUDBXWlNFSDdxeFBYUjNTSzA2TnRFRGp1RXdIZXZqQTJ0NA?oc=5",
-   "source": "미디어타임즈",
-   "feed": "구글뉴스 · 보조금 신청",
-   "published": "2026-12-23T19:32:12+00:00",
-   "first_seen": "2026-12-24T21:43:09+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원",
-    "접수",
-    "신청"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "91195715cab3",
-   "title": "2027 정부지원사업 강의에서 나온 주요 질문 정리",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5BdjNNYk5XQTJqdjlrZm5meldMcWhSWTIycndkTmVQbGFnZ3JOckF3R1piYzN2azc3aHJkZVY3VVNqOFBIVVMzQi1Fb2x1UQ?oc=5",
-   "source": "브런치",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-23T16:00:26+00:00",
-   "first_seen": "2026-12-27T21:38:06+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": true
-  },
-  {
-   "id": "61077fa4c7f1",
-   "title": "내년 창업지원 4조7000억원 역대 최대…신규 모집에만 3조7500억원",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sVXBXZUx0YVc4dWRuSEF0bkw0dUVhNWhHZ29nUzVqMDRtLVgtQnViNlRXQTdHUUZETFpfTF9Eblk2Y3lyaG53enNzTkJ0VU9CbkdlNA?oc=5",
-   "source": "더글로벌기빙뉴스",
-   "feed": "구글뉴스 · 창업 지원 모집",
-   "published": "2026-12-23T13:23:00+00:00",
-   "first_seen": "2026-12-23T21:43:52+00:00",
-   "category": "창업",
-   "keywords": [
-    "모집",
-    "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "a7ceea5d7878",
-   "title": "12월 23일 기준, 2027년 1월 초 마감 정부지원사업 실무 체크리스트 수출·마케팅 담당자 편",
-   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAwNEUzdkJ0QjhMZUNCZUF2cUhvMllIdU5qTy1vNGF5ZmVoeGs1Q0Y2RUdyZFNid2F6ZWJTQUtKaHZDejAxVmMyaGo4QjU5QXc?oc=5",
-   "source": "아이보스",
-   "feed": "구글뉴스 · 지원사업 공고",
-   "published": "2026-12-23T12:17:21+00:00",
-   "first_seen": "2026-12-23T21:43:52+00:00",
-   "category": "지원사업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "3adafeda4aae",
-   "title": "내년 창업지원 예산 4조 6943억 원 '역대 최대'…올해보다 35.5%↑",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9icXlrTm1uMnJ5Vy03LTA5N0lxa1pqUWZTMjBidmx0ZHVRUmJzUFR2NjE5YTFSS0tZbFRDSHgxMGFqajlsZ01ORVBlQnZ6ZGV6RmRzZzhOMXFDVS01Vnc?oc=5",
-   "source": "한국방송뉴스",
-   "feed": "구글뉴스 · 창업 지원 모집",
-   "published": "2026-12-23T11:48:49+00:00",
-   "first_seen": "2026-12-23T21:43:52+00:00",
-   "category": "창업",
-   "keywords": [
-    "지원"
-   ],
-   "is_new": false
-  },
-  {
-   "id": "5df5c65d6451",
-   "title": "중기부, 2027년 창업지원 4조 6,943억 원, 역대 최대 규모",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1VaUNvTklqQjJpaEhTblRLNzZOOS1uRkpPakpVSWZPVlNWbFp3TFYtc25BOEhWNE9TMnlkT0tycm9vLVdHcW9mOFBhcFBHY21PYUViaHVWSUx3UHJiaWZaS0pVUU8xenN1TFdSb2pvM3F2WUVp?oc=5",
-   "source": "글로벌뉴스통신GNA",
-   "feed": "구글뉴스 · 창업 지원 모집",
-   "published": "2026-12-23T10:11:15+00:00",
-   "first_seen": "2026-12-23T21:43:52+00:00",
-   "category": "창업",
-   "keywords": [
-    "지원"
    ],
    "is_new": false
   }
