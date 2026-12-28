@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDII Deduction Calculator</title>
+<meta name="description" content="Compute the deemed tangible income return, foreign-derived intangible income, the Section 250 FDII deduction and the resulting corporate tax saved.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fdii-deduction-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fdii-deduction-calculator.html">
+<meta property="og:title" content="FDII Deduction Calculator">
+<meta property="og:description" content="Compute the deemed tangible income return, foreign-derived intangible income, the Section 250 FDII deduction and the resulting corporate tax saved.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FDII Deduction Calculator">
+<meta name="twitter:description" content="Compute the deemed tangible income return, foreign-derived intangible income, the Section 250 FDII deduction and the resulting corporate tax saved.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FDII Deduction Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fdii-deduction-calculator.html",
+  "description": "Compute the deemed tangible income return, foreign-derived intangible income, the Section 250 FDII deduction and the resulting corporate tax saved.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>FDII Deduction Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute the deemed tangible income return, foreign-derived intangible income, the Section 250 FDII deduction and the resulting corporate tax saved.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="saas_micro_deii">Deduction-eligible foreign-derived income (USD)</label><input id="saas_micro_deii" name="saas_micro_deii" type="number" step="any" value="980000"></div>
+<div class="field"><label for="saas_micro_qbai">Qualified business asset investment (USD)</label><input id="saas_micro_qbai" name="saas_micro_qbai" type="number" step="any" value="4900000"></div>
+<div class="field"><label for="saas_micro_deemed_return_pct">Deemed return on QBAI (%)</label><input id="saas_micro_deemed_return_pct" name="saas_micro_deemed_return_pct" type="number" step="any" value="10"></div>
+<div class="field"><label for="saas_micro_fdii_deduction_pct">FDII deduction percentage (%)</label><input id="saas_micro_fdii_deduction_pct" name="saas_micro_fdii_deduction_pct" type="number" step="any" value="37.5"></div>
+<div class="field"><label for="saas_micro_corporate_rate_pct">Corporate tax rate (%)</label><input id="saas_micro_corporate_rate_pct" name="saas_micro_corporate_rate_pct" type="number" step="any" value="21"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Deemed tangible income return</span><strong id="out_deemed_tangible_income">-</strong></div>
+<div class="outrow"><span>Foreign-derived intangible income</span><strong id="out_fdii">-</strong></div>
+<div class="outrow"><span>Section 250 FDII deduction</span><strong id="out_deduction">-</strong></div>
+<div class="outrow"><span>Corporate tax saved</span><strong id="out_tax_saved">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">deemed_tangible_income = saas_micro_qbai * saas_micro_deemed_return_pct/100; fdii = max(0, saas_micro_deii - deemed_tangible_income); deduction = fdii * saas_micro_fdii_deduction_pct/100; tax_saved = deduction * saas_micro_corporate_rate_pct/100  |  saas_micro_deii = 980000; saas_micro_qbai = 4900000; saas_micro_deemed_return_pct = 10; saas_micro_fdii_deduction_pct = 37.5; saas_micro_corporate_rate_pct = 21</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/250">https://www.law.cornell.edu/uscode/text/26/250</a> — Statutory text of IRC 250: foreign-derived intangible income and GILTI deduction percentages (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/951A">https://www.law.cornell.edu/uscode/text/26/951A</a> — Statutory text of IRC 951A: global intangible low-taxed income inclusion and net deemed tangible income return (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRS guidance on Section 250 deductions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const saas_micro_deii = parseFloat(document.getElementById('saas_micro_deii').value);
+const saas_micro_qbai = parseFloat(document.getElementById('saas_micro_qbai').value);
+const saas_micro_deemed_return_pct = parseFloat(document.getElementById('saas_micro_deemed_return_pct').value);
+const saas_micro_fdii_deduction_pct = parseFloat(document.getElementById('saas_micro_fdii_deduction_pct').value);
+const saas_micro_corporate_rate_pct = parseFloat(document.getElementById('saas_micro_corporate_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(saas_micro_deii) || !isFinite(saas_micro_qbai) || !isFinite(saas_micro_deemed_return_pct) || !isFinite(saas_micro_fdii_deduction_pct) || !isFinite(saas_micro_corporate_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const deemed_tangible_income = ((saas_micro_qbai * saas_micro_deemed_return_pct) / 100);
+const fdii = Math.max(0, (saas_micro_deii - deemed_tangible_income));
+const deduction = ((fdii * saas_micro_fdii_deduction_pct) / 100);
+const tax_saved = ((deduction * saas_micro_corporate_rate_pct) / 100);
+const numericOutputs = [deemed_tangible_income, fdii, deduction, tax_saved];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_deemed_tangible_income').textContent = fmtUsd(deemed_tangible_income * 1);
+document.getElementById('out_fdii').textContent = fmtUsd(fdii * 1);
+document.getElementById('out_deduction').textContent = fmtUsd(deduction * 1);
+document.getElementById('out_tax_saved').textContent = fmtUsd(tax_saved * 1);
+document.getElementById('worked').textContent =
+  "deemed_tangible_income = saas_micro_qbai * saas_micro_deemed_return_pct/100; fdii = max(0, saas_micro_deii - deemed_tangible_income); deduction = fdii * saas_micro_fdii_deduction_pct/100; tax_saved = deduction * saas_micro_corporate_rate_pct/100" + '  |  ' +
+  ["saas_micro_deii = " + saas_micro_deii, "saas_micro_qbai = " + saas_micro_qbai, "saas_micro_deemed_return_pct = " + saas_micro_deemed_return_pct, "saas_micro_fdii_deduction_pct = " + saas_micro_fdii_deduction_pct, "saas_micro_corporate_rate_pct = " + saas_micro_corporate_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

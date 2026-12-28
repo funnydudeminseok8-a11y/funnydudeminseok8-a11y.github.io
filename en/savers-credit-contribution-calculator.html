@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saver's Credit Contribution Calculator</title>
+<meta name="description" content="Combine 401(k) and IRA contributions, cap the eligible amount, test the AGI cutoff and apply the Saver&#x27;s Credit rate to see the credit earned.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/savers-credit-contribution-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/savers-credit-contribution-calculator.html">
+<meta property="og:title" content="Saver&#x27;s Credit Contribution Calculator">
+<meta property="og:description" content="Combine 401(k) and IRA contributions, cap the eligible amount, test the AGI cutoff and apply the Saver&#x27;s Credit rate to see the credit earned.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Saver&#x27;s Credit Contribution Calculator">
+<meta name="twitter:description" content="Combine 401(k) and IRA contributions, cap the eligible amount, test the AGI cutoff and apply the Saver&#x27;s Credit rate to see the credit earned.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Saver's Credit Contribution Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/savers-credit-contribution-calculator.html",
+  "description": "Combine 401(k) and IRA contributions, cap the eligible amount, test the AGI cutoff and apply the Saver's Credit rate to see the credit earned.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Saver's Credit Contribution Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Combine 401(k) and IRA contributions, cap the eligible amount, test the AGI cutoff and apply the Saver's Credit rate to see the credit earned.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="single_low_contributions_401k">401(k) contributions (USD)</label><input id="single_low_contributions_401k" name="single_low_contributions_401k" type="number" step="any" value="2400"></div>
+<div class="field"><label for="single_low_contributions_ira">Traditional IRA contributions (USD)</label><input id="single_low_contributions_ira" name="single_low_contributions_ira" type="number" step="any" value="1200"></div>
+<div class="field"><label for="single_low_contribution_cap">Credit-eligible contribution cap (USD)</label><input id="single_low_contribution_cap" name="single_low_contribution_cap" type="number" step="any" value="800.0"></div>
+<div class="field"><label for="single_low_agi">Adjusted gross income (USD)</label><input id="single_low_agi" name="single_low_agi" type="number" step="any" value="24000"></div>
+<div class="field"><label for="single_low_cutoff_agi">AGI cutoff for any credit (USD)</label><input id="single_low_cutoff_agi" name="single_low_cutoff_agi" type="number" step="any" value="31600"></div>
+<div class="field"><label for="single_low_saver_rate_pct">Credit rate (%)</label><input id="single_low_saver_rate_pct" name="single_low_saver_rate_pct" type="number" step="any" value="10"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Total retirement contributions</span><strong id="out_total_contributions">-</strong></div>
+<div class="outrow"><span>Credit-eligible amount</span><strong id="out_eligible_amount">-</strong></div>
+<div class="outrow"><span>Saver&#x27;s credit</span><strong id="out_credit">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">total_contributions = single_low_contributions_401k + single_low_contributions_ira; eligible_amount = min(total_contributions, single_low_contribution_cap); eligible_status = &quot;Yes&quot; if single_low_agi &lt;= single_low_cutoff_agi else &quot;No&quot;; credit = eligible_amount * single_low_saver_rate_pct/100 if single_low_agi &lt;= single_low_cutoff_agi else 0; share_eligible_pct = eligible_amount / max(1, total_contributions) * 100  |  single_low_contributions_401k = 2400; single_low_contributions_ira = 1200; single_low_contribution_cap = 800.0; single_low_agi = 24000; single_low_cutoff_agi = 31600; single_low_saver_rate_pct = 10</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/25B">https://www.law.cornell.edu/uscode/text/26/25B</a> — Statutory text of IRC 25B: retirement savings contribution credit rates, AGI tiers and $2,000 contribution cap (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/retirement-plans">https://www.irs.gov/retirement-plans</a> — IRS retirement plans guidance on contributions and credits (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const single_low_contributions_401k = parseFloat(document.getElementById('single_low_contributions_401k').value);
+const single_low_contributions_ira = parseFloat(document.getElementById('single_low_contributions_ira').value);
+const single_low_contribution_cap = parseFloat(document.getElementById('single_low_contribution_cap').value);
+const single_low_agi = parseFloat(document.getElementById('single_low_agi').value);
+const single_low_cutoff_agi = parseFloat(document.getElementById('single_low_cutoff_agi').value);
+const single_low_saver_rate_pct = parseFloat(document.getElementById('single_low_saver_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(single_low_contributions_401k) || !isFinite(single_low_contributions_ira) || !isFinite(single_low_contribution_cap) || !isFinite(single_low_agi) || !isFinite(single_low_cutoff_agi) || !isFinite(single_low_saver_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_contributions = (single_low_contributions_401k + single_low_contributions_ira);
+const eligible_amount = Math.min(total_contributions, single_low_contribution_cap);
+const eligible_status = ((single_low_agi <= single_low_cutoff_agi) ? "Yes" : "No");
+const credit = ((single_low_agi <= single_low_cutoff_agi) ? ((eligible_amount * single_low_saver_rate_pct) / 100) : 0);
+const share_eligible_pct = ((eligible_amount / Math.max(1, total_contributions)) * 100);
+const numericOutputs = [total_contributions, eligible_amount, credit];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_total_contributions').textContent = fmtUsd(total_contributions * 1);
+document.getElementById('out_eligible_amount').textContent = fmtUsd(eligible_amount * 1);
+document.getElementById('out_credit').textContent = fmtUsd(credit * 1);
+document.getElementById('worked').textContent =
+  "total_contributions = single_low_contributions_401k + single_low_contributions_ira; eligible_amount = min(total_contributions, single_low_contribution_cap); eligible_status = \"Yes\" if single_low_agi <= single_low_cutoff_agi else \"No\"; credit = eligible_amount * single_low_saver_rate_pct/100 if single_low_agi <= single_low_cutoff_agi else 0; share_eligible_pct = eligible_amount / max(1, total_contributions) * 100" + '  |  ' +
+  ["single_low_contributions_401k = " + single_low_contributions_401k, "single_low_contributions_ira = " + single_low_contributions_ira, "single_low_contribution_cap = " + single_low_contribution_cap, "single_low_agi = " + single_low_agi, "single_low_cutoff_agi = " + single_low_cutoff_agi, "single_low_saver_rate_pct = " + single_low_saver_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

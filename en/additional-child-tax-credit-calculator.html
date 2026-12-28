@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Additional Child Tax Credit Calculator</title>
+<meta name="description" content="Compute the refundable additional child tax credit from earned income above $2,500, capped per child and by the allowed child tax credit.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/additional-child-tax-credit-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/additional-child-tax-credit-calculator.html">
+<meta property="og:title" content="Additional Child Tax Credit Calculator">
+<meta property="og:description" content="Compute the refundable additional child tax credit from earned income above $2,500, capped per child and by the allowed child tax credit.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Additional Child Tax Credit Calculator">
+<meta name="twitter:description" content="Compute the refundable additional child tax credit from earned income above $2,500, capped per child and by the allowed child tax credit.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Additional Child Tax Credit Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/additional-child-tax-credit-calculator.html",
+  "description": "Compute the refundable additional child tax credit from earned income above $2,500, capped per child and by the allowed child tax credit.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Additional Child Tax Credit Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute the refundable additional child tax credit from earned income above $2,500, capped per child and by the allowed child tax credit.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="single_low_allowed_credit">Allowed child tax credit (USD)</label><input id="single_low_allowed_credit" name="single_low_allowed_credit" type="number" step="any" value="1640"></div>
+<div class="field"><label for="single_low_earned_income">Earned income (USD)</label><input id="single_low_earned_income" name="single_low_earned_income" type="number" step="any" value="16800"></div>
+<div class="field"><label for="single_low_earned_threshold">Earned income threshold (USD)</label><input id="single_low_earned_threshold" name="single_low_earned_threshold" type="number" step="any" value="1000"></div>
+<div class="field"><label for="single_low_refundable_rate_pct">Refundable credit rate (%)</label><input id="single_low_refundable_rate_pct" name="single_low_refundable_rate_pct" type="number" step="any" value="15"></div>
+<div class="field"><label for="single_low_max_refundable_per_child">Maximum refundable credit per child (USD)</label><input id="single_low_max_refundable_per_child" name="single_low_max_refundable_per_child" type="number" step="any" value="680.0"></div>
+<div class="field"><label for="single_low_qualifying_children">Qualifying children</label><input id="single_low_qualifying_children" name="single_low_qualifying_children" type="number" step="any" value="2"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Tentative refundable credit</span><strong id="out_tentative_refundable">-</strong></div>
+<div class="outrow"><span>Refundable additional child credit</span><strong id="out_refundable_actc">-</strong></div>
+<div class="outrow"><span>Nonrefundable credit</span><strong id="out_nonrefundable_credit">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">earned_above_threshold = max(0, single_low_earned_income - single_low_earned_threshold); tentative_refundable = earned_above_threshold * single_low_refundable_rate_pct/100; cap = single_low_max_refundable_per_child * single_low_qualifying_children; refundable_actc = min(tentative_refundable, cap, single_low_allowed_credit); nonrefundable_credit = single_low_allowed_credit - refundable_actc  |  single_low_allowed_credit = 1640; single_low_earned_income = 16800; single_low_earned_threshold = 1000; single_low_refundable_rate_pct = 15; single_low_max_refundable_per_child = 680.0; single_low_qualifying_children = 2</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit">https://www.irs.gov/credits-deductions/individuals/child-tax-credit</a> — IRS Child Tax Credit page: credit amount, phase-out thresholds and refundable additional credit (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/24">https://www.law.cornell.edu/uscode/text/26/24</a> — Statutory text of IRC 24: child tax credit, phase-out and refundable portion (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const single_low_allowed_credit = parseFloat(document.getElementById('single_low_allowed_credit').value);
+const single_low_earned_income = parseFloat(document.getElementById('single_low_earned_income').value);
+const single_low_earned_threshold = parseFloat(document.getElementById('single_low_earned_threshold').value);
+const single_low_refundable_rate_pct = parseFloat(document.getElementById('single_low_refundable_rate_pct').value);
+const single_low_max_refundable_per_child = parseFloat(document.getElementById('single_low_max_refundable_per_child').value);
+const single_low_qualifying_children = parseFloat(document.getElementById('single_low_qualifying_children').value);
+const msg = document.getElementById('msg');
+if (!isFinite(single_low_allowed_credit) || !isFinite(single_low_earned_income) || !isFinite(single_low_earned_threshold) || !isFinite(single_low_refundable_rate_pct) || !isFinite(single_low_max_refundable_per_child) || !isFinite(single_low_qualifying_children)) { msg.textContent = 'Enter a number in every field.'; return; }
+const earned_above_threshold = Math.max(0, (single_low_earned_income - single_low_earned_threshold));
+const tentative_refundable = ((earned_above_threshold * single_low_refundable_rate_pct) / 100);
+const cap = (single_low_max_refundable_per_child * single_low_qualifying_children);
+const refundable_actc = Math.min(tentative_refundable, cap, single_low_allowed_credit);
+const nonrefundable_credit = (single_low_allowed_credit - refundable_actc);
+const numericOutputs = [tentative_refundable, refundable_actc, nonrefundable_credit];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_tentative_refundable').textContent = fmtUsd(tentative_refundable * 1);
+document.getElementById('out_refundable_actc').textContent = fmtUsd(refundable_actc * 1);
+document.getElementById('out_nonrefundable_credit').textContent = fmtUsd(nonrefundable_credit * 1);
+document.getElementById('worked').textContent =
+  "earned_above_threshold = max(0, single_low_earned_income - single_low_earned_threshold); tentative_refundable = earned_above_threshold * single_low_refundable_rate_pct/100; cap = single_low_max_refundable_per_child * single_low_qualifying_children; refundable_actc = min(tentative_refundable, cap, single_low_allowed_credit); nonrefundable_credit = single_low_allowed_credit - refundable_actc" + '  |  ' +
+  ["single_low_allowed_credit = " + single_low_allowed_credit, "single_low_earned_income = " + single_low_earned_income, "single_low_earned_threshold = " + single_low_earned_threshold, "single_low_refundable_rate_pct = " + single_low_refundable_rate_pct, "single_low_max_refundable_per_child = " + single_low_max_refundable_per_child, "single_low_qualifying_children = " + single_low_qualifying_children].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

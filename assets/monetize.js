@@ -111,7 +111,8 @@
               "caffeine", "drug", "iv-drip", "body-surface-area", "nutrition", "cooper", "vo2max", "treadmill",
               "cycling", "rowing", "concept2", "relay", "riegel", "wilks", "powerlifting", "cha2ds2",
               "running", "stride", "mean-arterial", "widmark", "one-rep", "epley", "negative-split",
-              "medicare", "flu-season", "hemodialysis", "ultrafiltration", "pure-tone", "sprint-capacity", "glasgow", "meld", "michaelis-menten", "indoor-co2", "capitation", "telehealth", "deductible", "out-of-pocket", "copay-card"],
+              "medicare", "flu-season", "hemodialysis", "ultrafiltration", "pure-tone", "sprint-capacity", "glasgow", "meld", "michaelis-menten", "indoor-co2", "capitation", "telehealth", "deductible", "out-of-pocket", "copay-card",
+              "part-b", "part-d"],
             q: "fitness and health books",
             text: { ko: "", en: "Fitness & health picks on Amazon" }
           },
@@ -126,7 +127,8 @@
               "backup", "raid", "ram", "dithering", "type-scale", "font-size",
               "cmyk", "hsl", "rgb", "luminance", "video", "slow-motion", "tcp", "egress", "cache-hit", "password-entropy", "mebibyte", "keyword-density",
               "habit", "ai-slop", "bounce-rate", "browser-extensions", "content-security-policy", "unit-tests", "ean-13", "ics-calendar", "disclaimers", "evergreen", "keyboard-friendly", "kibibytes", "login-walls", "mobile-first", "content-pipelines", "php", "pomodoro", "postgresql", "prompt-templates", "red-teaming", "ai-workflows", "spreadsheet", "time-zone-math", "tls-certificates", "jwts", "unicode", "embedding-vector", "dataframe", "btree", "cloudwatch", "erlang", "influencer", "ugc-usage", "splice-connector", "stepper-steps", "fiber-link", "poe-power", "canonical", "lakehouse", "redis", "autoscaling", "iops", "database-burst", "llm", "ad-server", "viewable-impression", "geo-experiment", "search-term",
-              "moe", "rag", "epss", "kev", "vulnerability", "quorum", "tokens-per-word", "vocabulary-coverage", "context-window"],
+              "moe", "rag", "epss", "kev", "vulnerability", "quorum", "tokens-per-word", "vocabulary-coverage", "context-window",
+              "data-center", "nist"],
             q: "programming and productivity books",
             text: { ko: "", en: "Programming & productivity picks on Amazon" }
           },
@@ -137,7 +139,8 @@
               "nvis", "swr", "star-trail", "focus-stacking", "time-lapse", "welding", "cnc", "3d-print",
               "laser-engrave", "pcb", "solder", "esc", "hydraulic", "pulley", "torque", "bearing", "rope",
               "lanyard", "ferrata", "propeller", "draft", "anchor-scope", "fall-factor", "gear-ratio",
-              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor", "capstan", "hammock", "orienteering", "river-crossing", "tipi", "radar", "slackline", "skydiving", "kitesurfing", "surf-wave", "tent-volume", "snowmaking", "sling-tension", "emergency-water", "tcg-deck", "vfr-fuel", "slip-revenue", "farriery"],
+              "airsoft", "ballistics", "scuba", "nitrox", "ski", "acclimatization", "fish-weight", "foraging",               "aprs", "digipeater", "vswr", "path-loss", "friis", "waveguide", "noise-floor", "capstan", "hammock", "orienteering", "river-crossing", "tipi", "radar", "slackline", "skydiving", "kitesurfing", "surf-wave", "tent-volume", "snowmaking", "sling-tension", "emergency-water", "tcg-deck", "vfr-fuel", "slip-revenue", "farriery",
+              "imo"],
             q: "outdoor hobby and maker gear",
             text: { ko: "", en: "Outdoor & maker gear on Amazon" }
           },
@@ -156,7 +159,8 @@
               "youtube", "rpm", "inventory", "freight", "volumetric", "warehouse", "container",
               "delivery-stop", "food-cost", "down-payment", "price-per-square-foot", "security-deposit", "kelly", "markup", "stacked-discount", "two-coupon", "rent-share", "price-per-100g", "grocery", "annuity", "sharpe", "cagr", "compound-growth", "annualized-return", "ratio-split",
               "fisher-equation", "irs", "savers-match", "social-security", "black-scholes", "implied-volatility", "child-support", "employee-turnover", "coinsurance", "va-disability", "collateral", "dodd-frank", "endowment", "grat", "medicaid", "409a", "camt", "ofac", "compensation-band", "fringe-benefit", "labor-burden", "indirect-cost", "pay-range",
-              "45v", "45x", "45z", "asc350", "asc480", "asc740", "asc810", "elective-pay", "energy-community", "erisa", "fbt", "gasb68", "gasb96", "gdpr", "gewerbesteuer", "investment-company", "low-income-bonus", "msr", "norway-petroleum", "nsfr", "nuclear-ptc", "1446f", "162m", "3c1", "simm", "spain-patent-box", "stablecoin", "sdlt", "340b", "retail"],
+              "45v", "45x", "45z", "asc350", "asc480", "asc740", "asc810", "elective-pay", "energy-community", "erisa", "fbt", "gasb68", "gasb96", "gdpr", "gewerbesteuer", "investment-company", "low-income-bonus", "msr", "norway-petroleum", "nsfr", "nuclear-ptc", "1446f", "162m", "3c1", "simm", "spain-patent-box", "stablecoin", "sdlt", "340b", "retail",
+              "wash-sale", "charitable", "installment", "excess-business", "461l", "6655", "fdii", "foreign-source", "section-904", "gilti", "nol", "section-382", "nubig", "section-250", "uspto", "home-sale", "eitc", "physical-presence", "related-party"],
             q: "personal finance and tax books",
             text: { ko: "", en: "Money & tax picks on Amazon" }
           },
@@ -176,7 +180,8 @@
               "aquaponics", "dwc", "hydroponic", "grow-light", "ppfd", "frost", "compost", "orchid",
               "succulent", "terrarium", "bonsai", "acorn", "foraged", "catering", "party", "brewing",
               "firewood", "greenhouse", "pool", "rain-volume", "rainwater", "chicken-feed", "pool-volume", "water-heating", "bookshelf", "pergola", "wardrobe", "carpet", "window-film", "topsoil",
-              "dishwasher", "pond-volume", "dryer-vent", "crawl-space", "ventilation-rate", "humidification", "barrel-angels", "tincture", "paddock", "incubator", "milk-cooling", "refrigerator", "sprayer-nozzle", "enology"],
+              "dishwasher", "pond-volume", "dryer-vent", "crawl-space", "ventilation-rate", "humidification", "barrel-angels", "tincture", "paddock", "incubator", "milk-cooling", "refrigerator", "sprayer-nozzle", "enology",
+              "irrigation", "watersense"],
             q: "home kitchen and garden essentials",
             text: { ko: "", en: "Home, kitchen & garden picks on Amazon" }
           },
@@ -195,7 +200,8 @@
               "rafter", "shingle", "roof", "router-bit", "snow-load", "stair", "riser", "sump-pump",
               "tankless", "trench", "shoring", "voltage", "wire-gauge", "ampacity", "well-pump",
               "pressure-tank", "btu", "evaporative-cooler", "air-compressor",
-              "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts", "capacitive", "inductive", "reactance", "capacitor", "parallel-resistors", "rc-cutoff", "rl-time", "lc-resonance", "rlc", "led-series", "dbm", "transformer", "three-phase", "heat-pump", "ladder", "paver", "skin-depth", "archimedes", "circular-arch", "suspension-bridge", "waterwheel", "darcy-weisbach", "poiseuille", "wind-turbine", "geodesic", "slope-gradient", "demand-charge", "vfd-sizing", "bend-deduction", "bolt-shear", "helical-spring", "injection-molding", "centrifugal-pump", "fan-affinity", "geothermal", "earthwork", "detention-basin", "hydrant", "traffic-signal", "superelevation", "sign-illumination", "blacksmith", "millwright", "wheelwright", "railroad", "groundwater", "drilling", "gear", "cryogenics", "wood-preservation", "stonemasonry", "tunneling", "oscillator", "filter", "inductor", "slating", "adc", "steel-beam", "gdt", "aia-g702", "pay-application", "construction-percent", "substantial-completion", "retainage", "interconnection"],
+              "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts", "capacitive", "inductive", "reactance", "capacitor", "parallel-resistors", "rc-cutoff", "rl-time", "lc-resonance", "rlc", "led-series", "dbm", "transformer", "three-phase", "heat-pump", "ladder", "paver", "skin-depth", "archimedes", "circular-arch", "suspension-bridge", "waterwheel", "darcy-weisbach", "poiseuille", "wind-turbine", "geodesic", "slope-gradient", "demand-charge", "vfd-sizing", "bend-deduction", "bolt-shear", "helical-spring", "injection-molding", "centrifugal-pump", "fan-affinity", "geothermal", "earthwork", "detention-basin", "hydrant", "traffic-signal", "superelevation", "sign-illumination", "blacksmith", "millwright", "wheelwright", "railroad", "groundwater", "drilling", "gear", "cryogenics", "wood-preservation", "stonemasonry", "tunneling", "oscillator", "filter", "inductor", "slating", "adc", "steel-beam", "gdt", "aia-g702", "pay-application", "construction-percent", "substantial-completion", "retainage", "interconnection",
+              "compressed-air", "boiler", "breaker", "air-changes", "u-factor", "net-metering", "power-factor", "runoff", "sprinkler", "time-of-use", "water-quality", "wind-annual", "wind-shear", "osha"],
             q: "home improvement tools and hardware",
             text: { ko: "", en: "Home improvement picks on Amazon" }
           },
@@ -210,7 +216,8 @@
               "kinetic-energy", "moles", "momentum", "ohms-law", "avogadro", "percent-yield",
               "chemistry", "hydrogen-ion", "power-watts", "solution-mass", "wave-speed", "joules",
               "z-score", "celsius", "fahrenheit", "snow-water", "aerodynamic-drag", "antoine", "arithmetic-series", "geometric-series", "bohr", "bragg", "brewster", "chi-square", "compton", "coulomb", "cyclotron", "damping", "doppler", "escape-velocity", "faraday", "roche", "gibbs", "henderson", "heron", "hill-sphere", "hohmann", "hydrostatic", "kepler", "linear-regression", "mach", "magnetic", "magnitude", "moment-of-inertia", "nernst", "one-sample", "osmotic", "parallax", "probability-at-least", "quadratic-roots", "shannon", "stefan", "synodic", "tsiolkovsky", "van-der-waals", "vis-viva", "fourier", "heat-exchanger", "hazen", "manning", "thermal-expansion", "torricelli", "snells-law", "specific-heat", "euler-totient", "pcr", "calorimetry", "horizon", "ph-mixing", "sound-level", "rose-curve", "stirling", "arrhenius", "brahmagupta", "carnot", "conical-frustum", "ellipse-circumference", "newton-cooling", "otto-cycle", "picks-theorem", "simpsons-rule", "torus-volume", "cycloid", "parabolic-segment", "spherical-zone", "abbe", "debye", "larmor", "reuleaux", "buoyant", "centripetal", "sound-intensity", "graham", "eulerian", "point-to-line", "weighted-average", "combinations-with-repetition", "operative-temperature", "rarefied-species", "coefficient-of-relationship", "taphonomy", "dendrochronology", "glottochronology", "radiometry", "actinometry", "geodesy", "bathymetry", "hydrography", "psychoacoustics", "petrology", "sedimentology", "pyrometry", "photometry", "catoptrics", "palynology", "osteometry", "craniometry", "odontology", "onomastics", "dialectometry", "barometry", "gravimetry", "astrometry", "dioptrics", "conchology", "dactyloscopy", "stylometry", "ephemeris", "sphragistics", "ichnology", "herpetology", "paleomagnetism", "radiocarbon", "acarology", "psychophysics", "cryptanalysis", "interferometry", "chaos", "titration", "polarimetry", "spectroscopy", "salt-point", "weibull", "cohens-kappa",
-              "distillation", "rf-exposure"],
+              "distillation", "rf-exposure",
+              "ghg", "scope-2"],
             q: "science lab supplies and reference books",
             text: { ko: "", en: "Science & lab picks on Amazon" }
           },
@@ -265,7 +272,8 @@
               "recurring-event", "meeting-room", "room-capacity", "shift-coverage", "on-call",
               "manuscript", "screenplay", "read-aloud", "audiobook", "age-exact",
               "reading-time", "study-weeks", "study", "wilson-score", "spearman", "standard-error", "meeting-cost", "flashcard",
-              "date-math", "anki", "federal-holidays", "instructional-minutes", "rotating-period", "trade-show-booth", "title-iv"],
+              "date-math", "anki", "federal-holidays", "instructional-minutes", "rotating-period", "trade-show-booth", "title-iv",
+              "copyright", "fmla"],
             q: "study supplies and office stationery",
             text: { ko: "", en: "Study & office supplies on Amazon" }
           },

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Exchanger Effectiveness Calculator</title>
+<meta name="description" content="Compare actual heat transfer with the thermodynamic maximum to get effectiveness, NTU from UA and the counter-flow effectiveness for a given capacity ratio.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/heat-exchanger-effectiveness-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/heat-exchanger-effectiveness-calculator.html">
+<meta property="og:title" content="Heat Exchanger Effectiveness Calculator">
+<meta property="og:description" content="Compare actual heat transfer with the thermodynamic maximum to get effectiveness, NTU from UA and the counter-flow effectiveness for a given capacity ratio.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Heat Exchanger Effectiveness Calculator">
+<meta name="twitter:description" content="Compare actual heat transfer with the thermodynamic maximum to get effectiveness, NTU from UA and the counter-flow effectiveness for a given capacity ratio.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Heat Exchanger Effectiveness Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/heat-exchanger-effectiveness-calculator.html",
+  "description": "Compare actual heat transfer with the thermodynamic maximum to get effectiveness, NTU from UA and the counter-flow effectiveness for a given capacity ratio.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Heat Exchanger Effectiveness Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compare actual heat transfer with the thermodynamic maximum to get effectiveness, NTU from UA and the counter-flow effectiveness for a given capacity ratio.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="us_micro_actual_heat_transfer_kw">Actual heat transfer (kW)</label><input id="us_micro_actual_heat_transfer_kw" name="us_micro_actual_heat_transfer_kw" type="number" step="any" value="120"></div>
+<div class="field"><label for="us_micro_max_possible_kw">Maximum possible heat transfer (kW)</label><input id="us_micro_max_possible_kw" name="us_micro_max_possible_kw" type="number" step="any" value="150"></div>
+<div class="field"><label for="us_micro_c_min_kw_per_k">Minimum heat capacity rate (kW/K)</label><input id="us_micro_c_min_kw_per_k" name="us_micro_c_min_kw_per_k" type="number" step="any" value="3.5"></div>
+<div class="field"><label for="us_micro_capacity_ratio">Heat capacity ratio</label><input id="us_micro_capacity_ratio" name="us_micro_capacity_ratio" type="number" step="any" value="0.6"></div>
+<div class="field"><label for="us_micro_overall_u_w_m2k">Overall heat transfer coefficient (W/m2K)</label><input id="us_micro_overall_u_w_m2k" name="us_micro_overall_u_w_m2k" type="number" step="any" value="800"></div>
+<div class="field"><label for="us_micro_area_m2">Heat transfer area (m2)</label><input id="us_micro_area_m2" name="us_micro_area_m2" type="number" step="any" value="18"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Effectiveness</span><strong id="out_effectiveness">-</strong></div>
+<div class="outrow"><span>NTU from UA</span><strong id="out_ntu_from_ua">-</strong></div>
+<div class="outrow"><span>Counter-flow effectiveness</span><strong id="out_counterflow_eff">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">effectiveness = us_micro_actual_heat_transfer_kw / max(1, us_micro_max_possible_kw) * 100; ntu_from_ua = us_micro_overall_u_w_m2k * us_micro_area_m2 / 1000 / us_micro_c_min_kw_per_k; cr = us_micro_capacity_ratio; counterflow_eff = (1 - exp(-ntu_from_ua * (1 - cr))) / (1 - cr * exp(-ntu_from_ua * (1 - cr))) * 100  |  us_micro_actual_heat_transfer_kw = 120; us_micro_max_possible_kw = 150; us_micro_c_min_kw_per_k = 3.5; us_micro_capacity_ratio = 0.6; us_micro_overall_u_w_m2k = 800; us_micro_area_m2 = 18</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.energy.gov/eere/buildings">https://www.energy.gov/eere/buildings</a> — US Department of Energy: building technologies and heat transfer efficiency guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.asme.org">https://www.asme.org</a> — ASME standards and engineering resources for heat transfer equipment (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const us_micro_actual_heat_transfer_kw = parseFloat(document.getElementById('us_micro_actual_heat_transfer_kw').value);
+const us_micro_max_possible_kw = parseFloat(document.getElementById('us_micro_max_possible_kw').value);
+const us_micro_c_min_kw_per_k = parseFloat(document.getElementById('us_micro_c_min_kw_per_k').value);
+const us_micro_capacity_ratio = parseFloat(document.getElementById('us_micro_capacity_ratio').value);
+const us_micro_overall_u_w_m2k = parseFloat(document.getElementById('us_micro_overall_u_w_m2k').value);
+const us_micro_area_m2 = parseFloat(document.getElementById('us_micro_area_m2').value);
+const msg = document.getElementById('msg');
+if (!isFinite(us_micro_actual_heat_transfer_kw) || !isFinite(us_micro_max_possible_kw) || !isFinite(us_micro_c_min_kw_per_k) || !isFinite(us_micro_capacity_ratio) || !isFinite(us_micro_overall_u_w_m2k) || !isFinite(us_micro_area_m2)) { msg.textContent = 'Enter a number in every field.'; return; }
+const effectiveness = ((us_micro_actual_heat_transfer_kw / Math.max(1, us_micro_max_possible_kw)) * 100);
+const ntu_from_ua = (((us_micro_overall_u_w_m2k * us_micro_area_m2) / 1000) / us_micro_c_min_kw_per_k);
+const cr = us_micro_capacity_ratio;
+const counterflow_eff = (((1 - Math.exp(((-ntu_from_ua) * (1 - cr)))) / (1 - (cr * Math.exp(((-ntu_from_ua) * (1 - cr)))))) * 100);
+const numericOutputs = [effectiveness, ntu_from_ua, counterflow_eff];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_effectiveness').textContent = fmtPct(effectiveness * 1);
+document.getElementById('out_ntu_from_ua').textContent = fmtNum2(ntu_from_ua * 1);
+document.getElementById('out_counterflow_eff').textContent = fmtPct(counterflow_eff * 1);
+document.getElementById('worked').textContent =
+  "effectiveness = us_micro_actual_heat_transfer_kw / max(1, us_micro_max_possible_kw) * 100; ntu_from_ua = us_micro_overall_u_w_m2k * us_micro_area_m2 / 1000 / us_micro_c_min_kw_per_k; cr = us_micro_capacity_ratio; counterflow_eff = (1 - exp(-ntu_from_ua * (1 - cr))) / (1 - cr * exp(-ntu_from_ua * (1 - cr))) * 100" + '  |  ' +
+  ["us_micro_actual_heat_transfer_kw = " + us_micro_actual_heat_transfer_kw, "us_micro_max_possible_kw = " + us_micro_max_possible_kw, "us_micro_c_min_kw_per_k = " + us_micro_c_min_kw_per_k, "us_micro_capacity_ratio = " + us_micro_capacity_ratio, "us_micro_overall_u_w_m2k = " + us_micro_overall_u_w_m2k, "us_micro_area_m2 = " + us_micro_area_m2].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

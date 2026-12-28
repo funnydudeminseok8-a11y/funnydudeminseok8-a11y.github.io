@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDPR DSAR Response Deadline Calculator</title>
+<meta name="description" content="Track a GDPR data subject access request against the one-month response deadline and the extension for complex requests, showing days taken and days left.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/gdpr-dsar-response-deadline-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/gdpr-dsar-response-deadline-calculator.html">
+<meta property="og:title" content="GDPR DSAR Response Deadline Calculator">
+<meta property="og:description" content="Track a GDPR data subject access request against the one-month response deadline and the extension for complex requests, showing days taken and days left.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GDPR DSAR Response Deadline Calculator">
+<meta name="twitter:description" content="Track a GDPR data subject access request against the one-month response deadline and the extension for complex requests, showing days taken and days left.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GDPR DSAR Response Deadline Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/gdpr-dsar-response-deadline-calculator.html",
+  "description": "Track a GDPR data subject access request against the one-month response deadline and the extension for complex requests, showing days taken and days left.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>GDPR DSAR Response Deadline Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Track a GDPR data subject access request against the one-month response deadline and the extension for complex requests, showing days taken and days left.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="saas_micro_received_day">Day the request was received</label><input id="saas_micro_received_day" name="saas_micro_received_day" type="number" step="any" value="1"></div>
+<div class="field"><label for="saas_micro_response_day">Day of the response</label><input id="saas_micro_response_day" name="saas_micro_response_day" type="number" step="any" value="25"></div>
+<div class="field"><label for="saas_micro_standard_days">Standard response period in days</label><input id="saas_micro_standard_days" name="saas_micro_standard_days" type="number" step="any" value="30"></div>
+<div class="field"><label for="saas_micro_extension_days">Extended period in days</label><input id="saas_micro_extension_days" name="saas_micro_extension_days" type="number" step="any" value="90"></div>
+<div class="field"><label for="saas_micro_complexity">Request complexity</label><select id="saas_micro_complexity" name="saas_micro_complexity"><option value="normal" selected>normal</option><option value="complex">complex</option></select></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Allowed response days</span><strong id="out_allowed_days">-</strong></div>
+<div class="outrow"><span>Days taken to respond</span><strong id="out_elapsed_days">-</strong></div>
+<div class="outrow"><span>Days left in the deadline</span><strong id="out_days_remaining">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">allowed_days = saas_micro_standard_days + (saas_micro_extension_days - saas_micro_standard_days if saas_micro_complexity == &quot;complex&quot; else 0); elapsed_days = saas_micro_response_day - saas_micro_received_day; days_remaining = allowed_days - elapsed_days  |  saas_micro_received_day = 1; saas_micro_response_day = 25; saas_micro_standard_days = 30; saas_micro_extension_days = 90; saas_micro_complexity = normal</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://gdpr-info.eu/art-83-gdpr/">https://gdpr-info.eu/art-83-gdpr/</a> — GDPR Article 83: general conditions for imposing administrative fines (2% / 4% tiers and EUR 10M / 20M caps) (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.edpb.europa.eu">https://www.edpb.europa.eu</a> — European Data Protection Board guidance and recommendations (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const saas_micro_received_day = parseFloat(document.getElementById('saas_micro_received_day').value);
+const saas_micro_response_day = parseFloat(document.getElementById('saas_micro_response_day').value);
+const saas_micro_standard_days = parseFloat(document.getElementById('saas_micro_standard_days').value);
+const saas_micro_extension_days = parseFloat(document.getElementById('saas_micro_extension_days').value);
+const saas_micro_complexity = document.getElementById('saas_micro_complexity').value;
+const msg = document.getElementById('msg');
+if (!isFinite(saas_micro_received_day) || !isFinite(saas_micro_response_day) || !isFinite(saas_micro_standard_days) || !isFinite(saas_micro_extension_days)) { msg.textContent = 'Enter a number in every field.'; return; }
+const allowed_days = (saas_micro_standard_days + ((saas_micro_complexity === "complex") ? (saas_micro_extension_days - saas_micro_standard_days) : 0));
+const elapsed_days = (saas_micro_response_day - saas_micro_received_day);
+const days_remaining = (allowed_days - elapsed_days);
+const numericOutputs = [allowed_days, elapsed_days, days_remaining];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_allowed_days').textContent = fmtNum(allowed_days * 1);
+document.getElementById('out_elapsed_days').textContent = fmtNum(elapsed_days * 1);
+document.getElementById('out_days_remaining').textContent = fmtNum2(days_remaining * 1);
+document.getElementById('worked').textContent =
+  "allowed_days = saas_micro_standard_days + (saas_micro_extension_days - saas_micro_standard_days if saas_micro_complexity == \"complex\" else 0); elapsed_days = saas_micro_response_day - saas_micro_received_day; days_remaining = allowed_days - elapsed_days" + '  |  ' +
+  ["saas_micro_received_day = " + saas_micro_received_day, "saas_micro_response_day = " + saas_micro_response_day, "saas_micro_standard_days = " + saas_micro_standard_days, "saas_micro_extension_days = " + saas_micro_extension_days, "saas_micro_complexity = " + saas_micro_complexity].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

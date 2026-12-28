@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part D Out-of-Pocket Cap Calculator</title>
+<meta name="description" content="Estimate annual Part D cost sharing after deductible and coinsurance, apply the annual out-of-pocket cap and add plan premiums to see total cost and savings.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/part-d-out-of-pocket-cap-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/part-d-out-of-pocket-cap-calculator.html">
+<meta property="og:title" content="Part D Out-of-Pocket Cap Calculator">
+<meta property="og:description" content="Estimate annual Part D cost sharing after deductible and coinsurance, apply the annual out-of-pocket cap and add plan premiums to see total cost and savings.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Part D Out-of-Pocket Cap Calculator">
+<meta name="twitter:description" content="Estimate annual Part D cost sharing after deductible and coinsurance, apply the annual out-of-pocket cap and add plan premiums to see total cost and savings.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Part D Out-of-Pocket Cap Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/part-d-out-of-pocket-cap-calculator.html",
+  "description": "Estimate annual Part D cost sharing after deductible and coinsurance, apply the annual out-of-pocket cap and add plan premiums to see total cost and savings.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Part D Out-of-Pocket Cap Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Estimate annual Part D cost sharing after deductible and coinsurance, apply the annual out-of-pocket cap and add plan premiums to see total cost and savings.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="single_high_monthly_drug_costs">Average monthly drug costs (USD)</label><input id="single_high_monthly_drug_costs" name="single_high_monthly_drug_costs" type="number" step="any" value="1800"></div>
+<div class="field"><label for="single_high_months_used">Months of use</label><input id="single_high_months_used" name="single_high_months_used" type="number" step="any" value="12"></div>
+<div class="field"><label for="single_high_annual_oop_cap">Annual out-of-pocket cap (USD)</label><input id="single_high_annual_oop_cap" name="single_high_annual_oop_cap" type="number" step="any" value="12000"></div>
+<div class="field"><label for="single_high_deductible">Annual deductible (USD)</label><input id="single_high_deductible" name="single_high_deductible" type="number" step="any" value="3540"></div>
+<div class="field"><label for="single_high_plan_premium">Monthly plan premium (USD)</label><input id="single_high_plan_premium" name="single_high_plan_premium" type="number" step="any" value="240.0"></div>
+<div class="field"><label for="single_high_pharmacy_share_pct">Plan share of drug costs after deductible (%)</label><input id="single_high_pharmacy_share_pct" name="single_high_pharmacy_share_pct" type="number" step="any" value="75"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Out-of-pocket after cap</span><strong id="out_oop_after_cap">-</strong></div>
+<div class="outrow"><span>Total annual cost with premium</span><strong id="out_total_annual_cost">-</strong></div>
+<div class="outrow"><span>Savings from the cap</span><strong id="out_cap_savings">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">gross_drug_costs = single_high_monthly_drug_costs * single_high_months_used; annual_premium = single_high_plan_premium * 12; out_of_pocket_before_cap = single_high_deductible + max(0, gross_drug_costs - single_high_deductible) * (1 - single_high_pharmacy_share_pct/100); oop_after_cap = min(out_of_pocket_before_cap, single_high_annual_oop_cap); total_annual_cost = annual_premium + oop_after_cap; cap_savings = max(0, out_of_pocket_before_cap - single_high_annual_oop_cap)  |  single_high_monthly_drug_costs = 1800; single_high_months_used = 12; single_high_annual_oop_cap = 12000; single_high_deductible = 3540; single_high_plan_premium = 240.0; single_high_pharmacy_share_pct = 75</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.medicare.gov/drug-coverage-part-d/costs-for-medicare-drug-coverage">https://www.medicare.gov/drug-coverage-part-d/costs-for-medicare-drug-coverage</a> — Medicare.gov Part D costs: deductible, coinsurance and annual out-of-pocket cap (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.medicare.gov/basics/costs/medicare-costs">https://www.medicare.gov/basics/costs/medicare-costs</a> — Medicare.gov costs at a glance: premiums, deductibles and cost sharing (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const single_high_monthly_drug_costs = parseFloat(document.getElementById('single_high_monthly_drug_costs').value);
+const single_high_months_used = parseFloat(document.getElementById('single_high_months_used').value);
+const single_high_annual_oop_cap = parseFloat(document.getElementById('single_high_annual_oop_cap').value);
+const single_high_deductible = parseFloat(document.getElementById('single_high_deductible').value);
+const single_high_plan_premium = parseFloat(document.getElementById('single_high_plan_premium').value);
+const single_high_pharmacy_share_pct = parseFloat(document.getElementById('single_high_pharmacy_share_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(single_high_monthly_drug_costs) || !isFinite(single_high_months_used) || !isFinite(single_high_annual_oop_cap) || !isFinite(single_high_deductible) || !isFinite(single_high_plan_premium) || !isFinite(single_high_pharmacy_share_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const gross_drug_costs = (single_high_monthly_drug_costs * single_high_months_used);
+const annual_premium = (single_high_plan_premium * 12);
+const out_of_pocket_before_cap = (single_high_deductible + (Math.max(0, (gross_drug_costs - single_high_deductible)) * (1 - (single_high_pharmacy_share_pct / 100))));
+const oop_after_cap = Math.min(out_of_pocket_before_cap, single_high_annual_oop_cap);
+const total_annual_cost = (annual_premium + oop_after_cap);
+const cap_savings = Math.max(0, (out_of_pocket_before_cap - single_high_annual_oop_cap));
+const numericOutputs = [oop_after_cap, total_annual_cost, cap_savings];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_oop_after_cap').textContent = fmtUsd(oop_after_cap * 1);
+document.getElementById('out_total_annual_cost').textContent = fmtUsd(total_annual_cost * 1);
+document.getElementById('out_cap_savings').textContent = fmtUsd(cap_savings * 1);
+document.getElementById('worked').textContent =
+  "gross_drug_costs = single_high_monthly_drug_costs * single_high_months_used; annual_premium = single_high_plan_premium * 12; out_of_pocket_before_cap = single_high_deductible + max(0, gross_drug_costs - single_high_deductible) * (1 - single_high_pharmacy_share_pct/100); oop_after_cap = min(out_of_pocket_before_cap, single_high_annual_oop_cap); total_annual_cost = annual_premium + oop_after_cap; cap_savings = max(0, out_of_pocket_before_cap - single_high_annual_oop_cap)" + '  |  ' +
+  ["single_high_monthly_drug_costs = " + single_high_monthly_drug_costs, "single_high_months_used = " + single_high_months_used, "single_high_annual_oop_cap = " + single_high_annual_oop_cap, "single_high_deductible = " + single_high_deductible, "single_high_plan_premium = " + single_high_plan_premium, "single_high_pharmacy_share_pct = " + single_high_pharmacy_share_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

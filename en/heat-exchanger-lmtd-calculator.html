@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat Exchanger LMTD Calculator</title>
+<meta name="description" content="Compute log mean temperature difference for a counter-flow heat exchanger, apply a correction factor and find the required area from heat duty and U-value.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/heat-exchanger-lmtd-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/heat-exchanger-lmtd-calculator.html">
+<meta property="og:title" content="Heat Exchanger LMTD Calculator">
+<meta property="og:description" content="Compute log mean temperature difference for a counter-flow heat exchanger, apply a correction factor and find the required area from heat duty and U-value.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Heat Exchanger LMTD Calculator">
+<meta name="twitter:description" content="Compute log mean temperature difference for a counter-flow heat exchanger, apply a correction factor and find the required area from heat duty and U-value.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Heat Exchanger LMTD Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/heat-exchanger-lmtd-calculator.html",
+  "description": "Compute log mean temperature difference for a counter-flow heat exchanger, apply a correction factor and find the required area from heat duty and U-value.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Heat Exchanger LMTD Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute log mean temperature difference for a counter-flow heat exchanger, apply a correction factor and find the required area from heat duty and U-value.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="us_micro_hot_inlet_c">Hot inlet temperature (C)</label><input id="us_micro_hot_inlet_c" name="us_micro_hot_inlet_c" type="number" step="any" value="90"></div>
+<div class="field"><label for="us_micro_hot_outlet_c">Hot outlet temperature (C)</label><input id="us_micro_hot_outlet_c" name="us_micro_hot_outlet_c" type="number" step="any" value="60"></div>
+<div class="field"><label for="us_micro_cold_inlet_c">Cold inlet temperature (C)</label><input id="us_micro_cold_inlet_c" name="us_micro_cold_inlet_c" type="number" step="any" value="20"></div>
+<div class="field"><label for="us_micro_cold_outlet_c">Cold outlet temperature (C)</label><input id="us_micro_cold_outlet_c" name="us_micro_cold_outlet_c" type="number" step="any" value="45"></div>
+<div class="field"><label for="us_micro_correction_factor">LMTD correction factor</label><input id="us_micro_correction_factor" name="us_micro_correction_factor" type="number" step="any" value="0.9"></div>
+<div class="field"><label for="us_micro_overall_u_w_m2k">Overall heat transfer coefficient (W/m2K)</label><input id="us_micro_overall_u_w_m2k" name="us_micro_overall_u_w_m2k" type="number" step="any" value="800"></div>
+<div class="field"><label for="us_micro_heat_duty_kw">Heat duty (kW)</label><input id="us_micro_heat_duty_kw" name="us_micro_heat_duty_kw" type="number" step="any" value="150"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Log mean temperature difference (C)</span><strong id="out_lmtd">-</strong></div>
+<div class="outrow"><span>Corrected LMTD (C)</span><strong id="out_effective_lmtd">-</strong></div>
+<div class="outrow"><span>Required heat transfer area (m2)</span><strong id="out_required_area_m2">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">delta_t1 = us_micro_hot_inlet_c - us_micro_cold_outlet_c; delta_t2 = us_micro_hot_outlet_c - us_micro_cold_inlet_c; lmtd = (delta_t1 - delta_t2) / ln(delta_t1 / delta_t2); effective_lmtd = lmtd * us_micro_correction_factor; required_area_m2 = (us_micro_heat_duty_kw * 1000) / (us_micro_overall_u_w_m2k * effective_lmtd)  |  us_micro_hot_inlet_c = 90; us_micro_hot_outlet_c = 60; us_micro_cold_inlet_c = 20; us_micro_cold_outlet_c = 45; us_micro_correction_factor = 0.9; us_micro_overall_u_w_m2k = 800; us_micro_heat_duty_kw = 150</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.energy.gov/eere/buildings">https://www.energy.gov/eere/buildings</a> — US Department of Energy: building technologies and heat transfer efficiency guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.asme.org">https://www.asme.org</a> — ASME standards and engineering resources for heat transfer equipment (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const us_micro_hot_inlet_c = parseFloat(document.getElementById('us_micro_hot_inlet_c').value);
+const us_micro_hot_outlet_c = parseFloat(document.getElementById('us_micro_hot_outlet_c').value);
+const us_micro_cold_inlet_c = parseFloat(document.getElementById('us_micro_cold_inlet_c').value);
+const us_micro_cold_outlet_c = parseFloat(document.getElementById('us_micro_cold_outlet_c').value);
+const us_micro_correction_factor = parseFloat(document.getElementById('us_micro_correction_factor').value);
+const us_micro_overall_u_w_m2k = parseFloat(document.getElementById('us_micro_overall_u_w_m2k').value);
+const us_micro_heat_duty_kw = parseFloat(document.getElementById('us_micro_heat_duty_kw').value);
+const msg = document.getElementById('msg');
+if (!isFinite(us_micro_hot_inlet_c) || !isFinite(us_micro_hot_outlet_c) || !isFinite(us_micro_cold_inlet_c) || !isFinite(us_micro_cold_outlet_c) || !isFinite(us_micro_correction_factor) || !isFinite(us_micro_overall_u_w_m2k) || !isFinite(us_micro_heat_duty_kw)) { msg.textContent = 'Enter a number in every field.'; return; }
+const delta_t1 = (us_micro_hot_inlet_c - us_micro_cold_outlet_c);
+const delta_t2 = (us_micro_hot_outlet_c - us_micro_cold_inlet_c);
+const lmtd = ((delta_t1 - delta_t2) / Math.log((delta_t1 / delta_t2)));
+const effective_lmtd = (lmtd * us_micro_correction_factor);
+const required_area_m2 = ((us_micro_heat_duty_kw * 1000) / (us_micro_overall_u_w_m2k * effective_lmtd));
+const numericOutputs = [lmtd, effective_lmtd, required_area_m2];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_lmtd').textContent = fmtNum2(lmtd * 1);
+document.getElementById('out_effective_lmtd').textContent = fmtNum2(effective_lmtd * 1);
+document.getElementById('out_required_area_m2').textContent = fmtNum2(required_area_m2 * 1);
+document.getElementById('worked').textContent =
+  "delta_t1 = us_micro_hot_inlet_c - us_micro_cold_outlet_c; delta_t2 = us_micro_hot_outlet_c - us_micro_cold_inlet_c; lmtd = (delta_t1 - delta_t2) / ln(delta_t1 / delta_t2); effective_lmtd = lmtd * us_micro_correction_factor; required_area_m2 = (us_micro_heat_duty_kw * 1000) / (us_micro_overall_u_w_m2k * effective_lmtd)" + '  |  ' +
+  ["us_micro_hot_inlet_c = " + us_micro_hot_inlet_c, "us_micro_hot_outlet_c = " + us_micro_hot_outlet_c, "us_micro_cold_inlet_c = " + us_micro_cold_inlet_c, "us_micro_cold_outlet_c = " + us_micro_cold_outlet_c, "us_micro_correction_factor = " + us_micro_correction_factor, "us_micro_overall_u_w_m2k = " + us_micro_overall_u_w_m2k, "us_micro_heat_duty_kw = " + us_micro_heat_duty_kw].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

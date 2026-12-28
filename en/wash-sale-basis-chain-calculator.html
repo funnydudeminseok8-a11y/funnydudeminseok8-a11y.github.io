@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wash Sale Basis Chain Calculator</title>
+<meta name="description" content="Add a disallowed wash-sale loss to the replacement shares&#x27; basis per share, then calculate the gain when those replacement shares are later sold.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/wash-sale-basis-chain-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/wash-sale-basis-chain-calculator.html">
+<meta property="og:title" content="Wash Sale Basis Chain Calculator">
+<meta property="og:description" content="Add a disallowed wash-sale loss to the replacement shares&#x27; basis per share, then calculate the gain when those replacement shares are later sold.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wash Sale Basis Chain Calculator">
+<meta name="twitter:description" content="Add a disallowed wash-sale loss to the replacement shares&#x27; basis per share, then calculate the gain when those replacement shares are later sold.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wash Sale Basis Chain Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/wash-sale-basis-chain-calculator.html",
+  "description": "Add a disallowed wash-sale loss to the replacement shares' basis per share, then calculate the gain when those replacement shares are later sold.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Wash Sale Basis Chain Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Add a disallowed wash-sale loss to the replacement shares' basis per share, then calculate the gain when those replacement shares are later sold.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="saas_micro_original_basis">Original cost basis (USD)</label><input id="saas_micro_original_basis" name="saas_micro_original_basis" type="number" step="any" value="24500"></div>
+<div class="field"><label for="saas_micro_shares_sold">Shares sold</label><input id="saas_micro_shares_sold" name="saas_micro_shares_sold" type="number" step="any" value="100"></div>
+<div class="field"><label for="saas_micro_sale_price">Sale price per share (USD)</label><input id="saas_micro_sale_price" name="saas_micro_sale_price" type="number" step="any" value="19.6"></div>
+<div class="field"><label for="saas_micro_replacement_cost">Total cost of replacement shares (USD)</label><input id="saas_micro_replacement_cost" name="saas_micro_replacement_cost" type="number" step="any" value="2060"></div>
+<div class="field"><label for="saas_micro_replacement_shares">Replacement shares</label><input id="saas_micro_replacement_shares" name="saas_micro_replacement_shares" type="number" step="any" value="100"></div>
+<div class="field"><label for="saas_micro_later_sale_price">Later sale price per share (USD)</label><input id="saas_micro_later_sale_price" name="saas_micro_later_sale_price" type="number" step="any" value="22.1"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Disallowed loss added to basis</span><strong id="out_disallowed_loss">-</strong></div>
+<div class="outrow"><span>New basis per replacement share</span><strong id="out_new_basis_per_share">-</strong></div>
+<div class="outrow"><span>Gain when replacement shares are sold</span><strong id="out_gain_on_later_sale">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">loss_per_share = max(0, saas_micro_original_basis / max(1, saas_micro_shares_sold) - saas_micro_sale_price); matched = min(saas_micro_shares_sold, saas_micro_replacement_shares); disallowed_loss = loss_per_share * matched; new_basis_per_share = saas_micro_replacement_cost / max(1, saas_micro_replacement_shares) + disallowed_loss / max(1, saas_micro_replacement_shares); gain_on_later_sale = (saas_micro_later_sale_price - new_basis_per_share) * saas_micro_replacement_shares  |  saas_micro_original_basis = 24500; saas_micro_shares_sold = 100; saas_micro_sale_price = 19.6; saas_micro_replacement_cost = 2060; saas_micro_replacement_shares = 100; saas_micro_later_sale_price = 22.1</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/1091">https://www.law.cornell.edu/uscode/text/26/1091</a> — Statutory text of IRC 1091: wash sale disallowance, 61-day period and basis adjustment (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/filing">https://www.irs.gov/filing</a> — IRS filing guidance on capital gains, losses and wash sales (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const saas_micro_original_basis = parseFloat(document.getElementById('saas_micro_original_basis').value);
+const saas_micro_shares_sold = parseFloat(document.getElementById('saas_micro_shares_sold').value);
+const saas_micro_sale_price = parseFloat(document.getElementById('saas_micro_sale_price').value);
+const saas_micro_replacement_cost = parseFloat(document.getElementById('saas_micro_replacement_cost').value);
+const saas_micro_replacement_shares = parseFloat(document.getElementById('saas_micro_replacement_shares').value);
+const saas_micro_later_sale_price = parseFloat(document.getElementById('saas_micro_later_sale_price').value);
+const msg = document.getElementById('msg');
+if (!isFinite(saas_micro_original_basis) || !isFinite(saas_micro_shares_sold) || !isFinite(saas_micro_sale_price) || !isFinite(saas_micro_replacement_cost) || !isFinite(saas_micro_replacement_shares) || !isFinite(saas_micro_later_sale_price)) { msg.textContent = 'Enter a number in every field.'; return; }
+const loss_per_share = Math.max(0, ((saas_micro_original_basis / Math.max(1, saas_micro_shares_sold)) - saas_micro_sale_price));
+const matched = Math.min(saas_micro_shares_sold, saas_micro_replacement_shares);
+const disallowed_loss = (loss_per_share * matched);
+const new_basis_per_share = ((saas_micro_replacement_cost / Math.max(1, saas_micro_replacement_shares)) + (disallowed_loss / Math.max(1, saas_micro_replacement_shares)));
+const gain_on_later_sale = ((saas_micro_later_sale_price - new_basis_per_share) * saas_micro_replacement_shares);
+const numericOutputs = [disallowed_loss, new_basis_per_share, gain_on_later_sale];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_disallowed_loss').textContent = fmtUsd(disallowed_loss * 1);
+document.getElementById('out_new_basis_per_share').textContent = fmtUsd(new_basis_per_share * 1);
+document.getElementById('out_gain_on_later_sale').textContent = fmtUsd(gain_on_later_sale * 1);
+document.getElementById('worked').textContent =
+  "loss_per_share = max(0, saas_micro_original_basis / max(1, saas_micro_shares_sold) - saas_micro_sale_price); matched = min(saas_micro_shares_sold, saas_micro_replacement_shares); disallowed_loss = loss_per_share * matched; new_basis_per_share = saas_micro_replacement_cost / max(1, saas_micro_replacement_shares) + disallowed_loss / max(1, saas_micro_replacement_shares); gain_on_later_sale = (saas_micro_later_sale_price - new_basis_per_share) * saas_micro_replacement_shares" + '  |  ' +
+  ["saas_micro_original_basis = " + saas_micro_original_basis, "saas_micro_shares_sold = " + saas_micro_shares_sold, "saas_micro_sale_price = " + saas_micro_sale_price, "saas_micro_replacement_cost = " + saas_micro_replacement_cost, "saas_micro_replacement_shares = " + saas_micro_replacement_shares, "saas_micro_later_sale_price = " + saas_micro_later_sale_price].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

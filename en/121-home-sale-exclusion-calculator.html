@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>121 Home Sale Exclusion Calculator</title>
+<meta name="description" content="Compute realized gain on a principal residence sale, exclude up to the single or joint IRC 121 limit and show the taxable gain left over.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/121-home-sale-exclusion-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/121-home-sale-exclusion-calculator.html">
+<meta property="og:title" content="121 Home Sale Exclusion Calculator">
+<meta property="og:description" content="Compute realized gain on a principal residence sale, exclude up to the single or joint IRC 121 limit and show the taxable gain left over.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="121 Home Sale Exclusion Calculator">
+<meta name="twitter:description" content="Compute realized gain on a principal residence sale, exclude up to the single or joint IRC 121 limit and show the taxable gain left over.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "121 Home Sale Exclusion Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/121-home-sale-exclusion-calculator.html",
+  "description": "Compute realized gain on a principal residence sale, exclude up to the single or joint IRC 121 limit and show the taxable gain left over.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>121 Home Sale Exclusion Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute realized gain on a principal residence sale, exclude up to the single or joint IRC 121 limit and show the taxable gain left over.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="single_low_sale_price">Sale price (USD)</label><input id="single_low_sale_price" name="single_low_sale_price" type="number" step="any" value="240000"></div>
+<div class="field"><label for="single_low_selling_expenses">Selling expenses (USD)</label><input id="single_low_selling_expenses" name="single_low_selling_expenses" type="number" step="any" value="14400"></div>
+<div class="field"><label for="single_low_purchase_price">Purchase price (USD)</label><input id="single_low_purchase_price" name="single_low_purchase_price" type="number" step="any" value="120000"></div>
+<div class="field"><label for="single_low_improvements">Capital improvements (USD)</label><input id="single_low_improvements" name="single_low_improvements" type="number" step="any" value="20000"></div>
+<div class="field"><label for="single_low_married_joint">Married filing jointly</label><select id="single_low_married_joint" name="single_low_married_joint"><option value="no" selected>no</option><option value="yes">yes</option></select></div>
+<div class="field"><label for="single_low_single_limit">Single exclusion limit (USD)</label><input id="single_low_single_limit" name="single_low_single_limit" type="number" step="any" value="100000"></div>
+<div class="field"><label for="single_low_joint_limit">Joint exclusion limit (USD)</label><input id="single_low_joint_limit" name="single_low_joint_limit" type="number" step="any" value="200000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Realized gain</span><strong id="out_realized_gain">-</strong></div>
+<div class="outrow"><span>Excluded gain</span><strong id="out_excluded_gain">-</strong></div>
+<div class="outrow"><span>Taxable gain</span><strong id="out_taxable_gain">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">amount_realized = single_low_sale_price - single_low_selling_expenses; adjusted_basis = single_low_purchase_price + single_low_improvements; realized_gain = max(0, amount_realized - adjusted_basis); exclusion_limit = single_low_joint_limit if single_low_married_joint == &quot;yes&quot; else single_low_single_limit; excluded_gain = min(realized_gain, exclusion_limit); taxable_gain = max(0, realized_gain - exclusion_limit)  |  single_low_sale_price = 240000; single_low_selling_expenses = 14400; single_low_purchase_price = 120000; single_low_improvements = 20000; single_low_married_joint = no; single_low_single_limit = 100000; single_low_joint_limit = 200000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/121">https://www.law.cornell.edu/uscode/text/26/121</a> — Statutory text of IRC 121: $250,000 / $500,000 exclusion, partial exclusion and depreciation recapture (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/taxtopics/tc701">https://www.irs.gov/taxtopics/tc701</a> — IRS Tax Topic 701: sale of your home (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const single_low_sale_price = parseFloat(document.getElementById('single_low_sale_price').value);
+const single_low_selling_expenses = parseFloat(document.getElementById('single_low_selling_expenses').value);
+const single_low_purchase_price = parseFloat(document.getElementById('single_low_purchase_price').value);
+const single_low_improvements = parseFloat(document.getElementById('single_low_improvements').value);
+const single_low_married_joint = document.getElementById('single_low_married_joint').value;
+const single_low_single_limit = parseFloat(document.getElementById('single_low_single_limit').value);
+const single_low_joint_limit = parseFloat(document.getElementById('single_low_joint_limit').value);
+const msg = document.getElementById('msg');
+if (!isFinite(single_low_sale_price) || !isFinite(single_low_selling_expenses) || !isFinite(single_low_purchase_price) || !isFinite(single_low_improvements) || !isFinite(single_low_single_limit) || !isFinite(single_low_joint_limit)) { msg.textContent = 'Enter a number in every field.'; return; }
+const amount_realized = (single_low_sale_price - single_low_selling_expenses);
+const adjusted_basis = (single_low_purchase_price + single_low_improvements);
+const realized_gain = Math.max(0, (amount_realized - adjusted_basis));
+const exclusion_limit = ((single_low_married_joint === "yes") ? single_low_joint_limit : single_low_single_limit);
+const excluded_gain = Math.min(realized_gain, exclusion_limit);
+const taxable_gain = Math.max(0, (realized_gain - exclusion_limit));
+const numericOutputs = [realized_gain, excluded_gain, taxable_gain];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_realized_gain').textContent = fmtUsd(realized_gain * 1);
+document.getElementById('out_excluded_gain').textContent = fmtUsd(excluded_gain * 1);
+document.getElementById('out_taxable_gain').textContent = fmtUsd(taxable_gain * 1);
+document.getElementById('worked').textContent =
+  "amount_realized = single_low_sale_price - single_low_selling_expenses; adjusted_basis = single_low_purchase_price + single_low_improvements; realized_gain = max(0, amount_realized - adjusted_basis); exclusion_limit = single_low_joint_limit if single_low_married_joint == \"yes\" else single_low_single_limit; excluded_gain = min(realized_gain, exclusion_limit); taxable_gain = max(0, realized_gain - exclusion_limit)" + '  |  ' +
+  ["single_low_sale_price = " + single_low_sale_price, "single_low_selling_expenses = " + single_low_selling_expenses, "single_low_purchase_price = " + single_low_purchase_price, "single_low_improvements = " + single_low_improvements, "single_low_married_joint = " + single_low_married_joint, "single_low_single_limit = " + single_low_single_limit, "single_low_joint_limit = " + single_low_joint_limit].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

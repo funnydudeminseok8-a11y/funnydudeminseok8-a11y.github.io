@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USPTO Entity Discount Calculator</title>
+<meta name="description" content="Apply the small or micro entity discount to a large-entity USPTO fee and see the discount applied, discounted fee per item, total fees and amount saved.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/uspto-entity-discount-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/uspto-entity-discount-calculator.html">
+<meta property="og:title" content="USPTO Entity Discount Calculator">
+<meta property="og:description" content="Apply the small or micro entity discount to a large-entity USPTO fee and see the discount applied, discounted fee per item, total fees and amount saved.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="USPTO Entity Discount Calculator">
+<meta name="twitter:description" content="Apply the small or micro entity discount to a large-entity USPTO fee and see the discount applied, discounted fee per item, total fees and amount saved.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "USPTO Entity Discount Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/uspto-entity-discount-calculator.html",
+  "description": "Apply the small or micro entity discount to a large-entity USPTO fee and see the discount applied, discounted fee per item, total fees and amount saved.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>USPTO Entity Discount Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Apply the small or micro entity discount to a large-entity USPTO fee and see the discount applied, discounted fee per item, total fees and amount saved.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="saas_micro_large_entity_fee">Undiscounted large-entity fee (USD)</label><input id="saas_micro_large_entity_fee" name="saas_micro_large_entity_fee" type="number" step="any" value="980.0"></div>
+<div class="field"><label for="saas_micro_entity_type">Entity status</label><select id="saas_micro_entity_type" name="saas_micro_entity_type"><option value="large">large</option><option value="small" selected>small</option><option value="micro">micro</option></select></div>
+<div class="field"><label for="saas_micro_small_discount_pct">Small entity discount (%)</label><input id="saas_micro_small_discount_pct" name="saas_micro_small_discount_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="saas_micro_micro_discount_pct">Micro entity discount (%)</label><input id="saas_micro_micro_discount_pct" name="saas_micro_micro_discount_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="saas_micro_fee_count">Number of fee items</label><input id="saas_micro_fee_count" name="saas_micro_fee_count" type="number" step="any" value="3"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Applied entity discount</span><strong id="out_discount_pct">-</strong></div>
+<div class="outrow"><span>Discounted fee per item</span><strong id="out_fee_per_item">-</strong></div>
+<div class="outrow"><span>Total discounted fees</span><strong id="out_total_fee">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">discount_pct = saas_micro_micro_discount_pct if saas_micro_entity_type == &quot;micro&quot; else saas_micro_small_discount_pct if saas_micro_entity_type == &quot;small&quot; else 0; fee_per_item = saas_micro_large_entity_fee * (1 - discount_pct/100); total_fee = fee_per_item * saas_micro_fee_count; amount_saved = saas_micro_large_entity_fee * saas_micro_fee_count - total_fee  |  saas_micro_large_entity_fee = 980.0; saas_micro_entity_type = small; saas_micro_small_discount_pct = 60; saas_micro_micro_discount_pct = 80; saas_micro_fee_count = 3</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule">https://www.uspto.gov/learning-and-resources/fees-and-payment/uspto-fee-schedule</a> — USPTO official fee schedule: filing, search, examination and maintenance fees (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.uspto.gov/patents">https://www.uspto.gov/patents</a> — USPTO patents overview: application process and entity status (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const saas_micro_large_entity_fee = parseFloat(document.getElementById('saas_micro_large_entity_fee').value);
+const saas_micro_entity_type = document.getElementById('saas_micro_entity_type').value;
+const saas_micro_small_discount_pct = parseFloat(document.getElementById('saas_micro_small_discount_pct').value);
+const saas_micro_micro_discount_pct = parseFloat(document.getElementById('saas_micro_micro_discount_pct').value);
+const saas_micro_fee_count = parseFloat(document.getElementById('saas_micro_fee_count').value);
+const msg = document.getElementById('msg');
+if (!isFinite(saas_micro_large_entity_fee) || !isFinite(saas_micro_small_discount_pct) || !isFinite(saas_micro_micro_discount_pct) || !isFinite(saas_micro_fee_count)) { msg.textContent = 'Enter a number in every field.'; return; }
+const discount_pct = ((saas_micro_entity_type === "micro") ? saas_micro_micro_discount_pct : ((saas_micro_entity_type === "small") ? saas_micro_small_discount_pct : 0));
+const fee_per_item = (saas_micro_large_entity_fee * (1 - (discount_pct / 100)));
+const total_fee = (fee_per_item * saas_micro_fee_count);
+const amount_saved = ((saas_micro_large_entity_fee * saas_micro_fee_count) - total_fee);
+const numericOutputs = [discount_pct, fee_per_item, total_fee];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_discount_pct').textContent = fmtPct(discount_pct * 1);
+document.getElementById('out_fee_per_item').textContent = fmtUsd(fee_per_item * 1);
+document.getElementById('out_total_fee').textContent = fmtUsd(total_fee * 1);
+document.getElementById('worked').textContent =
+  "discount_pct = saas_micro_micro_discount_pct if saas_micro_entity_type == \"micro\" else saas_micro_small_discount_pct if saas_micro_entity_type == \"small\" else 0; fee_per_item = saas_micro_large_entity_fee * (1 - discount_pct/100); total_fee = fee_per_item * saas_micro_fee_count; amount_saved = saas_micro_large_entity_fee * saas_micro_fee_count - total_fee" + '  |  ' +
+  ["saas_micro_large_entity_fee = " + saas_micro_large_entity_fee, "saas_micro_entity_type = " + saas_micro_entity_type, "saas_micro_small_discount_pct = " + saas_micro_small_discount_pct, "saas_micro_micro_discount_pct = " + saas_micro_micro_discount_pct, "saas_micro_fee_count = " + saas_micro_fee_count].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

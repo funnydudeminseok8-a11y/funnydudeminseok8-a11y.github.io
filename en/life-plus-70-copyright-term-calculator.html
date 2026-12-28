@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Plus 70 Copyright Term Calculator</title>
+<meta name="description" content="Compute the copyright expiration year for a life-plus-70 or anonymous work, the years remaining and whether the work is in the public domain.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/life-plus-70-copyright-term-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/life-plus-70-copyright-term-calculator.html">
+<meta property="og:title" content="Life Plus 70 Copyright Term Calculator">
+<meta property="og:description" content="Compute the copyright expiration year for a life-plus-70 or anonymous work, the years remaining and whether the work is in the public domain.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Life Plus 70 Copyright Term Calculator">
+<meta name="twitter:description" content="Compute the copyright expiration year for a life-plus-70 or anonymous work, the years remaining and whether the work is in the public domain.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Life Plus 70 Copyright Term Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/life-plus-70-copyright-term-calculator.html",
+  "description": "Compute the copyright expiration year for a life-plus-70 or anonymous work, the years remaining and whether the work is in the public domain.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Life Plus 70 Copyright Term Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute the copyright expiration year for a life-plus-70 or anonymous work, the years remaining and whether the work is in the public domain.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="agency_enterprise_death_year">Author death year (0 if unknown)</label><input id="agency_enterprise_death_year" name="agency_enterprise_death_year" type="number" step="any" value="2050"></div>
+<div class="field"><label for="agency_enterprise_work_creation_year">Year the work was created</label><input id="agency_enterprise_work_creation_year" name="agency_enterprise_work_creation_year" type="number" step="any" value="2000"></div>
+<div class="field"><label for="agency_enterprise_term_after_death">Years after death</label><input id="agency_enterprise_term_after_death" name="agency_enterprise_term_after_death" type="number" step="any" value="70"></div>
+<div class="field"><label for="agency_enterprise_anonymous_term">Years for anonymous or pseudonymous works</label><input id="agency_enterprise_anonymous_term" name="agency_enterprise_anonymous_term" type="number" step="any" value="95"></div>
+<div class="field"><label for="agency_enterprise_current_year">Current year</label><input id="agency_enterprise_current_year" name="agency_enterprise_current_year" type="number" step="any" value="2027"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Copyright expiration year</span><strong id="out_expiration_year">-</strong></div>
+<div class="outrow"><span>Years until expiration</span><strong id="out_remaining_years">-</strong></div>
+<div class="outrow"><span>Public domain</span><strong id="out_public_domain">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">expiration_year = agency_enterprise_death_year + agency_enterprise_term_after_death if agency_enterprise_death_year &gt; 0 else agency_enterprise_work_creation_year + agency_enterprise_anonymous_term; remaining_years = max(0, expiration_year - agency_enterprise_current_year); public_domain = &quot;Yes&quot; if agency_enterprise_current_year &gt; expiration_year else &quot;No&quot;  |  agency_enterprise_death_year = 2050; agency_enterprise_work_creation_year = 2000; agency_enterprise_term_after_death = 70; agency_enterprise_anonymous_term = 95; agency_enterprise_current_year = 2027</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.copyright.gov/title17/">https://www.copyright.gov/title17/</a> — US Copyright Office: Title 17 statutory text on copyright duration (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.copyright.gov">https://www.copyright.gov</a> — US Copyright Office guidance on registration and terms (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const agency_enterprise_death_year = parseFloat(document.getElementById('agency_enterprise_death_year').value);
+const agency_enterprise_work_creation_year = parseFloat(document.getElementById('agency_enterprise_work_creation_year').value);
+const agency_enterprise_term_after_death = parseFloat(document.getElementById('agency_enterprise_term_after_death').value);
+const agency_enterprise_anonymous_term = parseFloat(document.getElementById('agency_enterprise_anonymous_term').value);
+const agency_enterprise_current_year = parseFloat(document.getElementById('agency_enterprise_current_year').value);
+const msg = document.getElementById('msg');
+if (!isFinite(agency_enterprise_death_year) || !isFinite(agency_enterprise_work_creation_year) || !isFinite(agency_enterprise_term_after_death) || !isFinite(agency_enterprise_anonymous_term) || !isFinite(agency_enterprise_current_year)) { msg.textContent = 'Enter a number in every field.'; return; }
+const expiration_year = ((agency_enterprise_death_year > 0) ? (agency_enterprise_death_year + agency_enterprise_term_after_death) : (agency_enterprise_work_creation_year + agency_enterprise_anonymous_term));
+const remaining_years = Math.max(0, (expiration_year - agency_enterprise_current_year));
+const public_domain = ((agency_enterprise_current_year > expiration_year) ? "Yes" : "No");
+const numericOutputs = [expiration_year, remaining_years];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_expiration_year').textContent = fmtNum(expiration_year * 1);
+document.getElementById('out_remaining_years').textContent = fmtNum(remaining_years * 1);
+document.getElementById('out_public_domain').textContent = String(public_domain);
+document.getElementById('worked').textContent =
+  "expiration_year = agency_enterprise_death_year + agency_enterprise_term_after_death if agency_enterprise_death_year > 0 else agency_enterprise_work_creation_year + agency_enterprise_anonymous_term; remaining_years = max(0, expiration_year - agency_enterprise_current_year); public_domain = \"Yes\" if agency_enterprise_current_year > expiration_year else \"No\"" + '  |  ' +
+  ["agency_enterprise_death_year = " + agency_enterprise_death_year, "agency_enterprise_work_creation_year = " + agency_enterprise_work_creation_year, "agency_enterprise_term_after_death = " + agency_enterprise_term_after_death, "agency_enterprise_anonymous_term = " + agency_enterprise_anonymous_term, "agency_enterprise_current_year = " + agency_enterprise_current_year].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

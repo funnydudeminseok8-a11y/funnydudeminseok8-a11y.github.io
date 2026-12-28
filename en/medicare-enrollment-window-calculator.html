@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicare IEP Enrollment Window Calculator</title>
+<meta name="description" content="Map the Medicare Initial Enrollment Period and Special Enrollment Period window, check whether an enrollment month falls inside and report months late.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/medicare-enrollment-window-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/medicare-enrollment-window-calculator.html">
+<meta property="og:title" content="Medicare IEP Enrollment Window Calculator">
+<meta property="og:description" content="Map the Medicare Initial Enrollment Period and Special Enrollment Period window, check whether an enrollment month falls inside and report months late.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Medicare IEP Enrollment Window Calculator">
+<meta name="twitter:description" content="Map the Medicare Initial Enrollment Period and Special Enrollment Period window, check whether an enrollment month falls inside and report months late.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Medicare IEP Enrollment Window Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/medicare-enrollment-window-calculator.html",
+  "description": "Map the Medicare Initial Enrollment Period and Special Enrollment Period window, check whether an enrollment month falls inside and report months late.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Medicare IEP Enrollment Window Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Map the Medicare Initial Enrollment Period and Special Enrollment Period window, check whether an enrollment month falls inside and report months late.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="single_low_iep_start_month">Initial Enrollment Period start month</label><input id="single_low_iep_start_month" name="single_low_iep_start_month" type="number" step="any" value="1"></div>
+<div class="field"><label for="single_low_iep_length_months">Initial Enrollment Period length in months</label><input id="single_low_iep_length_months" name="single_low_iep_length_months" type="number" step="any" value="7"></div>
+<div class="field"><label for="single_low_enrollment_month">Enrollment month number</label><input id="single_low_enrollment_month" name="single_low_enrollment_month" type="number" step="any" value="9"></div>
+<div class="field"><label for="single_low_ghp_coverage_end_month">Employer coverage end month</label><input id="single_low_ghp_coverage_end_month" name="single_low_ghp_coverage_end_month" type="number" step="any" value="6"></div>
+<div class="field"><label for="single_low_sep_length_months">Special Enrollment Period length in months</label><input id="single_low_sep_length_months" name="single_low_sep_length_months" type="number" step="any" value="8"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Initial Enrollment Period end month</span><strong id="out_iep_end_month">-</strong></div>
+<div class="outrow"><span>Inside the Initial Enrollment Period</span><strong id="out_inside_iep">-</strong></div>
+<div class="outrow"><span>Months beyond the enrollment windows</span><strong id="out_late_months">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">iep_end_month = single_low_iep_start_month + single_low_iep_length_months - 1; inside_iep = &quot;Yes&quot; if single_low_iep_start_month &lt;= single_low_enrollment_month &lt;= iep_end_month else &quot;No&quot;; sep_end = single_low_ghp_coverage_end_month + single_low_sep_length_months; late_months = max(0, single_low_enrollment_month - max(iep_end_month, sep_end))  |  single_low_iep_start_month = 1; single_low_iep_length_months = 7; single_low_enrollment_month = 9; single_low_ghp_coverage_end_month = 6; single_low_sep_length_months = 8</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.medicare.gov/basics/costs/medicare-costs">https://www.medicare.gov/basics/costs/medicare-costs</a> — Medicare.gov costs: Part B and Part D late enrollment penalties and premiums (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.ssa.gov/benefits/medicare/medicare-premiums.html">https://www.ssa.gov/benefits/medicare/medicare-premiums.html</a> — SSA Medicare premiums: Part B standard premium and penalty rules (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const single_low_iep_start_month = parseFloat(document.getElementById('single_low_iep_start_month').value);
+const single_low_iep_length_months = parseFloat(document.getElementById('single_low_iep_length_months').value);
+const single_low_enrollment_month = parseFloat(document.getElementById('single_low_enrollment_month').value);
+const single_low_ghp_coverage_end_month = parseFloat(document.getElementById('single_low_ghp_coverage_end_month').value);
+const single_low_sep_length_months = parseFloat(document.getElementById('single_low_sep_length_months').value);
+const msg = document.getElementById('msg');
+if (!isFinite(single_low_iep_start_month) || !isFinite(single_low_iep_length_months) || !isFinite(single_low_enrollment_month) || !isFinite(single_low_ghp_coverage_end_month) || !isFinite(single_low_sep_length_months)) { msg.textContent = 'Enter a number in every field.'; return; }
+const iep_end_month = ((single_low_iep_start_month + single_low_iep_length_months) - 1);
+const inside_iep = ((single_low_iep_start_month <= single_low_enrollment_month && single_low_enrollment_month <= iep_end_month) ? "Yes" : "No");
+const sep_end = (single_low_ghp_coverage_end_month + single_low_sep_length_months);
+const late_months = Math.max(0, (single_low_enrollment_month - Math.max(iep_end_month, sep_end)));
+const numericOutputs = [iep_end_month, late_months];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_iep_end_month').textContent = fmtNum(iep_end_month * 1);
+document.getElementById('out_inside_iep').textContent = String(inside_iep);
+document.getElementById('out_late_months').textContent = fmtNum(late_months * 1);
+document.getElementById('worked').textContent =
+  "iep_end_month = single_low_iep_start_month + single_low_iep_length_months - 1; inside_iep = \"Yes\" if single_low_iep_start_month <= single_low_enrollment_month <= iep_end_month else \"No\"; sep_end = single_low_ghp_coverage_end_month + single_low_sep_length_months; late_months = max(0, single_low_enrollment_month - max(iep_end_month, sep_end))" + '  |  ' +
+  ["single_low_iep_start_month = " + single_low_iep_start_month, "single_low_iep_length_months = " + single_low_iep_length_months, "single_low_enrollment_month = " + single_low_enrollment_month, "single_low_ghp_coverage_end_month = " + single_low_ghp_coverage_end_month, "single_low_sep_length_months = " + single_low_sep_length_months].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
