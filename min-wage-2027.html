@@ -50,9 +50,10 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <form id="f" class="card" novalidate aria-label="2027 최저임금·주휴수당·실수령 계산기 입력">
 <div class="row">
 <div><label for="hourly">시급 (원)</label><input id="hourly" type="text" inputmode="numeric" autocomplete="off" value="10,700"></div>
-<div><label for="wk">주 소정근로시간 (시간)</label><input id="wk" type="text" inputmode="decimal" autocomplete="off" value="40"></div>
+<div><label for="wk">4주 평균 주 소정근로시간 (시간)</label><input id="wk" type="text" inputmode="decimal" autocomplete="off" value="40"></div>
 </div>
-<label class="chk"><input id="jh" type="checkbox" checked> 주휴수당 포함(주 15시간 이상, 개근 가정)</label>
+<label class="chk"><input id="jh" type="checkbox" checked> 주휴수당 포함(4주 평균 주 15시간 이상, 개근 가정)</label>
+<p class="small">4주 평균 주 소정근로시간이 15시간 미만이면 주휴수당이 적용되지 않아 0시간으로 계산합니다(근로기준법 제18조 제3항). 일반 소정근로는 주 40시간이 최대이며(제50조), 40시간을 넘겨 입력한 부분은 연장근로(합의 시 주 12시간 한도, 통상 1.5배 가산)로 보고 이 계산기는 가산수당을 반영하지 않습니다.</p>
 <p class="small">2027년 최저시급은 10,700원(고용노동부 고시 제2026-60호)입니다. 주 40시간이면 월 209시간으로 환산해 월 2,236,300원입니다.</p>
 <p id="err" class="error" role="alert"></p>
 <div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
@@ -65,12 +66,12 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <div class="kv"><span>주휴수당(주당)</span><b id="r3"></b></div>
 <div class="kv"><span>국민연금 5.0%</span><b id="r4"></b></div>
 <div class="kv"><span>건강보험 3.595%</span><b id="r5"></b></div>
-<div class="kv"><span>장기요양(건강보험료의 13.14%)</span><b id="r6"></b></div>
+<div class="kv"><span>장기요양(건강보험료의 13.90%)</span><b id="r6"></b></div>
 <div class="kv"><span>고용보험 0.9%</span><b id="r7"></b></div>
 <div class="kv"><span>공제 후 금액(소득세 제외)</span><b id="r8" class="big"></b></div>
-<p class="small">소득세·지방소득세는 간이세액표에 따라 달라 포함하지 않았습니다. 고용보험 0.9%는 2027년 요율이 정부안(노사 각 1%) 입법예고 단계로 확정 전이라 2026년과 같은 0.9%로 계산했습니다. 장기요양도 2027년 13.90%(소득 대비 0.9994%)로 올리는 시행령 개정안이 공포 전이라 현행 13.14%로 계산했습니다.</p>
+<p class="small">소득세·지방소득세는 간이세액표에 따라 달라 포함하지 않았습니다. 장기요양보험료율은 2026. 12. 29. 대통령령 제37003호(노인장기요양보험법 시행령 일부개정, 2027. 1. 1. 시행)로 소득 대비 0.9994%(건강보험료의 13.90%)가 확정되어 이 요율로 계산했습니다. 고용보험 0.9%는 2027년 요율을 노사 각 1%(합계 2.0%)로 올리는 시행령 개정안이 입법예고(고용노동부공고 제2026-450호) 단계로 아직 공포 전이라 현행 1.8%의 절반인 0.9%로 계산했습니다.</p>
 <p id="ltnote" class="small" aria-live="polite"></p>
-<p class="small">국민연금 상한 659만원은 2027년 6월까지 적용되고 이후 상·하한은 2027년 3월 말 고시됩니다.</p>
+<p class="small">국민연금 기준소득월액 하한 41만원·상한 659만원(보건복지부고시 제2026-31호)은 2027년 6월분까지 적용되고, 2027년 7월분부터의 상·하한은 2027년 3월 말까지 고시됩니다.</p>
 <div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
 <p id="cpm" class="small" role="status"></p>
 </section>
@@ -90,8 +91,9 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <section class="card faq">
 <h2>자주 묻는 질문</h2>
 <details><summary>2027년 최저시급은 얼마인가요?</summary><p>10,700원입니다. 2026년 10,320원보다 380원(3.7%) 오른 금액으로, 주 40시간 근무 기준 월 2,236,300원입니다.</p></details>
-<details><summary>주휴수당은 누가 받나요?</summary><p>1주 소정근로시간이 15시간 이상이고 그 주의 근로일을 개근한 근로자입니다. 주휴수당은 1주 소정근로시간 ÷ 40 × 8시간 × 시급으로 계산하며, 주 40시간이면 8시간분(85,600원)입니다.</p></details>
-<details><summary>주 20시간 아르바이트는 월급이 얼마인가요?</summary><p>주휴 4시간을 포함해 월 104시간, 2027년 최저임금 기준 세전 1,112,800원입니다. 4대보험을 빼면 1,001,895원 정도입니다(소득세 제외).</p></details>
+<details><summary>주휴수당은 누가 받나요?</summary><p>4주 평균 1주 소정근로시간이 15시간 이상이고 그 주의 근로일을 개근한 근로자입니다(근로기준법 제18조 제3항). 주휴수당은 1주 소정근로시간 ÷ 40 × 8시간 × 시급으로 계산하며, 주 40시간이면 8시간분(85,600원)입니다. 4주 평균 15시간 미만이면 주휴수당이 적용되지 않습니다.</p></details>
+<details><summary>주 20시간 아르바이트는 월급이 얼마인가요?</summary><p>주휴 4시간을 포함해 월 104시간, 2027년 최저임금 기준 세전 1,112,800원입니다. 4대보험을 빼면 1,001,585원 정도입니다(소득세 제외, 장기요양 13.90% 기준).</p></details>
+<details><summary>주 소정근로시간에 40시간을 넘겨 입력하면 어떻게 되나요?</summary><p>일반 소정근로는 1주 40시간이 최대이고(근로기준법 제50조), 초과분은 당사자 합의 시 1주 12시간 한도의 연장근로(통상 1.5배 가산)입니다(제53조). 이 계산기는 입력한 시간을 모두 소정근로로 보고 연장근로 가산수당을 반영하지 않으므로, 40시간을 넘는 결과는 참고용으로만 보세요. 탄력적 근로시간제 등 법정 예외는 별도입니다.</p></details>
 <details><summary>실수령액에 소득세는 왜 안 들어가나요?</summary><p>소득세와 지방소득세는 근로소득 간이세액표에 따라 부양가족 수·비과세액에 따라 달라져서 이 계산기에서는 뺐습니다. 소득세까지 포함한 값은 연봉 실수령액 계산기로 확인하세요.</p></details>
 </section>
 <section class="card rel">
@@ -104,11 +106,11 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
 <script src="assets/monetize.js" defer></script>
 <footer>
-<p class="small">계산 결과는 참고용 추정치입니다. 4대보험 요율은 2027년 근로자 부담분 기준(국민연금 5.0%, 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%)이며 상한·하한과 비과세 수당은 반영하지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<p class="small">계산 결과는 참고용 추정치입니다. 4대보험 요율은 2027년 근로자 부담분 기준(국민연금 5.0%, 건강보험 3.595%, 장기요양 건강보험료의 13.90%, 고용보험 0.9%)이며 국민연금 기준소득월액 하한(41만원)·상한(659만원)은 반영했고, 비과세 수당과 연장근로 가산수당은 반영하지 않았습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
 <a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
 </footer>
 </main>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 최저시급은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"10,700원입니다. 2026년 10,320원보다 380원(3.7%) 오른 금액으로, 주 40시간 근무 기준 월 2,236,300원입니다."}},{"@type":"Question","name":"주휴수당은 누가 받나요?","acceptedAnswer":{"@type":"Answer","text":"1주 소정근로시간이 15시간 이상이고 그 주의 근로일을 개근한 근로자입니다. 1주 소정근로시간 ÷ 40 × 8시간 × 시급으로 계산하며 주 40시간이면 8시간분 85,600원입니다."}},{"@type":"Question","name":"주 20시간 아르바이트는 월급이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"주휴 4시간을 포함해 월 104시간, 2027년 최저임금 기준 세전 1,112,800원입니다. 4대보험을 빼면 1,001,895원 정도입니다(소득세 제외)."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"2027년 최저시급은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"10,700원입니다. 2026년 10,320원보다 380원(3.7%) 오른 금액으로, 주 40시간 근무 기준 월 2,236,300원입니다."}},{"@type":"Question","name":"주휴수당은 누가 받나요?","acceptedAnswer":{"@type":"Answer","text":"4주 평균 1주 소정근로시간이 15시간 이상이고 그 주의 근로일을 개근한 근로자입니다(근로기준법 제18조 제3항). 1주 소정근로시간 ÷ 40 × 8시간 × 시급으로 계산하며 주 40시간이면 8시간분 85,600원입니다. 4주 평균 15시간 미만이면 주휴수당이 적용되지 않습니다."}},{"@type":"Question","name":"주 20시간 아르바이트는 월급이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"주휴 4시간을 포함해 월 104시간, 2027년 최저임금 기준 세전 1,112,800원입니다. 4대보험을 빼면 1,001,585원 정도입니다(소득세 제외, 장기요양 13.90% 기준)."}},{"@type":"Question","name":"주 소정근로시간에 40시간을 넘겨 입력하면 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"일반 소정근로는 1주 40시간이 최대이고(근로기준법 제50조), 초과분은 당사자 합의 시 1주 12시간 한도의 연장근로(통상 1.5배 가산)입니다. 이 계산기는 연장근로 가산수당을 반영하지 않으므로 40시간을 넘는 결과는 참고용으로만 보세요."}}]}</script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
@@ -117,16 +119,21 @@ function attachMoney(id){var el=$(id);el.addEventListener('input',function(){var
 function copyText(text,done){function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fb)}else{fb()}}
 var last='';
-function calcWage(o){var w=o.weekHours,h=o.hourly,r={};if(!(w>0)||!(h>0)){return{monthHours:0,baseMonth:0,weeklyJuhyu:0,monthPay:0,juhyuMonth:0,np:0,hi:0,lt:0,lt139:0,ei:0,ins:0,net:0}}var jh=(w>=15)?Math.min(8,w/40*8):0;if(!o.juhyu)jh=0;r.monthHours=Math.round((w+jh)*(365/7)/12);r.baseMonth=Math.round(h*Math.round(w*(365/7)/12));r.weeklyJuhyu=Math.round(h*jh);r.monthPay=h*r.monthHours;r.juhyuMonth=r.monthPay-r.baseMonth;var np=Math.floor(Math.min(Math.max(r.monthPay,410000),6590000)*0.05/10)*10;var hi=Math.floor(r.monthPay*0.03595/10)*10;var lt=Math.floor(hi*0.1314/10)*10;var lt139=Math.floor(hi*0.139/10)*10;var ei=Math.floor(r.monthPay*0.009);r.np=np;r.hi=hi;r.lt=lt;r.lt139=lt139;r.ei=ei;r.ins=np+hi+lt+ei;r.net=r.monthPay-r.ins;return r;}
+function calcWage(o){var w=o.weekHours,h=o.hourly,r={};if(!(w>0)||!(h>0)){return{monthHours:0,baseMonth:0,weeklyJuhyu:0,monthPay:0,juhyuMonth:0,np:0,hi:0,lt:0,ei:0,ins:0,net:0,jh:0}}var jh=(w>=15)?Math.min(8,w/40*8):0;if(!o.juhyu)jh=0;r.jh=jh;r.monthHours=Math.round((w+jh)*(365/7)/12);r.baseMonth=Math.round(h*Math.round(w*(365/7)/12));r.weeklyJuhyu=Math.round(h*jh);r.monthPay=h*r.monthHours;r.juhyuMonth=r.monthPay-r.baseMonth;var np=Math.floor(Math.min(Math.max(r.monthPay,410000),6590000)*0.05/10)*10;var hi=Math.floor(r.monthPay*0.03595/10)*10;var lt=Math.floor(hi*0.139/10)*10;var ei=Math.floor(r.monthPay*0.009);r.np=np;r.hi=hi;r.lt=lt;r.ei=ei;r.ins=np+hi+lt+ei;r.net=r.monthPay-r.ins;return r;}
 $('f').addEventListener('submit',function(ev){ev.preventDefault();
  var h=digits($('hourly')),w=digits($('wk'));
  if(isNaN(h)||h<=0){$('err').textContent='시급을 숫자로 입력하세요.';$('res').hidden=true;return}
- if(isNaN(w)||w<=0||w>52){$('err').textContent='주 소정근로시간은 0보다 크고 52 이하로 입력하세요.';$('res').hidden=true;return}
+ if(isNaN(w)||w<=0||w>52){$('err').textContent='주 소정근로시간은 0보다 크고 52 이하로 입력하세요. (일반 소정근로는 주 40시간이 최대이고 초과분은 연장근로입니다.)';$('res').hidden=true;return}
  $('err').textContent='';
  var r=calcWage({hourly:h,weekHours:w,juhyu:$('jh').checked});
  $('r1').textContent=r.monthHours+'시간';$('r2').textContent=won(r.monthPay);$('r3').textContent=won(r.weeklyJuhyu);
  $('r4').textContent=won(r.np);$('r5').textContent=won(r.hi);$('r6').textContent=won(r.lt);$('r7').textContent=won(r.ei);$('r8').textContent=won(r.net);
- $('ltnote').textContent='장기요양 13.90%는 2027년 시행 예정인 시행령 개정안(보건복지부공고 제2026-846호, 입법예고 2026.11.10.~12.14.)으로 아직 공포 전입니다. 공포되면 이 조건에서 장기요양이 '+won(r.lt139)+'으로 '+won(r.lt139-r.lt)+' 늘어납니다.';
+ var notes=[];
+ if(w<15)notes.push('4주 평균 주 소정근로시간이 15시간 미만('+w+'시간)이면 주휴수당이 적용되지 않아 주휴 0시간으로 계산했습니다(근로기준법 제18조 제3항).');
+ if(w>40)notes.push('입력한 주 소정근로시간 '+w+'시간은 일반 소정근로 한도(주 40시간, 근로기준법 제50조)를 넘습니다. 초과분은 연장근로(합의 시 주 12시간 한도, 통상 1.5배 가산)이며 이 계산기는 가산수당을 반영하지 않아 월 급여가 실제보다 적게 표시됩니다.');
+ if(r.monthPay<410000)notes.push('월 급여가 국민연금 기준소득월액 하한(41만원)보다 낮아 하한 41만원 기준으로 국민연금을 계산했습니다.');
+ if(r.monthPay>6590000)notes.push('월 급여가 국민연금 기준소득월액 상한(659만원)을 넘어 상한 659만원 기준으로 국민연금을 계산했습니다.');
+ $('ltnote').textContent=notes.join(' ');
  last='월 환산 '+r.monthHours+'시간, 월 급여 '+won(r.monthPay)+', 공제 후(소득세 제외) '+won(r.net)+' [참고용 추정치]';
  $('res').hidden=false});
 attachMoney('hourly');
