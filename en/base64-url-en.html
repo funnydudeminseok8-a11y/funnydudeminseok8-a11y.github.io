@@ -15,6 +15,25 @@
 <meta property="og:locale" content="en_US">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between Base64 and Base64URL?", "acceptedAnswer": {"@type": "Answer", "text": "Base64URL replaces + with -, / with _, and usually omits the = padding, so the output is safe to use in URLs and filenames."}}, {"@type": "Question", "name": "Does this handle non-English text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Text is first converted to UTF-8 bytes, so characters such as accented letters, Korean, and emoji encode and decode correctly."}}, {"@type": "Question", "name": "What is the difference between encodeURI and encodeURIComponent?", "acceptedAnswer": {"@type": "Answer", "text": "encodeURIComponent escapes almost everything except letters, digits, and - _ . ! ~ * ' ( ), which is right for a single value such as a query parameter. encodeURI leaves URL structure characters such as : / ? & = intact, which is right for a whole URL."}}, {"@type": "Question", "name": "Is my text uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. All encoding and decoding happens locally in your browser."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Base64 & URL Encoder/Decoder",
+  "description": "Encode and decode Base64, Base64URL, and URL-encoded text in your browser. Full Unicode support, with clear error messages for invalid input.",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/base64-url-en.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <style>
 :root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
 [data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}

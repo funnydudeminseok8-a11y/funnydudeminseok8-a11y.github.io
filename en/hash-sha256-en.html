@@ -15,6 +15,25 @@
 <meta property="og:locale" content="en_US">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which hash algorithms are available?", "acceptedAnswer": {"@type": "Answer", "text": "SHA-1, SHA-256, SHA-384, and SHA-512, provided by your browser's built-in Web Crypto API."}}, {"@type": "Question", "name": "Can I hash a file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose a file and the tool reads it locally and hashes it. The file is never uploaded."}}, {"@type": "Question", "name": "Why do two identical inputs always give the same hash?", "acceptedAnswer": {"@type": "Answer", "text": "Hash functions are deterministic: the same input always produces the same fixed-length output, which is what makes hashes useful for checking that a file has not changed."}}, {"@type": "Question", "name": "Does this work on every browser?", "acceptedAnswer": {"@type": "Answer", "text": "The Web Crypto API needs a secure context (https or localhost). If it is unavailable, the tool shows a message instead of a hash."}}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Client-Side SHA-256 / SHA-512 Hash Generator",
+  "description": "Generate SHA-1, SHA-256, SHA-384 and SHA-512 hashes of text or files in your browser using the Web Crypto API. Files never leave your device.",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/hash-sha256-en.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
 <style>
 :root{--bg:#ffffff;--fg:#1a1a1a;--muted:#5b6470;--card:#f4f6f8;--border:#d6dce3;--accent:#2563eb;--accent-fg:#ffffff;--ok:#15803d;--bad:#b91c1c;--code-bg:#eef1f4}
 [data-theme="dark"]{--bg:#111827;--fg:#f3f4f6;--muted:#9ca3af;--card:#1f2937;--border:#374151;--accent:#60a5fa;--accent-fg:#111827;--ok:#4ade80;--bad:#f87171;--code-bg:#0f172a}
