@@ -48,7 +48,7 @@
 <p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
 </main>
 <script>
-function calc(a,b,c){ const kwh=a*b*0.001163/(c/100); return `About ${kwh.toFixed(2)} kWh of input energy for this heat-up.` }
+function calc(a,b,c){ if(!isFinite(a)||!isFinite(b)||!isFinite(c)||a<=0||b<=0||c<=0) return 'Please enter positive numbers in every field.'; const kwh=a*b*0.001163/(c/100); return `About ${kwh.toFixed(2)} kWh of input energy for this heat-up.` }
 function run(){
   const v=[0,1,2].map(i=>parseFloat(document.getElementById('i'+i).value));
   const out=document.getElementById('out');
