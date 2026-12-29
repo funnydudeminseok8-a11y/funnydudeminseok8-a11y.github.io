@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reg Z APR from Finance Charge Calculator</title>
+<meta name="description" content="Estimate Reg Z APR from amount financed, finance charge and term with the actuarial approximation, plus the monthly payment and finance charge.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/regz-apr-finance-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/regz-apr-finance-calculator.html">
+<meta property="og:title" content="Reg Z APR from Finance Charge Calculator">
+<meta property="og:description" content="Estimate Reg Z APR from amount financed, finance charge and term with the actuarial approximation, plus the monthly payment and finance charge.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reg Z APR from Finance Charge Calculator">
+<meta name="twitter:description" content="Estimate Reg Z APR from amount financed, finance charge and term with the actuarial approximation, plus the monthly payment and finance charge.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Reg Z APR from Finance Charge Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/regz-apr-finance-calculator.html",
+  "description": "Estimate Reg Z APR from amount financed, finance charge and term with the actuarial approximation, plus the monthly payment and finance charge.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Reg Z APR from Finance Charge Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Estimate Reg Z APR from amount financed, finance charge and term with the actuarial approximation, plus the monthly payment and finance charge.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="amount_financed">Amount financed (USD)</label><input id="amount_financed" name="amount_financed" type="number" step="any" value="8750"></div>
+<div class="field"><label for="finance_charge">Finance charge (USD)</label><input id="finance_charge" name="finance_charge" type="number" step="any" value="1470"></div>
+<div class="field"><label for="term_months">Term in months</label><input id="term_months" name="term_months" type="number" step="any" value="60"></div>
+<div class="field"><label for="payments_per_year">Payments per year</label><input id="payments_per_year" name="payments_per_year" type="number" step="any" value="12"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Monthly payment</span><strong id="out_monthly_payment">-</strong></div>
+<div class="outrow"><span>Estimated APR</span><strong id="out_apr_pct">-</strong></div>
+<div class="outrow"><span>Total finance charge</span><strong id="out_total_interest">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">total_payments = amount_financed + finance_charge; monthly_payment = total_payments / max(1, term_months); monthly_rate = 2 * finance_charge / max(1, amount_financed * (term_months + 1)); apr_pct = monthly_rate * payments_per_year * 100; total_interest = finance_charge  |  amount_financed = 8750; finance_charge = 1470; term_months = 60; payments_per_year = 12</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.consumerfinance.gov/rules-policy/regulations/">https://www.consumerfinance.gov/rules-policy/regulations/</a> — CFPB regulations: Regulation Z truth in lending rules (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.cfpb.gov">https://www.cfpb.gov</a> — Consumer Financial Protection Bureau: TRID and closing disclosure guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const amount_financed = parseFloat(document.getElementById('amount_financed').value);
+const finance_charge = parseFloat(document.getElementById('finance_charge').value);
+const term_months = parseFloat(document.getElementById('term_months').value);
+const payments_per_year = parseFloat(document.getElementById('payments_per_year').value);
+const msg = document.getElementById('msg');
+if (!isFinite(amount_financed) || !isFinite(finance_charge) || !isFinite(term_months) || !isFinite(payments_per_year)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_payments = (amount_financed + finance_charge);
+const monthly_payment = (total_payments / Math.max(1, term_months));
+const monthly_rate = ((2 * finance_charge) / Math.max(1, (amount_financed * (term_months + 1))));
+const apr_pct = ((monthly_rate * payments_per_year) * 100);
+const total_interest = finance_charge;
+const numericOutputs = [monthly_payment, apr_pct, total_interest];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_monthly_payment').textContent = fmtUsd(monthly_payment * 1);
+document.getElementById('out_apr_pct').textContent = fmtPct(apr_pct * 1);
+document.getElementById('out_total_interest').textContent = fmtUsd(total_interest * 1);
+document.getElementById('worked').textContent =
+  "total_payments = amount_financed + finance_charge; monthly_payment = total_payments / max(1, term_months); monthly_rate = 2 * finance_charge / max(1, amount_financed * (term_months + 1)); apr_pct = monthly_rate * payments_per_year * 100; total_interest = finance_charge" + '  |  ' +
+  ["amount_financed = " + amount_financed, "finance_charge = " + finance_charge, "term_months = " + term_months, "payments_per_year = " + payments_per_year].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

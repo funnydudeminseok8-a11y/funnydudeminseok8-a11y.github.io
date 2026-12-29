@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK CGT Loss Carryforward Calculator</title>
+<meta name="description" content="Apply current-year losses, brought-forward losses and the UK annual exempt amount to gains, and show the taxable gain and loss pool remaining.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/uk-cgt-loss-carryforward-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/uk-cgt-loss-carryforward-calculator.html">
+<meta property="og:title" content="UK CGT Loss Carryforward Calculator">
+<meta property="og:description" content="Apply current-year losses, brought-forward losses and the UK annual exempt amount to gains, and show the taxable gain and loss pool remaining.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UK CGT Loss Carryforward Calculator">
+<meta name="twitter:description" content="Apply current-year losses, brought-forward losses and the UK annual exempt amount to gains, and show the taxable gain and loss pool remaining.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UK CGT Loss Carryforward Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/uk-cgt-loss-carryforward-calculator.html",
+  "description": "Apply current-year losses, brought-forward losses and the UK annual exempt amount to gains, and show the taxable gain and loss pool remaining.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>UK CGT Loss Carryforward Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Apply current-year losses, brought-forward losses and the UK annual exempt amount to gains, and show the taxable gain and loss pool remaining.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="current_gain">Current-year gains (USD)</label><input id="current_gain" name="current_gain" type="number" step="any" value="15700"></div>
+<div class="field"><label for="current_loss">Current-year losses (USD)</label><input id="current_loss" name="current_loss" type="number" step="any" value="4200"></div>
+<div class="field"><label for="brought_forward_loss">Losses brought forward (USD)</label><input id="brought_forward_loss" name="brought_forward_loss" type="number" step="any" value="5250"></div>
+<div class="field"><label for="annual_exempt_amount">Annual exempt amount (USD)</label><input id="annual_exempt_amount" name="annual_exempt_amount" type="number" step="any" value="3000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Net gain before brought-forward losses</span><strong id="out_net_gain_before_bf">-</strong></div>
+<div class="outrow"><span>Brought-forward loss used</span><strong id="out_bf_used">-</strong></div>
+<div class="outrow"><span>Taxable gain</span><strong id="out_taxable_gain">-</strong></div>
+<div class="outrow"><span>Loss remaining to carry forward</span><strong id="out_remaining_loss">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">net_gain_before_bf = current_gain - current_loss; bf_used = min(max(0, brought_forward_loss), max(0, net_gain_before_bf - annual_exempt_amount)); taxable_gain = max(0, net_gain_before_bf - annual_exempt_amount - bf_used); remaining_loss = brought_forward_loss - bf_used  |  current_gain = 15700; current_loss = 4200; brought_forward_loss = 5250; annual_exempt_amount = 3000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/capital-gains-tax">https://www.gov.uk/capital-gains-tax</a> — GOV.UK: Capital Gains Tax — rates, annual exempt amount and reporting (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.legislation.gov.uk">https://www.legislation.gov.uk</a> — legislation.gov.uk: UK statutes on capital gains taxation (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const current_gain = parseFloat(document.getElementById('current_gain').value);
+const current_loss = parseFloat(document.getElementById('current_loss').value);
+const brought_forward_loss = parseFloat(document.getElementById('brought_forward_loss').value);
+const annual_exempt_amount = parseFloat(document.getElementById('annual_exempt_amount').value);
+const msg = document.getElementById('msg');
+if (!isFinite(current_gain) || !isFinite(current_loss) || !isFinite(brought_forward_loss) || !isFinite(annual_exempt_amount)) { msg.textContent = 'Enter a number in every field.'; return; }
+const net_gain_before_bf = (current_gain - current_loss);
+const bf_used = Math.min(Math.max(0, brought_forward_loss), Math.max(0, (net_gain_before_bf - annual_exempt_amount)));
+const taxable_gain = Math.max(0, ((net_gain_before_bf - annual_exempt_amount) - bf_used));
+const remaining_loss = (brought_forward_loss - bf_used);
+const numericOutputs = [net_gain_before_bf, bf_used, taxable_gain, remaining_loss];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_net_gain_before_bf').textContent = fmtUsd(net_gain_before_bf * 1);
+document.getElementById('out_bf_used').textContent = fmtUsd(bf_used * 1);
+document.getElementById('out_taxable_gain').textContent = fmtUsd(taxable_gain * 1);
+document.getElementById('out_remaining_loss').textContent = fmtUsd(remaining_loss * 1);
+document.getElementById('worked').textContent =
+  "net_gain_before_bf = current_gain - current_loss; bf_used = min(max(0, brought_forward_loss), max(0, net_gain_before_bf - annual_exempt_amount)); taxable_gain = max(0, net_gain_before_bf - annual_exempt_amount - bf_used); remaining_loss = brought_forward_loss - bf_used" + '  |  ' +
+  ["current_gain = " + current_gain, "current_loss = " + current_loss, "brought_forward_loss = " + brought_forward_loss, "annual_exempt_amount = " + annual_exempt_amount].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

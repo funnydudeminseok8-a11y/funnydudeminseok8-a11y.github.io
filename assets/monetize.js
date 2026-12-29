@@ -128,7 +128,8 @@
               "cmyk", "hsl", "rgb", "luminance", "video", "slow-motion", "tcp", "egress", "cache-hit", "password-entropy", "mebibyte", "keyword-density",
               "habit", "ai-slop", "bounce-rate", "browser-extensions", "content-security-policy", "unit-tests", "ean-13", "ics-calendar", "disclaimers", "evergreen", "keyboard-friendly", "kibibytes", "login-walls", "mobile-first", "content-pipelines", "php", "pomodoro", "postgresql", "prompt-templates", "red-teaming", "ai-workflows", "spreadsheet", "time-zone-math", "tls-certificates", "jwts", "unicode", "embedding-vector", "dataframe", "btree", "cloudwatch", "erlang", "influencer", "ugc-usage", "splice-connector", "stepper-steps", "fiber-link", "poe-power", "canonical", "lakehouse", "redis", "autoscaling", "iops", "database-burst", "llm", "ad-server", "viewable-impression", "geo-experiment", "search-term",
               "moe", "rag", "epss", "kev", "vulnerability", "quorum", "tokens-per-word", "vocabulary-coverage", "context-window",
-              "data-center", "nist"],
+              "data-center", "nist",
+              "actions", "cud", "dora", "otel", "spot", "stale-while-revalidate", "freshness"],
             q: "programming and productivity books",
             text: { ko: "", en: "Programming & productivity picks on Amazon" }
           },
@@ -160,7 +161,8 @@
               "delivery-stop", "food-cost", "down-payment", "price-per-square-foot", "security-deposit", "kelly", "markup", "stacked-discount", "two-coupon", "rent-share", "price-per-100g", "grocery", "annuity", "sharpe", "cagr", "compound-growth", "annualized-return", "ratio-split",
               "fisher-equation", "irs", "savers-match", "social-security", "black-scholes", "implied-volatility", "child-support", "employee-turnover", "coinsurance", "va-disability", "collateral", "dodd-frank", "endowment", "grat", "medicaid", "409a", "camt", "ofac", "compensation-band", "fringe-benefit", "labor-burden", "indirect-cost", "pay-range",
               "45v", "45x", "45z", "asc350", "asc480", "asc740", "asc810", "elective-pay", "energy-community", "erisa", "fbt", "gasb68", "gasb96", "gdpr", "gewerbesteuer", "investment-company", "low-income-bonus", "msr", "norway-petroleum", "nsfr", "nuclear-ptc", "1446f", "162m", "3c1", "simm", "spain-patent-box", "stablecoin", "sdlt", "340b", "retail",
-              "wash-sale", "charitable", "installment", "excess-business", "461l", "6655", "fdii", "foreign-source", "section-904", "gilti", "nol", "section-382", "nubig", "section-250", "uspto", "home-sale", "eitc", "physical-presence", "related-party"],
+              "wash-sale", "charitable", "installment", "excess-business", "461l", "6655", "fdii", "foreign-source", "section-904", "gilti", "nol", "section-382", "nubig", "section-250", "uspto", "home-sale", "eitc", "physical-presence", "related-party",
+              "1031", "1256", "1446", "415", "45l", "48c", "8606", "6038", "10-k", "8-k", "agi", "nic", "deduction-phaseout", "dependent-care", "early-distribution", "fica", "firpta", "futures", "gift", "rollover", "itemize", "macrs", "medical", "ncua", "per-diem", "pfic", "solvency", "scr-standard", "senior", "ss-excess", "standard-deduction", "tbill", "transit-parking", "ubi", "uk-cgt", "uk-iht", "w4", "working-condition"],
             q: "personal finance and tax books",
             text: { ko: "", en: "Money & tax picks on Amazon" }
           },
@@ -201,7 +203,8 @@
               "tankless", "trench", "shoring", "voltage", "wire-gauge", "ampacity", "well-pump",
               "pressure-tank", "btu", "evaporative-cooler", "air-compressor",
               "amps", "kwh", "electricity", "resistance", "ohms", "volts", "watts", "capacitive", "inductive", "reactance", "capacitor", "parallel-resistors", "rc-cutoff", "rl-time", "lc-resonance", "rlc", "led-series", "dbm", "transformer", "three-phase", "heat-pump", "ladder", "paver", "skin-depth", "archimedes", "circular-arch", "suspension-bridge", "waterwheel", "darcy-weisbach", "poiseuille", "wind-turbine", "geodesic", "slope-gradient", "demand-charge", "vfd-sizing", "bend-deduction", "bolt-shear", "helical-spring", "injection-molding", "centrifugal-pump", "fan-affinity", "geothermal", "earthwork", "detention-basin", "hydrant", "traffic-signal", "superelevation", "sign-illumination", "blacksmith", "millwright", "wheelwright", "railroad", "groundwater", "drilling", "gear", "cryogenics", "wood-preservation", "stonemasonry", "tunneling", "oscillator", "filter", "inductor", "slating", "adc", "steel-beam", "gdt", "aia-g702", "pay-application", "construction-percent", "substantial-completion", "retainage", "interconnection",
-              "compressed-air", "boiler", "breaker", "air-changes", "u-factor", "net-metering", "power-factor", "runoff", "sprinkler", "time-of-use", "water-quality", "wind-annual", "wind-shear", "osha"],
+              "compressed-air", "boiler", "breaker", "air-changes", "u-factor", "net-metering", "power-factor", "runoff", "sprinkler", "time-of-use", "water-quality", "wind-annual", "wind-shear", "osha",
+              "slip-critical"],
             q: "home improvement tools and hardware",
             text: { ko: "", en: "Home improvement picks on Amazon" }
           },

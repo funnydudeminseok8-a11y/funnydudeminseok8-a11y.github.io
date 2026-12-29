@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Collector Area Sizing Calculator</title>
+<meta name="description" content="Size solar water heating collectors from daily hot water use, temperature rise, solar fraction, collector efficiency and sun hours, plus storage.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/solar-collector-sizing-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/solar-collector-sizing-calculator.html">
+<meta property="og:title" content="Solar Collector Area Sizing Calculator">
+<meta property="og:description" content="Size solar water heating collectors from daily hot water use, temperature rise, solar fraction, collector efficiency and sun hours, plus storage.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Solar Collector Area Sizing Calculator">
+<meta name="twitter:description" content="Size solar water heating collectors from daily hot water use, temperature rise, solar fraction, collector efficiency and sun hours, plus storage.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Solar Collector Area Sizing Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/solar-collector-sizing-calculator.html",
+  "description": "Size solar water heating collectors from daily hot water use, temperature rise, solar fraction, collector efficiency and sun hours, plus storage.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Solar Collector Area Sizing Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Size solar water heating collectors from daily hot water use, temperature rise, solar fraction, collector efficiency and sun hours, plus storage.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="daily_hot_water_gallons">Daily hot water use (gallons)</label><input id="daily_hot_water_gallons" name="daily_hot_water_gallons" type="number" step="any" value="64"></div>
+<div class="field"><label for="temp_rise_f">Water temperature rise (F)</label><input id="temp_rise_f" name="temp_rise_f" type="number" step="any" value="70"></div>
+<div class="field"><label for="solar_fraction_pct">Solar fraction target (%)</label><input id="solar_fraction_pct" name="solar_fraction_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="collector_efficiency_pct">Collector efficiency (%)</label><input id="collector_efficiency_pct" name="collector_efficiency_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="avg_sun_hours">Average daily sun hours</label><input id="avg_sun_hours" name="avg_sun_hours" type="number" step="any" value="5"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Daily heat load served (BTU)</span><strong id="out_daily_btu">-</strong></div>
+<div class="outrow"><span>Collector area (sqft)</span><strong id="out_collector_area_sqft">-</strong></div>
+<div class="outrow"><span>Storage tank size (gallons)</span><strong id="out_storage_gallons">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">daily_btu = daily_hot_water_gallons * 8.34 * temp_rise_f * solar_fraction_pct / 100; collector_btu_per_sqft = avg_sun_hours * 1000 * collector_efficiency_pct / 100; collector_area_sqft = daily_btu / max(1, collector_btu_per_sqft); storage_gallons = daily_hot_water_gallons * 1.5  |  daily_hot_water_gallons = 64; temp_rise_f = 70; solar_fraction_pct = 60; collector_efficiency_pct = 50; avg_sun_hours = 5</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.energystar.gov/products/solar_water_heaters">https://www.energystar.gov/products/solar_water_heaters</a> — ENERGY STAR: solar water heaters — savings and product information (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.energy.gov/topics/tax-credits-rebates-savings">https://www.energy.gov/topics/tax-credits-rebates-savings</a> — US Department of Energy: home energy tax credits and rebates (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.energy.gov/eere/solar">https://www.energy.gov/eere/solar</a> — US Department of Energy Solar Energy Technologies Office (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const daily_hot_water_gallons = parseFloat(document.getElementById('daily_hot_water_gallons').value);
+const temp_rise_f = parseFloat(document.getElementById('temp_rise_f').value);
+const solar_fraction_pct = parseFloat(document.getElementById('solar_fraction_pct').value);
+const collector_efficiency_pct = parseFloat(document.getElementById('collector_efficiency_pct').value);
+const avg_sun_hours = parseFloat(document.getElementById('avg_sun_hours').value);
+const msg = document.getElementById('msg');
+if (!isFinite(daily_hot_water_gallons) || !isFinite(temp_rise_f) || !isFinite(solar_fraction_pct) || !isFinite(collector_efficiency_pct) || !isFinite(avg_sun_hours)) { msg.textContent = 'Enter a number in every field.'; return; }
+const daily_btu = ((((daily_hot_water_gallons * 8.34) * temp_rise_f) * solar_fraction_pct) / 100);
+const collector_btu_per_sqft = (((avg_sun_hours * 1000) * collector_efficiency_pct) / 100);
+const collector_area_sqft = (daily_btu / Math.max(1, collector_btu_per_sqft));
+const storage_gallons = (daily_hot_water_gallons * 1.5);
+const numericOutputs = [daily_btu, collector_area_sqft, storage_gallons];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_daily_btu').textContent = fmtNum(daily_btu * 1);
+document.getElementById('out_collector_area_sqft').textContent = fmtNum2(collector_area_sqft * 1);
+document.getElementById('out_storage_gallons').textContent = fmtNum(storage_gallons * 1);
+document.getElementById('worked').textContent =
+  "daily_btu = daily_hot_water_gallons * 8.34 * temp_rise_f * solar_fraction_pct / 100; collector_btu_per_sqft = avg_sun_hours * 1000 * collector_efficiency_pct / 100; collector_area_sqft = daily_btu / max(1, collector_btu_per_sqft); storage_gallons = daily_hot_water_gallons * 1.5" + '  |  ' +
+  ["daily_hot_water_gallons = " + daily_hot_water_gallons, "temp_rise_f = " + temp_rise_f, "solar_fraction_pct = " + solar_fraction_pct, "collector_efficiency_pct = " + collector_efficiency_pct, "avg_sun_hours = " + avg_sun_hours].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

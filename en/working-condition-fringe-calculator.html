@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working Condition Fringe Value Calculator</title>
+<meta name="description" content="Separate business from commuting miles in an employer-provided vehicle to get the working condition exclusion share and the taxable value.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/working-condition-fringe-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/working-condition-fringe-calculator.html">
+<meta property="og:title" content="Working Condition Fringe Value Calculator">
+<meta property="og:description" content="Separate business from commuting miles in an employer-provided vehicle to get the working condition exclusion share and the taxable value.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Working Condition Fringe Value Calculator">
+<meta name="twitter:description" content="Separate business from commuting miles in an employer-provided vehicle to get the working condition exclusion share and the taxable value.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Working Condition Fringe Value Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/working-condition-fringe-calculator.html",
+  "description": "Separate business from commuting miles in an employer-provided vehicle to get the working condition exclusion share and the taxable value.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Working Condition Fringe Value Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Separate business from commuting miles in an employer-provided vehicle to get the working condition exclusion share and the taxable value.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="business_miles">Business miles</label><input id="business_miles" name="business_miles" type="number" step="any" value="12000"></div>
+<div class="field"><label for="commuting_miles">Commuting miles</label><input id="commuting_miles" name="commuting_miles" type="number" step="any" value="3000"></div>
+<div class="field"><label for="mileage_rate">Standard mileage rate (USD)</label><input id="mileage_rate" name="mileage_rate" type="number" step="any" value="0.67"></div>
+<div class="field"><label for="annual_vehicle_value">Annual vehicle lease or depreciation value (USD)</label><input id="annual_vehicle_value" name="annual_vehicle_value" type="number" step="any" value="3680"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Working condition fringe value</span><strong id="out_business_value">-</strong></div>
+<div class="outrow"><span>Commuting value</span><strong id="out_commuting_value">-</strong></div>
+<div class="outrow"><span>Exclusion share of mileage value</span><strong id="out_exclusion_pct">-</strong></div>
+<div class="outrow"><span>Taxable value to employee</span><strong id="out_taxable_value">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">business_value = business_miles * mileage_rate; commuting_value = commuting_miles * mileage_rate; exclusion_pct = business_value / max(1, business_value + commuting_value) * 100; taxable_value = commuting_value + max(0, annual_vehicle_value - business_value - commuting_value)  |  business_miles = 12000; commuting_miles = 3000; mileage_rate = 0.67; annual_vehicle_value = 3680</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/132">https://www.law.cornell.edu/uscode/text/26/132</a> — Statutory text of IRC 132: exclusions for qualified fringe benefits, transportation and working condition fringes (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRS guidance on fringe benefits and qualified transportation exclusions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const business_miles = parseFloat(document.getElementById('business_miles').value);
+const commuting_miles = parseFloat(document.getElementById('commuting_miles').value);
+const mileage_rate = parseFloat(document.getElementById('mileage_rate').value);
+const annual_vehicle_value = parseFloat(document.getElementById('annual_vehicle_value').value);
+const msg = document.getElementById('msg');
+if (!isFinite(business_miles) || !isFinite(commuting_miles) || !isFinite(mileage_rate) || !isFinite(annual_vehicle_value)) { msg.textContent = 'Enter a number in every field.'; return; }
+const business_value = (business_miles * mileage_rate);
+const commuting_value = (commuting_miles * mileage_rate);
+const exclusion_pct = ((business_value / Math.max(1, (business_value + commuting_value))) * 100);
+const taxable_value = (commuting_value + Math.max(0, ((annual_vehicle_value - business_value) - commuting_value)));
+const numericOutputs = [business_value, commuting_value, exclusion_pct, taxable_value];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_business_value').textContent = fmtUsd(business_value * 1);
+document.getElementById('out_commuting_value').textContent = fmtUsd(commuting_value * 1);
+document.getElementById('out_exclusion_pct').textContent = fmtPct(exclusion_pct * 1);
+document.getElementById('out_taxable_value').textContent = fmtUsd(taxable_value * 1);
+document.getElementById('worked').textContent =
+  "business_value = business_miles * mileage_rate; commuting_value = commuting_miles * mileage_rate; exclusion_pct = business_value / max(1, business_value + commuting_value) * 100; taxable_value = commuting_value + max(0, annual_vehicle_value - business_value - commuting_value)" + '  |  ' +
+  ["business_miles = " + business_miles, "commuting_miles = " + commuting_miles, "mileage_rate = " + mileage_rate, "annual_vehicle_value = " + annual_vehicle_value].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

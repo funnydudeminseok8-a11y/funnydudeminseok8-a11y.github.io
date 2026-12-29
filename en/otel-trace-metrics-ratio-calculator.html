@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTel Metrics vs Traces Cost Calculator</title>
+<meta name="description" content="Compare monthly OpenTelemetry spans and metric points, find tracing&#x27;s share of telemetry volume and allocate an observability budget by trace share.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/otel-trace-metrics-ratio-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/otel-trace-metrics-ratio-calculator.html">
+<meta property="og:title" content="OTel Metrics vs Traces Cost Calculator">
+<meta property="og:description" content="Compare monthly OpenTelemetry spans and metric points, find tracing&#x27;s share of telemetry volume and allocate an observability budget by trace share.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OTel Metrics vs Traces Cost Calculator">
+<meta name="twitter:description" content="Compare monthly OpenTelemetry spans and metric points, find tracing&#x27;s share of telemetry volume and allocate an observability budget by trace share.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OTel Metrics vs Traces Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/otel-trace-metrics-ratio-calculator.html",
+  "description": "Compare monthly OpenTelemetry spans and metric points, find tracing's share of telemetry volume and allocate an observability budget by trace share.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>OTel Metrics vs Traces Cost Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compare monthly OpenTelemetry spans and metric points, find tracing's share of telemetry volume and allocate an observability budget by trace share.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="spans_per_second">Spans per second</label><input id="spans_per_second" name="spans_per_second" type="number" step="any" value="4000"></div>
+<div class="field"><label for="metrics_per_second">Metric points per second</label><input id="metrics_per_second" name="metrics_per_second" type="number" step="any" value="20000"></div>
+<div class="field"><label for="trace_share_pct">Tracing cost share (%)</label><input id="trace_share_pct" name="trace_share_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="monthly_budget">Monthly observability budget (USD)</label><input id="monthly_budget" name="monthly_budget" type="number" step="any" value="1050"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Trace share of telemetry volume</span><strong id="out_trace_span_share_pct">-</strong></div>
+<div class="outrow"><span>Spans per month</span><strong id="out_trace_spans_monthly">-</strong></div>
+<div class="outrow"><span>Metric points per month</span><strong id="out_metric_points_monthly">-</strong></div>
+<div class="outrow"><span>Tracing budget allocation</span><strong id="out_allocated_trace_budget">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">trace_span_share_pct = spans_per_second / max(1, spans_per_second + metrics_per_second) * 100; trace_spans_monthly = spans_per_second * 2592000; metric_points_monthly = metrics_per_second * 2592000; allocated_trace_budget = monthly_budget * trace_share_pct / 100  |  spans_per_second = 4000; metrics_per_second = 20000; trace_share_pct = 60; monthly_budget = 1050</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://opentelemetry.io/docs/concepts/sampling/">https://opentelemetry.io/docs/concepts/sampling/</a> — OpenTelemetry: sampling concepts — head sampling, tail sampling and sampling rate (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://opentelemetry.io/docs/specs/semconv/">https://opentelemetry.io/docs/specs/semconv/</a> — OpenTelemetry semantic conventions for telemetry data (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const spans_per_second = parseFloat(document.getElementById('spans_per_second').value);
+const metrics_per_second = parseFloat(document.getElementById('metrics_per_second').value);
+const trace_share_pct = parseFloat(document.getElementById('trace_share_pct').value);
+const monthly_budget = parseFloat(document.getElementById('monthly_budget').value);
+const msg = document.getElementById('msg');
+if (!isFinite(spans_per_second) || !isFinite(metrics_per_second) || !isFinite(trace_share_pct) || !isFinite(monthly_budget)) { msg.textContent = 'Enter a number in every field.'; return; }
+const trace_span_share_pct = ((spans_per_second / Math.max(1, (spans_per_second + metrics_per_second))) * 100);
+const trace_spans_monthly = (spans_per_second * 2592000);
+const metric_points_monthly = (metrics_per_second * 2592000);
+const allocated_trace_budget = ((monthly_budget * trace_share_pct) / 100);
+const numericOutputs = [trace_span_share_pct, trace_spans_monthly, metric_points_monthly, allocated_trace_budget];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_trace_span_share_pct').textContent = fmtPct(trace_span_share_pct * 1);
+document.getElementById('out_trace_spans_monthly').textContent = fmtNum(trace_spans_monthly * 1);
+document.getElementById('out_metric_points_monthly').textContent = fmtNum(metric_points_monthly * 1);
+document.getElementById('out_allocated_trace_budget').textContent = fmtUsd(allocated_trace_budget * 1);
+document.getElementById('worked').textContent =
+  "trace_span_share_pct = spans_per_second / max(1, spans_per_second + metrics_per_second) * 100; trace_spans_monthly = spans_per_second * 2592000; metric_points_monthly = metrics_per_second * 2592000; allocated_trace_budget = monthly_budget * trace_share_pct / 100" + '  |  ' +
+  ["spans_per_second = " + spans_per_second, "metrics_per_second = " + metrics_per_second, "trace_share_pct = " + trace_share_pct, "monthly_budget = " + monthly_budget].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

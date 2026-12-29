@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK IHT Nil Rate Band Calculator</title>
+<meta name="description" content="Compute UK inheritance tax after debts and the nil rate band, including the 36% reduced rate when the charity share of the estate reaches 10%.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/uk-iht-nil-rate-band-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/uk-iht-nil-rate-band-calculator.html">
+<meta property="og:title" content="UK IHT Nil Rate Band Calculator">
+<meta property="og:description" content="Compute UK inheritance tax after debts and the nil rate band, including the 36% reduced rate when the charity share of the estate reaches 10%.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UK IHT Nil Rate Band Calculator">
+<meta name="twitter:description" content="Compute UK inheritance tax after debts and the nil rate band, including the 36% reduced rate when the charity share of the estate reaches 10%.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UK IHT Nil Rate Band Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/uk-iht-nil-rate-band-calculator.html",
+  "description": "Compute UK inheritance tax after debts and the nil rate band, including the 36% reduced rate when the charity share of the estate reaches 10%.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>UK IHT Nil Rate Band Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Compute UK inheritance tax after debts and the nil rate band, including the 36% reduced rate when the charity share of the estate reaches 10%.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="estate_value">Gross estate value (USD)</label><input id="estate_value" name="estate_value" type="number" step="any" value="210000"></div>
+<div class="field"><label for="debts_and_reliefs">Debts and reliefs (USD)</label><input id="debts_and_reliefs" name="debts_and_reliefs" type="number" step="any" value="17500"></div>
+<div class="field"><label for="nil_rate_band">Nil rate band (USD)</label><input id="nil_rate_band" name="nil_rate_band" type="number" step="any" value="325000"></div>
+<div class="field"><label for="rate_pct">Full IHT rate (%)</label><input id="rate_pct" name="rate_pct" type="number" step="any" value="40"></div>
+<div class="field"><label for="charity_share_pct">Gifts to charity share of estate (%)</label><input id="charity_share_pct" name="charity_share_pct" type="number" step="any" value="10"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Net estate</span><strong id="out_net_estate">-</strong></div>
+<div class="outrow"><span>Taxable estate above nil rate band</span><strong id="out_taxable_estate">-</strong></div>
+<div class="outrow"><span>IHT rate applied</span><strong id="out_applied_rate">-</strong></div>
+<div class="outrow"><span>Inheritance tax</span><strong id="out_iht">-</strong></div>
+<div class="outrow"><span>Effective rate on net estate</span><strong id="out_effective_rate_pct">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">net_estate = max(0, estate_value - debts_and_reliefs); taxable_estate = max(0, net_estate - nil_rate_band); applied_rate = 36 if charity_share_pct &gt;= 10 else rate_pct; iht = taxable_estate * applied_rate / 100; effective_rate_pct = iht / max(1, net_estate) * 100  |  estate_value = 210000; debts_and_reliefs = 17500; nil_rate_band = 325000; rate_pct = 40; charity_share_pct = 10</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/inheritance-tax">https://www.gov.uk/inheritance-tax</a> — GOV.UK: Inheritance Tax — nil rate band, residence nil rate band, taper relief and rates (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.legislation.gov.uk">https://www.legislation.gov.uk</a> — legislation.gov.uk: UK statutes on inheritance tax (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const estate_value = parseFloat(document.getElementById('estate_value').value);
+const debts_and_reliefs = parseFloat(document.getElementById('debts_and_reliefs').value);
+const nil_rate_band = parseFloat(document.getElementById('nil_rate_band').value);
+const rate_pct = parseFloat(document.getElementById('rate_pct').value);
+const charity_share_pct = parseFloat(document.getElementById('charity_share_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(estate_value) || !isFinite(debts_and_reliefs) || !isFinite(nil_rate_band) || !isFinite(rate_pct) || !isFinite(charity_share_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const net_estate = Math.max(0, (estate_value - debts_and_reliefs));
+const taxable_estate = Math.max(0, (net_estate - nil_rate_band));
+const applied_rate = ((charity_share_pct >= 10) ? 36 : rate_pct);
+const iht = ((taxable_estate * applied_rate) / 100);
+const effective_rate_pct = ((iht / Math.max(1, net_estate)) * 100);
+const numericOutputs = [net_estate, taxable_estate, applied_rate, iht, effective_rate_pct];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_net_estate').textContent = fmtUsd(net_estate * 1);
+document.getElementById('out_taxable_estate').textContent = fmtUsd(taxable_estate * 1);
+document.getElementById('out_applied_rate').textContent = fmtPct(applied_rate * 1);
+document.getElementById('out_iht').textContent = fmtUsd(iht * 1);
+document.getElementById('out_effective_rate_pct').textContent = fmtPct(effective_rate_pct * 1);
+document.getElementById('worked').textContent =
+  "net_estate = max(0, estate_value - debts_and_reliefs); taxable_estate = max(0, net_estate - nil_rate_band); applied_rate = 36 if charity_share_pct >= 10 else rate_pct; iht = taxable_estate * applied_rate / 100; effective_rate_pct = iht / max(1, net_estate) * 100" + '  |  ' +
+  ["estate_value = " + estate_value, "debts_and_reliefs = " + debts_and_reliefs, "nil_rate_band = " + nil_rate_band, "rate_pct = " + rate_pct, "charity_share_pct = " + charity_share_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

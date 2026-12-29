@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medical Deduction Tax Value Calculator</title>
+<meta name="description" content="Turn deductible medical expenses into federal and state tax savings and see the deductible share of expenses and the after-tax cost.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/medical-deduction-value-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/medical-deduction-value-calculator.html">
+<meta property="og:title" content="Medical Deduction Tax Value Calculator">
+<meta property="og:description" content="Turn deductible medical expenses into federal and state tax savings and see the deductible share of expenses and the after-tax cost.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Medical Deduction Tax Value Calculator">
+<meta name="twitter:description" content="Turn deductible medical expenses into federal and state tax savings and see the deductible share of expenses and the after-tax cost.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Medical Deduction Tax Value Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/medical-deduction-value-calculator.html",
+  "description": "Turn deductible medical expenses into federal and state tax savings and see the deductible share of expenses and the after-tax cost.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Medical Deduction Tax Value Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Turn deductible medical expenses into federal and state tax savings and see the deductible share of expenses and the after-tax cost.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="total_expenses">Total medical expenses paid (USD)</label><input id="total_expenses" name="total_expenses" type="number" step="any" value="12000"></div>
+<div class="field"><label for="deductible_medical">Deductible medical expenses (USD)</label><input id="deductible_medical" name="deductible_medical" type="number" step="any" value="3200"></div>
+<div class="field"><label for="marginal_rate_pct">Marginal federal rate (%)</label><input id="marginal_rate_pct" name="marginal_rate_pct" type="number" step="any" value="24"></div>
+<div class="field"><label for="state_rate_pct">Marginal state rate (%)</label><input id="state_rate_pct" name="state_rate_pct" type="number" step="any" value="5"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Deductible share of expenses</span><strong id="out_deductible_share">-</strong></div>
+<div class="outrow"><span>Tax saving from deduction</span><strong id="out_tax_saving">-</strong></div>
+<div class="outrow"><span>After-tax cost of expenses</span><strong id="out_after_tax_cost">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">deductible_share = deductible_medical / max(1, total_expenses) * 100; tax_saving = deductible_medical * (marginal_rate_pct + state_rate_pct)/100; after_tax_cost = total_expenses - tax_saving  |  total_expenses = 12000; deductible_medical = 3200; marginal_rate_pct = 24; state_rate_pct = 5</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/213">https://www.law.cornell.edu/uscode/text/26/213</a> — Statutory text of IRC 213: medical and dental expense deduction and the AGI floor (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/pub/irs-pdf/p502.pdf">https://www.irs.gov/pub/irs-pdf/p502.pdf</a> — IRS Publication 502: Medical and Dental Expenses — qualified expenses and mileage rules (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRS guidance on medical and dental expense deductions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const total_expenses = parseFloat(document.getElementById('total_expenses').value);
+const deductible_medical = parseFloat(document.getElementById('deductible_medical').value);
+const marginal_rate_pct = parseFloat(document.getElementById('marginal_rate_pct').value);
+const state_rate_pct = parseFloat(document.getElementById('state_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(total_expenses) || !isFinite(deductible_medical) || !isFinite(marginal_rate_pct) || !isFinite(state_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const deductible_share = ((deductible_medical / Math.max(1, total_expenses)) * 100);
+const tax_saving = ((deductible_medical * (marginal_rate_pct + state_rate_pct)) / 100);
+const after_tax_cost = (total_expenses - tax_saving);
+const numericOutputs = [deductible_share, tax_saving, after_tax_cost];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_deductible_share').textContent = fmtPct(deductible_share * 1);
+document.getElementById('out_tax_saving').textContent = fmtUsd(tax_saving * 1);
+document.getElementById('out_after_tax_cost').textContent = fmtUsd(after_tax_cost * 1);
+document.getElementById('worked').textContent =
+  "deductible_share = deductible_medical / max(1, total_expenses) * 100; tax_saving = deductible_medical * (marginal_rate_pct + state_rate_pct)/100; after_tax_cost = total_expenses - tax_saving" + '  |  ' +
+  ["total_expenses = " + total_expenses, "deductible_medical = " + deductible_medical, "marginal_rate_pct = " + marginal_rate_pct, "state_rate_pct = " + state_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

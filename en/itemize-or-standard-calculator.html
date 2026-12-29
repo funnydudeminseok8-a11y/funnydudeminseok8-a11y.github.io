@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itemize or Take Standard Calculator</title>
+<meta name="description" content="Add mortgage interest, SALT capped at its limit and charitable gifts, compare itemized deductions with the standard deduction and pick the better option.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/itemize-or-standard-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/itemize-or-standard-calculator.html">
+<meta property="og:title" content="Itemize or Take Standard Calculator">
+<meta property="og:description" content="Add mortgage interest, SALT capped at its limit and charitable gifts, compare itemized deductions with the standard deduction and pick the better option.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Itemize or Take Standard Calculator">
+<meta name="twitter:description" content="Add mortgage interest, SALT capped at its limit and charitable gifts, compare itemized deductions with the standard deduction and pick the better option.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Itemize or Take Standard Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/itemize-or-standard-calculator.html",
+  "description": "Add mortgage interest, SALT capped at its limit and charitable gifts, compare itemized deductions with the standard deduction and pick the better option.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Itemize or Take Standard Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Add mortgage interest, SALT capped at its limit and charitable gifts, compare itemized deductions with the standard deduction and pick the better option.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="standard_deduction">Standard deduction (USD)</label><input id="standard_deduction" name="standard_deduction" type="number" step="any" value="16100"></div>
+<div class="field"><label for="mortgage_interest">Mortgage interest (USD)</label><input id="mortgage_interest" name="mortgage_interest" type="number" step="any" value="5600"></div>
+<div class="field"><label for="state_local_taxes">State and local taxes paid (USD)</label><input id="state_local_taxes" name="state_local_taxes" type="number" step="any" value="3600"></div>
+<div class="field"><label for="charitable">Charitable contributions (USD)</label><input id="charitable" name="charitable" type="number" step="any" value="1200"></div>
+<div class="field"><label for="salt_cap">SALT deduction cap (USD)</label><input id="salt_cap" name="salt_cap" type="number" step="any" value="10000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>SALT deduction allowed</span><strong id="out_salt_allowed">-</strong></div>
+<div class="outrow"><span>Total itemized deductions</span><strong id="out_itemized">-</strong></div>
+<div class="outrow"><span>Itemized advantage over standard</span><strong id="out_advantage">-</strong></div>
+<div class="outrow"><span>Itemizing is better</span><strong id="out_should_itemize">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">salt_allowed = min(state_local_taxes, salt_cap); itemized = mortgage_interest + salt_allowed + charitable; advantage = itemized - standard_deduction; should_itemize = &quot;Yes&quot; if advantage &gt; 0 else &quot;No&quot;  |  standard_deduction = 16100; mortgage_interest = 5600; state_local_taxes = 3600; charitable = 1200; salt_cap = 10000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/63">https://www.law.cornell.edu/uscode/text/26/63</a> — Statutory text of IRC 63: taxable income definition and standard deduction amounts (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets">https://www.irs.gov/filing/federal-income-tax-rates-and-brackets</a> — IRS: federal income tax rates, brackets and standard deduction amounts (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const standard_deduction = parseFloat(document.getElementById('standard_deduction').value);
+const mortgage_interest = parseFloat(document.getElementById('mortgage_interest').value);
+const state_local_taxes = parseFloat(document.getElementById('state_local_taxes').value);
+const charitable = parseFloat(document.getElementById('charitable').value);
+const salt_cap = parseFloat(document.getElementById('salt_cap').value);
+const msg = document.getElementById('msg');
+if (!isFinite(standard_deduction) || !isFinite(mortgage_interest) || !isFinite(state_local_taxes) || !isFinite(charitable) || !isFinite(salt_cap)) { msg.textContent = 'Enter a number in every field.'; return; }
+const salt_allowed = Math.min(state_local_taxes, salt_cap);
+const itemized = ((mortgage_interest + salt_allowed) + charitable);
+const advantage = (itemized - standard_deduction);
+const should_itemize = ((advantage > 0) ? "Yes" : "No");
+const numericOutputs = [salt_allowed, itemized, advantage];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_salt_allowed').textContent = fmtUsd(salt_allowed * 1);
+document.getElementById('out_itemized').textContent = fmtUsd(itemized * 1);
+document.getElementById('out_advantage').textContent = fmtUsd(advantage * 1);
+document.getElementById('out_should_itemize').textContent = String(should_itemize);
+document.getElementById('worked').textContent =
+  "salt_allowed = min(state_local_taxes, salt_cap); itemized = mortgage_interest + salt_allowed + charitable; advantage = itemized - standard_deduction; should_itemize = \"Yes\" if advantage > 0 else \"No\"" + '  |  ' +
+  ["standard_deduction = " + standard_deduction, "mortgage_interest = " + mortgage_interest, "state_local_taxes = " + state_local_taxes, "charitable = " + charitable, "salt_cap = " + salt_cap].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

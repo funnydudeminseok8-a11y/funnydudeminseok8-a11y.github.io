@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK IHT Residence Nil Rate Band Calculator</title>
+<meta name="description" content="Calculate the UK residence nil rate band after spouse transfer and estate taper, capped at the residence value, with the effective band.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/uk-iht-residence-band-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF8C42;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF8C42;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF8C4233}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF8C42;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF8C4222}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/uk-iht-residence-band-calculator.html">
+<meta property="og:title" content="UK IHT Residence Nil Rate Band Calculator">
+<meta property="og:description" content="Calculate the UK residence nil rate band after spouse transfer and estate taper, capped at the residence value, with the effective band.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="UK IHT Residence Nil Rate Band Calculator">
+<meta name="twitter:description" content="Calculate the UK residence nil rate band after spouse transfer and estate taper, capped at the residence value, with the effective band.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UK IHT Residence Nil Rate Band Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/uk-iht-residence-band-calculator.html",
+  "description": "Calculate the UK residence nil rate band after spouse transfer and estate taper, capped at the residence value, with the effective band.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>UK IHT Residence Nil Rate Band Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Calculate the UK residence nil rate band after spouse transfer and estate taper, capped at the residence value, with the effective band.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="estate_value">Estate value (USD)</label><input id="estate_value" name="estate_value" type="number" step="any" value="910000"></div>
+<div class="field"><label for="residence_value">Main residence value (USD)</label><input id="residence_value" name="residence_value" type="number" step="any" value="140000"></div>
+<div class="field"><label for="rnrb_available">Residence nil rate band available (USD)</label><input id="rnrb_available" name="rnrb_available" type="number" step="any" value="175000"></div>
+<div class="field"><label for="taper_threshold">Taper threshold (USD)</label><input id="taper_threshold" name="taper_threshold" type="number" step="any" value="2000000"></div>
+<div class="field"><label for="spouse_transfer_pct">Unused spouse percentage (%)</label><input id="spouse_transfer_pct" name="spouse_transfer_pct" type="number" step="any" value="100"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Residence nil rate band before taper</span><strong id="out_rnrb">-</strong></div>
+<div class="outrow"><span>Taper reduction</span><strong id="out_taper">-</strong></div>
+<div class="outrow"><span>Residence band after taper</span><strong id="out_available_rnrb">-</strong></div>
+<div class="outrow"><span>Effective residence band</span><strong id="out_effective_rnrb">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">rnrb = rnrb_available * spouse_transfer_pct / 100; taper = max(0, estate_value - taper_threshold) / 2; available_rnrb = max(0, rnrb - taper); effective_rnrb = min(available_rnrb, residence_value)  |  estate_value = 910000; residence_value = 140000; rnrb_available = 175000; taper_threshold = 2000000; spouse_transfer_pct = 100</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.gov.uk/inheritance-tax">https://www.gov.uk/inheritance-tax</a> — GOV.UK: Inheritance Tax — nil rate band, residence nil rate band, taper relief and rates (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.legislation.gov.uk">https://www.legislation.gov.uk</a> — legislation.gov.uk: UK statutes on inheritance tax (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const estate_value = parseFloat(document.getElementById('estate_value').value);
+const residence_value = parseFloat(document.getElementById('residence_value').value);
+const rnrb_available = parseFloat(document.getElementById('rnrb_available').value);
+const taper_threshold = parseFloat(document.getElementById('taper_threshold').value);
+const spouse_transfer_pct = parseFloat(document.getElementById('spouse_transfer_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(estate_value) || !isFinite(residence_value) || !isFinite(rnrb_available) || !isFinite(taper_threshold) || !isFinite(spouse_transfer_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const rnrb = ((rnrb_available * spouse_transfer_pct) / 100);
+const taper = (Math.max(0, (estate_value - taper_threshold)) / 2);
+const available_rnrb = Math.max(0, (rnrb - taper));
+const effective_rnrb = Math.min(available_rnrb, residence_value);
+const numericOutputs = [rnrb, taper, available_rnrb, effective_rnrb];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_rnrb').textContent = fmtUsd(rnrb * 1);
+document.getElementById('out_taper').textContent = fmtUsd(taper * 1);
+document.getElementById('out_available_rnrb').textContent = fmtUsd(available_rnrb * 1);
+document.getElementById('out_effective_rnrb').textContent = fmtUsd(effective_rnrb * 1);
+document.getElementById('worked').textContent =
+  "rnrb = rnrb_available * spouse_transfer_pct / 100; taper = max(0, estate_value - taper_threshold) / 2; available_rnrb = max(0, rnrb - taper); effective_rnrb = min(available_rnrb, residence_value)" + '  |  ' +
+  ["estate_value = " + estate_value, "residence_value = " + residence_value, "rnrb_available = " + rnrb_available, "taper_threshold = " + taper_threshold, "spouse_transfer_pct = " + spouse_transfer_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

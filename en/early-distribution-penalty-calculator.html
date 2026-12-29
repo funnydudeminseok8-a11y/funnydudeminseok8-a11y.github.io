@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early Distribution 10% Penalty Calculator</title>
+<meta name="description" content="Show federal tax, the 10% early distribution penalty and state tax on a retirement withdrawal, and the net amount received after all withholdings.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/early-distribution-penalty-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/early-distribution-penalty-calculator.html">
+<meta property="og:title" content="Early Distribution 10% Penalty Calculator">
+<meta property="og:description" content="Show federal tax, the 10% early distribution penalty and state tax on a retirement withdrawal, and the net amount received after all withholdings.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Early Distribution 10% Penalty Calculator">
+<meta name="twitter:description" content="Show federal tax, the 10% early distribution penalty and state tax on a retirement withdrawal, and the net amount received after all withholdings.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Early Distribution 10% Penalty Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/early-distribution-penalty-calculator.html",
+  "description": "Show federal tax, the 10% early distribution penalty and state tax on a retirement withdrawal, and the net amount received after all withholdings.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Early Distribution 10% Penalty Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Show federal tax, the 10% early distribution penalty and state tax on a retirement withdrawal, and the net amount received after all withholdings.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="distribution_amount">Gross distribution (USD)</label><input id="distribution_amount" name="distribution_amount" type="number" step="any" value="16000"></div>
+<div class="field"><label for="tax_rate_pct">Federal tax rate (%)</label><input id="tax_rate_pct" name="tax_rate_pct" type="number" step="any" value="22"></div>
+<div class="field"><label for="penalty_rate_pct">Early distribution penalty (%)</label><input id="penalty_rate_pct" name="penalty_rate_pct" type="number" step="any" value="10"></div>
+<div class="field"><label for="state_rate_pct">State tax rate (%)</label><input id="state_rate_pct" name="state_rate_pct" type="number" step="any" value="5"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Federal income tax</span><strong id="out_income_tax">-</strong></div>
+<div class="outrow"><span>Early distribution penalty</span><strong id="out_penalty">-</strong></div>
+<div class="outrow"><span>State tax</span><strong id="out_state_tax">-</strong></div>
+<div class="outrow"><span>Net received</span><strong id="out_net_received">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">income_tax = distribution_amount * tax_rate_pct/100; penalty = distribution_amount * penalty_rate_pct/100; state_tax = distribution_amount * state_rate_pct/100; net_received = distribution_amount - income_tax - penalty - state_tax  |  distribution_amount = 16000; tax_rate_pct = 22; penalty_rate_pct = 10; state_rate_pct = 5</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-5329">https://www.irs.gov/forms-pubs/about-form-5329</a> — IRS: About Form 5329 — additional taxes on qualified plans and other tax-favored accounts (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/taxtopics/tc556">https://www.irs.gov/taxtopics/tc556</a> — IRS Tax Topic 556: retirement topics — tax on early distributions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs">https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs</a> — IRS: required minimum distribution FAQs and retirement plan distribution rules (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const distribution_amount = parseFloat(document.getElementById('distribution_amount').value);
+const tax_rate_pct = parseFloat(document.getElementById('tax_rate_pct').value);
+const penalty_rate_pct = parseFloat(document.getElementById('penalty_rate_pct').value);
+const state_rate_pct = parseFloat(document.getElementById('state_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(distribution_amount) || !isFinite(tax_rate_pct) || !isFinite(penalty_rate_pct) || !isFinite(state_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const income_tax = ((distribution_amount * tax_rate_pct) / 100);
+const penalty = ((distribution_amount * penalty_rate_pct) / 100);
+const state_tax = ((distribution_amount * state_rate_pct) / 100);
+const net_received = (((distribution_amount - income_tax) - penalty) - state_tax);
+const numericOutputs = [income_tax, penalty, state_tax, net_received];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_income_tax').textContent = fmtUsd(income_tax * 1);
+document.getElementById('out_penalty').textContent = fmtUsd(penalty * 1);
+document.getElementById('out_state_tax').textContent = fmtUsd(state_tax * 1);
+document.getElementById('out_net_received').textContent = fmtUsd(net_received * 1);
+document.getElementById('worked').textContent =
+  "income_tax = distribution_amount * tax_rate_pct/100; penalty = distribution_amount * penalty_rate_pct/100; state_tax = distribution_amount * state_rate_pct/100; net_received = distribution_amount - income_tax - penalty - state_tax" + '  |  ' +
+  ["distribution_amount = " + distribution_amount, "tax_rate_pct = " + tax_rate_pct, "penalty_rate_pct = " + penalty_rate_pct, "state_rate_pct = " + state_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

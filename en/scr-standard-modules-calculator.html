@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCR Standard Formula Modules Calculator</title>
+<meta name="description" content="Aggregate Solvency II SCR risk modules, apply a diversification benefit and report the resulting Solvency Capital Requirement.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/scr-standard-modules-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FFA07A;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FFA07A;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FFA07A33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FFA07A;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FFA07A22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/scr-standard-modules-calculator.html">
+<meta property="og:title" content="SCR Standard Formula Modules Calculator">
+<meta property="og:description" content="Aggregate Solvency II SCR risk modules, apply a diversification benefit and report the resulting Solvency Capital Requirement.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SCR Standard Formula Modules Calculator">
+<meta name="twitter:description" content="Aggregate Solvency II SCR risk modules, apply a diversification benefit and report the resulting Solvency Capital Requirement.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SCR Standard Formula Modules Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/scr-standard-modules-calculator.html",
+  "description": "Aggregate Solvency II SCR risk modules, apply a diversification benefit and report the resulting Solvency Capital Requirement.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>SCR Standard Formula Modules Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Aggregate Solvency II SCR risk modules, apply a diversification benefit and report the resulting Solvency Capital Requirement.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="market_risk">Market risk charge (USD)</label><input id="market_risk" name="market_risk" type="number" step="any" value="3150000"></div>
+<div class="field"><label for="counterparty_risk">Counterparty default risk charge (USD)</label><input id="counterparty_risk" name="counterparty_risk" type="number" step="any" value="700000"></div>
+<div class="field"><label for="life_underwriting">Life underwriting risk charge (USD)</label><input id="life_underwriting" name="life_underwriting" type="number" step="any" value="1750000"></div>
+<div class="field"><label for="nonlife_underwriting">Non-life underwriting risk charge (USD)</label><input id="nonlife_underwriting" name="nonlife_underwriting" type="number" step="any" value="1400000"></div>
+<div class="field"><label for="operational_risk">Operational risk charge (USD)</label><input id="operational_risk" name="operational_risk" type="number" step="any" value="525000"></div>
+<div class="field"><label for="diversification_benefit_pct">Diversification benefit (%)</label><input id="diversification_benefit_pct" name="diversification_benefit_pct" type="number" step="any" value="25"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Sum of risk modules</span><strong id="out_sum_of_modules">-</strong></div>
+<div class="outrow"><span>Diversification benefit</span><strong id="out_diversification_benefit">-</strong></div>
+<div class="outrow"><span>Aggregated SCR</span><strong id="out_scr">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">sum_of_modules = market_risk + counterparty_risk + life_underwriting + nonlife_underwriting + operational_risk; diversification_benefit = sum_of_modules * diversification_benefit_pct / 100; scr = sum_of_modules - diversification_benefit  |  market_risk = 3150000; counterparty_risk = 700000; life_underwriting = 1750000; nonlife_underwriting = 1400000; operational_risk = 525000; diversification_benefit_pct = 25</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.eiopa.europa.eu">https://www.eiopa.europa.eu</a> — EIOPA: Solvency II capital requirements, SCR standard formula and risk margin guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.eiopa.europa.eu/browse/regulation-and-policy_en">https://www.eiopa.europa.eu/browse/regulation-and-policy_en</a> — EIOPA: regulation and policy including Solvency II delegated acts (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const market_risk = parseFloat(document.getElementById('market_risk').value);
+const counterparty_risk = parseFloat(document.getElementById('counterparty_risk').value);
+const life_underwriting = parseFloat(document.getElementById('life_underwriting').value);
+const nonlife_underwriting = parseFloat(document.getElementById('nonlife_underwriting').value);
+const operational_risk = parseFloat(document.getElementById('operational_risk').value);
+const diversification_benefit_pct = parseFloat(document.getElementById('diversification_benefit_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(market_risk) || !isFinite(counterparty_risk) || !isFinite(life_underwriting) || !isFinite(nonlife_underwriting) || !isFinite(operational_risk) || !isFinite(diversification_benefit_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const sum_of_modules = ((((market_risk + counterparty_risk) + life_underwriting) + nonlife_underwriting) + operational_risk);
+const diversification_benefit = ((sum_of_modules * diversification_benefit_pct) / 100);
+const scr = (sum_of_modules - diversification_benefit);
+const numericOutputs = [sum_of_modules, diversification_benefit, scr];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_sum_of_modules').textContent = fmtUsd(sum_of_modules * 1);
+document.getElementById('out_diversification_benefit').textContent = fmtUsd(diversification_benefit * 1);
+document.getElementById('out_scr').textContent = fmtUsd(scr * 1);
+document.getElementById('worked').textContent =
+  "sum_of_modules = market_risk + counterparty_risk + life_underwriting + nonlife_underwriting + operational_risk; diversification_benefit = sum_of_modules * diversification_benefit_pct / 100; scr = sum_of_modules - diversification_benefit" + '  |  ' +
+  ["market_risk = " + market_risk, "counterparty_risk = " + counterparty_risk, "life_underwriting = " + life_underwriting, "nonlife_underwriting = " + nonlife_underwriting, "operational_risk = " + operational_risk, "diversification_benefit_pct = " + diversification_benefit_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

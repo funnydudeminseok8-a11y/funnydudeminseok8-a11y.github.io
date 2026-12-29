@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099-NEC Late Filing Penalty Calculator</title>
+<meta name="description" content="Estimate Form 1099-NEC late filing penalties from the number of forms, days late and per-form amount, doubled after 30 days and capped at the annual maximum.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/1099-nec-late-penalty-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/1099-nec-late-penalty-calculator.html">
+<meta property="og:title" content="1099-NEC Late Filing Penalty Calculator">
+<meta property="og:description" content="Estimate Form 1099-NEC late filing penalties from the number of forms, days late and per-form amount, doubled after 30 days and capped at the annual maximum.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1099-NEC Late Filing Penalty Calculator">
+<meta name="twitter:description" content="Estimate Form 1099-NEC late filing penalties from the number of forms, days late and per-form amount, doubled after 30 days and capped at the annual maximum.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "1099-NEC Late Filing Penalty Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/1099-nec-late-penalty-calculator.html",
+  "description": "Estimate Form 1099-NEC late filing penalties from the number of forms, days late and per-form amount, doubled after 30 days and capped at the annual maximum.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>1099-NEC Late Filing Penalty Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Estimate Form 1099-NEC late filing penalties from the number of forms, days late and per-form amount, doubled after 30 days and capped at the annual maximum.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="number_of_forms">Number of forms filed late</label><input id="number_of_forms" name="number_of_forms" type="number" step="any" value="40"></div>
+<div class="field"><label for="penalty_per_form">Penalty per form (USD)</label><input id="penalty_per_form" name="penalty_per_form" type="number" step="any" value="60"></div>
+<div class="field"><label for="days_late">Days late</label><input id="days_late" name="days_late" type="number" step="any" value="45"></div>
+<div class="field"><label for="max_penalty">Annual maximum penalty (USD)</label><input id="max_penalty" name="max_penalty" type="number" step="any" value="1000000"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Penalty before annual cap</span><strong id="out_uncapped_penalty">-</strong></div>
+<div class="outrow"><span>Penalty after annual cap</span><strong id="out_capped_penalty">-</strong></div>
+<div class="outrow"><span>Effective penalty per form</span><strong id="out_per_form_effective">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">uncapped_penalty = number_of_forms * penalty_per_form * (2 if days_late &gt; 30 else 1); capped_penalty = min(max_penalty, uncapped_penalty); per_form_effective = capped_penalty / max(1, number_of_forms)  |  number_of_forms = 40; penalty_per_form = 60; days_late = 45; max_penalty = 1000000</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">https://www.irs.gov/forms-pubs/about-form-1099-nec</a> — IRS: About Form 1099-NEC — nonemployee compensation reporting and threshold (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRS guidance on backup withholding and information return penalties (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const number_of_forms = parseFloat(document.getElementById('number_of_forms').value);
+const penalty_per_form = parseFloat(document.getElementById('penalty_per_form').value);
+const days_late = parseFloat(document.getElementById('days_late').value);
+const max_penalty = parseFloat(document.getElementById('max_penalty').value);
+const msg = document.getElementById('msg');
+if (!isFinite(number_of_forms) || !isFinite(penalty_per_form) || !isFinite(days_late) || !isFinite(max_penalty)) { msg.textContent = 'Enter a number in every field.'; return; }
+const uncapped_penalty = ((number_of_forms * penalty_per_form) * ((days_late > 30) ? 2 : 1));
+const capped_penalty = Math.min(max_penalty, uncapped_penalty);
+const per_form_effective = (capped_penalty / Math.max(1, number_of_forms));
+const numericOutputs = [uncapped_penalty, capped_penalty, per_form_effective];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_uncapped_penalty').textContent = fmtUsd(uncapped_penalty * 1);
+document.getElementById('out_capped_penalty').textContent = fmtUsd(capped_penalty * 1);
+document.getElementById('out_per_form_effective').textContent = fmtUsd(per_form_effective * 1);
+document.getElementById('worked').textContent =
+  "uncapped_penalty = number_of_forms * penalty_per_form * (2 if days_late > 30 else 1); capped_penalty = min(max_penalty, uncapped_penalty); per_form_effective = capped_penalty / max(1, number_of_forms)" + '  |  ' +
+  ["number_of_forms = " + number_of_forms, "penalty_per_form = " + penalty_per_form, "days_late = " + days_late, "max_penalty = " + max_penalty].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

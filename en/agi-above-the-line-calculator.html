@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGI Above-the-Line Calculator</title>
+<meta name="description" content="Subtract pre-tax 401(k), HSA, student loan interest and IRA deductions from gross income to get adjusted gross income and the adjustment share.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/agi-above-the-line-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#9B7EDE;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #9B7EDE;border-radius:6px;padding:22px;box-shadow:0 6px 0 #9B7EDE33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #9B7EDE;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#9B7EDE22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/agi-above-the-line-calculator.html">
+<meta property="og:title" content="AGI Above-the-Line Calculator">
+<meta property="og:description" content="Subtract pre-tax 401(k), HSA, student loan interest and IRA deductions from gross income to get adjusted gross income and the adjustment share.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AGI Above-the-Line Calculator">
+<meta name="twitter:description" content="Subtract pre-tax 401(k), HSA, student loan interest and IRA deductions from gross income to get adjusted gross income and the adjustment share.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AGI Above-the-Line Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/agi-above-the-line-calculator.html",
+  "description": "Subtract pre-tax 401(k), HSA, student loan interest and IRA deductions from gross income to get adjusted gross income and the adjustment share.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>AGI Above-the-Line Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Subtract pre-tax 401(k), HSA, student loan interest and IRA deductions from gross income to get adjusted gross income and the adjustment share.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="gross_income">Gross income (USD)</label><input id="gross_income" name="gross_income" type="number" step="any" value="56000"></div>
+<div class="field"><label for="pretax_401k">Pre-tax 401(k) contribution (USD)</label><input id="pretax_401k" name="pretax_401k" type="number" step="any" value="6000"></div>
+<div class="field"><label for="hsa_contribution">HSA contribution (USD)</label><input id="hsa_contribution" name="hsa_contribution" type="number" step="any" value="1600"></div>
+<div class="field"><label for="student_loan_interest">Student loan interest deduction (USD)</label><input id="student_loan_interest" name="student_loan_interest" type="number" step="any" value="800.0"></div>
+<div class="field"><label for="ira_deduction">IRA deduction (USD)</label><input id="ira_deduction" name="ira_deduction" type="number" step="any" value="0"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Total above-the-line adjustments</span><strong id="out_total_adjustments">-</strong></div>
+<div class="outrow"><span>Adjusted gross income</span><strong id="out_agi">-</strong></div>
+<div class="outrow"><span>Adjustments as share of gross income</span><strong id="out_effective_deduction_pct">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">total_adjustments = pretax_401k + hsa_contribution + student_loan_interest + ira_deduction; agi = max(0, gross_income - total_adjustments); effective_deduction_pct = total_adjustments / max(1, gross_income) * 100  |  gross_income = 56000; pretax_401k = 6000; hsa_contribution = 1600; student_loan_interest = 800.0; ira_deduction = 0</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/62">https://www.law.cornell.edu/uscode/text/26/62</a> — Statutory text of IRC 62: adjusted gross income and above-the-line deductions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/63">https://www.law.cornell.edu/uscode/text/26/63</a> — Statutory text of IRC 63: taxable income and standard deduction (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets">https://www.irs.gov/filing/federal-income-tax-rates-and-brackets</a> — IRS: federal income tax rates and brackets (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const gross_income = parseFloat(document.getElementById('gross_income').value);
+const pretax_401k = parseFloat(document.getElementById('pretax_401k').value);
+const hsa_contribution = parseFloat(document.getElementById('hsa_contribution').value);
+const student_loan_interest = parseFloat(document.getElementById('student_loan_interest').value);
+const ira_deduction = parseFloat(document.getElementById('ira_deduction').value);
+const msg = document.getElementById('msg');
+if (!isFinite(gross_income) || !isFinite(pretax_401k) || !isFinite(hsa_contribution) || !isFinite(student_loan_interest) || !isFinite(ira_deduction)) { msg.textContent = 'Enter a number in every field.'; return; }
+const total_adjustments = (((pretax_401k + hsa_contribution) + student_loan_interest) + ira_deduction);
+const agi = Math.max(0, (gross_income - total_adjustments));
+const effective_deduction_pct = ((total_adjustments / Math.max(1, gross_income)) * 100);
+const numericOutputs = [total_adjustments, agi, effective_deduction_pct];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_total_adjustments').textContent = fmtUsd(total_adjustments * 1);
+document.getElementById('out_agi').textContent = fmtUsd(agi * 1);
+document.getElementById('out_effective_deduction_pct').textContent = fmtPct(effective_deduction_pct * 1);
+document.getElementById('worked').textContent =
+  "total_adjustments = pretax_401k + hsa_contribution + student_loan_interest + ira_deduction; agi = max(0, gross_income - total_adjustments); effective_deduction_pct = total_adjustments / max(1, gross_income) * 100" + '  |  ' +
+  ["gross_income = " + gross_income, "pretax_401k = " + pretax_401k, "hsa_contribution = " + hsa_contribution, "student_loan_interest = " + student_loan_interest, "ira_deduction = " + ira_deduction].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

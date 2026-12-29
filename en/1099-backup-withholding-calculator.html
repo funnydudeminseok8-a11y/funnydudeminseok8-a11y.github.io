@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup Withholding 24% Calculator</title>
+<meta name="description" content="Work out 24% backup withholding on reportable payments, any shortfall already withheld, the net payee payment and the estimated failure-to-withhold penalty.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/1099-backup-withholding-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/1099-backup-withholding-calculator.html">
+<meta property="og:title" content="Backup Withholding 24% Calculator">
+<meta property="og:description" content="Work out 24% backup withholding on reportable payments, any shortfall already withheld, the net payee payment and the estimated failure-to-withhold penalty.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Backup Withholding 24% Calculator">
+<meta name="twitter:description" content="Work out 24% backup withholding on reportable payments, any shortfall already withheld, the net payee payment and the estimated failure-to-withhold penalty.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Backup Withholding 24% Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/1099-backup-withholding-calculator.html",
+  "description": "Work out 24% backup withholding on reportable payments, any shortfall already withheld, the net payee payment and the estimated failure-to-withhold penalty.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Backup Withholding 24% Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Work out 24% backup withholding on reportable payments, any shortfall already withheld, the net payee payment and the estimated failure-to-withhold penalty.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="reportable_payments">Reportable payments (USD)</label><input id="reportable_payments" name="reportable_payments" type="number" step="any" value="3920"></div>
+<div class="field"><label for="backup_rate_pct">Backup withholding rate (%)</label><input id="backup_rate_pct" name="backup_rate_pct" type="number" step="any" value="24"></div>
+<div class="field"><label for="withheld_to_date">Withheld to date (USD)</label><input id="withheld_to_date" name="withheld_to_date" type="number" step="any" value="588.0"></div>
+<div class="field"><label for="penalty_rate_pct">Failure to withhold penalty rate (%)</label><input id="penalty_rate_pct" name="penalty_rate_pct" type="number" step="any" value="5"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Required backup withholding</span><strong id="out_required_withholding">-</strong></div>
+<div class="outrow"><span>Withholding shortfall</span><strong id="out_shortfall">-</strong></div>
+<div class="outrow"><span>Net payment to payee</span><strong id="out_net_payment">-</strong></div>
+<div class="outrow"><span>Estimated failure penalty</span><strong id="out_penalty">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">required_withholding = reportable_payments * backup_rate_pct/100; shortfall = max(0, required_withholding - withheld_to_date); net_payment = reportable_payments - required_withholding; penalty = shortfall * penalty_rate_pct/100  |  reportable_payments = 3920; backup_rate_pct = 24; withheld_to_date = 588.0; penalty_rate_pct = 5</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-1099-nec">https://www.irs.gov/forms-pubs/about-form-1099-nec</a> — IRS: About Form 1099-NEC — nonemployee compensation reporting and threshold (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov">https://www.irs.gov</a> — IRS guidance on backup withholding and information return penalties (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const reportable_payments = parseFloat(document.getElementById('reportable_payments').value);
+const backup_rate_pct = parseFloat(document.getElementById('backup_rate_pct').value);
+const withheld_to_date = parseFloat(document.getElementById('withheld_to_date').value);
+const penalty_rate_pct = parseFloat(document.getElementById('penalty_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(reportable_payments) || !isFinite(backup_rate_pct) || !isFinite(withheld_to_date) || !isFinite(penalty_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const required_withholding = ((reportable_payments * backup_rate_pct) / 100);
+const shortfall = Math.max(0, (required_withholding - withheld_to_date));
+const net_payment = (reportable_payments - required_withholding);
+const penalty = ((shortfall * penalty_rate_pct) / 100);
+const numericOutputs = [required_withholding, shortfall, net_payment, penalty];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_required_withholding').textContent = fmtUsd(required_withholding * 1);
+document.getElementById('out_shortfall').textContent = fmtUsd(shortfall * 1);
+document.getElementById('out_net_payment').textContent = fmtUsd(net_payment * 1);
+document.getElementById('out_penalty').textContent = fmtUsd(penalty * 1);
+document.getElementById('worked').textContent =
+  "required_withholding = reportable_payments * backup_rate_pct/100; shortfall = max(0, required_withholding - withheld_to_date); net_payment = reportable_payments - required_withholding; penalty = shortfall * penalty_rate_pct/100" + '  |  ' +
+  ["reportable_payments = " + reportable_payments, "backup_rate_pct = " + backup_rate_pct, "withheld_to_date = " + withheld_to_date, "penalty_rate_pct = " + penalty_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

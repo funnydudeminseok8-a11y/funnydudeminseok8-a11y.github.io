@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FICA Employer Employee Split Calculator</title>
+<meta name="description" content="Split FICA between employee and employer halves, cap Social Security wages at the annual wage base and add Medicare tax on all wages.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/fica-employer-split-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#FF6B6B;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #FF6B6B;border-radius:6px;padding:22px;box-shadow:0 6px 0 #FF6B6B33}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #FF6B6B;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#FF6B6B22}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/fica-employer-split-calculator.html">
+<meta property="og:title" content="FICA Employer Employee Split Calculator">
+<meta property="og:description" content="Split FICA between employee and employer halves, cap Social Security wages at the annual wage base and add Medicare tax on all wages.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FICA Employer Employee Split Calculator">
+<meta name="twitter:description" content="Split FICA between employee and employer halves, cap Social Security wages at the annual wage base and add Medicare tax on all wages.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "FICA Employer Employee Split Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/fica-employer-split-calculator.html",
+  "description": "Split FICA between employee and employer halves, cap Social Security wages at the annual wage base and add Medicare tax on all wages.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>FICA Employer Employee Split Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Split FICA between employee and employer halves, cap Social Security wages at the annual wage base and add Medicare tax on all wages.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="gross_wages">Gross wages for the year (USD)</label><input id="gross_wages" name="gross_wages" type="number" step="any" value="41600"></div>
+<div class="field"><label for="ss_wage_base">Social Security wage base (USD)</label><input id="ss_wage_base" name="ss_wage_base" type="number" step="any" value="184500"></div>
+<div class="field"><label for="ss_rate_pct">Social Security rate per side (%)</label><input id="ss_rate_pct" name="ss_rate_pct" type="number" step="any" value="6.2"></div>
+<div class="field"><label for="medicare_rate_pct">Medicare rate per side (%)</label><input id="medicare_rate_pct" name="medicare_rate_pct" type="number" step="any" value="1.45"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Social Security wages</span><strong id="out_ss_wages">-</strong></div>
+<div class="outrow"><span>Employee FICA share</span><strong id="out_employee_share">-</strong></div>
+<div class="outrow"><span>Employer FICA share</span><strong id="out_employer_share">-</strong></div>
+<div class="outrow"><span>Total FICA paid</span><strong id="out_total_fica">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">ss_wages = min(gross_wages, ss_wage_base); soc_sec = ss_wages * ss_rate_pct/100; medicare = gross_wages * medicare_rate_pct/100; employee_share = soc_sec + medicare; employer_share = employee_share; total_fica = employee_share + employer_share  |  gross_wages = 41600; ss_wage_base = 184500; ss_rate_pct = 6.2; medicare_rate_pct = 1.45</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.law.cornell.edu/uscode/text/26/3101">https://www.law.cornell.edu/uscode/text/26/3101</a> — Statutory text of IRC 3101: employee FICA tax on wages (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes">https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes</a> — IRS: self-employment tax and FICA rates, Social Security wage base and Additional Medicare tax (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.irs.gov/forms-pubs/about-form-8959">https://www.irs.gov/forms-pubs/about-form-8959</a> — IRS: Additional Medicare Tax (Form 8959) guidance (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const gross_wages = parseFloat(document.getElementById('gross_wages').value);
+const ss_wage_base = parseFloat(document.getElementById('ss_wage_base').value);
+const ss_rate_pct = parseFloat(document.getElementById('ss_rate_pct').value);
+const medicare_rate_pct = parseFloat(document.getElementById('medicare_rate_pct').value);
+const msg = document.getElementById('msg');
+if (!isFinite(gross_wages) || !isFinite(ss_wage_base) || !isFinite(ss_rate_pct) || !isFinite(medicare_rate_pct)) { msg.textContent = 'Enter a number in every field.'; return; }
+const ss_wages = Math.min(gross_wages, ss_wage_base);
+const soc_sec = ((ss_wages * ss_rate_pct) / 100);
+const medicare = ((gross_wages * medicare_rate_pct) / 100);
+const employee_share = (soc_sec + medicare);
+const employer_share = employee_share;
+const total_fica = (employee_share + employer_share);
+const numericOutputs = [ss_wages, employee_share, employer_share, total_fica];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_ss_wages').textContent = fmtUsd(ss_wages * 1);
+document.getElementById('out_employee_share').textContent = fmtUsd(employee_share * 1);
+document.getElementById('out_employer_share').textContent = fmtUsd(employer_share * 1);
+document.getElementById('out_total_fica').textContent = fmtUsd(total_fica * 1);
+document.getElementById('worked').textContent =
+  "ss_wages = min(gross_wages, ss_wage_base); soc_sec = ss_wages * ss_rate_pct/100; medicare = gross_wages * medicare_rate_pct/100; employee_share = soc_sec + medicare; employer_share = employee_share; total_fica = employee_share + employer_share" + '  |  ' +
+  ["gross_wages = " + gross_wages, "ss_wage_base = " + ss_wage_base, "ss_rate_pct = " + ss_rate_pct, "medicare_rate_pct = " + medicare_rate_pct].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

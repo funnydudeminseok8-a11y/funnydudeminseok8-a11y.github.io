@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egress Travel Distance Check</title>
+<meta name="description" content="Apply a sprinkler travel-distance increase, compare actual travel distance with the effective limit and check the 20-foot dead-end corridor limit.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/egress-travel-distance-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Palatino,Georgia,serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/egress-travel-distance-calculator.html">
+<meta property="og:title" content="Egress Travel Distance Check">
+<meta property="og:description" content="Apply a sprinkler travel-distance increase, compare actual travel distance with the effective limit and check the 20-foot dead-end corridor limit.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Egress Travel Distance Check">
+<meta name="twitter:description" content="Apply a sprinkler travel-distance increase, compare actual travel distance with the effective limit and check the 20-foot dead-end corridor limit.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Egress Travel Distance Check",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/egress-travel-distance-calculator.html",
+  "description": "Apply a sprinkler travel-distance increase, compare actual travel distance with the effective limit and check the 20-foot dead-end corridor limit.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Egress Travel Distance Check</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Apply a sprinkler travel-distance increase, compare actual travel distance with the effective limit and check the 20-foot dead-end corridor limit.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="actual_travel_ft">Actual travel distance (ft)</label><input id="actual_travel_ft" name="actual_travel_ft" type="number" step="any" value="180"></div>
+<div class="field"><label for="max_travel_ft">Maximum travel distance (ft)</label><input id="max_travel_ft" name="max_travel_ft" type="number" step="any" value="200"></div>
+<div class="field"><label for="sprinkler_credit_pct">Sprinkler increase percentage (%)</label><input id="sprinkler_credit_pct" name="sprinkler_credit_pct" type="number" step="any" value="50"></div>
+<div class="field"><label for="dead_end_ft">Dead-end corridor length (ft)</label><input id="dead_end_ft" name="dead_end_ft" type="number" step="any" value="15"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Effective travel distance limit (ft)</span><strong id="out_effective_limit_ft">-</strong></div>
+<div class="outrow"><span>Travel distance remaining (ft)</span><strong id="out_remaining_ft">-</strong></div>
+<div class="outrow"><span>Within travel distance limit</span><strong id="out_compliant">-</strong></div>
+<div class="outrow"><span>Dead-end within 20 ft limit</span><strong id="out_dead_end_ok">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">effective_limit_ft = max_travel_ft * (1 + sprinkler_credit_pct / 100); remaining_ft = effective_limit_ft - actual_travel_ft; compliant = &quot;Yes&quot; if remaining_ft &gt;= 0 else &quot;No&quot;; dead_end_ok = &quot;Yes&quot; if dead_end_ft &lt;= 20 else &quot;No&quot;  |  actual_travel_ft = 180; max_travel_ft = 200; sprinkler_credit_pct = 50; dead_end_ft = 15</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.iccsafe.org">https://www.iccsafe.org</a> — International Code Council: International Building Code means of egress provisions (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://www.nfpa.org">https://www.nfpa.org</a> — National Fire Protection Association: Life Safety Code egress requirements (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const actual_travel_ft = parseFloat(document.getElementById('actual_travel_ft').value);
+const max_travel_ft = parseFloat(document.getElementById('max_travel_ft').value);
+const sprinkler_credit_pct = parseFloat(document.getElementById('sprinkler_credit_pct').value);
+const dead_end_ft = parseFloat(document.getElementById('dead_end_ft').value);
+const msg = document.getElementById('msg');
+if (!isFinite(actual_travel_ft) || !isFinite(max_travel_ft) || !isFinite(sprinkler_credit_pct) || !isFinite(dead_end_ft)) { msg.textContent = 'Enter a number in every field.'; return; }
+const effective_limit_ft = (max_travel_ft * (1 + (sprinkler_credit_pct / 100)));
+const remaining_ft = (effective_limit_ft - actual_travel_ft);
+const compliant = ((remaining_ft >= 0) ? "Yes" : "No");
+const dead_end_ok = ((dead_end_ft <= 20) ? "Yes" : "No");
+const numericOutputs = [effective_limit_ft, remaining_ft];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_effective_limit_ft').textContent = fmtNum(effective_limit_ft * 1);
+document.getElementById('out_remaining_ft').textContent = fmtNum(remaining_ft * 1);
+document.getElementById('out_compliant').textContent = String(compliant);
+document.getElementById('out_dead_end_ok').textContent = String(dead_end_ok);
+document.getElementById('worked').textContent =
+  "effective_limit_ft = max_travel_ft * (1 + sprinkler_credit_pct / 100); remaining_ft = effective_limit_ft - actual_travel_ft; compliant = \"Yes\" if remaining_ft >= 0 else \"No\"; dead_end_ok = \"Yes\" if dead_end_ft <= 20 else \"No\"" + '  |  ' +
+  ["actual_travel_ft = " + actual_travel_ft, "max_travel_ft = " + max_travel_ft, "sprinkler_credit_pct = " + sprinkler_credit_pct, "dead_end_ft = " + dead_end_ft].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>

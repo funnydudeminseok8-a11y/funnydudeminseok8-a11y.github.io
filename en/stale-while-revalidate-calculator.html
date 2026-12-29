@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stale While Revalidate Window Calculator</title>
+<meta name="description" content="Classify a cached response as fresh, stale-revalidating or expired from max-age, stale-while-revalidate, age and stale-if-error windows.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/stale-while-revalidate-calculator.html">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Trebuchet MS',Verdana,sans-serif;background:#FFF9F0;color:#222}
+main{max-width:700px;margin:0 auto;padding:32px 20px 56px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 12px}
+.rule{height:8px;border-radius:4px;background:#3CC9A7;margin:18px 0 24px}
+.card{background:#fff;border:2px solid #3CC9A7;border-radius:6px;padding:22px;box-shadow:0 6px 0 #3CC9A733}
+.field{margin-bottom:16px}label{display:block;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:11px 12px;font-size:1.05rem;border:1.5px solid #bbb;border-radius:10px;background:#FFF9F0}
+input:focus,select:focus{outline:3px solid #3CC9A7;outline-offset:1px}
+.result{margin-top:20px;padding:16px;border-radius:12px;background:#3CC9A722}
+.outrow{display:flex;justify-content:space-between;gap:16px;padding:6px 0;font-size:1.05rem}
+.outrow strong{font-size:1.25rem;text-align:right}
+.formula{font-family:ui-monospace,Menlo,monospace;background:#222;color:#FFF9F0;padding:12px 14px;border-radius:10px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+p,li{line-height:1.55}@media (max-width:480px){h1{font-size:1.55rem}main{padding:22px 14px 44px}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/stale-while-revalidate-calculator.html">
+<meta property="og:title" content="Stale While Revalidate Window Calculator">
+<meta property="og:description" content="Classify a cached response as fresh, stale-revalidating or expired from max-age, stale-while-revalidate, age and stale-if-error windows.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Stale While Revalidate Window Calculator">
+<meta name="twitter:description" content="Classify a cached response as fresh, stale-revalidating or expired from max-age, stale-while-revalidate, age and stale-if-error windows.">
+<meta name="robots" content="index, follow">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stale While Revalidate Window Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/stale-while-revalidate-calculator.html",
+  "description": "Classify a cached response as fresh, stale-revalidating or expired from max-age, stale-while-revalidate, age and stale-if-error windows.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<h1>Stale While Revalidate Window Calculator</h1>
+<div class="rule" aria-hidden="true"></div>
+<p>Classify a cached response as fresh, stale-revalidating or expired from max-age, stale-while-revalidate, age and stale-if-error windows.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<div class="card">
+<div class="field"><label for="max_age_seconds">max-age (seconds)</label><input id="max_age_seconds" name="max_age_seconds" type="number" step="any" value="600"></div>
+<div class="field"><label for="swr_seconds">stale-while-revalidate (seconds)</label><input id="swr_seconds" name="swr_seconds" type="number" step="any" value="120"></div>
+<div class="field"><label for="age_seconds">Current age (seconds)</label><input id="age_seconds" name="age_seconds" type="number" step="any" value="650"></div>
+<div class="field"><label for="serve_stale_seconds">stale-if-error (seconds)</label><input id="serve_stale_seconds" name="serve_stale_seconds" type="number" step="any" value="300"></div>
+<div class="result" aria-live="polite">
+<div class="outrow"><span>Stale window left (seconds)</span><strong id="out_stale_window_left">-</strong></div>
+<div class="outrow"><span>Cache status</span><strong id="out_status">-</strong></div>
+<div class="outrow"><span>stale-if-error window end (seconds)</span><strong id="out_error_window_until">-</strong></div>
+<div id="msg" role="status"></div>
+</div>
+</div>
+<h2>How it works</h2>
+<p class="formula" id="worked">swr_until = max_age_seconds + swr_seconds; stale_window_left = swr_until - age_seconds; status = &quot;fresh&quot; if age_seconds &lt;= max_age_seconds else (&quot;stale-revalidating&quot; if age_seconds &lt;= swr_until else &quot;expired&quot;); error_window_until = swr_until + serve_stale_seconds  |  max_age_seconds = 600; swr_seconds = 120; age_seconds = 650; serve_stale_seconds = 300</p>
+<p>Each result above comes only from the values you enter and the formula shown. Nothing is
+sent anywhere; the calculation runs in your browser.</p>
+
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9110">https://www.rfc-editor.org/rfc/rfc9110</a> — RFC 9110: HTTP semantics — caching headers and freshness (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+<li><a href="https://developers.google.com/search/docs">https://developers.google.com/search/docs</a> — Google Search Central: crawling and caching documentation (checked 2026-12; applicable year 2026 unless the source states otherwise)</li>
+</ul>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+
+function rhe(v,d){if(!isFinite(v)||Math.abs(v)>=1e15)return v;const neg=v<0;const s=Math.abs(v).toFixed(20);let[i,f]=s.split('.');let keep=f.slice(0,d);const rest=f.slice(d);const tie='5'+'0'.repeat(rest.length-1);let up=rest>tie;if(rest===tie){const last=d>0?keep[keep.length-1]:i[i.length-1];up=(Number(last)%2===1);}let digits=BigInt(i+keep);if(up)digits+=1n;let ds=digits.toString().padStart(i.length+d,'0');let out=d>0?ds.slice(0,ds.length-d)+'.'+ds.slice(ds.length-d):ds;return Number((neg?'-':'')+out);}
+function fmt2(v){return rhe(v,2).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtUsd(v){return '$'+fmt2(v);}
+function fmtPct(v){return fmt2(v)+'%';}
+function fmtNum(v){return rhe(v,0).toLocaleString('en-US');}
+function fmtNum2(v){return fmt2(v);}
+function fmtKg(v){return fmt2(v)+' kg';}
+function fmtTons(v){return fmt2(v)+' t';}
+function fmtYears(v){return rhe(v,0).toLocaleString('en-US')+' years';}
+function fmtKgh(v){return Number.isInteger(v)?v.toFixed(1):String(v);}
+function fmtDays(v){return String(v);}
+function normCdf(x){const s=x<0?-1:1;const ax=Math.abs(x)/Math.SQRT2;const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return 0.5*(1+s*y);}
+
+function calc(){
+const max_age_seconds = parseFloat(document.getElementById('max_age_seconds').value);
+const swr_seconds = parseFloat(document.getElementById('swr_seconds').value);
+const age_seconds = parseFloat(document.getElementById('age_seconds').value);
+const serve_stale_seconds = parseFloat(document.getElementById('serve_stale_seconds').value);
+const msg = document.getElementById('msg');
+if (!isFinite(max_age_seconds) || !isFinite(swr_seconds) || !isFinite(age_seconds) || !isFinite(serve_stale_seconds)) { msg.textContent = 'Enter a number in every field.'; return; }
+const swr_until = (max_age_seconds + swr_seconds);
+const stale_window_left = (swr_until - age_seconds);
+const status = ((age_seconds <= max_age_seconds) ? "fresh" : ((age_seconds <= swr_until) ? "stale-revalidating" : "expired"));
+const error_window_until = (swr_until + serve_stale_seconds);
+const numericOutputs = [stale_window_left, error_window_until];
+if (numericOutputs.some(v => typeof v !== 'number' || !isFinite(v))) {
+  msg.textContent = 'Those inputs do not produce a finite result. Check for zeros in a denominator.';
+  return;
+}
+msg.textContent = '';
+document.getElementById('out_stale_window_left').textContent = fmtNum(stale_window_left * 1);
+document.getElementById('out_status').textContent = String(status);
+document.getElementById('out_error_window_until').textContent = fmtNum(error_window_until * 1);
+document.getElementById('worked').textContent =
+  "swr_until = max_age_seconds + swr_seconds; stale_window_left = swr_until - age_seconds; status = \"fresh\" if age_seconds <= max_age_seconds else (\"stale-revalidating\" if age_seconds <= swr_until else \"expired\"); error_window_until = swr_until + serve_stale_seconds" + '  |  ' +
+  ["max_age_seconds = " + max_age_seconds, "swr_seconds = " + swr_seconds, "age_seconds = " + age_seconds, "serve_stale_seconds = " + serve_stale_seconds].join('; ');
+}
+document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
