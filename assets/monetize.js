@@ -49,10 +49,11 @@
     },
 
     // 2) 광고 슬롯 1개 (scriptUrl 또는 iframeUrl 중 하나만 설정)
+    // 2026-12-30 모바일 가짜 VPN 악성 리다이렉트(evolution-hub.com) 확인으로 Adsterra 비활성화
     ad: {
-      scriptUrl: "https://bauval.org/21/e3e68f139cacb73544b86270a3d7eab1", // Adsterra Native Banner
+      scriptUrl: "", // Adsterra Native Banner 비활성화 (2026-12-30)
       iframeUrl: "", // 예: "https://www.highperformanceformat.com/xxxxxxxx/invoke.js"
-      containerId: "container-e3e68f139cacb73544b86270a3d7eab1", // Adsterra Native Banner 컨테이너 div id
+      containerId: "", // Adsterra Native Banner 비활성화 (2026-12-30)
       width: 728,
       height: 90,
       label: { ko: "광고", en: "Ad" }
