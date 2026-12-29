@@ -46,7 +46,11 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 </div>
 <p class="small">기본공제 250만원은 국내·해외를 합쳐 1회만 적용합니다. <b>국외 상장 국내 중소기업 주식</b>은 위 이익 합계에 포함된 금액 중에서 따로 적어 주세요. 외국법인이 발행한 주식은 중소기업 주식이 아니어서 22% 대상입니다.</p>
 <p class="small"><b>국내 주식은 계산하지 않습니다.</b> 국내 대주주 주식은 과세표준 3억원 이하 20%·3억원 초과 25%(중소기업 외 법인 주식을 1년 미만 보유하면 30%), 대주주가 아닌 사람의 주식은 중소기업 10%·그 밖 20%로 세율 구조가 달라 같은 계산식에 섞을 수 없습니다. 같은 해 국내 주식을 함께 양도했다면 과세표준이 합산되므로 홈택스·증권사 신고 도우미로 두 소득을 함께 계산하세요(소득세법 제104조 제1항 제11호·제12호).</p>
-<p class="small">환율은 양도일·취득일 최초 고시 기준환율을 쓰며 이 계산기는 환산을 대신하지 않습니다. 입력값은 원화로 환산한 금액을 넣으세요.</p>
+<p class="small">환율은 <b>양도가액은 수령한 날</b>, <b>필요경비(취득가액 등)는 지출한 날</b> 현재의 「외국환거래법」에 따른 기준환율 또는 재정환율로 환산합니다(소득세법 시행령 제178조의5 제1항). 이 계산기는 환산을 대신하지 않으니, 실제 대금을 받거나 지출한 날의 환율로 원화 환산한 금액을 넣으세요.</p>
+<div class="warn"><b>꼭 확인하세요</b><br>
+· <b>기본공제 250만원 순서</b>: 소득세법 제103조 제2항은 양도소득금액 중 <b>감면소득금액을 뺀 나머지에서 해당 과세기간에 먼저 양도한 자산의 양도소득금액부터</b> 순서대로 공제하도록 정합니다. 이 계산기는 단순화를 위해 22% 대상 금액에 먼저 적용했으므로, 10% 대상(국외 상장 국내 중소기업 주식)과 22% 대상이 섞여 있으면 실제 매도일 순서에 따라 세액이 조금 달라질 수 있습니다. 정확한 세액은 홈택스(모두채움)나 증권사 신고 도우미에서 확인하세요.<br>
+· <b>적용 시기</b>: 2026년 양도분 현행 소득세법(제104조 제1항 제12호·제103조) 기준입니다. 양도 연도가 다르거나 세법이 개정되면 달라질 수 있습니다.<br>
+· <b>국내 주식 합산</b>: 같은 해 국내 과세대상 주식(대주주 등)을 함께 양도했다면 250만원 기본공제·손익통산이 합산되므로 이 계산기 결과만으로는 부족합니다. 홈택스에서 함께 계산하세요.</div>
 <p id="err" class="error" role="alert"></p>
 <div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
 </form>
@@ -73,7 +77,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
 <script src="assets/monetize.js" defer></script>
 <footer>
-<p class="small">계산 결과는 참고용 추정치입니다. 세액은 원 단위 버림으로 단순 계산했고 실제 신고서의 세율별 계산·반올림과 다를 수 있습니다. 10% 대상 금액은 250만원 기본공제를 22% 대상 금액에 먼저 적용해 계산했으므로, 신고 프로그램의 공제 배분 순서에 따라 총액이 조금 달라질 수 있습니다. 특정 종목 매매를 권유하지 않습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
+<p class="small">계산 결과는 참고용 추정치입니다. 세액은 원 단위 버림으로 단순 계산했고 실제 신고서의 세율별 계산·반올림과 다를 수 있습니다. 10% 대상 금액은 250만원 기본공제를 22% 대상 금액에 먼저 적용해 계산했으므로(소득세법 제103조 제2항은 먼저 양도한 자산부터 공제), 10%·22% 대상이 섞인 경우 실제 매도일 순서에 따라 총액이 조금 달라질 수 있습니다. 특정 종목 매매를 권유하지 않습니다. 입력값은 브라우저 안에서만 처리합니다.</p>
 <a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a><a href="/gift-tax-calc-2027.html">증여세 면제한도</a><a href="/freelancer-33-refund.html">프리랜서 3.3%</a>
 </footer>
 </main>
@@ -102,11 +106,13 @@ function calcStock(o){
 $('f').addEventListener('submit',function(ev){ev.preventDefault();
  var g=digits($('g')),l=digits($('l')),fe=digits($('fe')),sme=digits($('sme'));
  if(isNaN(g)||g<0||isNaN(l)||l<0){$('err').textContent='이익 종목 합계와 손실 종목 합계를 숫자로 입력하세요(없으면 0).';$('res').hidden=true;return}
- var smeV=isNaN(sme)?0:sme;
+ var lV=isNaN(l)?0:l, feV=isNaN(fe)?0:fe, smeV=isNaN(sme)?0:sme;
  if(smeV<0){$('err').textContent='10% 대상 금액은 0원 이상으로 입력하세요.';$('res').hidden=true;return}
  if(smeV>g){$('err').textContent='10% 대상 국내 중소기업 주식 차익은 해외주식 이익 합계('+won(g)+')보다 클 수 없습니다.';$('res').hidden=true;return}
+ var netV=g-lV-feV;
+ if(smeV>Math.max(0,netV)){$('err').textContent='10% 대상 국내 중소기업 주식 차익('+won(smeV)+')이 통산 양도소득금액('+won(netV)+' = 이익 '+won(g)+' − 손실 '+won(lV)+' − 필요경비 '+won(feV)+')보다 클 수 없습니다. 손실·필요경비를 뺀 뒤 남은 양도소득금액 범위에서 입력하세요.';$('res').hidden=true;return}
  $('err').textContent='';
- var r=calcStock({gain:g,loss:isNaN(l)?0:l,fee:isNaN(fe)?0:fe,sme:smeV});
+ var r=calcStock({gain:g,loss:lV,fee:feV,sme:smeV});
  $('r1').textContent=won(r.net);
  $('r2').textContent=won(2500000);
  $('r3').textContent=won(r.taxable);
@@ -115,7 +121,7 @@ $('f').addEventListener('submit',function(ev){ev.preventDefault();
  $('r6').textContent=won(r.total);
  if(r.used10){
    $('breakBox').hidden=false;
-   $('breakBox').innerHTML='<div>22%(20%+2%) 대상 과세표준 '+won(r.base22)+' → 세액 '+won(r.tax22+r.local22)+'</div><div>10%(10%+1%) 대상 과세표준 '+won(r.base10)+' → 세액 '+won(r.tax10+r.local10)+'</div><div>250만원 기본공제는 22% 대상 금액에 먼저 적용했습니다(신고 프로그램의 공제 배분 순서에 따라 총액이 조금 달라질 수 있음).</div>';
+   $('breakBox').innerHTML='<div>22%(20%+2%) 대상 과세표준 '+won(r.base22)+' → 세액 '+won(r.tax22+r.local22)+'</div><div>10%(10%+1%) 대상 과세표준 '+won(r.base10)+' → 세액 '+won(r.tax10+r.local10)+'</div><div>250만원 기본공제는 22% 대상 금액에 먼저 적용했습니다(소득세법 제103조 제2항은 먼저 양도한 자산부터 공제하므로, 매도일 순서에 따라 총액이 조금 달라질 수 있음).</div>';
  }else{$('breakBox').hidden=true;$('breakBox').innerHTML='';}
  var msg;
  if(r.net<=0){msg='올해 통산 결과가 손실이거나 0원입니다. 납부할 세금은 없지만, 과세표준이 없거나 결손금액이 있어도 다음 해 5월에 양도소득세 확정신고를 해야 합니다(소득세법 제110조 제2항).';}

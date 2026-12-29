@@ -200,7 +200,15 @@
 
   var state = {picked:{}, checked:{}};
   var KEY = "outingCheck_v1";
-  var todayStr = new Date().toISOString().slice(0,10);
+  // 날짜 키는 한국 표준시(Asia/Seoul) 기준. UTC(ISO)를 쓰면 KST 오전 9시에 날짜가 바뀐다.
+  function seoulDateKey(d){
+    try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d); }
+    catch(e){ return new Date(d.getTime()+9*3600*1000).toISOString().slice(0,10); }
+  }
+  var todayStr = seoulDateKey(new Date());
+  var BASE = CONDITIONS[CONDITIONS.length-1]; // 평범한 날 = 날씨와 무관하게 늘 표시하는 기본 준비물
+  var BASE_KEYS = {};
+  BASE.items.forEach(function(it){ BASE_KEYS[it.k] = 1; });
 
   function load(){
     try{
@@ -224,8 +232,8 @@
       state.picked[c.id] = !state.picked[c.id];
       b.setAttribute("aria-pressed", state.picked[c.id] ? "true":"false");
       if(!state.picked[c.id]){
-        // 해당 상황 항목 체크 해제
-        c.items.forEach(function(it){ delete state.checked[it.k]; });
+        // 해당 상황 항목 체크 해제 (늘 표시되는 기본 준비물의 체크 상태는 지우지 않음)
+        c.items.forEach(function(it){ if(!BASE_KEYS[it.k]) delete state.checked[it.k]; });
       }
       render(); save();
     });
@@ -237,8 +245,8 @@
   function buildList(){
     var pickedIds = Object.keys(state.picked).filter(function(k){ return state.picked[k]; });
     var list = [], seen = {};
-    // 기본 3종 먼저
-    CONDITIONS[CONDITIONS.length-1].items.forEach(function(it){ list.push({k:it.k,d:it.d,why:"기본"}); seen[it.k]=1; });
+    // 기본 준비물 2가지 먼저
+    BASE.items.forEach(function(it){ list.push({k:it.k,d:it.d,why:"기본"}); seen[it.k]=1; });
     pickedIds.forEach(function(id){
       var c = CONDITIONS.filter(function(x){ return x.id===id; })[0];
       if(!c) return;
@@ -255,10 +263,13 @@
     var built = buildList();
     var list = built.list;
     itemsEl.innerHTML = "";
-    if(built.pickedIds.length===0){
-      document.getElementById("listSub").textContent = "상황을 고르지 않아 기본 3종만 표시합니다. 위에서 오늘 상황을 골라 보세요.";
+    var condCount = built.pickedIds.filter(function(id){ return id!=="fine"; }).length;
+    if(condCount===0){
+      document.getElementById("listSub").textContent = built.pickedIds.length
+        ? "평범한 날 — 기본 준비물 2가지(휴대폰·지갑·열쇠, 물 한 병)를 표시합니다. 다른 날씨 상황을 고르면 목록이 늘어납니다."
+        : "상황을 고르지 않아 기본 준비물 2가지(휴대폰·지갑·열쇠, 물 한 병)만 표시합니다. 위에서 오늘 상황을 골라 보세요.";
     } else {
-      document.getElementById("listSub").textContent = built.pickedIds.length + "가지 상황에 맞춘 준비물입니다. 챙긴 것만 체크하세요.";
+      document.getElementById("listSub").textContent = condCount + "가지 상황에 맞춘 준비물입니다. 챙긴 것만 체크하세요.";
     }
     list.forEach(function(it, i){
       var li = document.createElement("li");
