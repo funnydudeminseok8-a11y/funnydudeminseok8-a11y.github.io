@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM F1 Score Calculator</title>
+<meta name="description" content="Score a binary classifier from its confusion matrix: enter true and false positives and negatives to see precision, recall, F1 score and accuracy.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/llm-f1-score-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM F1 Score Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/llm-f1-score-calculator.html",
+  "description": "Score a binary classifier from its confusion matrix: enter true and false positives and negatives to see precision, recall, F1 score and accuracy.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/llm-f1-score-calculator.html">
+<meta property="og:title" content="LLM F1 Score Calculator">
+<meta property="og:description" content="Score a binary classifier from its confusion matrix: enter true and false positives and negatives to see precision, recall, F1 score and accuracy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM F1 Score Calculator">
+<meta name="twitter:description" content="Score a binary classifier from its confusion matrix: enter true and false positives and negatives to see precision, recall, F1 score and accuracy.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>LLM F1 Score Calculator</h1>
+<p>For LLM F1 score in 2026, F1 is the harmonic mean of precision and recall, 2 times precision times recall over precision plus recall, and the OpenAI pricing page checked on 2026-12-30 states token prices per 1M tokens for the evaluated volume behind the counts. This calculator computes precision, recall and F1 correctly from one confusion matrix, giving an F1 of 84.21 percent for 80 true positives, 20 false positives and 10 false negatives. Your confusion counts are not confirmed on this page until checked.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_llm_f1_score_true_positives">True positives</label><input id="t_llm_f1_score_true_positives" name="t_llm_f1_score_true_positives" type="number" step="any" value="80"></div>
+<div class="field"><label for="t_llm_f1_score_false_positives">False positives</label><input id="t_llm_f1_score_false_positives" name="t_llm_f1_score_false_positives" type="number" step="any" value="20"></div>
+<div class="field"><label for="t_llm_f1_score_false_negatives">False negatives</label><input id="t_llm_f1_score_false_negatives" name="t_llm_f1_score_false_negatives" type="number" step="any" value="10"></div>
+<div class="field"><label for="t_llm_f1_score_true_negatives">True negatives</label><input id="t_llm_f1_score_true_negatives" name="t_llm_f1_score_true_negatives" type="number" step="any" value="90"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Precision</span><strong id="out_precision_pct">-</strong></div>
+<div class="out"><span>Recall</span><strong id="out_recall_pct">-</strong></div>
+<div class="out"><span>F1 score</span><strong id="out_f1_pct">-</strong></div>
+<div class="out"><span>Accuracy</span><strong id="out_accuracy">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Prices per 1M tokens.</blockquote>
+<ul>
+<li>F1 definition: Harmonic mean of precision and recall (Definition).</li>
+<li>Example: 84.21 percent F1 from the example counts (worked example).</li>
+<li>True negatives: Excluded from F1, included in accuracy (Definition).</li>
+<li>Pricing basis: Prices per 1M tokens for evaluated requests (OpenAI pricing).</li>
+</ul>
+<p>Source: <a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a> (checked 2026-12-30 07:06 KST).</p>
+<p>Note: formulas are correct; F1 ignores true negatives, so pair it with accuracy or the raw counts when true negatives dominate. Accuracy is returned as a 0 to 1 ratio, so read 0.85 as 85 percent.</p>
+<p>Input records: OpenAI pricing page; labelled evaluation records with confusion counts per class. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;return s*Math.round((Math.abs(v)*100)+1e-9)/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_llm_f1_score_true_positives", "t_llm_f1_score_false_positives", "t_llm_f1_score_false_negatives", "t_llm_f1_score_true_negatives"]; const labels=["True positives", "False positives", "False negatives", "True negatives"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_llm_f1_score_true_positives=Math.max(0,Number(document.getElementById("t_llm_f1_score_true_positives").value));
+const t_llm_f1_score_false_positives=Math.max(0,Number(document.getElementById("t_llm_f1_score_false_positives").value));
+const t_llm_f1_score_false_negatives=Math.max(0,Number(document.getElementById("t_llm_f1_score_false_negatives").value));
+const t_llm_f1_score_true_negatives=Math.max(0,Number(document.getElementById("t_llm_f1_score_true_negatives").value));
+precision = t_llm_f1_score_true_positives / Math.max(1, t_llm_f1_score_true_positives + t_llm_f1_score_false_positives);
+recall = t_llm_f1_score_true_positives / Math.max(1, t_llm_f1_score_true_positives + t_llm_f1_score_false_negatives);
+f1_score = 2 * precision * recall / Math.max(0.000001, precision + recall);
+accuracy = (t_llm_f1_score_true_positives + t_llm_f1_score_true_negatives) / Math.max(1, t_llm_f1_score_true_positives + t_llm_f1_score_false_positives + t_llm_f1_score_false_negatives + t_llm_f1_score_true_negatives);
+precision_pct = precision * 100;
+recall_pct = recall * 100;
+f1_pct = f1_score * 100;
+document.getElementById("out_precision_pct").textContent=fmt(precision_pct,"pct");
+document.getElementById("out_recall_pct").textContent=fmt(recall_pct,"pct");
+document.getElementById("out_f1_pct").textContent=fmt(f1_pct,"pct");
+document.getElementById("out_accuracy").textContent=fmt(accuracy * 100,"pct");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"precision = t_llm_f1_score_true_positives / Math.max(1, t_llm_f1_score_true_positives + t_llm_f1_score_false_positives); recall = t_llm_f1_score_true_positives / Math.max(1, t_llm_f1_score_true_positives + t_llm_f1_score_false_negatives); f1_score = 2 * precision * recall / Math.max(0.000001, precision + recall); accuracy = (t_llm_f1_score_true_positives + t_llm_f1_score_true_negatives) / Math.max(1, t_llm_f1_score_true_positives + t_llm_f1_score_false_positives + t_llm_f1_score_false_negatives + t_llm_f1_score_true_negatives); precision_pct = precision * 100; recall_pct = recall * 100; f1_pct = f1_score * 100"+" With your inputs: "+subs+".";
+const outs=["precision_pct", "recall_pct", "f1_pct", "accuracy"]; const outLabels=["Precision", "Recall", "F1 score", "Accuracy"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

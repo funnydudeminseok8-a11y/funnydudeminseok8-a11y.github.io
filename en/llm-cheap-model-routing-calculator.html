@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Cheap Model Routing Calculator</title>
+<meta name="description" content="Estimate LLM routing savings: enter monthly requests, the share handled by a small model and each tier&#x27;s cost per request to see cost and savings.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/llm-cheap-model-routing-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM Cheap Model Routing Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/llm-cheap-model-routing-calculator.html",
+  "description": "Estimate LLM routing savings: enter monthly requests, the share handled by a small model and each tier's cost per request to see cost and savings.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/llm-cheap-model-routing-calculator.html">
+<meta property="og:title" content="LLM Cheap Model Routing Calculator">
+<meta property="og:description" content="Estimate LLM routing savings: enter monthly requests, the share handled by a small model and each tier&#x27;s cost per request to see cost and savings.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM Cheap Model Routing Calculator">
+<meta name="twitter:description" content="Estimate LLM routing savings: enter monthly requests, the share handled by a small model and each tier&#x27;s cost per request to see cost and savings.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>LLM Cheap Model Routing Calculator</h1>
+<p>For LLM cheap model routing in 2026, OpenAI lists prices per 1M tokens by model, checked on 2026-12-30, so routing value is the share of requests handled by the small model multiplied by the per-request cost gap. This calculator splits requests by the percentage handled by the small model and prices both tiers; enter measured per-request costs, not list prices alone. Your share handled without escalation is not confirmed on this page until checked.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_llm_cheap_model_routing_total_requests">Total requests per month</label><input id="t_llm_cheap_model_routing_total_requests" name="t_llm_cheap_model_routing_total_requests" type="number" step="any" value="100000"></div>
+<div class="field"><label for="t_llm_cheap_model_routing_router_accuracy_pct">Requests handled by the small model (%)</label><input id="t_llm_cheap_model_routing_router_accuracy_pct" name="t_llm_cheap_model_routing_router_accuracy_pct" type="number" step="any" value="84"></div>
+<div class="field"><label for="t_llm_cheap_model_routing_cheap_model_cost">Small model cost per request (USD)</label><input id="t_llm_cheap_model_routing_cheap_model_cost" name="t_llm_cheap_model_routing_cheap_model_cost" type="number" step="any" value="0.0005"></div>
+<div class="field"><label for="t_llm_cheap_model_routing_expensive_model_cost">Frontier model cost per request (USD)</label><input id="t_llm_cheap_model_routing_expensive_model_cost" name="t_llm_cheap_model_routing_expensive_model_cost" type="number" step="any" value="0.01"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Cascade monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Requests escalated to frontier model</span><strong id="out_escalated_requests">-</strong></div>
+<div class="out"><span>Savings vs frontier-only</span><strong id="out_savings_pct">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Prices per 1M tokens.</blockquote>
+<ul>
+<li>Price unit: Prices per 1M tokens (OpenAI API pricing).</li>
+<li>Tier gap: Small and frontier models priced separately (OpenAI API pricing).</li>
+<li>Routing share: Percentage handled by the small model drives the split (OpenAI API pricing).</li>
+<li>Escalation: Remaining requests pay frontier cost (OpenAI API pricing).</li>
+</ul>
+<p>Source: <a href="https://platform.openai.com/docs/pricing">https://platform.openai.com/docs/pricing</a> (checked 2026-12-30 07:16 KST).</p>
+<p>Note: arithmetic matches a two-tier request split with editable inputs; quality failures, retries after escalation and router inference cost are excluded and can erase the saving.</p>
+<p>Input records: OpenAI API pricing page; routing logs with tier, escalation and retry counts. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;return s*Math.round((Math.abs(v)*100)+1e-9)/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_llm_cheap_model_routing_total_requests", "t_llm_cheap_model_routing_router_accuracy_pct", "t_llm_cheap_model_routing_cheap_model_cost", "t_llm_cheap_model_routing_expensive_model_cost"]; const labels=["Total requests per month", "Requests handled by the small model (%)", "Small model cost per request (USD)", "Frontier model cost per request (USD)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_llm_cheap_model_routing_total_requests=Math.max(0,Number(document.getElementById("t_llm_cheap_model_routing_total_requests").value));
+const t_llm_cheap_model_routing_router_accuracy_pct=Math.max(0,Number(document.getElementById("t_llm_cheap_model_routing_router_accuracy_pct").value));
+const t_llm_cheap_model_routing_cheap_model_cost=Math.max(0,Number(document.getElementById("t_llm_cheap_model_routing_cheap_model_cost").value));
+const t_llm_cheap_model_routing_expensive_model_cost=Math.max(0,Number(document.getElementById("t_llm_cheap_model_routing_expensive_model_cost").value));
+cheap_requests = t_llm_cheap_model_routing_total_requests * t_llm_cheap_model_routing_router_accuracy_pct / 100;
+escalated_requests = t_llm_cheap_model_routing_total_requests - cheap_requests;
+monthly_cost = cheap_requests * t_llm_cheap_model_routing_cheap_model_cost + escalated_requests * t_llm_cheap_model_routing_expensive_model_cost;
+all_frontier_cost = t_llm_cheap_model_routing_total_requests * t_llm_cheap_model_routing_expensive_model_cost;
+savings_pct = (1 - monthly_cost / Math.max(0.000001, all_frontier_cost)) * 100;
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_escalated_requests").textContent=fmt(escalated_requests,"num");
+document.getElementById("out_savings_pct").textContent=fmt(savings_pct,"pct");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"cheap_requests = t_llm_cheap_model_routing_total_requests * t_llm_cheap_model_routing_router_accuracy_pct / 100; escalated_requests = t_llm_cheap_model_routing_total_requests - cheap_requests; monthly_cost = cheap_requests * t_llm_cheap_model_routing_cheap_model_cost + escalated_requests * t_llm_cheap_model_routing_expensive_model_cost; all_frontier_cost = t_llm_cheap_model_routing_total_requests * t_llm_cheap_model_routing_expensive_model_cost; savings_pct = (1 - monthly_cost / Math.max(0.000001, all_frontier_cost)) * 100"+" With your inputs: "+subs+".";
+const outs=["monthly_cost", "escalated_requests", "savings_pct"]; const outLabels=["Cascade monthly cost", "Requests escalated to frontier model", "Savings vs frontier-only"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

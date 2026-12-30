@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes GPU Node Cost Calculator</title>
+<meta name="description" content="Estimate Kubernetes GPU node cost: enter the GPU node hourly rate, hours, node count and any discount to see the monthly cost and monthly savings.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/k8s-gpu-node-cost-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Kubernetes GPU Node Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/k8s-gpu-node-cost-calculator.html",
+  "description": "Estimate Kubernetes GPU node cost: enter the GPU node hourly rate, hours, node count and any discount to see the monthly cost and monthly savings.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/k8s-gpu-node-cost-calculator.html">
+<meta property="og:title" content="Kubernetes GPU Node Cost Calculator">
+<meta property="og:description" content="Estimate Kubernetes GPU node cost: enter the GPU node hourly rate, hours, node count and any discount to see the monthly cost and monthly savings.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kubernetes GPU Node Cost Calculator">
+<meta name="twitter:description" content="Estimate Kubernetes GPU node cost: enter the GPU node hourly rate, hours, node count and any discount to see the monthly cost and monthly savings.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Kubernetes GPU Node Cost Calculator</h1>
+<p>For Kubernetes GPU node cost in 2026, monthly cost is hourly node rate multiplied by hours and node count, and Kubernetes exposes GPUs as a custom schedulable resource such as nvidia.com/gpu through device plugins, per Kubernetes documentation checked on 2026-12-30. This calculator implements that arithmetic with editable example defaults, so replace the hourly rate with your GPU node rate. Your GPU utilisation against requested GPUs is not confirmed on this page until measured.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_k8s_gpu_node_cost_hourly_rate">Hourly on-demand rate (USD)</label><input id="t_k8s_gpu_node_cost_hourly_rate" name="t_k8s_gpu_node_cost_hourly_rate" type="number" step="any" value="0.192"></div>
+<div class="field"><label for="t_k8s_gpu_node_cost_hours_per_month">Hours per month</label><input id="t_k8s_gpu_node_cost_hours_per_month" name="t_k8s_gpu_node_cost_hours_per_month" type="number" step="any" value="730"></div>
+<div class="field"><label for="t_k8s_gpu_node_cost_instances">Number of instances</label><input id="t_k8s_gpu_node_cost_instances" name="t_k8s_gpu_node_cost_instances" type="number" step="any" value="10"></div>
+<div class="field"><label for="t_k8s_gpu_node_cost_discount_pct">Discount or savings (%)</label><input id="t_k8s_gpu_node_cost_discount_pct" name="t_k8s_gpu_node_cost_discount_pct" type="number" step="any" value="0"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Annual cost</span><strong id="out_annual_cost">-</strong></div>
+<div class="out"><span>Monthly savings</span><strong id="out_savings_monthly">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Once you have installed the plugin, your cluster exposes a custom schedulable resource such as amd.com/gpu or nvidia.com/gpu.</blockquote>
+<ul>
+<li>GPU resource: Custom schedulable resource such as nvidia.com/gpu (Kubernetes schedule GPUs).</li>
+<li>Device plugins: Let Pods access specialized hardware such as GPUs (Kubernetes schedule GPUs).</li>
+<li>Monthly cost: Hourly rate times hours times node count (Stated cost formula).</li>
+<li>GPU limits: GPUs are specified in the limits section (Kubernetes schedule GPUs).</li>
+</ul>
+<p>Source: <a href="https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/">https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/</a> (checked 2026-12-30 04:38 KST).</p>
+<p>Note: arithmetic matches hourly GPU node pricing; the example hourly rate is not a GPU node price and idle GPU time is the main cost driver to check.</p>
+<p>Input records: Kubernetes schedule GPUs documentation; GPU node billing and utilisation metrics. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;const a=Math.abs(v)*100;const f=Math.floor(a);const d=a-f;let r;if(d>0.500000001)r=f+1;else if(d<0.499999999)r=f;else r=(f%2===0)?f:f+1;return s*r/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_k8s_gpu_node_cost_hourly_rate", "t_k8s_gpu_node_cost_hours_per_month", "t_k8s_gpu_node_cost_instances", "t_k8s_gpu_node_cost_discount_pct"]; const labels=["Hourly on-demand rate (USD)", "Hours per month", "Number of instances", "Discount or savings (%)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_k8s_gpu_node_cost_hourly_rate=Math.max(0,Number(document.getElementById("t_k8s_gpu_node_cost_hourly_rate").value));
+const t_k8s_gpu_node_cost_hours_per_month=Math.max(0,Number(document.getElementById("t_k8s_gpu_node_cost_hours_per_month").value));
+const t_k8s_gpu_node_cost_instances=Math.max(0,Number(document.getElementById("t_k8s_gpu_node_cost_instances").value));
+const t_k8s_gpu_node_cost_discount_pct=Math.min(100,Math.max(0,Number(document.getElementById("t_k8s_gpu_node_cost_discount_pct").value)));
+monthly_cost = t_k8s_gpu_node_cost_hourly_rate * t_k8s_gpu_node_cost_hours_per_month * t_k8s_gpu_node_cost_instances * (100 - t_k8s_gpu_node_cost_discount_pct) / 100;
+annual_cost = monthly_cost * 12;
+savings_monthly = t_k8s_gpu_node_cost_hourly_rate * t_k8s_gpu_node_cost_hours_per_month * t_k8s_gpu_node_cost_instances * t_k8s_gpu_node_cost_discount_pct / 100;
+cost_per_instance = monthly_cost / Math.max(1, t_k8s_gpu_node_cost_instances);
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_annual_cost").textContent=fmt(annual_cost,"usd");
+document.getElementById("out_savings_monthly").textContent=fmt(savings_monthly,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"monthly_cost = t_k8s_gpu_node_cost_hourly_rate * t_k8s_gpu_node_cost_hours_per_month * t_k8s_gpu_node_cost_instances * (100 - t_k8s_gpu_node_cost_discount_pct) / 100; annual_cost = monthly_cost * 12; savings_monthly = t_k8s_gpu_node_cost_hourly_rate * t_k8s_gpu_node_cost_hours_per_month * t_k8s_gpu_node_cost_instances * t_k8s_gpu_node_cost_discount_pct / 100; cost_per_instance = monthly_cost / Math.max(1, t_k8s_gpu_node_cost_instances)"+" With your inputs: "+subs+".";
+const outs=["monthly_cost", "annual_cost", "savings_monthly"]; const outLabels=["Monthly cost", "Annual cost", "Monthly savings"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-Term Rental Net Income Calculator</title>
+<meta name="description" content="Work out short-term rental income: enter gross rent, operating expenses, depreciation and mortgage interest to see NOI, taxable income and expense ratio.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/short-term-rental-net-income-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Short-Term Rental Net Income Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/short-term-rental-net-income-calculator.html",
+  "description": "Work out short-term rental income: enter gross rent, operating expenses, depreciation and mortgage interest to see NOI, taxable income and expense ratio.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/short-term-rental-net-income-calculator.html">
+<meta property="og:title" content="Short-Term Rental Net Income Calculator">
+<meta property="og:description" content="Work out short-term rental income: enter gross rent, operating expenses, depreciation and mortgage interest to see NOI, taxable income and expense ratio.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Short-Term Rental Net Income Calculator">
+<meta name="twitter:description" content="Work out short-term rental income: enter gross rent, operating expenses, depreciation and mortgage interest to see NOI, taxable income and expense ratio.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Short-Term Rental Net Income Calculator</h1>
+<p>Net operating income is gross rent minus operating expenses, and taxable rental income then subtracts depreciation and mortgage interest, so a property can show positive NOI and a taxable loss in the same year. The IRS notes personal use can limit deductible rental expenses. Your nights rented, personal-use days and expenses are not confirmed on this page until checked.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_short_term_rental_net_income_gross_rent">Gross annual rent (USD)</label><input id="t_short_term_rental_net_income_gross_rent" name="t_short_term_rental_net_income_gross_rent" type="number" step="any" value="36000"></div>
+<div class="field"><label for="t_short_term_rental_net_income_operating_expenses">Operating expenses (USD)</label><input id="t_short_term_rental_net_income_operating_expenses" name="t_short_term_rental_net_income_operating_expenses" type="number" step="any" value="9000"></div>
+<div class="field"><label for="t_short_term_rental_net_income_depreciation">Depreciation (USD)</label><input id="t_short_term_rental_net_income_depreciation" name="t_short_term_rental_net_income_depreciation" type="number" step="any" value="12000"></div>
+<div class="field"><label for="t_short_term_rental_net_income_mortgage_interest">Mortgage interest (USD)</label><input id="t_short_term_rental_net_income_mortgage_interest" name="t_short_term_rental_net_income_mortgage_interest" type="number" step="any" value="20000"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Net operating income</span><strong id="out_net_operating_income">-</strong></div>
+<div class="out"><span>Taxable rental income</span><strong id="out_taxable_income">-</strong></div>
+<div class="out"><span>Expense ratio</span><strong id="out_expense_ratio_pct">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>There&#x27;s a special rule if you use a dwelling unit as a residence and rent it for fewer than 15 days.</blockquote>
+<ul>
+<li>Net operating income: Gross rent minus operating expenses (arithmetic definition).</li>
+<li>Taxable rental income: NOI minus depreciation minus mortgage interest in this formula (arithmetic definition).</li>
+<li>Personal use test: More than the greater of 14 days or 10 percent of rental days (IRS Topic 415).</li>
+<li>Minimal rental use: Renting fewer than 15 days while using it as a residence has a special rule (IRS Topic 415).</li>
+</ul>
+<p>Source: <a href="https://www.irs.gov/taxtopics/tc415">https://www.irs.gov/taxtopics/tc415</a> (checked 2026-12-30 09:09 KST).</p>
+<p>Note: the formula computes NOI, taxable income after depreciation and mortgage interest, and expense ratio from annual totals. It does not model nightly rate, occupancy, platform fees or cleaning pass-throughs, so build gross rent from those records first.</p>
+<p>Input records: platform payout reports, expense receipts, Schedule E, loan statement, personal-use calendar. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;const x=Math.abs(v)*100;const f=Math.floor(x);const d=x-f;let r;if(d>0.500000001)r=f+1;else if(d<0.499999999)r=f;else r=(f%2===0?f:f+1);return s*r/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (r2(v)<0?"-$":"$")+Math.abs(r2(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_short_term_rental_net_income_gross_rent", "t_short_term_rental_net_income_operating_expenses", "t_short_term_rental_net_income_depreciation", "t_short_term_rental_net_income_mortgage_interest"]; const labels=["Gross annual rent (USD)", "Operating expenses (USD)", "Depreciation (USD)", "Mortgage interest (USD)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_short_term_rental_net_income_gross_rent=Math.max(0,Number(document.getElementById("t_short_term_rental_net_income_gross_rent").value));
+const t_short_term_rental_net_income_operating_expenses=Math.max(0,Number(document.getElementById("t_short_term_rental_net_income_operating_expenses").value));
+const t_short_term_rental_net_income_depreciation=Math.max(0,Number(document.getElementById("t_short_term_rental_net_income_depreciation").value));
+const t_short_term_rental_net_income_mortgage_interest=Math.max(0,Number(document.getElementById("t_short_term_rental_net_income_mortgage_interest").value));
+net_operating_income = t_short_term_rental_net_income_gross_rent - t_short_term_rental_net_income_operating_expenses;
+taxable_income = net_operating_income - t_short_term_rental_net_income_depreciation - t_short_term_rental_net_income_mortgage_interest;
+expense_ratio_pct = t_short_term_rental_net_income_operating_expenses / Math.max(1, t_short_term_rental_net_income_gross_rent) * 100;
+noi_margin_pct = net_operating_income / Math.max(1, t_short_term_rental_net_income_gross_rent) * 100;
+document.getElementById("out_net_operating_income").textContent=fmt(net_operating_income,"usd");
+document.getElementById("out_taxable_income").textContent=fmt(taxable_income,"usd");
+document.getElementById("out_expense_ratio_pct").textContent=fmt(expense_ratio_pct,"pct");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"net_operating_income = t_short_term_rental_net_income_gross_rent - t_short_term_rental_net_income_operating_expenses; taxable_income = net_operating_income - t_short_term_rental_net_income_depreciation - t_short_term_rental_net_income_mortgage_interest; expense_ratio_pct = t_short_term_rental_net_income_operating_expenses / Math.max(1, t_short_term_rental_net_income_gross_rent) * 100; noi_margin_pct = net_operating_income / Math.max(1, t_short_term_rental_net_income_gross_rent) * 100"+" With your inputs: "+subs+".";
+const outs=["net_operating_income", "taxable_income", "expense_ratio_pct"]; const outLabels=["Net operating income", "Taxable rental income", "Expense ratio"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

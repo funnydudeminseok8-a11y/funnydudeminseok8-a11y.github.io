@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM KV Cache VRAM Calculator</title>
+<meta name="description" content="Size an LLM&#x27;s KV cache: enter parameters, bytes per parameter, layers, KV heads, head dimension, sequence length and batch size to see VRAM needed.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/llm-vram-kv-cache-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM KV Cache VRAM Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/llm-vram-kv-cache-calculator.html",
+  "description": "Size an LLM's KV cache: enter parameters, bytes per parameter, layers, KV heads, head dimension, sequence length and batch size to see VRAM needed.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/llm-vram-kv-cache-calculator.html">
+<meta property="og:title" content="LLM KV Cache VRAM Calculator">
+<meta property="og:description" content="Size an LLM&#x27;s KV cache: enter parameters, bytes per parameter, layers, KV heads, head dimension, sequence length and batch size to see VRAM needed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM KV Cache VRAM Calculator">
+<meta name="twitter:description" content="Size an LLM&#x27;s KV cache: enter parameters, bytes per parameter, layers, KV heads, head dimension, sequence length and batch size to see VRAM needed.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>LLM KV Cache VRAM Calculator</h1>
+<p>For LLM KV cache VRAM in 2026, KV cache grows with layers, KV heads, head dimension, sequence length and batch size, storing keys and values for every token. This calculator computes KV cache gigabytes from editable inputs; the cache dtype in your runtime is not confirmed on this page until checked.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_llm_vram_kv_cache_parameters_billions">Model parameters (billions)</label><input id="t_llm_vram_kv_cache_parameters_billions" name="t_llm_vram_kv_cache_parameters_billions" type="number" step="any" value="8"></div>
+<div class="field"><label for="t_llm_vram_kv_cache_bytes_per_param">Bytes per parameter (quantization)</label><input id="t_llm_vram_kv_cache_bytes_per_param" name="t_llm_vram_kv_cache_bytes_per_param" type="number" step="any" value="2"></div>
+<div class="field"><label for="t_llm_vram_kv_cache_layers">Transformer layers</label><input id="t_llm_vram_kv_cache_layers" name="t_llm_vram_kv_cache_layers" type="number" step="any" value="32"></div>
+<div class="field"><label for="t_llm_vram_kv_cache_kv_heads">KV heads</label><input id="t_llm_vram_kv_cache_kv_heads" name="t_llm_vram_kv_cache_kv_heads" type="number" step="any" value="8"></div>
+<div class="field"><label for="t_llm_vram_kv_cache_head_dim">Head dimension</label><input id="t_llm_vram_kv_cache_head_dim" name="t_llm_vram_kv_cache_head_dim" type="number" step="any" value="128"></div>
+<div class="field"><label for="t_llm_vram_kv_cache_sequence_length">Sequence length (tokens)</label><input id="t_llm_vram_kv_cache_sequence_length" name="t_llm_vram_kv_cache_sequence_length" type="number" step="any" value="4096"></div>
+<div class="field"><label for="t_llm_vram_kv_cache_batch_size">Batch size</label><input id="t_llm_vram_kv_cache_batch_size" name="t_llm_vram_kv_cache_batch_size" type="number" step="any" value="1"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Model weights memory (GB)</span><strong id="out_weights_gb">-</strong></div>
+<div class="out"><span>KV cache memory (GB)</span><strong id="out_kv_cache_gb">-</strong></div>
+<div class="out"><span>Total VRAM required (GB)</span><strong id="out_total_vram_gb">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>State-of-the-art AI models for PyTorch</blockquote>
+<ul>
+<li>KV basis: Two tensors, keys and values, per layer and token (Arithmetic definition).</li>
+<li>Scaling: Linear in sequence length and batch size (Arithmetic definition).</li>
+<li>Head basis: KV heads can be fewer than attention heads (Measurement definition).</li>
+<li>Dtype: Bytes per element set by cache dtype (Measurement definition).</li>
+</ul>
+<p>Source: <a href="https://huggingface.co/docs">https://huggingface.co/docs</a> (checked 2026-12-30 06:53 KST).</p>
+<p>Paged attention and prefix sharing can reduce effective cache use below the dense formula.</p>
+<p>Input records: Hugging Face documentation; model config and runtime cache settings. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;return s*Math.round((Math.abs(v)*100)+1e-9)/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_llm_vram_kv_cache_parameters_billions", "t_llm_vram_kv_cache_bytes_per_param", "t_llm_vram_kv_cache_layers", "t_llm_vram_kv_cache_kv_heads", "t_llm_vram_kv_cache_head_dim", "t_llm_vram_kv_cache_sequence_length", "t_llm_vram_kv_cache_batch_size"]; const labels=["Model parameters (billions)", "Bytes per parameter (quantization)", "Transformer layers", "KV heads", "Head dimension", "Sequence length (tokens)", "Batch size"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_llm_vram_kv_cache_parameters_billions=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_parameters_billions").value));
+const t_llm_vram_kv_cache_bytes_per_param=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_bytes_per_param").value));
+const t_llm_vram_kv_cache_layers=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_layers").value));
+const t_llm_vram_kv_cache_kv_heads=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_kv_heads").value));
+const t_llm_vram_kv_cache_head_dim=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_head_dim").value));
+const t_llm_vram_kv_cache_sequence_length=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_sequence_length").value));
+const t_llm_vram_kv_cache_batch_size=Math.max(0,Number(document.getElementById("t_llm_vram_kv_cache_batch_size").value));
+weights_gb = t_llm_vram_kv_cache_parameters_billions * t_llm_vram_kv_cache_bytes_per_param;
+kv_cache_gb = 2 * t_llm_vram_kv_cache_layers * t_llm_vram_kv_cache_kv_heads * t_llm_vram_kv_cache_head_dim * t_llm_vram_kv_cache_sequence_length * t_llm_vram_kv_cache_batch_size * 2 / 1073741824;
+total_vram_gb = weights_gb + kv_cache_gb;
+headroom_gb = total_vram_gb * 0.2;
+document.getElementById("out_weights_gb").textContent=fmt(weights_gb,"num2");
+document.getElementById("out_kv_cache_gb").textContent=fmt(kv_cache_gb,"num2");
+document.getElementById("out_total_vram_gb").textContent=fmt(total_vram_gb,"num2");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"weights_gb = t_llm_vram_kv_cache_parameters_billions * t_llm_vram_kv_cache_bytes_per_param; kv_cache_gb = 2 * t_llm_vram_kv_cache_layers * t_llm_vram_kv_cache_kv_heads * t_llm_vram_kv_cache_head_dim * t_llm_vram_kv_cache_sequence_length * t_llm_vram_kv_cache_batch_size * 2 / 1073741824; total_vram_gb = weights_gb + kv_cache_gb; headroom_gb = total_vram_gb * 0.2"+" With your inputs: "+subs+".";
+const outs=["weights_gb", "kv_cache_gb", "total_vram_gb"]; const outLabels=["Model weights memory (GB)", "KV cache memory (GB)", "Total VRAM required (GB)"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

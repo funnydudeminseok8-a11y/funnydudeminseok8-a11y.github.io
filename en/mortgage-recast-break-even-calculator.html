@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Recast Break-Even Calculator</title>
+<meta name="description" content="Find the mortgage recast break-even: enter the recast fee and monthly payment savings to see break-even months, years and net savings over five years.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/mortgage-recast-break-even-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mortgage Recast Break-Even Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/mortgage-recast-break-even-calculator.html",
+  "description": "Find the mortgage recast break-even: enter the recast fee and monthly payment savings to see break-even months, years and net savings over five years.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/mortgage-recast-break-even-calculator.html">
+<meta property="og:title" content="Mortgage Recast Break-Even Calculator">
+<meta property="og:description" content="Find the mortgage recast break-even: enter the recast fee and monthly payment savings to see break-even months, years and net savings over five years.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mortgage Recast Break-Even Calculator">
+<meta name="twitter:description" content="Find the mortgage recast break-even: enter the recast fee and monthly payment savings to see break-even months, years and net savings over five years.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Mortgage Recast Break-Even Calculator</h1>
+<p>For mortgage recast break-even in 2026, the break-even period can be roughly estimated by dividing the upfront cost by the monthly savings, per the CFPB checked on 2026-12-30. This calculator divides a cost figure by monthly payment savings; enter the recast fee, not refinance closing costs, for a recast. Your monthly savings are not confirmed on this page until the servicer quotes the new payment.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_mortgage_recast_break_even_closing_costs">Refinance closing costs (USD)</label><input id="t_mortgage_recast_break_even_closing_costs" name="t_mortgage_recast_break_even_closing_costs" type="number" step="any" value="6000"></div>
+<div class="field"><label for="t_mortgage_recast_break_even_monthly_savings">Monthly payment savings (USD)</label><input id="t_mortgage_recast_break_even_monthly_savings" name="t_mortgage_recast_break_even_monthly_savings" type="number" step="any" value="250"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Break-even months</span><strong id="out_breakeven_months">-</strong></div>
+<div class="out"><span>Break-even years</span><strong id="out_breakeven_years">-</strong></div>
+<div class="out"><span>Net savings over 5 years</span><strong id="out_savings_5_years">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>This is often referred to as keeping the mortgage past the “break-even period,” which can be roughly estimated by dividing the cost of the discount points by the borrower’s monthly savings.</blockquote>
+<ul>
+<li>Break-even: Roughly estimated by dividing cost by monthly savings (CFPB discount points spotlight).</li>
+<li>Keeping the loan: Benefit requires keeping the mortgage past break-even (CFPB discount points spotlight).</li>
+<li>Recast fee: Upfront cost is the servicer's recast fee (see servicer terms).</li>
+<li>Interest: Lower payment means interest over the full remaining term (amortization definition).</li>
+</ul>
+<p>Source: <a href="https://www.consumerfinance.gov/data-research/research-reports/data-spotlight-trends-in-discount-points-amid-rising-interest-rates/">https://www.consumerfinance.gov/data-research/research-reports/data-spotlight-trends-in-discount-points-amid-rising-interest-rates/</a> (checked 2026-12-30 09:17 KST).</p>
+<p>Note: the lump-sum principal payment itself is not a fee; only the recast fee and any charges belong in the break-even numerator, and lower payments extend interest over the remaining term.</p>
+<p>Input records: CFPB discount points spotlight; servicer recast quote. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;const x=Math.abs(v)*100;const f=Math.floor(x);const d=x-f;let r;if(d>0.500000001)r=f+1;else if(d<0.499999999)r=f;else r=(f%2===0?f:f+1);return s*r/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_mortgage_recast_break_even_closing_costs", "t_mortgage_recast_break_even_monthly_savings"]; const labels=["Refinance closing costs (USD)", "Monthly payment savings (USD)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_mortgage_recast_break_even_closing_costs=Math.max(0,Number(document.getElementById("t_mortgage_recast_break_even_closing_costs").value));
+const t_mortgage_recast_break_even_monthly_savings=Math.max(0,Number(document.getElementById("t_mortgage_recast_break_even_monthly_savings").value));
+breakeven_months = t_mortgage_recast_break_even_closing_costs / Math.max(0.01, t_mortgage_recast_break_even_monthly_savings);
+breakeven_years = breakeven_months / 12;
+savings_5_years = t_mortgage_recast_break_even_monthly_savings * 60 - t_mortgage_recast_break_even_closing_costs;
+document.getElementById("out_breakeven_months").textContent=fmt(breakeven_months,"months");
+document.getElementById("out_breakeven_years").textContent=fmt(breakeven_years,"years");
+document.getElementById("out_savings_5_years").textContent=fmt(savings_5_years,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"breakeven_months = t_mortgage_recast_break_even_closing_costs / Math.max(0.01, t_mortgage_recast_break_even_monthly_savings); breakeven_years = breakeven_months / 12; savings_5_years = t_mortgage_recast_break_even_monthly_savings * 60 - t_mortgage_recast_break_even_closing_costs"+" With your inputs: "+subs+".";
+const outs=["breakeven_months", "breakeven_years", "savings_5_years"]; const outLabels=["Break-even months", "Break-even years", "Net savings over 5 years"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

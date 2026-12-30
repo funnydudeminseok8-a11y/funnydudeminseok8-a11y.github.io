@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate and Term Refinance Calculator</title>
+<meta name="description" content="Find rate-and-term refinance break-even: enter closing costs and monthly payment savings to see break-even months and net savings over five years.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/rate-and-term-refinance-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rate and Term Refinance Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/rate-and-term-refinance-calculator.html",
+  "description": "Find rate-and-term refinance break-even: enter closing costs and monthly payment savings to see break-even months and net savings over five years.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/rate-and-term-refinance-calculator.html">
+<meta property="og:title" content="Rate and Term Refinance Calculator">
+<meta property="og:description" content="Find rate-and-term refinance break-even: enter closing costs and monthly payment savings to see break-even months and net savings over five years.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rate and Term Refinance Calculator">
+<meta name="twitter:description" content="Find rate-and-term refinance break-even: enter closing costs and monthly payment savings to see break-even months and net savings over five years.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Rate and Term Refinance Calculator</h1>
+<p>For a rate and term refinance in 2026, break-even months are closing costs divided by the monthly payment saving, so $6,000 of costs at $250 saved per month breaks even in 24.0 months and nets $9,000.00 over five years in the worked example. CFPB advises getting official loan offers and comparing options before choosing, per CFPB checked on 2026-12-30. Whether a longer new term raises total interest enough to offset the monthly saving is not confirmed on this page until checked on your loan estimate.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_rate_and_term_refinance_closing_costs">Refinance closing costs (USD)</label><input id="t_rate_and_term_refinance_closing_costs" name="t_rate_and_term_refinance_closing_costs" type="number" step="any" value="6000"></div>
+<div class="field"><label for="t_rate_and_term_refinance_monthly_savings">Monthly payment savings (USD)</label><input id="t_rate_and_term_refinance_monthly_savings" name="t_rate_and_term_refinance_monthly_savings" type="number" step="any" value="250"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Break-even months</span><strong id="out_breakeven_months">-</strong></div>
+<div class="out"><span>Break-even years</span><strong id="out_breakeven_years">-</strong></div>
+<div class="out"><span>Net savings over 5 years</span><strong id="out_savings_5_years">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Choosing the right home loan is just as important as choosing the right home.</blockquote>
+<ul>
+<li>Break-even: Closing costs divided by monthly payment saving (Arithmetic definition).</li>
+<li>Five-year net: Monthly saving times 60 minus closing costs (Arithmetic definition).</li>
+<li>Loan offers: Compare official offers from lenders (CFPB buying a house).</li>
+<li>Total interest: Depends on new term versus remaining term (Arithmetic definition).</li>
+</ul>
+<p>Source: <a href="https://www.consumerfinance.gov/owning-a-home/">https://www.consumerfinance.gov/owning-a-home/</a> (checked 2026-12-30 08:19 KST).</p>
+<p>Note: arithmetic matches a closing-cost break-even with editable inputs; it does not compare total interest over the old remaining term against the new term, taxes, insurance escrow changes, or prepayment penalties.</p>
+<p>Input records: CFPB buying a house page; current mortgage statement and refinance loan estimate. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;return s*Math.round((Math.abs(v)*100)+1e-9)/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_rate_and_term_refinance_closing_costs", "t_rate_and_term_refinance_monthly_savings"]; const labels=["Refinance closing costs (USD)", "Monthly payment savings (USD)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_rate_and_term_refinance_closing_costs=Math.max(0,Number(document.getElementById("t_rate_and_term_refinance_closing_costs").value));
+const t_rate_and_term_refinance_monthly_savings=Math.max(0,Number(document.getElementById("t_rate_and_term_refinance_monthly_savings").value));
+breakeven_months = t_rate_and_term_refinance_closing_costs / Math.max(0.01, t_rate_and_term_refinance_monthly_savings);
+breakeven_years = breakeven_months / 12;
+savings_5_years = t_rate_and_term_refinance_monthly_savings * 60 - t_rate_and_term_refinance_closing_costs;
+document.getElementById("out_breakeven_months").textContent=fmt(breakeven_months,"months");
+document.getElementById("out_breakeven_years").textContent=fmt(breakeven_years,"years");
+document.getElementById("out_savings_5_years").textContent=fmt(savings_5_years,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"breakeven_months = t_rate_and_term_refinance_closing_costs / Math.max(0.01, t_rate_and_term_refinance_monthly_savings); breakeven_years = breakeven_months / 12; savings_5_years = t_rate_and_term_refinance_monthly_savings * 60 - t_rate_and_term_refinance_closing_costs"+" With your inputs: "+subs+".";
+const outs=["breakeven_months", "breakeven_years", "savings_5_years"]; const outLabels=["Break-even months", "Break-even years", "Net savings over 5 years"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

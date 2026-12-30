@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Cost per Conversation Calculator</title>
+<meta name="description" content="Price an LLM conversation from average input and output tokens per request, per-million-token prices and monthly request volume; see monthly and annual cost.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/llm-cost-per-conversation-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LLM Cost per Conversation Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/llm-cost-per-conversation-calculator.html",
+  "description": "Price an LLM conversation from average input and output tokens per request, per-million-token prices and monthly request volume; see monthly and annual cost.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/llm-cost-per-conversation-calculator.html">
+<meta property="og:title" content="LLM Cost per Conversation Calculator">
+<meta property="og:description" content="Price an LLM conversation from average input and output tokens per request, per-million-token prices and monthly request volume; see monthly and annual cost.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM Cost per Conversation Calculator">
+<meta name="twitter:description" content="Price an LLM conversation from average input and output tokens per request, per-million-token prices and monthly request volume; see monthly and annual cost.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>LLM Cost per Conversation Calculator</h1>
+<p>For LLM cost per conversation in 2026, a conversation is usually several requests, and each later turn can resend the system prompt plus earlier turns, so input tokens per request tend to grow across the conversation rather than stay flat. This calculator prices one average request from input and output tokens at per-million-token rates and scales it by requests per month, with OpenAI pricing stated per 1M tokens, checked on 2026-12-30. Enter average tokens across all turns and total turns as requests, not conversations, then divide monthly cost by conversation count yourself. Your average input tokens per turn and turns per conversation are not confirmed on this page until checked in usage logs.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_llm_cost_per_conversation_input_tokens">Input tokens per request</label><input id="t_llm_cost_per_conversation_input_tokens" name="t_llm_cost_per_conversation_input_tokens" type="number" step="any" value="2000"></div>
+<div class="field"><label for="t_llm_cost_per_conversation_output_tokens">Output tokens per request</label><input id="t_llm_cost_per_conversation_output_tokens" name="t_llm_cost_per_conversation_output_tokens" type="number" step="any" value="500"></div>
+<div class="field"><label for="t_llm_cost_per_conversation_input_price_per_m">Input price per million tokens (USD)</label><input id="t_llm_cost_per_conversation_input_price_per_m" name="t_llm_cost_per_conversation_input_price_per_m" type="number" step="any" value="2.5"></div>
+<div class="field"><label for="t_llm_cost_per_conversation_output_price_per_m">Output price per million tokens (USD)</label><input id="t_llm_cost_per_conversation_output_price_per_m" name="t_llm_cost_per_conversation_output_price_per_m" type="number" step="any" value="10"></div>
+<div class="field"><label for="t_llm_cost_per_conversation_requests_per_month">Requests per month</label><input id="t_llm_cost_per_conversation_requests_per_month" name="t_llm_cost_per_conversation_requests_per_month" type="number" step="any" value="100000"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Cost per request</span><strong id="out_cost_per_request">-</strong></div>
+<div class="out"><span>Monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Annual cost</span><strong id="out_annual_cost">-</strong></div>
+<div class="out"><span>Cost per 1,000 requests</span><strong id="out_cost_per_1000_requests">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Prices per 1M tokens.</blockquote>
+<ul>
+<li>Pricing unit: OpenAI lists prices per 1M tokens (OpenAI pricing).</li>
+<li>Input and output: Input and output tokens carry separate per-million rates (OpenAI pricing).</li>
+<li>Conversation growth: Resent history raises input tokens on later turns (Calculator arithmetic).</li>
+<li>Scaling: Monthly cost is cost per request times requests per month (Calculator arithmetic).</li>
+</ul>
+<p>Source: <a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a> (checked 2026-12-30 07:06 KST).</p>
+<p>Note: arithmetic matches token-cost pricing with editable inputs; the 2,000 input, 500 output, $2.50 and $10 defaults are examples, not official rates for any model.</p>
+<p>Input records: OpenAI pricing page; API usage logs by conversation and turn. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;return s*Math.round((Math.abs(v)*100)+1e-9)/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_llm_cost_per_conversation_input_tokens", "t_llm_cost_per_conversation_output_tokens", "t_llm_cost_per_conversation_input_price_per_m", "t_llm_cost_per_conversation_output_price_per_m", "t_llm_cost_per_conversation_requests_per_month"]; const labels=["Input tokens per request", "Output tokens per request", "Input price per million tokens (USD)", "Output price per million tokens (USD)", "Requests per month"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_llm_cost_per_conversation_input_tokens=Math.max(0,Number(document.getElementById("t_llm_cost_per_conversation_input_tokens").value));
+const t_llm_cost_per_conversation_output_tokens=Math.max(0,Number(document.getElementById("t_llm_cost_per_conversation_output_tokens").value));
+const t_llm_cost_per_conversation_input_price_per_m=Math.max(0,Number(document.getElementById("t_llm_cost_per_conversation_input_price_per_m").value));
+const t_llm_cost_per_conversation_output_price_per_m=Math.max(0,Number(document.getElementById("t_llm_cost_per_conversation_output_price_per_m").value));
+const t_llm_cost_per_conversation_requests_per_month=Math.max(0,Number(document.getElementById("t_llm_cost_per_conversation_requests_per_month").value));
+cost_per_request = t_llm_cost_per_conversation_input_tokens * t_llm_cost_per_conversation_input_price_per_m / 1000000 + t_llm_cost_per_conversation_output_tokens * t_llm_cost_per_conversation_output_price_per_m / 1000000;
+monthly_cost = cost_per_request * t_llm_cost_per_conversation_requests_per_month;
+annual_cost = monthly_cost * 12;
+cost_per_1000_requests = cost_per_request * 1000;
+input_share_pct = (t_llm_cost_per_conversation_input_tokens * t_llm_cost_per_conversation_input_price_per_m) / Math.max(0.000001, (t_llm_cost_per_conversation_input_tokens * t_llm_cost_per_conversation_input_price_per_m + t_llm_cost_per_conversation_output_tokens * t_llm_cost_per_conversation_output_price_per_m)) * 100;
+document.getElementById("out_cost_per_request").textContent=fmt(cost_per_request,"usd");
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_annual_cost").textContent=fmt(annual_cost,"usd");
+document.getElementById("out_cost_per_1000_requests").textContent=fmt(cost_per_1000_requests,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"cost_per_request = t_llm_cost_per_conversation_input_tokens * t_llm_cost_per_conversation_input_price_per_m / 1000000 + t_llm_cost_per_conversation_output_tokens * t_llm_cost_per_conversation_output_price_per_m / 1000000; monthly_cost = cost_per_request * t_llm_cost_per_conversation_requests_per_month; annual_cost = monthly_cost * 12; cost_per_1000_requests = cost_per_request * 1000; input_share_pct = (t_llm_cost_per_conversation_input_tokens * t_llm_cost_per_conversation_input_price_per_m) / Math.max(0.000001, (t_llm_cost_per_conversation_input_tokens * t_llm_cost_per_conversation_input_price_per_m + t_llm_cost_per_conversation_output_tokens * t_llm_cost_per_conversation_output_price_per_m)) * 100"+" With your inputs: "+subs+".";
+const outs=["cost_per_request", "monthly_cost", "annual_cost", "cost_per_1000_requests"]; const outLabels=["Cost per request", "Monthly cost", "Annual cost", "Cost per 1,000 requests"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>
