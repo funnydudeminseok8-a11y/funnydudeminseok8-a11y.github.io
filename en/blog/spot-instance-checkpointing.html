@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot Instances and Checkpointing: Do the Math</title>
+<meta name="description" content="AWS says Spot Instances use unused EC2 capacity and can cost up to 90% less than On-Demand prices, while interruptions remain possible at any time.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/spot-instance-checkpointing.html">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/spot-instance-checkpointing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Spot Instances and Checkpointing: Do the Math">
+<meta property="og:description" content="AWS says Spot Instances use unused EC2 capacity and can cost up to 90% less than On-Demand prices, while interruptions remain possible at any time.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/spot-instance-checkpointing.html">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:section" content="Cloud Cost">
+<meta property="article:tag" content="Cloud Cost">
+<meta property="article:tag" content="AWS">
+<meta property="article:tag" content="EC2 Spot">
+<meta property="article:tag" content="Checkpointing">
+<meta property="article:tag" content="FinOps">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFD166">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#222222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8;--radius:20px;
+    --brand:#ff6b6b;--brand2:#3cc9a7;--soft:#fff0d6;--sun:#ffd166;--peach:#ffa07a;--mint:#3cc9a7;--lav:#9b7ede;--orange:#ff8c42}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#222222;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff6b6b,#ffd166);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#7a6552;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#9a8773;font-weight:600}
+  .topnav a[aria-current="page"]{color:#d9480f}
+  .crumbs{font-size:13px;color:#9a8773;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#7a6552;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0c4 0%,#ffd166 48%,#ffa07a 100%);
+    color:#222222;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(255,140,66,.6)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);color:#5a4433}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900;color:#222222}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#5a4433;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#5a4433;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(190,120,50,.45)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#2b2622}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#222222}
+  .article-body a{color:#d9480f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#b83a08}
+  .article-body strong{color:#222222}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#fff4d6;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#3b2e22}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#2b2320;color:#ffeeda;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff1d6;padding:1px 5px;border-radius:6px}
+  .article-body pre code{background:none;padding:0}
+  .article-body table{width:100%;border-collapse:collapse;margin:0 0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .article-body th{background:#ffeecb;color:#222222}
+  .summary-box{margin:0 0 24px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe7d2);
+    border:1px solid #ffd9a8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;color:#3b2e22}
+  .summary-box p{margin:0 0 8px;padding:0}
+  .summary-box p:last-child{margin-bottom:0}
+  .sb-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#ff6b6b;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  .article-body p>em{color:#6f5f51}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#8a7767}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#fff7e9;border:1px solid #ffe2bd;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#ffc88f;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a08b76;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#222222}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#8a7767;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#d9480f;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#fff3d9,#e9fbf4);border:1px solid #ffe0b3;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#6f5f51}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#ef5a5a}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#7a6552;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Spot Instances and Checkpointing: Do the Math",
+  "description": "AWS says Spot Instances use unused EC2 capacity and can cost up to 90% less than On-Demand prices, while interruptions remain possible at any time.",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "articleSection": "Cloud Cost",
+  "keywords": "Cloud Cost, AWS, EC2 Spot, Checkpointing, FinOps",
+  "wordCount": 1133,
+  "author": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://funnydudeminseok8-a11y.github.io/en/blog/spot-instance-checkpointing.html"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Life Tools Blog",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/blog/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Life Tools</a>
+    <span aria-hidden="true">›</span>
+    <a href="index.html">Blog</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">Spot Instances and Checkpointing: Do the Math</span>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">Dec 30, 2026</span>
+      <span class="pill">6 min read</span>
+    </div>
+    <h1>Spot Instances and Checkpointing: Do the Math</h1>
+    <p class="dek">AWS says Spot Instances use unused EC2 capacity and can cost up to 90% less than On-Demand prices, while interruptions remain possible at any time.</p>
+    <div class="htags"><span class="htag">Cloud Cost</span><span class="htag">AWS</span><span class="htag">EC2 Spot</span><span class="htag">Checkpointing</span><span class="htag">FinOps</span></div>
+  </header>
+
+  <article class="paper">
+    <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> AWS says Spot Instances use unused EC2 capacity and can cost up to 90% less than On-Demand prices, while interruptions remain possible at any time.</p>
+  <p><span class="sb-label">Worked example</span> Checkpointing every 15 minutes gives write overhead of 1 divided by 15, about 6.7%.</p>
+  <p><span class="sb-label">Watch out</span> Interruption notices are emitted on a best effort basis.</p>
+</div>
+<p>Spot capacity can look like an easy saving until a job disappears halfway through a long run. The saving only helps if your work can restart from a recent saved state, so the checkpoint interval deserves the same attention as the hourly price.</p>
+<h2>What you are trading</h2>
+<p>Amazon describes the offer plainly: "Amazon EC2 Spot Instances let you take advantage of unused EC2 capacity in the AWS cloud and are available at up to a 90% discount compared to On-Demand prices." Read "up to" with care. It is a ceiling checked on 2026-12-30, and it does not price a specific instance type in a specific region today. Check your own configuration before budgeting around any saving.</p>
+<p>The other side is interruption. AWS warns, "It is always possible that your Spot Instance might be interrupted." That makes Spot a poor fit for a long job holding all progress in memory. It fits batch work that can pause, resume, and repeat a small slice safely. The same habit appears in <a href="nightly-content-pipelines-cloud-credits.html">nightly content pipelines and cloud credits</a>: decide in advance what a rerun costs.</p>
+<h2>The two signals you get</h2>
+<p>First, a rebalance recommendation arrives when interruption risk rises. In AWS words, "Amazon EC2 emits a rebalance recommendation signal to the Spot Instance when the instance is at an elevated risk of interruption." Treat it as a cue to stop taking new work and save state.</p>
+<p>Second, the interruption notice is short: "A Spot Instance interruption notice is a warning that is issued two minutes before Amazon EC2 stops or terminates your Spot Instance." Two minutes can flush a small state file. It rarely covers a large checkpoint written from scratch. AWS adds, "Interruption notices are emitted on a best effort basis." Design for an interruption with no useful warning.</p>
+<p>Storage matters too. AWS notes that "Data on instance store volumes is lost when the instance is stopped or terminated." Write checkpoints to storage apart from the instance.</p>
+<h2>Checkpoint math with a worked example</h2>
+<p>AWS advice is direct: "Divide the work into small tasks (using a Grid, Hadoop, or queue-based architecture) or use checkpoints so that you can save your work frequently." The question is how frequently, and simple arithmetic gives a defensible starting point.</p>
+<p>Take a clearly hypothetical job where each checkpoint takes one minute to write. Replace that figure with timings from your own job. Checkpointing every 15 minutes gives write overhead of 1 divided by 15, about 6.7%. An interruption just before a checkpoint can erase close to 15 minutes of work. If timing were spread evenly across the interval, the average unsaved slice would be 7.5 minutes. Use that average to compare intervals, since it rests on the even-spread assumption.</p>
+<p>Now compare four intervals with the same hypothetical one-minute write:</p>
+<table><tr><th>Checkpoint interval</th><th>Write overhead</th><th>Worst unsaved work</th><th>Average unsaved work if timing is even</th></tr><tr><td>5 minutes</td><td>1 / 5 = 20.0%</td><td>5 minutes</td><td>2.5 minutes</td></tr><tr><td>15 minutes</td><td>1 / 15 = about 6.7%</td><td>15 minutes</td><td>7.5 minutes</td></tr><tr><td>30 minutes</td><td>1 / 30 = about 3.3%</td><td>30 minutes</td><td>15 minutes</td></tr><tr><td>60 minutes</td><td>1 / 60 = about 1.7%</td><td>60 minutes</td><td>30 minutes</td></tr></table>
+<p>Short intervals protect work and tax every run. Long intervals keep overhead low and raise the cost of each interruption. Measure your write time, decide how much repeated work you can accept, and choose the longest interval inside that limit.</p>
+<p>Check the final save too. Suppose it needs four minutes, as a hypothetical figure. The documented notice window is two minutes, so that save cannot finish inside it. Save smaller pieces during the run, or accept that the last slice repeats. Resource sizing shapes this choice, which is why <a href="kubernetes-requests-vs-limits.html">Kubernetes requests versus limits</a> pairs well with checkpoint planning in containers.</p>
+<h2>A simple routine to adopt</h2>
+<p>Split the job into slices that can repeat safely, and checkpoint at slice boundaries. Keep the input version, slice number, and settings with each checkpoint. Wire both warning signals to the same shutdown path.</p>
+<p>Then test the failure on purpose. Kill a test instance without warning, restart from the last checkpoint, and record write time, restart time, and minutes repeated. Those measured figures turn the table into a decision you can defend.</p>
+<h2>FAQ</h2>
+<h2>How much notice do you get before a Spot interruption?</h2>
+<p>AWS says the interruption notice is issued two minutes before EC2 stops or terminates the instance. Hibernation differs, since that process begins right away. Notices are best effort, so design for less warning than the full two minutes.</p>
+<h2>How often should a job checkpoint?</h2>
+<p>Measure your checkpoint write time first, then pick an interval where write overhead and repeated work both stay acceptable. In the hypothetical example, a one-minute write every 15 minutes costs about 6.7% overhead and risks at most 15 minutes of unsaved work.</p>
+<h2>Where should checkpoints be stored?</h2>
+<p>Store them away from the instance itself. Data on instance store volumes is lost when the instance stops or terminates, so use durable storage that survives the instance.</p>
+<h2>Does the discount apply to every Spot configuration?</h2>
+<p>AWS describes a discount of up to 90% compared with On-Demand prices on its Spot product page. Your actual price depends on the configuration you choose, so check the current price for your instance type and region before relying on a saving.</p>
+<h2>Sources</h2>
+<ul><li>Amazon Web Services, "Amazon EC2 Spot Instances" ("Amazon EC2 Spot Instances let you take advantage of unused EC2 capacity in the AWS cloud and are available at up to a 90% discount compared to On-Demand prices"). <a href="https://aws.amazon.com/ec2/spot/">https://aws.amazon.com/ec2/spot/</a> — checked 2026-12-30 KST.</li><li>Amazon Web Services, "Spot Instance interruptions" ("It is always possible that your Spot Instance might be interrupted"). <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html">https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html</a> — checked 2026-12-30 KST.</li><li>Amazon Web Services, "Spot Instance interruption notices" ("A Spot Instance interruption notice is a warning that is issued two minutes before Amazon EC2 stops or terminates your Spot Instance"; "Interruption notices are emitted on a best effort basis"; with hibernation the two-minute warning does not apply). <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html">https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html</a> — checked 2026-12-30 KST.</li><li>Amazon Web Services, "Prepare for Spot Instance interruptions" ("Data on instance store volumes is lost when the instance is stopped or terminated"; "Divide the work into small tasks (using a Grid, Hadoop, or queue-based architecture) or use checkpoints so that you can save your work frequently"; Amazon EC2 emits a rebalance recommendation signal when the instance is at an elevated risk of interruption). <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/prepare-for-interruptions.html">https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/prepare-for-interruptions.html</a> — checked 2026-12-30 KST.</li></ul>
+<blockquote><p><strong>Try it:</strong> the <a href="https://funnydudeminseok8-a11y.github.io/en/spot-checkpoint-storage-calculator.html">Spot checkpoint cost calculator</a> estimates EC2 Spot checkpoint storage: GB written per month, GB held for a 24-hour window and monthly cost from instances, interval and size.</p></blockquote>
+    </div>
+<nav class="pager" aria-label="More articles"><a class="pcard prev" href="human-in-the-loop-approval-gates.html"><span>← Previous article</span><b>Human-in-the-Loop Approval Gates for AI Agents</b></a><a class="pcard next" href="burn-multiple-saas.html"><span>Next article →</span><b>The Burn Multiple: Net Burn per Dollar of New ARR</b></a></nav>
+    <p class="backrow">
+      <a href="index.html">← All articles</a>
+      <a href="../index.html">Browse 1610 free browser tools →</a>
+    </p>
+  </article>
+
+  <section class="cta">
+    <div>
+      <h2>Every tool is free and runs in your browser</h2>
+      <p>No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+    </div>
+    <a class="btn" href="../index.html">Open the tool hub →</a>
+  </section>
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="../../assets/monetize.js" defer></script>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 1610 free browser tools &amp; practical notes · updated 2026-12-30
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>
