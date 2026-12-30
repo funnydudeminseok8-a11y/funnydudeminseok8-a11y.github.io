@@ -98,7 +98,7 @@ p.body{line-height:1.65;max-width:68ch}.limits{border-left:6px solid var(--coral
 var FIELDS=[{"id": "split", "label": "Split per 500 m", "unit": "seconds", "min": 60, "max": 600}];
 /*CALC_START*/
 function fmt(x,d){return Number(x).toFixed(d);}
-function compute(v){var pace=v.split/500;var watts=2.80/Math.pow(pace,3);var mm=Math.floor(v.split/60);var ss=Math.round(v.split-mm*60);if(ss===60){mm+=1;ss=0;}var splitTxt=mm+":"+(ss<10?"0":"")+ss;return{value:watts,headline:fmt(watts,1)+" watts",rows:[["Split entered",splitTxt+" per 500 m"],["Pace",fmt(pace,3)+" seconds per metre"]],note:"Holding a "+splitTxt+" split takes about "+fmt(watts,1)+" watts on the Concept2 formula. Small split changes cost a lot here, because pace is cubed."};}
+function compute(v){if(v.split===""||!isFinite(v.split)||v.split<=0)throw new Error("Enter a split per 500 m greater than 0 seconds.");var pace=v.split/500;var watts=2.80/Math.pow(pace,3);var mm=Math.floor(v.split/60);var ss=Math.round(v.split-mm*60);if(ss===60){mm+=1;ss=0;}var splitTxt=mm+":"+(ss<10?"0":"")+ss;return{value:watts,headline:fmt(watts,1)+" watts",rows:[["Split entered",splitTxt+" per 500 m"],["Pace",fmt(pace,3)+" seconds per metre"]],note:"Holding a "+splitTxt+" split takes about "+fmt(watts,1)+" watts on the Concept2 formula. Small split changes cost a lot here, because pace is cubed."};}
 function validateAndCompute(raw){
   var v={};
   for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i];var s=String((f.id in raw)?raw[f.id]:"").trim();

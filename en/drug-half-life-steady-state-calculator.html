@@ -101,7 +101,7 @@ p.body{line-height:1.65;max-width:68ch}.limits{border-left:6px solid var(--coral
 var FIELDS=[{"id": "hl", "label": "Half-life", "unit": "hours", "min": 0.5, "max": 240}, {"id": "elapsed", "label": "Time elapsed", "unit": "hours", "min": 0, "max": 500}];
 /*CALC_START*/
 function fmt(x,d){return Number(x).toFixed(d);}
-function compute(v){var frac=Math.pow(0.5,v.elapsed/v.hl);var ss=5*v.hl;var t90=v.hl*Math.log(10)/Math.log(2);return{value:frac*100,headline:fmt(frac*100,2)+"% remaining",rows:[["Time to about 90% of steady state",fmt(t90,1)+" hours"],["Five half-lives (about 96.9% of steady state)",fmt(ss,1)+" hours"],["Half-lives elapsed",fmt(v.elapsed/v.hl,2)]],note:"After "+fmt(v.elapsed,0)+" hours at a "+fmt(v.hl,1)+"-hour half-life, about "+fmt(frac*100,2)+"% of the starting amount remains in this simple model."};}
+function compute(v){if(v.hl===""||v.elapsed===""||!isFinite(v.hl)||!isFinite(v.elapsed)||v.hl<=0||v.elapsed<0)throw new Error("Enter a half-life above 0 hours and a time elapsed of 0 or more.");var frac=Math.pow(0.5,v.elapsed/v.hl);var ss=5*v.hl;var t90=v.hl*Math.log(10)/Math.log(2);return{value:frac*100,headline:fmt(frac*100,2)+"% remaining",rows:[["Time to about 90% of steady state",fmt(t90,1)+" hours"],["Five half-lives (about 96.9% of steady state)",fmt(ss,1)+" hours"],["Half-lives elapsed",fmt(v.elapsed/v.hl,2)]],note:"After "+fmt(v.elapsed,0)+" hours at a "+fmt(v.hl,1)+"-hour half-life, about "+fmt(frac*100,2)+"% of the starting amount remains in this simple model."};}
 function validateAndCompute(raw){
   var v={};
   for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i];var s=String((f.id in raw)?raw[f.id]:"").trim();

@@ -98,7 +98,7 @@ p.body{line-height:1.65;max-width:68ch}.limits{border-left:6px solid var(--coral
 var FIELDS=[{"id": "watts", "label": "Power", "unit": "watts", "min": 25, "max": 2000}];
 /*CALC_START*/
 function fmt(x,d){return Number(x).toFixed(d);}
-function compute(v){var pace=Math.cbrt(2.80/v.watts);var split=pace*500;var mm=Math.floor(split/60);var ss=split-mm*60;var splitTxt=mm+":"+(ss<10?"0":"")+fmt(ss,1);return{value:split,headline:splitTxt+" per 500 m",rows:[["Split in seconds",fmt(split,1)+" seconds"],["Pace",fmt(pace,3)+" seconds per metre"],["Power entered",fmt(v.watts,0)+" watts"]],note:"At "+fmt(v.watts,0)+" watts the monitor should show about "+splitTxt+" per 500 m."};}
+function compute(v){if(v.watts===""||!isFinite(v.watts)||v.watts<=0)throw new Error("Enter a power greater than 0 watts.");var pace=Math.cbrt(2.80/v.watts);var split=pace*500;var mm=Math.floor(split/60);var ss=split-mm*60;var splitTxt=mm+":"+(ss<10?"0":"")+fmt(ss,1);return{value:split,headline:splitTxt+" per 500 m",rows:[["Split in seconds",fmt(split,1)+" seconds"],["Pace",fmt(pace,3)+" seconds per metre"],["Power entered",fmt(v.watts,0)+" watts"]],note:"At "+fmt(v.watts,0)+" watts the monitor should show about "+splitTxt+" per 500 m."};}
 function validateAndCompute(raw){
   var v={};
   for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i];var s=String((f.id in raw)?raw[f.id]:"").trim();

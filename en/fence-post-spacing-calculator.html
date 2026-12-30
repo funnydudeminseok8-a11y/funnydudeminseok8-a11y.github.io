@@ -102,7 +102,7 @@ p.body{line-height:1.65;max-width:68ch}.limits{border-left:6px solid var(--coral
 var FIELDS=[{"id": "length", "label": "Fence length", "unit": "ft", "min": 4, "max": 2000}, {"id": "maxsp", "label": "Maximum post spacing", "unit": "ft", "min": 4, "max": 12}, {"id": "rails", "label": "Rails per bay", "unit": "rails", "min": 2, "max": 4}];
 /*CALC_START*/
 function fmt(x,d){return Number(x).toFixed(d);}
-function compute(v){var bays=Math.ceil(v.length/v.maxsp);var posts=bays+1;var spacing=v.length/bays;var railFt=v.length*v.rails;return{value:posts,headline:fmt(posts,0)+" posts",rows:[["Bays",fmt(bays,0)],["Actual spacing, centre to centre",fmt(spacing,2)+" ft"],["Total rail length",fmt(railFt,0)+" ft"]],note:"Set "+fmt(posts,0)+" posts "+fmt(spacing,2)+" ft apart and every bay stays within your "+fmt(v.maxsp,1)+" ft maximum."};}
+function compute(v){if(v.length===""||v.maxsp===""||v.rails===""||!isFinite(v.length)||!isFinite(v.maxsp)||!isFinite(v.rails)||v.length<=0||v.maxsp<=0||v.rails<=0)throw new Error("Enter positive numbers for the fence length, post spacing and rails per bay.");var bays=Math.ceil(v.length/v.maxsp);var posts=bays+1;var spacing=v.length/bays;var railFt=v.length*v.rails;return{value:posts,headline:fmt(posts,0)+" posts",rows:[["Bays",fmt(bays,0)],["Actual spacing, centre to centre",fmt(spacing,2)+" ft"],["Total rail length",fmt(railFt,0)+" ft"]],note:"Set "+fmt(posts,0)+" posts "+fmt(spacing,2)+" ft apart and every bay stays within your "+fmt(v.maxsp,1)+" ft maximum."};}
 function validateAndCompute(raw){
   var v={};
   for(var i=0;i<FIELDS.length;i++){var f=FIELDS[i];var s=String((f.id in raw)?raw[f.id]:"").trim();
