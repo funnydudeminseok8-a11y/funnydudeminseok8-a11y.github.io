@@ -32,6 +32,9 @@
   }
 }
 </script>
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
 </head>
 <body><main><h1>B-Tree Index Size Estimator</h1><p>Estimates leaf level size as rows times key plus pointer bytes, grossed up by the page fill factor you enter. It ignores internal pages, free space from updates and deletes, compression, and duplicate handling, so real indexes can differ in either direction. Pointer bytes and fill factor are editable inputs with example defaults: check your database documentation and measure an existing index before planning disk around this figure.</p>
 <p>Formula: <code>GB = rows x (key bytes + pointer bytes) / fill factor / 1,000,000,000</code></p>

@@ -40,6 +40,9 @@
   footer a{color:#b23a1a}
   @media (max-width:640px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid #f0e2cd;padding:8px 0}td{border:0;padding:3px 0}}
 </style>
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
 </head>
 <body>
 <div class="wrap">
@@ -47,7 +50,7 @@
 
   <header class="hero">
     <h1>🔗 /go/ 공유 단축 링크</h1>
-    <p>짧은 주소로 공유하고, <code>?s=</code>·<code>?c=</code>만 붙이면 UTM이 자동으로 붙습니다. 외부 스크립트·쿠키 없이 정적 JavaScript 리다이렉트로 동작합니다.</p>
+    <p>짧은 주소로 공유하고, <code>?s=</code>·<code>?c=</code>만 붙이면 UTM이 자동으로 붙습니다. 정적 JavaScript 리다이렉트로 동작하며, 클릭은 Google Analytics 4(<code>G-EQYFV85K9M</code>)에 <code>go_redirect</code> 이벤트로 집계됩니다.</p>
   </header>
 
   <h2>사용법</h2>
@@ -59,7 +62,7 @@
   </div>
 
   <div class="warn">
-    <b>클릭 집계 현황</b>: 이 github.io 저장소에는 현재 GA4·Cloudflare Web Analytics·GoatCounter·Plausible 같은 분석 스크립트가 연결되어 있지 않습니다. 그래서 지금은 /go/를 지난 클릭 수를 자동으로 셀 수 없고, UTM은 목적지 URL에 남아 있을 뿐입니다. 무료 분석 도구를 연결하면 그때부터 <code>utm_source</code>·<code>utm_campaign</code>별로 집계됩니다. (임의의 가짜 카운터나 외부 스크립트는 넣지 않았습니다.)
+    <b>클릭 집계 현황</b>: <b>GA4 (<code>G-EQYFV85K9M</code>) 연결 완료 (2026-12-31)</b> — 모든 /go/ 단축 페이지가 이동 직전에 Google Analytics 4로 <code>go_redirect</code> 이벤트를 보내며, 이벤트 속성으로 <code>slug</code>(단축 이름)·<code>source</code>·<code>medium</code>·<code>campaign</code>·<code>destination</code>이 기록됩니다. <code>utm_source</code>·<code>utm_campaign</code>은 지금처럼 목적지 URL에도 그대로 남습니다. (임의의 가짜 카운터나 광고 스크립트는 넣지 않았고, GA4 외의 분석 도구는 연결되어 있지 않습니다.)
   </div>
 
   <h2>단축 링크 목록 <span class="muted">(목적지 HTTP 200 확인: 2026-12-31)</span></h2>

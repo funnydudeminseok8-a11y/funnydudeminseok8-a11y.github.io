@@ -32,6 +32,9 @@
   }
 }
 </script>
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
 </head>
 <body><main><h1>Embedding Vector Storage Cost Calculator</h1><p>Multiplies vectors by dimensions and bytes per value to get raw size, adds index overhead, then prices it per GB-month over your storage period. Bytes per value drops if you store half precision or quantized vectors, and index overhead depends on the index type and its settings. Enter the price from your current provider bill, since request, compute, and backup costs are not included here.</p>
 <p>Formula: <code>cost = vectors x dimensions x bytes x (1 + overhead) / 1e9 x price x months</code></p>

@@ -32,6 +32,9 @@
   }
 }
 </script>
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
 </head>
 <body><main><h1>Rotating Period Cycle Calculator</h1><p>Counts forward through the rotation slot by slot: each earlier day adds its slots, each earlier slot that day adds one, and the count wraps around the total number of periods you enter. The result is the period number that lands in the day and slot you asked about. It assumes the rotation never pauses for assemblies, holidays, or special schedules, so compare it with the published bell schedule for your school.</p>
 <p>Formula: <code>period = ((day - 1) x slots per day + (slot - 1)) mod total periods + 1</code></p>

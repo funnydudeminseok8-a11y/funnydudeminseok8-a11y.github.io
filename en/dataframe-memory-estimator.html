@@ -32,6 +32,9 @@
   }
 }
 </script>
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
 </head>
 <body><main><h1>DataFrame Memory Estimator</h1><p>Estimates in-memory size as rows times the per-row footprint of numeric columns plus average string bytes. It excludes per-object overhead, index storage, and copies made during operations, which can multiply real usage, especially for object-dtype string columns; categorical encoding or narrower dtypes change the result a lot.</p>
 <p>Formula: <code>MiB = rows x (numeric columns x bytes each + string columns x average bytes) / 1,048,576</code></p>

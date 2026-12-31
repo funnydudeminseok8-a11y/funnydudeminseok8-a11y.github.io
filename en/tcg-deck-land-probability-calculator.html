@@ -32,6 +32,9 @@
   }
 }
 </script>
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
 </head>
 <body><main><h1>TCG Deck Land Count Probability Calculator</h1><p>Uses the hypergeometric distribution, the exact maths for drawing without replacement, to give the chance of at least the number of lands you enter in the cards drawn. It assumes a shuffled deck where every hand is equally likely. Mulligans, card draw, and land-search effects change real games, and whether the land count itself suits your deck is a deck-building judgement this probability does not make.</p>
 <p>Formula: <code>chance % = sum over i from wanted to min(lands, drawn) of C(lands, i) x C(deck - lands, drawn - i) / C(deck, drawn) x 100</code></p>
