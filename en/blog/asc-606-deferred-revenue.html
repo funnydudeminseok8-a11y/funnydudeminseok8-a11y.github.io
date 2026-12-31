@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deferred Revenue Under ASC 606, Explained Simply</title>
+<meta name="description" content="Cash received or due before you transfer the promised service is a contract liability on the balance sheet, not revenue yet, under ASC 606.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/blog/asc-606-deferred-revenue.html">
+<link rel="alternate" hreflang="en" href="https://funnydudeminseok8-a11y.github.io/en/blog/asc-606-deferred-revenue.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Deferred Revenue Under ASC 606, Explained Simply">
+<meta property="og:description" content="Cash received or due before you transfer the promised service is a contract liability on the balance sheet, not revenue yet, under ASC 606.">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/blog/asc-606-deferred-revenue.html">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="Revenue Recognition">
+<meta property="article:tag" content="Revenue Recognition">
+<meta property="article:tag" content="ASC 606">
+<meta property="article:tag" content="Deferred Revenue">
+<meta property="article:tag" content="Accounting">
+<meta property="article:tag" content="FASB">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FFD166">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%B0%3C/text%3E%3C/svg%3E">
+<style>
+  :root{color-scheme:light;--ink:#222222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8;--radius:20px;
+    --brand:#ff6b6b;--brand2:#3cc9a7;--soft:#fff0d6;--sun:#ffd166;--peach:#ffa07a;--mint:#3cc9a7;--lav:#9b7ede;--orange:#ff8c42}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 520px at 50% -260px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);
+    color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px;margin:0 auto;padding:16px 16px 56px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 14px;font-size:13.5px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:-.02em;font-size:15px;color:#222222;text-decoration:none}
+  .brand .dot{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#ff6b6b,#ffd166);display:grid;place-items:center;color:#fff;font-size:14px}
+  .topnav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .topnav a{color:#7a6552;text-decoration:none;font-weight:600}
+  .topnav a:hover{color:var(--brand)}
+  .topnav a.ko{color:#9a8773;font-weight:600}
+  .topnav a[aria-current="page"]{color:#d9480f}
+  .crumbs{font-size:13px;color:#9a8773;margin:2px 4px 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .crumbs a{color:#7a6552;text-decoration:none;font-weight:600}
+  .crumbs a:hover{color:var(--brand)}
+  .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff0c4 0%,#ffd166 48%,#ffa07a 100%);
+    color:#222222;border-radius:26px;padding:30px 28px 28px;box-shadow:0 26px 56px -34px rgba(255,140,66,.6)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 65%);border-radius:50%}
+  .pills{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);color:#5a4433}
+  .hero h1{position:relative;margin:0 0 10px;font-size:clamp(26px,4.2vw,36px);line-height:1.18;letter-spacing:-.035em;font-weight:900;color:#222222}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,#d9480f,#ff6b6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .dek{position:relative;margin:0;color:#5a4433;font-size:16.5px;line-height:1.55;max-width:46em}
+  .hero .htags{position:relative;display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+  .hero .htag{font-size:12px;font-weight:700;color:#5a4433;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:4px 10px}
+  .paper{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 38px 30px;margin-top:18px;
+    box-shadow:0 20px 44px -36px rgba(190,120,50,.45)}
+  .article-body{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Times New Roman",serif;
+    font-size:18.5px;line-height:1.78;color:#2b2622}
+  .article-body p{margin:0 0 19px}
+  .article-body h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    margin:34px 0 10px;font-size:22px;line-height:1.32;letter-spacing:-.025em;color:#222222}
+  .article-body a{color:#d9480f;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+  .article-body a:hover{color:#b83a08}
+  .article-body strong{color:#222222}
+  .article-body blockquote{margin:28px 0 20px;padding:16px 20px;background:#fff4d6;border-left:4px solid var(--brand);
+    border-radius:0 12px 12px 0;font-size:16.5px;line-height:1.65;color:#3b2e22}
+  .article-body blockquote p{margin:0}
+  .article-body ul,.article-body ol{padding-left:24px;margin:0 0 19px}
+  .article-body li{margin:6px 0}
+  .article-body pre{background:#2b2320;color:#ffeeda;border-radius:12px;padding:16px 18px;overflow-x:auto;
+    font-size:14px;line-height:1.6}
+  .article-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#fff1d6;padding:1px 5px;border-radius:6px}
+  .article-body pre code{background:none;padding:0}
+  .article-body table{width:100%;border-collapse:collapse;margin:0 0 20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .article-body th,.article-body td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .article-body th{background:#ffeecb;color:#222222}
+  .summary-box{margin:0 0 24px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#fff7e0,#ffe7d2);
+    border:1px solid #ffd9a8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.55;color:#3b2e22}
+  .summary-box p{margin:0 0 8px;padding:0}
+  .summary-box p:last-child{margin-bottom:0}
+  .sb-label{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;
+    background:#ff6b6b;border-radius:999px;padding:2px 9px;margin-right:6px;vertical-align:1px}
+  .article-body p>em{color:#6f5f51}
+  .article-body>p:last-child>em{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;line-height:1.65;color:#8a7767}
+  .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .pcard{display:block;background:#fff7e9;border:1px solid #ffe2bd;border-radius:16px;padding:14px 16px;
+    text-decoration:none;color:inherit;transition:border-color .16s ease,transform .16s ease}
+  .pcard:hover{border-color:#ffc88f;transform:translateY(-2px)}
+  .pcard span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#a08b76;margin-bottom:4px}
+  .pcard b{display:block;font-size:14.5px;line-height:1.4;letter-spacing:-.015em;color:#222222}
+  .pcard.next{text-align:right}
+  .backrow{margin:20px 0 0;font-size:13.5px;color:#8a7767;display:flex;gap:14px;flex-wrap:wrap}
+  .backrow a{color:#d9480f;text-decoration:none;font-weight:700}
+  .backrow a:hover{text-decoration:underline}
+  .cta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;
+    background:linear-gradient(135deg,#fff3d9,#e9fbf4);border:1px solid #ffe0b3;border-radius:18px;padding:20px 22px}
+  .cta h2{margin:0 0 4px;font-size:17px;letter-spacing:-.02em}
+  .cta p{margin:0;font-size:13.5px;color:#6f5f51}
+  .cta a.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;font-size:13.5px;
+    padding:10px 16px;border-radius:12px;white-space:nowrap}
+  .cta a.btn:hover{background:#ef5a5a}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+  footer .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+  footer a{color:#7a6552;text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--brand)}
+  @media(max-width:640px){
+    .hero{padding:24px 18px 22px;border-radius:22px}
+    .paper{padding:22px 18px 22px;border-radius:18px}
+    .article-body{font-size:17.5px;line-height:1.75}
+    .article-body h2{font-size:20px}
+    .pager{grid-template-columns:1fr}
+    .pcard.next{text-align:left}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Deferred Revenue Under ASC 606, Explained Simply",
+  "description": "Cash received or due before you transfer the promised service is a contract liability on the balance sheet, not revenue yet, under ASC 606.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en",
+  "articleSection": "Revenue Recognition",
+  "keywords": "Revenue Recognition, ASC 606, Deferred Revenue, Accounting, FASB",
+  "wordCount": 1186,
+  "author": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Life Tools",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://funnydudeminseok8-a11y.github.io/en/blog/asc-606-deferred-revenue.html"
+  },
+  "isPartOf": {
+    "@type": "Blog",
+    "name": "Life Tools Blog",
+    "url": "https://funnydudeminseok8-a11y.github.io/en/blog/"
+  }
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><span class="dot">🧰</span> Life Tools</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html">All tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Hub</a>
+      <a href="../privacy.html">Privacy</a>
+      <a class="ko" href="../../index.html" hreflang="ko" lang="ko">한국어</a>
+    </nav>
+  </div>
+
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Life Tools</a>
+    <span aria-hidden="true">›</span>
+    <a href="index.html">Blog</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">Deferred Revenue Under ASC 606, Explained Simply</span>
+  </nav>
+
+  <header class="hero">
+    <div class="pills">
+      <span class="pill">📝 Life Tools Blog</span>
+      <span class="pill">Dec 31, 2026</span>
+      <span class="pill">6 min read</span>
+    </div>
+    <h1>Deferred Revenue Under ASC 606, Explained Simply</h1>
+    <p class="dek">Cash received or due before you transfer the promised service is a contract liability on the balance sheet, not revenue yet, under ASC 606.</p>
+    <div class="htags"><span class="htag">Revenue Recognition</span><span class="htag">ASC 606</span><span class="htag">Deferred Revenue</span><span class="htag">Accounting</span><span class="htag">FASB</span></div>
+  </header>
+
+  <article class="paper">
+    <div class="article-body">
+<div class="summary-box" role="group" aria-label="Article summary">
+  <p><span class="sb-label">Key point</span> Cash received or due before you transfer the promised service is a contract liability on the balance sheet, not revenue yet, under ASC 606.</p>
+  <p><span class="sb-label">Worked example</span> Each month, $12,000 divided by 12 equals $1,000, so revenue of $1,000 is recognized and the contract liability falls by $1,000.</p>
+  <p><span class="sb-label">Watch out</span> The first mistake is recognizing revenue on invoice because the sales team closed the deal.</p>
+</div>
+<p>A customer pays for a year of service in January, and your bank balance jumps. That cash is real, but January revenue is not the full payment, because you still owe the customer the service. Under ASC 606, billed or paid amounts that relate to unsatisfied performance obligations sit on the balance sheet as a contract liability, which many businesses call deferred revenue.</p>
+<h2>The core principle in one sentence</h2>
+<p>FASB states the core principle this way: an entity should recognize revenue to depict the transfer of promised goods or services to customers in an amount that reflects the consideration to which the entity expects to be entitled in exchange for those goods or services. Deferred revenue exists because consideration can arrive before transfer. The liability represents work still owed, not a penalty and not a reserve for bad debts.</p>
+<h2>The five-step model, without the textbook fog</h2>
+<p>ASC 606 uses five steps. Step 1 is to identify the contract with a customer. Step 2 is to identify the performance obligations in the contract. Step 3 is to determine the transaction price. Step 4 is to allocate the transaction price to the performance obligations. Step 5 is to recognize revenue when, or as, the entity satisfies a performance obligation.</p>
+<p>Deferred revenue usually appears at step 5 timing: you have completed steps 1 to 4 well enough to know what was promised and what it is worth, but you have not yet satisfied some or all of the obligation. If a contract bundles setup, software access, support, and training, allocation matters because each obligation may be satisfied at a different time. Recording the whole invoice as deferred revenue and releasing it evenly may be wrong if one element transfers immediately and another transfers over a term. The pattern must follow the obligations, not the convenience of a spreadsheet.</p>
+<h2>Contract liability is the formal name</h2>
+<p>Paragraph 606-10-45-2 says that if a customer pays consideration, or an entity has an unconditional right to consideration, before transferring a good or service, the entity presents the contract as a contract liability when payment is made or due, whichever is earlier. The same paragraph defines a contract liability as an obligation to transfer goods or services for which consideration has been received or is due.</p>
+<p>Two consequences follow. First, an unpaid invoice can still create a contract liability if the right to payment is unconditional and the service has not yet transferred; deferred revenue is not limited to cash in the bank. Second, the label on the balance sheet can vary. Paragraph 606-10-45-5 says the guidance uses contract asset and contract liability but does not prohibit alternative descriptions. Deferred revenue is a common alternative description, provided the amount is measured under the standard.</p>
+<h2>A worked example with hypothetical inputs</h2>
+<p>Use hypothetical inputs only; these figures are illustrations, not benchmarks. Suppose a hypothetical customer prepays $12,000 on January 1 for 12 months of service that transfers evenly. At receipt, cash increases by $12,000 and contract liability increases by $12,000; revenue is $0 at that moment. Each month, $12,000 divided by 12 equals $1,000, so revenue of $1,000 is recognized and the contract liability falls by $1,000. After three months, cumulative revenue is $3,000 and the remaining contract liability is $9,000. After 12 months, cumulative revenue is $12,000 and the liability is $0, assuming no changes, refunds, or extra obligations.</p>
+<table><tr><th>Hypothetical point</th><th>Cash received to date</th><th>Revenue recognized to date</th><th>Contract liability remaining</th></tr><tr><td>At prepayment</td><td>$12,000</td><td>$0</td><td>$12,000</td></tr><tr><td>After 3 months</td><td>$12,000</td><td>$3,000</td><td>$9,000</td></tr><tr><td>After 12 months</td><td>$12,000</td><td>$12,000</td><td>$0</td></tr></table>
+<h2>How deferred revenue moves each month</h2>
+<p>A clean rollforward has four movements: opening balance, additions from amounts paid or due for unsatisfied obligations, revenue recognized from the opening or current balance, and closing balance. Reconcile that rollforward to invoices, cash receipts, and the revenue schedule. If the closing balance cannot be tied to customer-level remaining obligations, the schedule is not ready for month end.</p>
+<h2>Deferred revenue is not ARR, and not cash</h2>
+<p>Owners often place deferred revenue next to recurring revenue metrics and expect them to match. They measure different things. Deferred revenue is a balance sheet amount at a point in time for consideration received or due before transfer. ARR is a run-rate style metric based on recurring contract value, with definitions that vary by company policy. Cash is cash. For definitions on the metric side, see <a href="saas-metrics-mrr-arr-net-dollar-retention.html">SaaS metrics, MRR, ARR, and net dollar retention</a>.</p>
+<p>Public filings can show how larger companies present contract liabilities, and the SEC EDGAR search page says it gives access to the full text of electronic filings since 2001. Use filings for presentation examples only after reading the actual filing; a search page by itself proves nothing about any company's balance.</p>
+<h2>Common mistakes to avoid</h2>
+<p>The first mistake is recognizing revenue on invoice because the sales team closed the deal. The second is releasing deferred revenue by cash collection rather than by satisfaction of obligations. The third is bundling unlike promises into one even schedule. The fourth is ignoring amounts due but unpaid when deciding whether a contract liability exists. The fifth is leaving old balances untouched after cancellation, credit, or completion.</p>
+<h2>FAQ</h2>
+<h2>Is deferred revenue the same as a contract liability?</h2>
+<p>Often yes in practice, because deferred revenue is a common alternative description. The measurement still follows ASC 606: consideration received or due before transfer, allocated to unsatisfied performance obligations.</p>
+<h2>Can deferred revenue exist before cash is received?</h2>
+<p>Yes. If consideration is due and the right to it is unconditional before the service transfers, paragraph 606-10-45-2 points to contract liability presentation when payment is made or due, whichever is earlier.</p>
+<h2>Does an annual prepayment become revenue evenly by default?</h2>
+<p>Only if the related performance obligation is satisfied evenly over the year. If obligations transfer at different times or in a different pattern, revenue recognition should follow that pattern.</p>
+<h2>Sources</h2>
+<ul><li>Financial Accounting Standards Board, "Accounting Standards Update 2014-09, Revenue from Contracts with Customers (Topic 606)," May 2014 (core principle quote; five-step model; paragraph 606-10-45-2: if a customer pays consideration, or an entity has a right to an amount of consideration that is unconditional, before the entity transfers a good or service, the entity presents the contract as a contract liability when the payment is made or the payment is due, whichever is earlier; paragraph 606-10-45-5: the guidance uses contract asset and contract liability but does not prohibit alternative descriptions). <a href="https://asc.fasb.org/layoutComponents/getPdf?fileName=GUID-922C9F73-BD0D-42C8-805D-1105C5CF9692.pdf&amp;isSitesBucket=false">https://asc.fasb.org/layoutComponents/getPdf?fileName=GUID-922C9F73-BD0D-42C8-805D-1105C5CF9692.pdf&amp;isSitesBucket=false</a> — checked 2026-12-31 KST.</li><li>U.S. Securities and Exchange Commission, "EDGAR Full Text Search" (the search tool "gives you access to the full text of electronic filings since 2001"). <a href="https://www.sec.gov/edgar/search/">https://www.sec.gov/edgar/search/</a> — checked 2026-12-31 KST.</li></ul>
+<blockquote><p><strong>Try it:</strong> the <a href="https://funnydudeminseok8-a11y.github.io/en/saas-mrr-churn-ltv-calc.html">SaaS MRR, churn rate and LTV calculator</a> computes MRR, churn, ARPU, lifetime value and LTV:CAC from your own SaaS inputs.</p></blockquote>
+    </div>
+<nav class="pager" aria-label="More articles"><a class="pcard prev" href="arr-bridge-waterfall.html"><span>← Previous article</span><b>The ARR Bridge: From Starting ARR to Ending ARR</b></a><a class="pcard next" href="build-time-budget-ci.html"><span>Next article →</span><b>Setting a CI Build Time Budget That People Trust</b></a></nav>
+    <p class="backrow">
+      <a href="index.html">← All articles</a>
+      <a href="../index.html">Browse 1694 free browser tools →</a>
+    </p>
+  </article>
+
+  <section class="cta">
+    <div>
+      <h2>Every tool is free and runs in your browser</h2>
+      <p>No sign-up, no upload — calculators, converters and checkers that work the moment you open them.</p>
+    </div>
+    <a class="btn" href="../index.html">Open the tool hub →</a>
+  </section>
+  <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+  <script src="../../assets/monetize.js" defer></script>
+
+  <footer>
+    <div class="links">
+      <a href="../index.html">All English tools</a>
+      <a href="index.html">Blog</a>
+      <a href="../../hub.html">Link hub</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../../index.html" hreflang="ko" lang="ko">한국어 도구</a>
+      <a href="https://github.com/funnydudeminseok8-a11y" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    Life Tools Blog · 1694 free browser tools &amp; practical notes · updated 2026-12-31
+    <br>© 2026 life-tools
+  </footer>
+</div>
+</body>
+</html>
