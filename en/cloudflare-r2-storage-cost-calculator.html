@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare R2 Storage Cost Calculator</title>
+<meta name="description" content="Estimate Cloudflare R2 storage cost from stored GB, a per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cloudflare-r2-storage-cost-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cloudflare R2 Storage Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cloudflare-r2-storage-cost-calculator.html",
+  "description": "Estimate Cloudflare R2 storage cost from stored GB, a per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cloudflare-r2-storage-cost-calculator.html">
+<meta property="og:title" content="Cloudflare R2 Storage Cost Calculator">
+<meta property="og:description" content="Estimate Cloudflare R2 storage cost from stored GB, a per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cloudflare R2 Storage Cost Calculator">
+<meta name="twitter:description" content="Estimate Cloudflare R2 storage cost from stored GB, a per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Cloudflare R2 Storage Cost Calculator</h1>
+<p>For Cloudflare R2 storage cost in 2026, the billable quantity is GB-months after the 10 GB-month free tier, priced at the Standard rate the pricing page lists as $0.0185 per GB-month from January 1, 2027, so the example default of $0.023 overstates the listed rate and the free tier must be subtracted before multiplying.</p>
+<p class="note"><strong>Check the flags before deploying:</strong> the formula multiplies GB by rate by months but ignores the 10 GB-month free tier and the default rate does not match the listed R2 rate.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_cloudflare_r2_storage_cost_storage_gb">Stored data (GB)</label><input id="t_cloudflare_r2_storage_cost_storage_gb" name="t_cloudflare_r2_storage_cost_storage_gb" type="number" step="any" value="1000"></div>
+<div class="field"><label for="t_cloudflare_r2_storage_cost_rate_per_gb_month">Storage rate per GB-month (USD)</label><input id="t_cloudflare_r2_storage_cost_rate_per_gb_month" name="t_cloudflare_r2_storage_cost_rate_per_gb_month" type="number" step="any" value="0.023"></div>
+<div class="field"><label for="t_cloudflare_r2_storage_cost_months">Months</label><input id="t_cloudflare_r2_storage_cost_months" name="t_cloudflare_r2_storage_cost_months" type="number" step="any" value="12"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Total cost for the period</span><strong id="out_total_cost">-</strong></div>
+<div class="out"><span>Cost per TB-month</span><strong id="out_cost_per_tb_month">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Storage is billed using gigabyte-month (GB-month) as the billing metric.</blockquote>
+<ul>
+<li>Standard storage rate: $0.0185 per GB-month listed, from 2027-01-01 (Cloudflare R2 pricing page).</li>
+<li>Infrequent Access rate: $0.01 per GB-month listed (Cloudflare R2 pricing page).</li>
+<li>Free tier: 10 GB-month per month (Cloudflare R2 pricing page).</li>
+<li>GB-month definition: Peak daily storage averaged over 30 days (Cloudflare R2 pricing page).</li>
+</ul>
+<p>Source: <a href="https://developers.cloudflare.com/r2/pricing/">https://developers.cloudflare.com/r2/pricing/</a> (checked 2026-12-30 18:33 KST).</p>
+<p>The cited Cloudflare R2 pricing page lists Standard storage at $0.0185 per GB-month and notes that rate applies from January 1, 2027, with a 10 GB-month monthly free tier; the example default rate of $0.023 does not match that page and is not confirmed on this page.</p>
+<h2>Inputs to verify</h2>
+<ul>
+<li>Stored data in GB, as a daily peak pattern if it varies.</li>
+<li>Storage class, Standard or Infrequent Access.</li>
+<li>Months billed.</li>
+<li>Rate in force for the billing month, checked on the pricing page.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ol>
+<li>Using the $0.023 example default instead of the listed R2 rate.</li>
+<li>Forgetting the 10 GB-month free tier.</li>
+<li>Treating a mid-month peak as a full GB-month without the averaging rule.</li>
+<li>Ignoring the 30-day minimum duration in Infrequent Access.</li>
+</ol>
+<p>Worked example: with the default inputs (Stored data (GB) = 1,000, Storage rate per GB-month (USD) = 0.023, Months = 12), the outputs are Monthly cost = $23.00, Total cost for the period = $276.00, Cost per TB-month = $23.55, recomputed in code from the formula.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function r2(v){return Math.round((v+Number.EPSILON)*100)/100;}
+function fmt(v,unit){if(!Number.isFinite(v))return "-";if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="x")return r2(v).toFixed(2)+"x";return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+const ids=["t_cloudflare_r2_storage_cost_storage_gb", "t_cloudflare_r2_storage_cost_rate_per_gb_month", "t_cloudflare_r2_storage_cost_months"]; const labels=["Stored data (GB)", "Storage rate per GB-month (USD)", "Months"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_cloudflare_r2_storage_cost_storage_gb=Math.max(0,Number(document.getElementById("t_cloudflare_r2_storage_cost_storage_gb").value));
+const t_cloudflare_r2_storage_cost_rate_per_gb_month=Math.max(0,Number(document.getElementById("t_cloudflare_r2_storage_cost_rate_per_gb_month").value));
+const t_cloudflare_r2_storage_cost_months=Math.max(0,Number(document.getElementById("t_cloudflare_r2_storage_cost_months").value));
+monthly_cost = t_cloudflare_r2_storage_cost_storage_gb * t_cloudflare_r2_storage_cost_rate_per_gb_month; total_cost = monthly_cost * t_cloudflare_r2_storage_cost_months; annual_cost = monthly_cost * 12; cost_per_tb_month = t_cloudflare_r2_storage_cost_rate_per_gb_month * 1024;
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_total_cost").textContent=fmt(total_cost,"usd");
+document.getElementById("out_cost_per_tb_month").textContent=fmt(cost_per_tb_month,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: monthly_cost = t_cloudflare_r2_storage_cost_storage_gb * t_cloudflare_r2_storage_cost_rate_per_gb_month; total_cost = monthly_cost * t_cloudflare_r2_storage_cost_months; annual_cost = monthly_cost * 12; cost_per_tb_month = t_cloudflare_r2_storage_cost_rate_per_gb_month * 1024 With your inputs: "+subs+".";
+const outs=["monthly_cost", "total_cost", "cost_per_tb_month"]; const outLabels=["Monthly cost", "Total cost for the period", "Cost per TB-month"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

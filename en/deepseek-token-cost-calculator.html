@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek API Token Cost Calculator</title>
+<meta name="description" content="Estimate DeepSeek API token cost from input and output tokens per request, per-million prices and monthly requests, showing cost per request and per 1,000.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/deepseek-token-cost-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DeepSeek API Token Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/deepseek-token-cost-calculator.html",
+  "description": "Estimate DeepSeek API token cost from input and output tokens per request, per-million prices and monthly requests, showing cost per request and per 1,000.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/deepseek-token-cost-calculator.html">
+<meta property="og:title" content="DeepSeek API Token Cost Calculator">
+<meta property="og:description" content="Estimate DeepSeek API token cost from input and output tokens per request, per-million prices and monthly requests, showing cost per request and per 1,000.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DeepSeek API Token Cost Calculator">
+<meta name="twitter:description" content="Estimate DeepSeek API token cost from input and output tokens per request, per-million prices and monthly requests, showing cost per request and per 1,000.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>DeepSeek API Token Cost Calculator</h1>
+<p>This page separates DeepSeek per-million-token billing, including cache and peak-hour splits, from the editable example defaults so the example defaults are never read as DeepSeek rates.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_deepseek_token_cost_input_tokens">Input tokens per request</label><input id="t_deepseek_token_cost_input_tokens" name="t_deepseek_token_cost_input_tokens" type="number" step="any" value="2000"></div>
+<div class="field"><label for="t_deepseek_token_cost_output_tokens">Output tokens per request</label><input id="t_deepseek_token_cost_output_tokens" name="t_deepseek_token_cost_output_tokens" type="number" step="any" value="500"></div>
+<div class="field"><label for="t_deepseek_token_cost_input_price_per_m">Input price per million tokens (USD)</label><input id="t_deepseek_token_cost_input_price_per_m" name="t_deepseek_token_cost_input_price_per_m" type="number" step="any" value="2.5"></div>
+<div class="field"><label for="t_deepseek_token_cost_output_price_per_m">Output price per million tokens (USD)</label><input id="t_deepseek_token_cost_output_price_per_m" name="t_deepseek_token_cost_output_price_per_m" type="number" step="any" value="10"></div>
+<div class="field"><label for="t_deepseek_token_cost_requests_per_month">Requests per month</label><input id="t_deepseek_token_cost_requests_per_month" name="t_deepseek_token_cost_requests_per_month" type="number" step="any" value="100000"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Cost per request</span><strong id="out_cost_per_request">-</strong></div>
+<div class="out"><span>Monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Annual cost</span><strong id="out_annual_cost">-</strong></div>
+<div class="out"><span>Cost per 1,000 requests</span><strong id="out_cost_per_1000_requests">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Model prices are listed per 1M tokens.</blockquote>
+<ul>
+<li>Billing basis: per 1M input and output tokens (official pricing page checked this run).</li>
+<li>deepseek-flash cache-miss input: $0.15 off-peak / $0.30 peak per 1M tokens (official pricing page).</li>
+<li>deepseek-flash output: $0.60 off-peak / $1.20 peak per 1M tokens (official pricing page).</li>
+<li>deepseek-v4-pro cache-miss input and output: $0.66 / $1.98 off-peak and $1.32 / $3.96 peak per 1M tokens (official pricing page).</li>
+<li>Calculator defaults ($2.50 input, $10 output per 1M): not confirmed on this page (editable examples only; they do not match any rate on the official page checked).</li>
+</ul>
+<p>Source: <a href="https://api-docs.deepseek.com/quick_start/pricing">https://api-docs.deepseek.com/quick_start/pricing</a> (checked 2026-12-31 01:43 KST).</p>
+<p>The official page checked lists deepseek-flash cache-miss input at $0.15 off-peak and $0.30 peak per 1M tokens, with output at $0.60 and $1.20; deepseek-v4-pro is $0.66/$1.98 off-peak and $1.32/$3.96 peak. The calculator defaults are editable examples, not DeepSeek rates.</p>
+<p>Input records: your DeepSeek usage records by model, cache-hit and cache-miss token counts, and request timestamps. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;const x=Math.abs(v)*100;const f=Math.floor(x);const d=x-f;let r;if(d>=0.499999999)r=f+1;else r=f;return s*r/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return "HK$"+r2(v).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return "S$"+r2(v).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return "A$"+r2(v).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_deepseek_token_cost_input_tokens", "t_deepseek_token_cost_output_tokens", "t_deepseek_token_cost_input_price_per_m", "t_deepseek_token_cost_output_price_per_m", "t_deepseek_token_cost_requests_per_month"]; const labels=["Input tokens per request", "Output tokens per request", "Input price per million tokens (USD)", "Output price per million tokens (USD)", "Requests per month"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_deepseek_token_cost_input_tokens=Math.max(0,Number(document.getElementById("t_deepseek_token_cost_input_tokens").value));
+const t_deepseek_token_cost_output_tokens=Math.max(0,Number(document.getElementById("t_deepseek_token_cost_output_tokens").value));
+const t_deepseek_token_cost_input_price_per_m=Math.max(0,Number(document.getElementById("t_deepseek_token_cost_input_price_per_m").value));
+const t_deepseek_token_cost_output_price_per_m=Math.max(0,Number(document.getElementById("t_deepseek_token_cost_output_price_per_m").value));
+const t_deepseek_token_cost_requests_per_month=Math.max(0,Number(document.getElementById("t_deepseek_token_cost_requests_per_month").value));
+cost_per_request = t_deepseek_token_cost_input_tokens * t_deepseek_token_cost_input_price_per_m / 1000000 + t_deepseek_token_cost_output_tokens * t_deepseek_token_cost_output_price_per_m / 1000000;
+monthly_cost = cost_per_request * t_deepseek_token_cost_requests_per_month;
+annual_cost = monthly_cost * 12;
+cost_per_1000_requests = cost_per_request * 1000;
+input_share_pct = (t_deepseek_token_cost_input_tokens * t_deepseek_token_cost_input_price_per_m) / Math.max(0.000001, (t_deepseek_token_cost_input_tokens * t_deepseek_token_cost_input_price_per_m + t_deepseek_token_cost_output_tokens * t_deepseek_token_cost_output_price_per_m)) * 100;
+document.getElementById("out_cost_per_request").textContent=fmt(cost_per_request,"usd");
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_annual_cost").textContent=fmt(annual_cost,"usd");
+document.getElementById("out_cost_per_1000_requests").textContent=fmt(cost_per_1000_requests,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"cost_per_request = t_deepseek_token_cost_input_tokens * t_deepseek_token_cost_input_price_per_m / 1000000 + t_deepseek_token_cost_output_tokens * t_deepseek_token_cost_output_price_per_m / 1000000; monthly_cost = cost_per_request * t_deepseek_token_cost_requests_per_month; annual_cost = monthly_cost * 12; cost_per_1000_requests = cost_per_request * 1000; input_share_pct = (t_deepseek_token_cost_input_tokens * t_deepseek_token_cost_input_price_per_m) / Math.max(0.000001, (t_deepseek_token_cost_input_tokens * t_deepseek_token_cost_input_price_per_m + t_deepseek_token_cost_output_tokens * t_deepseek_token_cost_output_price_per_m)) * 100"+" With your inputs: "+subs+".";
+const outs=["cost_per_request", "monthly_cost", "annual_cost", "cost_per_1000_requests"]; const outLabels=["Cost per request", "Monthly cost", "Annual cost", "Cost per 1,000 requests"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

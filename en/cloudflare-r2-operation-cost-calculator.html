@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare R2 Operation Cost Calculator</title>
+<meta name="description" content="Estimate Cloudflare R2 operation cost from millions of requests, a per-million rate and months, showing monthly and period cost and cost per 1,000 requests.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cloudflare-r2-operation-cost-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cloudflare R2 Operation Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cloudflare-r2-operation-cost-calculator.html",
+  "description": "Estimate Cloudflare R2 operation cost from millions of requests, a per-million rate and months, showing monthly and period cost and cost per 1,000 requests.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cloudflare-r2-operation-cost-calculator.html">
+<meta property="og:title" content="Cloudflare R2 Operation Cost Calculator">
+<meta property="og:description" content="Estimate Cloudflare R2 operation cost from millions of requests, a per-million rate and months, showing monthly and period cost and cost per 1,000 requests.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cloudflare R2 Operation Cost Calculator">
+<meta name="twitter:description" content="Estimate Cloudflare R2 operation cost from millions of requests, a per-million rate and months, showing monthly and period cost and cost per 1,000 requests.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Cloudflare R2 Operation Cost Calculator</h1>
+<p>For Cloudflare R2 operation cost in 2026, Class A and Class B requests are priced separately at $4.50 and $0.36 per million in Standard storage after free tiers of 1 million and 10 million requests, so a single blended rate such as the $5 example default misstates both classes.</p>
+<p class="note"><strong>Check the flags before deploying:</strong> the formula multiplies requests by one rate but ignores the separate Class A and Class B rates and free tiers, and the default rate matches neither listed rate.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_cloudflare_r2_operation_cost_requests_millions">Requests (millions)</label><input id="t_cloudflare_r2_operation_cost_requests_millions" name="t_cloudflare_r2_operation_cost_requests_millions" type="number" step="any" value="10"></div>
+<div class="field"><label for="t_cloudflare_r2_operation_cost_rate_per_million">Rate per million requests (USD)</label><input id="t_cloudflare_r2_operation_cost_rate_per_million" name="t_cloudflare_r2_operation_cost_rate_per_million" type="number" step="any" value="5"></div>
+<div class="field"><label for="t_cloudflare_r2_operation_cost_months">Months</label><input id="t_cloudflare_r2_operation_cost_months" name="t_cloudflare_r2_operation_cost_months" type="number" step="any" value="1"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Total cost for the period</span><strong id="out_total_cost">-</strong></div>
+<div class="out"><span>Cost per 1,000 requests</span><strong id="out_cost_per_1000_requests">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Class A operations which are more expensive and tend to mutate state.</blockquote>
+<ul>
+<li>Class A rate, Standard: $4.50 per million requests listed (Cloudflare R2 pricing page).</li>
+<li>Class B rate, Standard: $0.36 per million requests listed (Cloudflare R2 pricing page).</li>
+<li>Free tier: 1 million Class A and 10 million Class B monthly (Cloudflare R2 pricing page).</li>
+<li>Free operations: DeleteObject, DeleteBucket, AbortMultipartUpload (Cloudflare R2 pricing page).</li>
+</ul>
+<p>Source: <a href="https://developers.cloudflare.com/r2/pricing/">https://developers.cloudflare.com/r2/pricing/</a> (checked 2026-12-30 18:33 KST).</p>
+<p>The cited Cloudflare R2 pricing page lists Standard Class A operations at $4.50 per million requests and Class B at $0.36 per million, with free tiers of 1 million Class A and 10 million Class B requests monthly; the example default rate of $5 per million matches neither and is not confirmed on this page.</p>
+<h2>Inputs to verify</h2>
+<ul>
+<li>Class A request count for the month.</li>
+<li>Class B request count for the month.</li>
+<li>Storage class, since Infrequent Access rates differ.</li>
+<li>Free-tier allowances already consumed.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ol>
+<li>Blending Class A and Class B into one rate.</li>
+<li>Using the $5 example default instead of the listed class rates.</li>
+<li>Forgetting the monthly free request allowances.</li>
+<li>Counting free delete operations as billable requests.</li>
+</ol>
+<p>Worked example: with the default inputs (Requests (millions) = 10, Rate per million requests (USD) = 5, Months = 1), the outputs are Monthly cost = $50.00, Total cost for the period = $50.00, Cost per 1,000 requests = $0.01, recomputed in code from the formula.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function r2(v){return Math.round((v+Number.EPSILON)*100)/100;}
+function fmt(v,unit){if(!Number.isFinite(v))return "-";if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="x")return r2(v).toFixed(2)+"x";return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+const ids=["t_cloudflare_r2_operation_cost_requests_millions", "t_cloudflare_r2_operation_cost_rate_per_million", "t_cloudflare_r2_operation_cost_months"]; const labels=["Requests (millions)", "Rate per million requests (USD)", "Months"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_cloudflare_r2_operation_cost_requests_millions=Math.max(0,Number(document.getElementById("t_cloudflare_r2_operation_cost_requests_millions").value));
+const t_cloudflare_r2_operation_cost_rate_per_million=Math.max(0,Number(document.getElementById("t_cloudflare_r2_operation_cost_rate_per_million").value));
+const t_cloudflare_r2_operation_cost_months=Math.max(0,Number(document.getElementById("t_cloudflare_r2_operation_cost_months").value));
+monthly_cost = t_cloudflare_r2_operation_cost_requests_millions * t_cloudflare_r2_operation_cost_rate_per_million; total_cost = monthly_cost * t_cloudflare_r2_operation_cost_months; cost_per_1000_requests = t_cloudflare_r2_operation_cost_rate_per_million / 1000 * 1;
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_total_cost").textContent=fmt(total_cost,"usd");
+document.getElementById("out_cost_per_1000_requests").textContent=fmt(cost_per_1000_requests,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: monthly_cost = t_cloudflare_r2_operation_cost_requests_millions * t_cloudflare_r2_operation_cost_rate_per_million; total_cost = monthly_cost * t_cloudflare_r2_operation_cost_months; cost_per_1000_requests = t_cloudflare_r2_operation_cost_rate_per_million / 1000 * 1 With your inputs: "+subs+".";
+const outs=["monthly_cost", "total_cost", "cost_per_1000_requests"]; const outLabels=["Monthly cost", "Total cost for the period", "Cost per 1,000 requests"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vercel Bandwidth Cost Calculator</title>
+<meta name="description" content="Estimate Vercel bandwidth cost from data transferred out, per-GB rate and included allowance, showing egress cost, billable data and effective rate per GB.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/vercel-bandwidth-cost-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Vercel Bandwidth Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/vercel-bandwidth-cost-calculator.html",
+  "description": "Estimate Vercel bandwidth cost from data transferred out, per-GB rate and included allowance, showing egress cost, billable data and effective rate per GB.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/vercel-bandwidth-cost-calculator.html">
+<meta property="og:title" content="Vercel Bandwidth Cost Calculator">
+<meta property="og:description" content="Estimate Vercel bandwidth cost from data transferred out, per-GB rate and included allowance, showing egress cost, billable data and effective rate per GB.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vercel Bandwidth Cost Calculator">
+<meta name="twitter:description" content="Estimate Vercel bandwidth cost from data transferred out, per-GB rate and included allowance, showing egress cost, billable data and effective rate per GB.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Vercel Bandwidth Cost Calculator</h1>
+<p>This page keeps the included transfer allowance separate from the per-GB rate, because the allowance is verified on the pricing page and the example rate is not.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_vercel_bandwidth_cost_data_gb">Data transferred out (GB)</label><input id="t_vercel_bandwidth_cost_data_gb" name="t_vercel_bandwidth_cost_data_gb" type="number" step="any" value="1000"></div>
+<div class="field"><label for="t_vercel_bandwidth_cost_rate_per_gb">Rate per GB (USD)</label><input id="t_vercel_bandwidth_cost_rate_per_gb" name="t_vercel_bandwidth_cost_rate_per_gb" type="number" step="any" value="0.09"></div>
+<div class="field"><label for="t_vercel_bandwidth_cost_free_gb">Free tier (GB)</label><input id="t_vercel_bandwidth_cost_free_gb" name="t_vercel_bandwidth_cost_free_gb" type="number" step="any" value="100"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Egress cost</span><strong id="out_egress_cost">-</strong></div>
+<div class="out"><span>Billable data</span><strong id="out_billable_gb">-</strong></div>
+<div class="out"><span>Effective rate per GB</span><strong id="out_effective_rate_per_gb">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>100 GB / month included</blockquote>
+<ul>
+<li>Fast Data Transfer, Hobby: 100 GB / month included (Vercel pricing page, Hobby column).</li>
+<li>Fast Data Transfer, Pro: Included in Flat Rate CDN (Vercel pricing page, Pro column).</li>
+<li>Pro included credit: Pro plans have a $20 included credit to use across resources (Vercel pricing page).</li>
+<li>Per-GB rate default: 0.09 USD per GB, editable example, not confirmed on this page (no per-GB bandwidth rate on the checked page).</li>
+</ul>
+<p>Source: <a href="https://vercel.com/pricing">https://vercel.com/pricing</a> (checked 2026-12-30 18:54 KST).</p>
+<p>The 100 GB included figure is verified for the Hobby column and Pro transfer is stated as included in Flat Rate CDN; the 0.09 per-GB default is not confirmed on this page and must be replaced with the invoiced rate.</p>
+<p>Billable GB here is simply transfer above the allowance you enter. On Pro, where transfer is described as included in Flat Rate CDN, the same subtraction may not describe the bill at all, so the plan check comes before the arithmetic, not after it.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function r2(v){const s=v<0?-1:1;return s*Math.floor(Math.abs(v)*100+0.5+1e-9)/100;}
+function fmt(v,unit){if(!Number.isFinite(v))return "-";if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";return Math.round(v).toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_vercel_bandwidth_cost_data_gb", "t_vercel_bandwidth_cost_rate_per_gb", "t_vercel_bandwidth_cost_free_gb"]; const labels=["Data transferred out (GB)", "Rate per GB (USD)", "Free tier (GB)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_vercel_bandwidth_cost_data_gb=Math.max(0,Number(document.getElementById("t_vercel_bandwidth_cost_data_gb").value));
+const t_vercel_bandwidth_cost_rate_per_gb=Math.max(0,Number(document.getElementById("t_vercel_bandwidth_cost_rate_per_gb").value));
+const t_vercel_bandwidth_cost_free_gb=Math.max(0,Number(document.getElementById("t_vercel_bandwidth_cost_free_gb").value));
+billable_gb = Math.max(0, t_vercel_bandwidth_cost_data_gb - t_vercel_bandwidth_cost_free_gb);
+egress_cost = billable_gb * t_vercel_bandwidth_cost_rate_per_gb;
+effective_rate_per_gb = egress_cost / Math.max(1, t_vercel_bandwidth_cost_data_gb);
+billable_share_pct = billable_gb / Math.max(1, t_vercel_bandwidth_cost_data_gb) * 100;
+document.getElementById("out_egress_cost").textContent=fmt(egress_cost,"usd");
+document.getElementById("out_billable_gb").textContent=fmt(billable_gb,"num");
+document.getElementById("out_effective_rate_per_gb").textContent=fmt(effective_rate_per_gb,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"billable_gb = max(0, t_vercel_bandwidth_cost_data_gb - t_vercel_bandwidth_cost_free_gb); egress_cost = billable_gb * t_vercel_bandwidth_cost_rate_per_gb; effective_rate_per_gb = egress_cost / max(1, t_vercel_bandwidth_cost_data_gb); billable_share_pct = billable_gb / max(1, t_vercel_bandwidth_cost_data_gb) * 100"+" With your inputs: "+subs+".";
+const outs=["egress_cost", "billable_gb", "effective_rate_per_gb"]; const outLabels=["Egress cost", "Billable data", "Effective rate per GB"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

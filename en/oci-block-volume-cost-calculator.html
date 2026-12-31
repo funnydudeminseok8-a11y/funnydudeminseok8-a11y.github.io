@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Block Volume Cost Calculator</title>
+<meta name="description" content="Estimate Oracle Block Volume cost from stored GB, per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/oci-block-volume-cost-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Oracle Block Volume Cost Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/oci-block-volume-cost-calculator.html",
+  "description": "Estimate Oracle Block Volume cost from stored GB, per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/oci-block-volume-cost-calculator.html">
+<meta property="og:title" content="Oracle Block Volume Cost Calculator">
+<meta property="og:description" content="Estimate Oracle Block Volume cost from stored GB, per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Oracle Block Volume Cost Calculator">
+<meta name="twitter:description" content="Estimate Oracle Block Volume cost from stored GB, per-GB-month rate and months, showing monthly cost, period total and cost per TB-month.">
+<meta name="robots" content="index, follow">
+</head>
+<body>
+<main>
+<h1>Oracle Block Volume Cost Calculator</h1>
+<p>This page prices block volume capacity by the gigabyte-month and flags the separate performance-unit charge that capacity alone does not cover.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_oci_block_volume_cost_storage_gb">Stored data (GB)</label><input id="t_oci_block_volume_cost_storage_gb" name="t_oci_block_volume_cost_storage_gb" type="number" step="any" value="1000"></div>
+<div class="field"><label for="t_oci_block_volume_cost_rate_per_gb_month">Storage rate per GB-month (USD)</label><input id="t_oci_block_volume_cost_rate_per_gb_month" name="t_oci_block_volume_cost_rate_per_gb_month" type="number" step="any" value="0.023"></div>
+<div class="field"><label for="t_oci_block_volume_cost_months">Months</label><input id="t_oci_block_volume_cost_months" name="t_oci_block_volume_cost_months" type="number" step="any" value="12"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Monthly cost</span><strong id="out_monthly_cost">-</strong></div>
+<div class="out"><span>Total cost for the period</span><strong id="out_total_cost">-</strong></div>
+<div class="out"><span>Cost per TB-month</span><strong id="out_cost_per_tb_month">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Performance units per gigabyte per month (10 VPUs at $0.017 for balanced performance)</blockquote>
+<ul>
+<li>Capacity unit: Gigabyte storage capacity per month (official source wording).</li>
+<li>Performance units: 10 VPUs at $0.017 for balanced performance, per the quoted price-list wording (official source wording).</li>
+<li>Default capacity rate: $0.023 per GB-month is an editable example; the capacity unit price was blank in the fetched text (not confirmed on this page) (editable example).</li>
+</ul>
+<p>Source: <a href="https://www.oracle.com/cloud/price-list/">https://www.oracle.com/cloud/price-list/</a> (checked 2026-12-30 18:44 KST).</p>
+<p>Note: arithmetic matches a provisioned-GB times capacity-rate estimate with editable inputs; performance units are charged separately (10 VPUs at $0.017 for balanced performance in the quoted wording), so add that line and treat $0.023 as an example.</p>
+<p>Input records: your Oracle Cloud block volume inventory and usage report. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;const x=Math.abs(v)*100;const f=Math.floor(x);const d=x-f;let r;if(d>0.500000001)r=f+1;else if(d<0.499999999)r=f;else r=(f%2===0?f:f+1);return s*r/100;}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="nzd")return "NZ$"+r2(v).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return "€"+r2(v).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return "$"+r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return "CA$"+r2(v).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return "£"+r2(v).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_oci_block_volume_cost_storage_gb", "t_oci_block_volume_cost_rate_per_gb_month", "t_oci_block_volume_cost_months"]; const labels=["Stored data (GB)", "Storage rate per GB-month (USD)", "Months"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const s=document.getElementById(id).value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){return Number(document.getElementById(id).value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_oci_block_volume_cost_storage_gb=Math.max(0,Number(document.getElementById("t_oci_block_volume_cost_storage_gb").value));
+const t_oci_block_volume_cost_rate_per_gb_month=Math.max(0,Number(document.getElementById("t_oci_block_volume_cost_rate_per_gb_month").value));
+const t_oci_block_volume_cost_months=Math.max(0,Number(document.getElementById("t_oci_block_volume_cost_months").value));
+monthly_cost = t_oci_block_volume_cost_storage_gb * t_oci_block_volume_cost_rate_per_gb_month;
+total_cost = monthly_cost * t_oci_block_volume_cost_months;
+annual_cost = monthly_cost * 12;
+cost_per_tb_month = t_oci_block_volume_cost_rate_per_gb_month * 1024;
+document.getElementById("out_monthly_cost").textContent=fmt(monthly_cost,"usd");
+document.getElementById("out_total_cost").textContent=fmt(total_cost,"usd");
+document.getElementById("out_cost_per_tb_month").textContent=fmt(cost_per_tb_month,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"monthly_cost = t_oci_block_volume_cost_storage_gb * t_oci_block_volume_cost_rate_per_gb_month; total_cost = monthly_cost * t_oci_block_volume_cost_months; annual_cost = monthly_cost * 12; cost_per_tb_month = t_oci_block_volume_cost_rate_per_gb_month * 1024"+" With your inputs: "+subs+".";
+const outs=["monthly_cost", "total_cost", "cost_per_tb_month"]; const outLabels=["Monthly cost", "Total cost for the period", "Cost per TB-month"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>
