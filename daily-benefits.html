@@ -108,26 +108,26 @@
 
   <header class="hero">
     <div class="pills">
-      <span class="pill">📅 기준일 2026-12-24</span>
+      <span class="pill" id="basisPill">📅 기준일 2026-12-31</span>
       <span class="pill">마감 임박순 자동 정렬</span>
       <span class="pill">공식 자료만</span>
     </div>
     <h1>오늘의 지원금·<br>공모전 보드</h1>
     <p>신청만 하면 받는 돈은 마감이 지나면 사라집니다. 연말정산·난방비·통신비부터 공모전, 경품 걸린 무료 설문까지 한 페이지에 모았습니다.</p>
     <div class="stats">
-      <div class="stat"><b>11</b><span>지금 신청 가능</span></div>
-      <div class="stat"><b>4</b><span>이번 주 마감</span></div>
-      <div class="stat"><b>2</b><span>공모전</span></div>
+      <div class="stat"><b>7</b><span>지금 신청 가능</span></div>
+      <div class="stat"><b>1</b><span>이번 주 마감</span></div>
+      <div class="stat"><b>1</b><span>공모전</span></div>
     </div>
   </header>
 
   <!-- AD-SLOT-A: 애드센스 광고 자리 (헤더 아래) -->
 
   <div class="toolbar" id="toolbar">
-    <button class="chip on" data-cat="전체" type="button">전체<small>11</small></button>
+    <button class="chip on" data-cat="전체" type="button">전체<small>9</small></button>
     <button class="chip" data-cat="지원금" type="button">💰 지원금·환급<small>8</small></button>
-    <button class="chip" data-cat="공모전" type="button">🏆 공모전<small>2</small></button>
-    <button class="chip" data-cat="무료 이벤트" type="button">🎁 무료 이벤트<small>1</small></button>
+    <button class="chip" data-cat="공모전" type="button">🏆 공모전<small>1</small></button>
+    <button class="chip" data-cat="무료 이벤트" type="button">🎁 무료 이벤트<small>0</small></button>
   </div>
   <p class="board-note" id="boardNote">데이터 갱신 2026-12-31 06:22 · 마감일은 한국 시간 기준입니다.</p>
 
@@ -135,7 +135,7 @@
       <article class="item" data-cat="지원금">
         <div class="i-head">
           <span class="cat">💰 지원금</span>
-          <span class="dd open">D-26</span>
+          <span class="dd open">D-18</span>
         </div>
         <h3 class="i-title">연말정산 간소화 자료 일괄제공 동의</h3>
         <p class="i-host">국세청 · <b>2027.01.19 마감</b></p>
@@ -167,7 +167,7 @@
       <article class="item" data-cat="지원금">
         <div class="i-head">
           <span class="cat">💰 지원금</span>
-          <span class="dd soon">D-7</span>
+          <span class="dd closed">마감</span>
         </div>
         <h3 class="i-title">2026년 에너지바우처 (동절기 난방비)</h3>
         <p class="i-host">기후에너지환경부 · 한국에너지공단 · <b>2026.12.31 마감</b></p>
@@ -187,8 +187,8 @@
         </div>
         <h3 class="i-title">K-패스 · 모두의카드 대중교통 환급</h3>
         <p class="i-host">한국교통안전공단 · <b>상시</b></p>
-        <p class="i-amount">월 교통비의 20~53% 환급</p>
-        <p class="i-sum">월 15회 이상 대중교통을 이용하면 기준금액 초과분을 돌려받습니다. 일반 20%, 청년·어르신 30%, 2자녀 50%, 3자녀 이상·저소득 53%입니다.</p>
+        <p class="i-amount">월 교통비의 20~53.3% 환급</p>
+        <p class="i-sum">월 15회 이상 대중교통을 이용하면 기준금액 초과분을 돌려받습니다. 일반 20%, 청년·2자녀·어르신 30%, 3자녀 이상 50%, 저소득 53.3%입니다.</p>
         <p class="i-elig"><span>대상</span>참여 지자체에 주민등록이 있는 만 19세 이상</p>
         <p class="i-caveat">ℹ️ 서울은 기후동행패스로 통합되어 거주지 인증이 필요합니다. 지자체별 참여 여부와 기준금액이 다르니 사는 곳 기준으로 확인하세요.</p>
         <div class="i-foot">
@@ -215,7 +215,7 @@
       <article class="item" data-cat="지원금">
         <div class="i-head">
           <span class="cat">💰 지원금</span>
-          <span class="dd open">D-14</span>
+          <span class="dd soon">D-6</span>
         </div>
         <h3 class="i-title">2027학년도 1학기 국가장학금 1차 신청</h3>
         <p class="i-host">한국장학재단 · <b>2027.01.07 18:00 마감</b></p>
@@ -263,23 +263,7 @@
       <article class="item" data-cat="공모전">
         <div class="i-head">
           <span class="cat">🏆 공모전</span>
-          <span class="dd soon">D-5</span>
-        </div>
-        <h3 class="i-title">한국벤처투자 &#x27;스타트업에 날개를!&#x27; AI 영상 공모전</h3>
-        <p class="i-host">한국벤처투자 · <b>2026.12.29 23:59 마감</b></p>
-        <p class="i-amount">총 상금 500만원 (온누리상품권)</p>
-        <p class="i-sum">1분 내외 세로형(9:16) 영상을 공모합니다. 2개 부문 총 10편을 선정하고 부문별 대상은 100만원입니다.</p>
-        <p class="i-elig"><span>대상</span>대한민국 국민 누구나 (개인 또는 3인 이하 팀, 1편)</p>
-        <p class="i-caveat">ℹ️ 생성형 AI 활용 고지 문구를 3초 이상 넣어야 합니다. 접수에 구글 계정 로그인이 필요합니다.</p>
-        <div class="i-foot">
-          <div class="tags"><span class="tag">#공모전</span><span class="tag">#영상</span><span class="tag">#AI 활용</span></div>
-          <a class="i-link" href="https://www.gongmoin.co.kr" target="_blank" rel="noopener">공모전 공고 ↗</a>
-        </div>
-      </article>
-      <article class="item" data-cat="공모전">
-        <div class="i-head">
-          <span class="cat">🏆 공모전</span>
-          <span class="dd soon">D-7</span>
+          <span class="dd closed">마감</span>
         </div>
         <h3 class="i-title">2026 여성정책 숏폼 공모전</h3>
         <p class="i-host">국민의힘 · <b>2026.12.31 23:59 마감</b></p>
@@ -290,22 +274,6 @@
         <div class="i-foot">
           <div class="tags"><span class="tag">#공모전</span><span class="tag">#숏폼</span><span class="tag">#무료</span></div>
           <a class="i-link" href="https://gcontest.co.kr" target="_blank" rel="noopener">공모전 상세 ↗</a>
-        </div>
-      </article>
-      <article class="item" data-cat="무료 이벤트">
-        <div class="i-head">
-          <span class="cat">🎁 무료 이벤트</span>
-          <span class="dd soon">D-4</span>
-        </div>
-        <h3 class="i-title">2026 EBS 고객만족도 설문조사</h3>
-        <p class="i-host">EBS · <b>2026.12.28 마감</b></p>
-        <p class="i-amount">네이버페이 5,000원 400명</p>
-        <p class="i-sum">EBS 서비스 이용 경험을 묻는 고객만족도 조사입니다. 경품 인원이 400명으로 많은 편입니다.</p>
-        <p class="i-elig"><span>대상</span>누구나 (EBS 무료 회원 로그인 필요)</p>
-        <p class="i-caveat">ℹ️ EBS 계정 로그인이 필요합니다. 설문 링크는 EBS 공지사항에서 확인하세요.</p>
-        <div class="i-foot">
-          <div class="tags"><span class="tag">#설문</span><span class="tag">#네이버페이</span><span class="tag">#무료</span></div>
-          <a class="i-link" href="https://www.ebs.co.kr" target="_blank" rel="noopener">EBS ↗</a>
         </div>
       </article>
   </div>
@@ -331,7 +299,7 @@
   </section>
 
   <div class="note">
-    ℹ️ 공개된 공식 자료를 기준으로 정리한 참고용 보드입니다. 2026-12-24 기준으로 마감이 지난 항목 13건을 정리했습니다. 마감일·금액·자격은 공고 변경이나 예산 소진으로 달라질 수 있으니 신청 전에 기관 공식 사이트에서 최신 조건을 확인하세요. 이 보드는 정보 제공을 목적으로 하며 신청 대행이나 자격 판정을 하지 않습니다. 응모·신청 결과와 경품 지급은 각 주최 기관의 안내를 따릅니다.
+    ℹ️ 공개된 공식 자료를 기준으로 정리한 참고용 보드입니다. 2026-12-31 기준으로 마감이 지난 항목 15건을 정리했습니다. 마감일·금액·자격은 공고 변경이나 예산 소진으로 달라질 수 있으니 신청 전에 기관 공식 사이트에서 최신 조건을 확인하세요. 이 보드는 정보 제공을 목적으로 하며 신청 대행이나 자격 판정을 하지 않습니다. 응모·신청 결과와 경품 지급은 각 주최 기관의 안내를 따릅니다.
   </div>
 
   <!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
@@ -411,8 +379,8 @@
    "title": "K-패스 · 모두의카드 대중교통 환급",
    "host": "한국교통안전공단",
    "deadline": null,
-   "amount": "월 교통비의 20~53% 환급",
-   "summary": "월 15회 이상 대중교통을 이용하면 기준금액 초과분을 돌려받습니다. 일반 20%, 청년·어르신 30%, 2자녀 50%, 3자녀 이상·저소득 53%입니다.",
+   "amount": "월 교통비의 20~53.3% 환급",
+   "summary": "월 15회 이상 대중교통을 이용하면 기준금액 초과분을 돌려받습니다. 일반 20%, 청년·2자녀·어르신 30%, 3자녀 이상 50%, 저소득 53.3%입니다.",
    "eligibility": "참여 지자체에 주민등록이 있는 만 19세 이상",
    "link": "https://main.kotsa.or.kr",
    "linkLabel": "K-패스",
@@ -636,6 +604,8 @@
 
     var stamp = data.updatedAt ? data.updatedAt.replace("T", " ").slice(0, 16) : data.basisDate;
     document.getElementById("boardNote").textContent = "데이터 갱신 " + stamp + " · 마감일은 한국 시간 기준입니다.";
+    var bp = document.getElementById("basisPill");
+    if (bp && data.basisDate) bp.textContent = "📅 기준일 " + data.basisDate;
   }
 
   document.getElementById("toolbar").addEventListener("click", function(e){
