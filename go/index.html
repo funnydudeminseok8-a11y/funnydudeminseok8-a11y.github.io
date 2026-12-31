@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/go/ 공유 단축 링크 — UTM 추적 리다이렉트 디렉터리 | 생활지식 연구소</title>
+<meta name="description" content="생활지식 연구소의 공유용 단축 링크 모음입니다. /go/hub/, /go/calendar/, /go/kpass/ 같은 짧은 주소에 ?s=&c= 를 붙이면 utm_source·utm_medium·utm_campaign으로 바꿔 목적지로 이동합니다.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="/go/ 공유 단축 링크 — UTM 추적 리다이렉트">
+<meta property="og:description" content="짧은 공유 주소에 ?s=...&c=...만 붙이면 UTM이 자동으로 붙습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/go/">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/go/">
+<meta name="theme-color" content="#ffd166">
+<style>
+  :root{color-scheme:light;--ink:#222;--muted:#6f5f51;--line:#f2e3cf;--bg:#fff6e8;--card:#fffdf8}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(900px 420px at 50% -220px,#ffe3c2 0%,rgba(255,227,194,0) 70%),var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;letter-spacing:-.01em}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 16px 48px}
+  .top{font-size:14px;color:var(--muted);margin-bottom:10px}
+  .top a{color:#b23a1a;font-weight:700;text-decoration:none}
+  .hero{background:linear-gradient(135deg,#fff0c4 0%,#ffd166 55%,#ffa07a 100%);border-radius:24px;padding:24px 22px;box-shadow:0 20px 40px -28px rgba(255,140,66,.6)}
+  .hero h1{margin:0 0 8px;font-size:1.5rem;line-height:1.3}
+  .hero p{margin:0;color:#4a3728}
+  h2{font-size:1.2rem;margin:28px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+  code{background:#fff0d6;border-radius:6px;padding:2px 6px;font-size:.88em;word-break:break-all}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #f0e2cd;vertical-align:top}
+  th{font-size:12.5px;color:var(--muted)}
+  td a{color:#b23a1a;text-decoration:none;font-weight:700}
+  td a:hover{text-decoration:underline}
+  .muted{color:var(--muted);font-size:12.5px}
+  .example{background:#fff0d6;border:1px solid #f0dcbf;border-radius:12px;padding:12px 14px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+  .warn{background:#fff4e5;border:1px solid #ffd59a;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b4a1a}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:#5a4433;text-decoration:none}
+  .links a:hover{border-color:#ffc88f;color:#b23a1a}
+  footer{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
+  footer a{color:#b23a1a}
+  @media (max-width:640px){table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{border-bottom:1px solid #f0e2cd;padding:8px 0}td{border:0;padding:3px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/hub.html">← 생활지식 연구소 링크 허브</a> · <a href="/2027-calendar.html">2027 캘린더</a></nav>
+
+  <header class="hero">
+    <h1>🔗 /go/ 공유 단축 링크</h1>
+    <p>짧은 주소로 공유하고, <code>?s=</code>·<code>?c=</code>만 붙이면 UTM이 자동으로 붙습니다. 외부 스크립트·쿠키 없이 정적 JavaScript 리다이렉트로 동작합니다.</p>
+  </header>
+
+  <h2>사용법</h2>
+  <div class="card">
+    <p style="margin-top:0">단축 주소 뒤에 <code>s</code>(source, 유입 채널)와 <code>c</code>(campaign, 캠페인 이름)를 붙이면 목적지 URL에 <code>utm_source</code>·<code>utm_medium</code>·<code>utm_campaign</code>으로 전달됩니다. <code>m</code>을 붙이면 <code>utm_medium</code>을 바꿀 수 있고(기본값 <code>referral</code>), 생략한 값은 <code>source=direct</code>·<code>campaign=단축이름</code>으로 채워집니다.</p>
+    <div class="example">https://funnydudeminseok8-a11y.github.io/go/hub/?s=threads&amp;c=2027-calendar<br>
+→ https://funnydudeminseok8-a11y.github.io/hub.html?utm_source=threads&amp;utm_medium=referral&amp;utm_campaign=2027-calendar</div>
+    <p class="muted" style="margin-bottom:0">URL이 길면 <a href="/en/utm-campaign-url-builder.html">UTM 캠페인 URL 생성기</a>에서 만들어도 됩니다.</p>
+  </div>
+
+  <div class="warn">
+    <b>클릭 집계 현황</b>: 이 github.io 저장소에는 현재 GA4·Cloudflare Web Analytics·GoatCounter·Plausible 같은 분석 스크립트가 연결되어 있지 않습니다. 그래서 지금은 /go/를 지난 클릭 수를 자동으로 셀 수 없고, UTM은 목적지 URL에 남아 있을 뿐입니다. 무료 분석 도구를 연결하면 그때부터 <code>utm_source</code>·<code>utm_campaign</code>별로 집계됩니다. (임의의 가짜 카운터나 외부 스크립트는 넣지 않았습니다.)
+  </div>
+
+  <h2>단축 링크 목록 <span class="muted">(목적지 HTTP 200 확인: 2026-12-31)</span></h2>
+  <div class="card" style="overflow-x:auto">
+    <table>
+      <thead><tr><th>단축 주소</th><th>내용</th><th>목적지</th></tr></thead>
+      <tbody>
+      <tr>
+        <td><a href="/go/hub/"><code>/go/hub/</code></a></td>
+        <td><b>링크 허브</b><br><span class="muted">생활지식 연구소 전체 링크 허브</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/hub.html" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/hub.html</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/en/"><code>/go/en/</code></a></td>
+        <td><b>영문 무료 도구 1,694종</b><br><span class="muted">Free English calculators &amp; converters</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/en/" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/en/</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/blog/"><code>/go/blog/</code></a></td>
+        <td><b>영문 블로그 Life Tools Blog</b><br><span class="muted">131 practical English articles</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/en/blog/" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/en/blog/</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/benefits/"><code>/go/benefits/</code></a></td>
+        <td><b>오늘의 지원금·혜택 보드</b><br><span class="muted">마감 임박순 지원금·혜택</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/daily-benefits.html" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/daily-benefits.html</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/kpass/"><code>/go/kpass/</code></a></td>
+        <td><b>K-패스·기후동행패스 비교 계산기</b><br><span class="muted">기본형·일반형·플러스형 환급 비교</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/kpass-climate-compare.html" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/kpass-climate-compare.html</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/calendar/"><code>/go/calendar/</code></a></td>
+        <td><b>2027 공휴일·마감 캘린더 (.ics)</b><br><span class="muted">2027 공휴일 24일·마감 일정 .ics</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/2027-calendar.html" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/2027-calendar.html</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/embed/"><code>/go/embed/</code></a></td>
+        <td><b>2027 달라지는 제도 임베드 위젯</b><br><span class="muted">최저임금·공휴일·K-패스 카드 코드</span></td>
+        <td><a href="https://funnydudeminseok8-a11y.github.io/2027-embed-widget.html" target="_blank" rel="noopener noreferrer">https://funnydudeminseok8-a11y.github.io/2027-embed-widget.html</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/gumroad/"><code>/go/gumroad/</code></a></td>
+        <td><b>Gumroad — 공휴일·최저임금 데이터셋</b><br><span class="muted">유료 전자책·템플릿(선택)</span></td>
+        <td><a href="https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset" target="_blank" rel="noopener noreferrer">https://minseokster2.gumroad.com/l/korea-holidays-minimum-wage-dataset</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/bmac/"><code>/go/bmac/</code></a></td>
+        <td><b>Buy Me a Coffee — 후원</b><br><span class="muted">선택 후원</span></td>
+        <td><a href="https://buymeacoffee.com/livinglab" target="_blank" rel="noopener noreferrer">https://buymeacoffee.com/livinglab</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/stibee/"><code>/go/stibee/</code></a></td>
+        <td><b>스티비 뉴스레터 구독</b><br><span class="muted">격주 무료 뉴스레터 구독 페이지</span></td>
+        <td><a href="https://page.stibee.com/subscriptions/538623" target="_blank" rel="noopener noreferrer">https://page.stibee.com/subscriptions/538623</a></td>
+      </tr>
+      <tr>
+        <td><a href="/go/tistory/"><code>/go/tistory/</code></a></td>
+        <td><b>티스토리 블로그 — 생활지식 연구소</b><br><span class="muted">지원금·연말정산·노후 글</span></td>
+        <td><a href="https://funnydude.tistory.com/" target="_blank" rel="noopener noreferrer">https://funnydude.tistory.com/</a></td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-bottom:0"><code>/go/tistory/</code>는 위 목록에 없는 추가 단축입니다. 외부 목적지(Gumroad·Buy Me a Coffee·스티비)는 저장소에 이미 쓰던 링크(스티비는 2026-12-29 세팅 보고의 공개 구독 주소)를 2026-12-31에 HTTP 200으로 확인한 뒤 연결했습니다.</p>
+  </div>
+
+  <h2>관련 페이지</h2>
+  <div class="card">
+    <div class="links">
+      <a href="/hub.html">🔗 링크 허브</a>
+      <a href="/2027-calendar.html">📅 2027 공휴일·마감 캘린더</a>
+      <a href="/2027-embed-widget.html">🧩 2027 제도 위젯</a>
+      <a href="/llms.txt">🤖 llms.txt (AI 검색용 안내)</a>
+      <a href="/en/utm-campaign-url-builder.html">🔗 UTM URL 생성기</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>단축 페이지는 검색엔진 색인에서 제외(noindex)되며, 목적지로 302 없이 정적 리다이렉트됩니다.<br>
+    <a href="/privacy.html">개인정보처리방침</a> · <a href="/hub.html">생활지식 연구소 홈</a></p>
+  </footer>
+</div>
+</body>
+</html>

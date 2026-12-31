@@ -1,0 +1,347 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Living Lab//KR 2027 Holidays and Deadlines//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:대한민국 2027 공휴일·마감 캘린더
+X-WR-CALDESC:2027년 관공서 공휴일(우주항공청 2027년 월력요
+ 항)과 2026-12-31 기준 마감이 남은 신청 일정. 생활지식 연
+ 구소(무료·출처 표기).
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270101@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:신정(1월 1일)
+DESCRIPTION:2027년 공휴일 · 요일: 금요일 · 새해 첫날 · 근
+ 거: 규정 제2조 제3호 · 출처: 우주항공청 「2027년 월력
+ 요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-deadline-national-scholarship@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:마감: 2027학년도 1학기 국가장학금 1차 신청
+DESCRIPTION:주관: 한국장학재단 · 2026년 11월 24일부터 2027년
+  1월 7일 18시까지 1차 신청을 받습니다. 서류 제출과 가
+ 구원 동의는 2027년 1월 14일 18시까지입니다. · 대상: 대
+ 학생·대학원생 (지원구간 산정 대상) · 주의: 재학생은 
+ 1차 신청이 원칙이고\, 구제신청은 재학 중 2회로 제한됩
+ 니다. 지원구간 산정에 약 8주가 걸려 조기 신청이 유리
+ 합니다. · 신청·확인: https://www.kosaf.go.kr · 출처: 생활지
+ 식 연구소 지원금 보드(2026-12-31 기준). 신청 전 공식 사
+ 이트 최신 공고 확인.
+URL:https://www.kosaf.go.kr
+CATEGORIES:마감
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-deadline-year-end-tax-consent@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:마감: 연말정산 간소화 자료 일괄제공 동의
+DESCRIPTION:주관: 국세청 · 회사가 근로자 명단을 2027년 1월
+  14일까지 등록하면\, 근로자는 1월 19일까지 홈택스에서 
+ 동의만 하면 됩니다. 국세청이 1월 20일부터 회사에 자료
+ 를 제공합니다. · 대상: 일괄제공 서비스를 신청한 회사
+ 의 근로자 · 주의: 회사가 신청하지 않았다면 해당 없습
+ 니다. 이직했거나 부양가족이 바뀌었다면 다시 확인하
+ 세요. · 신청·확인: https://nts.go.kr · 출처: 생활지식 연
+ 구소 지원금 보드(2026-12-31 기준). 신청 전 공식 사이트 
+ 최신 공고 확인.
+URL:https://nts.go.kr
+CATEGORIES:마감
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270206@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:설날 연휴(설날 전날)
+DESCRIPTION:2027년 공휴일 · 요일: 토요일 · 음력 12월 말일\,
+  토요일과 겹침 · 근거: 규정 제2조 제4호 · 출처: 우주
+ 항공청 「2027년 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270207@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:설날
+DESCRIPTION:2027년 공휴일 · 요일: 일요일 · 음력 1월 1일\, 
+ 일요일과 겹침 · 근거: 규정 제2조 제4호 · 출처: 우주항
+ 공청 「2027년 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270208@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270209
+SUMMARY:설날 연휴(설날 다음 날)
+DESCRIPTION:2027년 공휴일 · 요일: 월요일 · 음력 1월 2일 · 
+ 근거: 규정 제2조 제4호 · 출처: 우주항공청 「2027년 월
+ 력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270209@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270210
+SUMMARY:대체공휴일(설날)
+DESCRIPTION:2027년 대체공휴일 · 요일: 화요일 · 대체 대상: 
+ 2027-02-07 · 설날이 일요일이라 다음 첫 비공휴일 · 근거:
+  규정 제3조 제1항 제2호 · 출처: 우주항공청 「2027년 월
+ 력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270301@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:삼일절
+DESCRIPTION:2027년 공휴일 · 요일: 월요일 · 근거: 규정 제2
+ 조 제2호(국경일) · 출처: 우주항공청 「2027년 월력요항
+ 」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270501@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:노동절
+DESCRIPTION:2027년 공휴일 · 요일: 토요일 · 토요일과 겹침 
+ · 근거: 규정 제2조 제6호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270503@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270503
+DTEND;VALUE=DATE:20270504
+SUMMARY:대체공휴일(노동절)
+DESCRIPTION:2027년 대체공휴일 · 요일: 월요일 · 대체 대상: 
+ 2027-05-01 · 노동절이 토요일이라 다음 첫 비공휴일 · 근
+ 거: 규정 제3조 제1항 제1호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270505@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:어린이날
+DESCRIPTION:2027년 공휴일 · 요일: 수요일 · 근거: 규정 제2
+ 조 제7호 · 출처: 우주항공청 「2027년 월력요항」(공고 
+ 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270513@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:부처님오신날
+DESCRIPTION:2027년 공휴일 · 요일: 목요일 · 음력 4월 8일 · 
+ 근거: 규정 제2조 제5호 · 출처: 우주항공청 「2027년 월
+ 력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270606@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270606
+DTEND;VALUE=DATE:20270607
+SUMMARY:현충일
+DESCRIPTION:2027년 공휴일 · 요일: 일요일 · 일요일과 겹치
+ 지만 대체공휴일 대상이 아님 · 근거: 규정 제2조 제8호 
+ · 출처: 우주항공청 「2027년 월력요항」(공고 제2026-0078
+ 호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270717@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:제헌절
+DESCRIPTION:2027년 공휴일 · 요일: 토요일 · 토요일과 겹침 
+ · 근거: 규정 제2조 제2호(국경일) · 출처: 우주항공청 
+ 「2027년 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270719@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270719
+DTEND;VALUE=DATE:20270720
+SUMMARY:대체공휴일(제헌절)
+DESCRIPTION:2027년 대체공휴일 · 요일: 월요일 · 대체 대상: 
+ 2027-07-17 · 제헌절이 토요일이라 다음 첫 비공휴일 · 근
+ 거: 규정 제3조 제1항 제1호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270815@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+SUMMARY:광복절
+DESCRIPTION:2027년 공휴일 · 요일: 일요일 · 일요일과 겹침 
+ · 근거: 규정 제2조 제2호(국경일) · 출처: 우주항공청 
+ 「2027년 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270816@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:대체공휴일(광복절)
+DESCRIPTION:2027년 대체공휴일 · 요일: 월요일 · 대체 대상: 
+ 2027-08-15 · 광복절이 일요일이라 다음 첫 비공휴일 · 근
+ 거: 규정 제3조 제1항 제1호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270914@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:추석 연휴(추석 전날)
+DESCRIPTION:2027년 공휴일 · 요일: 화요일 · 음력 8월 14일 · 
+ 근거: 규정 제2조 제9호 · 출처: 우주항공청 「2027년 월
+ 력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270915@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:추석
+DESCRIPTION:2027년 공휴일 · 요일: 수요일 · 음력 8월 15일 · 
+ 근거: 규정 제2조 제9호 · 출처: 우주항공청 「2027년 월
+ 력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20270916@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:추석 연휴(추석 다음 날)
+DESCRIPTION:2027년 공휴일 · 요일: 목요일 · 음력 8월 16일 · 
+ 근거: 규정 제2조 제9호 · 출처: 우주항공청 「2027년 월
+ 력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20271003@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:개천절
+DESCRIPTION:2027년 공휴일 · 요일: 일요일 · 일요일과 겹침 
+ · 근거: 규정 제2조 제2호(국경일) · 출처: 우주항공청 
+ 「2027년 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20271004@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271005
+SUMMARY:대체공휴일(개천절)
+DESCRIPTION:2027년 대체공휴일 · 요일: 월요일 · 대체 대상: 
+ 2027-10-03 · 개천절이 일요일이라 다음 첫 비공휴일 · 근
+ 거: 규정 제3조 제1항 제1호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20271009@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:한글날
+DESCRIPTION:2027년 공휴일 · 요일: 토요일 · 토요일과 겹침 
+ · 근거: 규정 제2조 제2호(국경일) · 출처: 우주항공청 
+ 「2027년 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20271011@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:대체공휴일(한글날)
+DESCRIPTION:2027년 대체공휴일 · 요일: 월요일 · 대체 대상: 
+ 2027-10-09 · 한글날이 토요일이라 다음 첫 비공휴일 · 근
+ 거: 규정 제3조 제1항 제1호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20271225@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:기독탄신일
+DESCRIPTION:2027년 공휴일 · 요일: 토요일 · 토요일과 겹침 
+ · 근거: 규정 제2조 제10호 · 출처: 우주항공청 「2027년 
+ 월력요항」(공고 제2026-0078호)
+CATEGORIES:공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kr-2027-holiday-20271227@funnydudeminseok8-a11y.github.io
+DTSTAMP:20261231T124519Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:대체공휴일(기독탄신일)
+DESCRIPTION:2027년 대체공휴일 · 요일: 월요일 · 대체 대상: 
+ 2027-12-25 · 기독탄신일이 토요일이라 다음 첫 비공휴일 
+ · 근거: 규정 제3조 제1항 제1호 · 출처: 우주항공청 「20
+ 27년 월력요항」(공고 제2026-0078호)
+CATEGORIES:대체공휴일
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
