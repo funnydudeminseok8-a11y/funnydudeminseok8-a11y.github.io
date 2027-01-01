@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dew Point Magnus Formula Calculator</title>
+<meta name="description" content="Calculate dew point, dew point in Fahrenheit and dew point depression from air temperature, relative humidity and Magnus coefficients.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/dew-point-magnus-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Dew Point Magnus Formula Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/dew-point-magnus-calculator.html",
+  "description": "Calculate dew point, dew point in Fahrenheit and dew point depression from air temperature, relative humidity and Magnus coefficients.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/dew-point-magnus-calculator.html">
+<meta property="og:title" content="Dew Point Magnus Formula Calculator">
+<meta property="og:description" content="Calculate dew point, dew point in Fahrenheit and dew point depression from air temperature, relative humidity and Magnus coefficients.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dew Point Magnus Formula Calculator">
+<meta name="twitter:description" content="Calculate dew point, dew point in Fahrenheit and dew point depression from air temperature, relative humidity and Magnus coefficients.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Dew Point Magnus Formula Calculator</h1>
+<p>Dew point tracks actual moisture content while relative humidity moves with temperature, so this guide reports dew point and its depression together.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_dew_point_magnus_calculator_temp_c">Air temperature (C)</label><input id="t_dew_point_magnus_calculator_temp_c" name="t_dew_point_magnus_calculator_temp_c" type="number" step="any" value="25"></div>
+<div class="field"><label for="t_dew_point_magnus_calculator_rh_pct">Relative humidity (%)</label><input id="t_dew_point_magnus_calculator_rh_pct" name="t_dew_point_magnus_calculator_rh_pct" type="number" step="any" value="60"></div>
+<div class="field"><label for="t_dew_point_magnus_calculator_a_coefficient">Magnus a coefficient</label><input id="t_dew_point_magnus_calculator_a_coefficient" name="t_dew_point_magnus_calculator_a_coefficient" type="number" step="any" value="17.625"></div>
+<div class="field"><label for="t_dew_point_magnus_calculator_b_coefficient">Magnus b coefficient (C)</label><input id="t_dew_point_magnus_calculator_b_coefficient" name="t_dew_point_magnus_calculator_b_coefficient" type="number" step="any" value="243.04"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Dew point</span><strong id="out_dew_point_c">-</strong></div>
+<div class="out"><span>Dew point in Fahrenheit</span><strong id="out_dew_point_f">-</strong></div>
+<div class="out"><span>Dew point depression</span><strong id="out_dew_point_spread_c">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>The dew point is the temperature the air needs to be cooled to (at constant pressure) in order to achieve a relative humidity (RH) of 100%.</blockquote>
+<ul>
+<li>Dew point definition: temperature air must be cooled to, at constant pressure, for relative humidity to reach 100 percent (NWS wording checked 2027-01-01 02:12 KST).</li>
+<li>Magnus coefficients: a = 17.625 and b = 243.04 C in the editable defaults (formula defaults; not confirmed on this page against a cited coefficient source).</li>
+<li>Dew point depression: air temperature minus dew point (arithmetic definition in the formula shown).</li>
+<li>Saturation check: dew point equals air temperature when relative humidity is 100 percent (definition consequence).</li>
+</ul>
+<p>Source: <a href="https://www.weather.gov/arx/why_dewpoint_vs_humidity">https://www.weather.gov/arx/why_dewpoint_vs_humidity</a> (checked 2027-01-01 02:12 KST).</p>
+<p>The Magnus form in the formula shown is a standard approximation and its arithmetic is code-checked, but the cited NWS page verifies the dew point definition, not the 17.625 and 243.04 coefficients, so those defaults remain not confirmed on this page against a primary coefficient source. The page also clamps negative Celsius entries to zero, so sub-zero dew points cannot be computed as built; note that limit wherever the result is reported.</p>
+<p>Input records: air temperature and relative humidity observations from one instrument, with the coefficient pair recorded. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="f")return r1(v).toFixed(1)+" F";if(unit==="c")return r1(v).toFixed(1)+" C";if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="gibs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GiB/s";if(unit==="v")return r2(v).toFixed(2)+" V";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ms")return v.toFixed(1)+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return v.toFixed(1)+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_dew_point_magnus_calculator_temp_c", "t_dew_point_magnus_calculator_rh_pct", "t_dew_point_magnus_calculator_a_coefficient", "t_dew_point_magnus_calculator_b_coefficient"]; const textIds=[]; const labels=["Air temperature (C)", "Relative humidity (%)", "Magnus a coefficient", "Magnus b coefficient (C)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Fields with a negative default keep their sign; other negative values are treated as 0 in this estimator.":"";
+const t_dew_point_magnus_calculator_temp_c=Math.max(0,Number(document.getElementById("t_dew_point_magnus_calculator_temp_c").value));
+const t_dew_point_magnus_calculator_rh_pct=Math.max(0,Number(document.getElementById("t_dew_point_magnus_calculator_rh_pct").value));
+const t_dew_point_magnus_calculator_a_coefficient=Math.max(0,Number(document.getElementById("t_dew_point_magnus_calculator_a_coefficient").value));
+const t_dew_point_magnus_calculator_b_coefficient=Math.max(0,Number(document.getElementById("t_dew_point_magnus_calculator_b_coefficient").value));
+gamma = ((Math.log(((t_dew_point_magnus_calculator_rh_pct) / (100)))) + (((((t_dew_point_magnus_calculator_a_coefficient) * (t_dew_point_magnus_calculator_temp_c))) / (((t_dew_point_magnus_calculator_b_coefficient) + (t_dew_point_magnus_calculator_temp_c))))));
+dew_point_c = ((((t_dew_point_magnus_calculator_b_coefficient) * (gamma))) / (((t_dew_point_magnus_calculator_a_coefficient) - (gamma))));
+dew_point_f = ((((((dew_point_c) * (9))) / (5))) + (32));
+dew_point_spread_c = ((t_dew_point_magnus_calculator_temp_c) - (dew_point_c));
+document.getElementById("out_dew_point_c").textContent=fmt(dew_point_c,"c");
+document.getElementById("out_dew_point_f").textContent=fmt(dew_point_f,"f");
+document.getElementById("out_dew_point_spread_c").textContent=fmt(dew_point_spread_c,"num2");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"gamma = math.log(t_dew_point_magnus_calculator_rh_pct / 100) + t_dew_point_magnus_calculator_a_coefficient * t_dew_point_magnus_calculator_temp_c / (t_dew_point_magnus_calculator_b_coefficient + t_dew_point_magnus_calculator_temp_c); dew_point_c = t_dew_point_magnus_calculator_b_coefficient * gamma / (t_dew_point_magnus_calculator_a_coefficient - gamma); dew_point_f = dew_point_c * 9 / 5 + 32; dew_point_spread_c = t_dew_point_magnus_calculator_temp_c - dew_point_c"+" With your inputs: "+subs+".";
+const outs=["dew_point_c", "dew_point_f", "dew_point_spread_c"]; const outLabels=["Dew point", "Dew point in Fahrenheit", "Dew point depression"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

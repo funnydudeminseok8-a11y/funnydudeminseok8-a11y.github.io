@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIOSH Lifting Equation Recommended Weight Limit</title>
+<meta name="description" content="Compute the NIOSH lifting equation recommended weight limit from six multipliers and your load, showing lifting index, risk band and horizontal multiplier.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/niosh-lifting-equation-rwl-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "NIOSH Lifting Equation Recommended Weight Limit",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/niosh-lifting-equation-rwl-calculator.html",
+  "description": "Compute the NIOSH lifting equation recommended weight limit from six multipliers and your load, showing lifting index, risk band and horizontal multiplier.",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/niosh-lifting-equation-rwl-calculator.html">
+<meta property="og:title" content="NIOSH Lifting Equation Recommended Weight Limit">
+<meta property="og:description" content="Compute the NIOSH lifting equation recommended weight limit from six multipliers and your load, showing lifting index, risk band and horizontal multiplier.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NIOSH Lifting Equation Recommended Weight Limit">
+<meta name="twitter:description" content="Compute the NIOSH lifting equation recommended weight limit from six multipliers and your load, showing lifting index, risk band and horizontal multiplier.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>NIOSH Lifting Equation Recommended Weight Limit</h1>
+<p>This page computes the Recommended Weight Limit at the lift origin from the six multipliers, and states which inputs the equation still needs from its tables rather than from measurement.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_niosh_lifting_equation_rwl_load_constant">Load constant (kg)</label><input id="t_niosh_lifting_equation_rwl_load_constant" name="t_niosh_lifting_equation_rwl_load_constant" type="number" step="any" value="23"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_horizontal_distance_cm">Horizontal distance of the load from the body (cm)</label><input id="t_niosh_lifting_equation_rwl_horizontal_distance_cm" name="t_niosh_lifting_equation_rwl_horizontal_distance_cm" type="number" step="any" value="35"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_vertical_height_cm">Vertical height of the hands at the origin (cm)</label><input id="t_niosh_lifting_equation_rwl_vertical_height_cm" name="t_niosh_lifting_equation_rwl_vertical_height_cm" type="number" step="any" value="70"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_vertical_travel_cm">Vertical travel distance (cm)</label><input id="t_niosh_lifting_equation_rwl_vertical_travel_cm" name="t_niosh_lifting_equation_rwl_vertical_travel_cm" type="number" step="any" value="20"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_asymmetry_angle_deg">Asymmetry angle (degrees)</label><input id="t_niosh_lifting_equation_rwl_asymmetry_angle_deg" name="t_niosh_lifting_equation_rwl_asymmetry_angle_deg" type="number" step="any" value="30"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_object_handle_quality">Coupling multiplier (0.9-1.0)</label><input id="t_niosh_lifting_equation_rwl_object_handle_quality" name="t_niosh_lifting_equation_rwl_object_handle_quality" type="number" step="any" value="0.95"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_frequency_multiplier">Frequency multiplier (0.7-1.0)</label><input id="t_niosh_lifting_equation_rwl_frequency_multiplier" name="t_niosh_lifting_equation_rwl_frequency_multiplier" type="number" step="any" value="0.88"></div>
+<div class="field"><label for="t_niosh_lifting_equation_rwl_actual_load_kg">Actual load lifted (kg)</label><input id="t_niosh_lifting_equation_rwl_actual_load_kg" name="t_niosh_lifting_equation_rwl_actual_load_kg" type="number" step="any" value="18"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Recommended Weight Limit</span><strong id="out_rwl_kg">-</strong></div>
+<div class="out"><span>Lifting Index</span><strong id="out_lifting_index">-</strong></div>
+<div class="out"><span>Risk level</span><strong id="out_risk_level">-</strong></div>
+<div class="out"><span>Horizontal multiplier</span><strong id="out_horizontal_multiplier">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>The NIOSH lifting equation is a tool for assessing the physical stress of two-handed manual lifting tasks.</blockquote>
+<ul>
+<li>Load constant: 23 kg in SI units, 51 lb in US customary units (NIOSH lifting equation definitions table, CDC Stacks copy checked 2026-12-31).</li>
+<li>Horizontal multiplier: 25 divided by H in centimetres (NIOSH lifting equation definitions table, checked 2026-12-31).</li>
+<li>Distance and asymmetry multipliers: 0.82 plus 4.5 over D, and 1 minus 0.0032 times the asymmetry angle (NIOSH lifting equation definitions table, checked 2026-12-31).</li>
+<li>Frequency and coupling multipliers: Taken from the equation tables, entered here as values (NIOSH lifting equation definitions table, checked 2026-12-31).</li>
+</ul>
+<p>Source: <a href="http://stacks.cdc.gov/view/cdc/197620/cdc_197620_DS1.pdf">http://stacks.cdc.gov/view/cdc/197620/cdc_197620_DS1.pdf</a> (checked 2026-12-31 16:01 KST).</p>
+<p>The referenced CDC page returned HTTP 404 when checked on 2026-12-31, so the definitions were verified against a CDC Stacks copy of the equation tables instead. This page evaluates the origin only, caps each computed multiplier at 1, and labels Lifting Index bands Low, Moderate and High, which is an example labelling not confirmed on this page.</p>
+<p>Input records: your lifting task measurements and the frequency and coupling multiplier tables from the applications manual. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;const x=Math.abs(v)*100;const f=Math.floor(x);const d=x-f;let r;if(d===0.5)r=(f%2===0?f:f+1);else if(d>0.5)r=f+1;else r=f;return s*r/100;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_niosh_lifting_equation_rwl_load_constant", "t_niosh_lifting_equation_rwl_horizontal_distance_cm", "t_niosh_lifting_equation_rwl_vertical_height_cm", "t_niosh_lifting_equation_rwl_vertical_travel_cm", "t_niosh_lifting_equation_rwl_asymmetry_angle_deg", "t_niosh_lifting_equation_rwl_object_handle_quality", "t_niosh_lifting_equation_rwl_frequency_multiplier", "t_niosh_lifting_equation_rwl_actual_load_kg"]; const textIds=[]; const labels=["Load constant (kg)", "Horizontal distance of the load from the body (cm)", "Vertical height of the hands at the origin (cm)", "Vertical travel distance (cm)", "Asymmetry angle (degrees)", "Coupling multiplier (0.9-1.0)", "Frequency multiplier (0.7-1.0)", "Actual load lifted (kg)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_niosh_lifting_equation_rwl_load_constant=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_load_constant").value));
+const t_niosh_lifting_equation_rwl_horizontal_distance_cm=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_horizontal_distance_cm").value));
+const t_niosh_lifting_equation_rwl_vertical_height_cm=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_vertical_height_cm").value));
+const t_niosh_lifting_equation_rwl_vertical_travel_cm=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_vertical_travel_cm").value));
+const t_niosh_lifting_equation_rwl_asymmetry_angle_deg=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_asymmetry_angle_deg").value));
+const t_niosh_lifting_equation_rwl_object_handle_quality=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_object_handle_quality").value));
+const t_niosh_lifting_equation_rwl_frequency_multiplier=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_frequency_multiplier").value));
+const t_niosh_lifting_equation_rwl_actual_load_kg=Math.max(0,Number(document.getElementById("t_niosh_lifting_equation_rwl_actual_load_kg").value));
+horizontal_multiplier = Math.max(0,Math.min(1,((25) / (Math.max(1,t_niosh_lifting_equation_rwl_horizontal_distance_cm)))));
+vertical_multiplier = Math.max(0,Math.min(1,((1) - (((0.003) * (Math.abs(((t_niosh_lifting_equation_rwl_vertical_height_cm) - (75)))))))));
+distance_multiplier = Math.max(0,Math.min(1,((0.82) + (((4.5) / (Math.max(1,t_niosh_lifting_equation_rwl_vertical_travel_cm)))))));
+asymmetry_multiplier = Math.max(0,((1) - (((0.0032) * (t_niosh_lifting_equation_rwl_asymmetry_angle_deg)))));
+rwl_kg = ((((((((((((t_niosh_lifting_equation_rwl_load_constant) * (horizontal_multiplier))) * (vertical_multiplier))) * (distance_multiplier))) * (asymmetry_multiplier))) * (t_niosh_lifting_equation_rwl_object_handle_quality))) * (t_niosh_lifting_equation_rwl_frequency_multiplier));
+lifting_index = ((t_niosh_lifting_equation_rwl_actual_load_kg) / (Math.max(0.01,rwl_kg)));
+risk_level = ((((lifting_index < 1))) ? ("Low") : (((((lifting_index < 3))) ? ("Moderate") : ("High"))));
+document.getElementById("out_rwl_kg").textContent=fmt(rwl_kg,"num2");
+document.getElementById("out_lifting_index").textContent=fmt(lifting_index,"num2");
+document.getElementById("out_risk_level").textContent=fmt(risk_level,"text");
+document.getElementById("out_horizontal_multiplier").textContent=fmt(horizontal_multiplier,"num2");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"horizontal_multiplier = Math.max(0, min(1, 25 / Math.max(1, t_niosh_lifting_equation_rwl_horizontal_distance_cm))); vertical_multiplier = Math.max(0, min(1, 1 - 0.003 * abs(t_niosh_lifting_equation_rwl_vertical_height_cm - 75))); distance_multiplier = Math.max(0, min(1, 0.82 + 4.5 / Math.max(1, t_niosh_lifting_equation_rwl_vertical_travel_cm))); asymmetry_multiplier = Math.max(0, 1 - 0.0032 * t_niosh_lifting_equation_rwl_asymmetry_angle_deg); rwl_kg = t_niosh_lifting_equation_rwl_load_constant * horizontal_multiplier * vertical_multiplier * distance_multiplier * asymmetry_multiplier * t_niosh_lifting_equation_rwl_object_handle_quality * t_niosh_lifting_equation_rwl_frequency_multiplier; lifting_index = t_niosh_lifting_equation_rwl_actual_load_kg / Math.max(0.01, rwl_kg); risk_level = \"Low\" if lifting_index < 1 else (\"Moderate\" if lifting_index < 3 else \"High\")"+" With your inputs: "+subs+".";
+const outs=["rwl_kg", "lifting_index", "risk_level", "horizontal_multiplier"]; const outLabels=["Recommended Weight Limit", "Lifting Index", "Risk level", "Horizontal multiplier"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

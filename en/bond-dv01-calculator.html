@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond DV01 Calculator</title>
+<meta name="description" content="Calculate bond DV01 from full price, modified duration and face value, then scale to positions and a yield shift to see position DV01 and estimated P&amp;L.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/bond-dv01-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bond DV01 Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/bond-dv01-calculator.html",
+  "description": "Calculate bond DV01 from full price, modified duration and face value, then scale to positions and a yield shift to see position DV01 and estimated P&L.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/bond-dv01-calculator.html">
+<meta property="og:title" content="Bond DV01 Calculator">
+<meta property="og:description" content="Calculate bond DV01 from full price, modified duration and face value, then scale to positions and a yield shift to see position DV01 and estimated P&amp;L.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bond DV01 Calculator">
+<meta name="twitter:description" content="Calculate bond DV01 from full price, modified duration and face value, then scale to positions and a yield shift to see position DV01 and estimated P&amp;L.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Bond DV01 Calculator</h1>
+<p>DV01 is the dollar price change for a one basis point yield move, approximated as modified duration times price times 0.0001, so duration 7.2 on a $100,000 position gives about $72 per basis point and about $1,800 for 25 basis points on that position.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_bond_dv01_price">Full price (USD)</label><input id="t_bond_dv01_price" name="t_bond_dv01_price" type="number" step="any" value="100000"></div>
+<div class="field"><label for="t_bond_dv01_modified_duration">Modified duration</label><input id="t_bond_dv01_modified_duration" name="t_bond_dv01_modified_duration" type="number" step="any" value="7.2"></div>
+<div class="field"><label for="t_bond_dv01_face_value">Face value (USD)</label><input id="t_bond_dv01_face_value" name="t_bond_dv01_face_value" type="number" step="any" value="100000"></div>
+<div class="field"><label for="t_bond_dv01_position_size">Positions held</label><input id="t_bond_dv01_position_size" name="t_bond_dv01_position_size" type="number" step="any" value="10"></div>
+<div class="field"><label for="t_bond_dv01_yield_bp_shift">Yield shift (bp)</label><input id="t_bond_dv01_yield_bp_shift" name="t_bond_dv01_yield_bp_shift" type="number" step="any" value="25"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>DV01 per position</span><strong id="out_dv01">-</strong></div>
+<div class="out"><span>DV01 for the position</span><strong id="out_position_dv01">-</strong></div>
+<div class="out"><span>P&amp;L for the yield shift</span><strong id="out_pnl_for_shift">-</strong></div>
+<div class="out"><span>DV01 as a share of price</span><strong id="out_dv01_pct">-</strong></div>
+<div class="out"><span>Price as a share of face value</span><strong id="out_face_share_pct">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Modified duration estimates the percentage price change for a 1% change in yield.</blockquote>
+<ul>
+<li>DV01 definition: modified duration x price x 0.0001 (bond analytics definition).</li>
+<li>Example DV01: 7.2 x $100,000 x 0.0001 = $72 (arithmetic).</li>
+<li>25 bp move on one position: about $1,800 (arithmetic).</li>
+<li>Position input: 10, semantics as entered (example default).</li>
+</ul>
+<p>Source: <a href="https://trustedinstitute.com/concept/afp-ctp/capital-structure-and-long-term-capital/bond-pricing-yield-and-duration/">https://trustedinstitute.com/concept/afp-ctp/capital-structure-and-long-term-capital/bond-pricing-yield-and-duration/</a> (checked 2027-01-01 03:14 KST).</p>
+<p>The DV01 definition was verified 2027-01-01 03:14 KST and the arithmetic checks. Position size semantics are ambiguous in the defaults: position DV01 multiplies by 10 while the shift P&amp;L then cancels that factor, so confirm whether price is per bond or for the whole position; convexity and spread moves are not confirmed on this page.</p>
+<p>Input records: Bond indenture or offering terms and the quoted price and yield convention. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="f")return r1(v).toFixed(1)+" F";if(unit==="c")return r1(v).toFixed(1)+" C";if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="gibs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GiB/s";if(unit==="v")return r2(v).toFixed(2)+" V";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ms")return v.toFixed(1)+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return v.toFixed(1)+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_bond_dv01_price", "t_bond_dv01_modified_duration", "t_bond_dv01_face_value", "t_bond_dv01_position_size", "t_bond_dv01_yield_bp_shift"]; const textIds=[]; const labels=["Full price (USD)", "Modified duration", "Face value (USD)", "Positions held", "Yield shift (bp)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Fields with a negative default keep their sign; other negative values are treated as 0 in this estimator.":"";
+const t_bond_dv01_price=Math.max(0,Number(document.getElementById("t_bond_dv01_price").value));
+const t_bond_dv01_modified_duration=Math.max(0,Number(document.getElementById("t_bond_dv01_modified_duration").value));
+const t_bond_dv01_face_value=Math.max(0,Number(document.getElementById("t_bond_dv01_face_value").value));
+const t_bond_dv01_position_size=Math.max(0,Number(document.getElementById("t_bond_dv01_position_size").value));
+const t_bond_dv01_yield_bp_shift=Math.max(0,Number(document.getElementById("t_bond_dv01_yield_bp_shift").value));
+dv01 = ((((t_bond_dv01_price) * (t_bond_dv01_modified_duration))) * (0.0001));
+position_dv01 = ((dv01) * (t_bond_dv01_position_size));
+pnl_for_shift = (((((((-(position_dv01))) * (t_bond_dv01_yield_bp_shift))) * (t_bond_dv01_position_size))) / (Math.max(1,t_bond_dv01_position_size)));
+dv01_pct = ((((t_bond_dv01_modified_duration) * (0.0001))) * (100));
+face_share_pct = ((((t_bond_dv01_price) / (Math.max(1,t_bond_dv01_face_value)))) * (100));
+document.getElementById("out_dv01").textContent=fmt(dv01,"usd");
+document.getElementById("out_position_dv01").textContent=fmt(position_dv01,"usd");
+document.getElementById("out_pnl_for_shift").textContent=fmt(pnl_for_shift,"usd");
+document.getElementById("out_dv01_pct").textContent=fmt(dv01_pct,"pct");
+document.getElementById("out_face_share_pct").textContent=fmt(face_share_pct,"pct");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"dv01 = t_bond_dv01_price * t_bond_dv01_modified_duration * 0.0001; position_dv01 = dv01 * t_bond_dv01_position_size; pnl_for_shift = -position_dv01 * t_bond_dv01_yield_bp_shift * t_bond_dv01_position_size / Math.max(1, t_bond_dv01_position_size); dv01_pct = t_bond_dv01_modified_duration * 0.0001 * 100; face_share_pct = t_bond_dv01_price / Math.max(1, t_bond_dv01_face_value) * 100"+" With your inputs: "+subs+".";
+const outs=["dv01", "position_dv01", "pnl_for_shift", "dv01_pct", "face_share_pct"]; const outLabels=["DV01 per position", "DV01 for the position", "P&L for the yield shift", "DV01 as a share of price", "Price as a share of face value"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

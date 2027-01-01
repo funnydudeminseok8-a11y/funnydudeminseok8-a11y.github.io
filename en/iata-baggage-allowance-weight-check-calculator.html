@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airline Checked Baggage Allowance Calculator</title>
+<meta name="description" content="Compare checked baggage weight with an allowance per bag and excess charge per kg, showing excess weight, charge, per-passenger cost and average bag weight.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/iata-baggage-allowance-weight-check-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Airline Checked Baggage Allowance Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/iata-baggage-allowance-weight-check-calculator.html",
+  "description": "Compare checked baggage weight with an allowance per bag and excess charge per kg, showing excess weight, charge, per-passenger cost and average bag weight.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/iata-baggage-allowance-weight-check-calculator.html">
+<meta property="og:title" content="Airline Checked Baggage Allowance Calculator">
+<meta property="og:description" content="Compare checked baggage weight with an allowance per bag and excess charge per kg, showing excess weight, charge, per-passenger cost and average bag weight.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Airline Checked Baggage Allowance Calculator">
+<meta name="twitter:description" content="Compare checked baggage weight with an allowance per bag and excess charge per kg, showing excess weight, charge, per-passenger cost and average bag weight.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Airline Checked Baggage Allowance Calculator</h1>
+<p>There is no single allowance: the arithmetic only works once the fare allowance per bag and the excess rate from your booking are entered.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_iata_baggage_allowance_weight_check_passengers">Passengers on the booking</label><input id="t_iata_baggage_allowance_weight_check_passengers" name="t_iata_baggage_allowance_weight_check_passengers" type="number" step="any" value="2"></div>
+<div class="field"><label for="t_iata_baggage_allowance_weight_check_checked_bags">Checked bags</label><input id="t_iata_baggage_allowance_weight_check_checked_bags" name="t_iata_baggage_allowance_weight_check_checked_bags" type="number" step="any" value="3"></div>
+<div class="field"><label for="t_iata_baggage_allowance_weight_check_actual_weight_kg">Total checked weight (kg)</label><input id="t_iata_baggage_allowance_weight_check_actual_weight_kg" name="t_iata_baggage_allowance_weight_check_actual_weight_kg" type="number" step="any" value="68"></div>
+<div class="field"><label for="t_iata_baggage_allowance_weight_check_allowance_kg_per_bag">Allowance per checked bag (kg)</label><input id="t_iata_baggage_allowance_weight_check_allowance_kg_per_bag" name="t_iata_baggage_allowance_weight_check_allowance_kg_per_bag" type="number" step="any" value="23"></div>
+<div class="field"><label for="t_iata_baggage_allowance_weight_check_charge_per_kg_eur">Excess charge per kg (EUR)</label><input id="t_iata_baggage_allowance_weight_check_charge_per_kg_eur" name="t_iata_baggage_allowance_weight_check_charge_per_kg_eur" type="number" step="any" value="12"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Allowed checked weight</span><strong id="out_allowed_weight_kg">-</strong></div>
+<div class="out"><span>Excess weight</span><strong id="out_excess_weight_kg">-</strong></div>
+<div class="out"><span>Excess baggage charge</span><strong id="out_excess_charge_eur">-</strong></div>
+<div class="out"><span>Within the allowance</span><strong id="out_within_allowance">-</strong></div>
+<div class="out"><span>Charge per passenger</span><strong id="out_charge_per_passenger_eur">-</strong></div>
+<div class="out"><span>Average bag weight</span><strong id="out_average_bag_weight_kg">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Allowance per checked bag and excess charge are entered values from the booking</blockquote>
+<ul>
+<li>Allowed weight in this check: checked bags multiplied by the entered allowance per bag (arithmetic definition).</li>
+<li>Excess weight: total checked weight minus allowed weight, floored at zero (arithmetic definition).</li>
+<li>Excess charge: excess weight multiplied by the entered charge per kilogram (arithmetic definition).</li>
+<li>Universal allowance or rate: none asserted; fare rules govern not confirmed on this page (booking conditions).</li>
+</ul>
+<p>Source: <a href="https://www.iata.org/en/">https://www.iata.org/en/</a> (checked 2026-12-31 16:47 KST).</p>
+<p>Flag: the 23 kg allowance and 12 EUR per kilogram defaults are editable examples, not an IATA or airline figure verified in this run. Piece-concept and weight-concept fares, pooling and per-bag caps are not modelled.</p>
+<p>Input records: the booking fare rules, bag count and scale weights. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_iata_baggage_allowance_weight_check_passengers", "t_iata_baggage_allowance_weight_check_checked_bags", "t_iata_baggage_allowance_weight_check_actual_weight_kg", "t_iata_baggage_allowance_weight_check_allowance_kg_per_bag", "t_iata_baggage_allowance_weight_check_charge_per_kg_eur"]; const textIds=[]; const labels=["Passengers on the booking", "Checked bags", "Total checked weight (kg)", "Allowance per checked bag (kg)", "Excess charge per kg (EUR)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_iata_baggage_allowance_weight_check_passengers=Math.max(0,Number(document.getElementById("t_iata_baggage_allowance_weight_check_passengers").value));
+const t_iata_baggage_allowance_weight_check_checked_bags=Math.max(0,Number(document.getElementById("t_iata_baggage_allowance_weight_check_checked_bags").value));
+const t_iata_baggage_allowance_weight_check_actual_weight_kg=Math.max(0,Number(document.getElementById("t_iata_baggage_allowance_weight_check_actual_weight_kg").value));
+const t_iata_baggage_allowance_weight_check_allowance_kg_per_bag=Math.max(0,Number(document.getElementById("t_iata_baggage_allowance_weight_check_allowance_kg_per_bag").value));
+const t_iata_baggage_allowance_weight_check_charge_per_kg_eur=Math.max(0,Number(document.getElementById("t_iata_baggage_allowance_weight_check_charge_per_kg_eur").value));
+allowed_weight_kg = ((t_iata_baggage_allowance_weight_check_checked_bags) * (t_iata_baggage_allowance_weight_check_allowance_kg_per_bag));
+excess_weight_kg = Math.max(0,((t_iata_baggage_allowance_weight_check_actual_weight_kg) - (allowed_weight_kg)));
+excess_charge_eur = ((excess_weight_kg) * (t_iata_baggage_allowance_weight_check_charge_per_kg_eur));
+within_allowance = ((((excess_weight_kg <= 0))) ? ("Yes") : ("No"));
+charge_per_passenger_eur = ((excess_charge_eur) / (Math.max(1,t_iata_baggage_allowance_weight_check_passengers)));
+average_bag_weight_kg = ((t_iata_baggage_allowance_weight_check_actual_weight_kg) / (Math.max(1,t_iata_baggage_allowance_weight_check_checked_bags)));
+document.getElementById("out_allowed_weight_kg").textContent=fmt(allowed_weight_kg,"kg");
+document.getElementById("out_excess_weight_kg").textContent=fmt(excess_weight_kg,"kg");
+document.getElementById("out_excess_charge_eur").textContent=fmt(excess_charge_eur,"eur");
+document.getElementById("out_within_allowance").textContent=fmt(within_allowance,"text");
+document.getElementById("out_charge_per_passenger_eur").textContent=fmt(charge_per_passenger_eur,"eur");
+document.getElementById("out_average_bag_weight_kg").textContent=fmt(average_bag_weight_kg,"num2");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"allowed_weight_kg = t_iata_baggage_allowance_weight_check_checked_bags * t_iata_baggage_allowance_weight_check_allowance_kg_per_bag; excess_weight_kg = Math.max(0, t_iata_baggage_allowance_weight_check_actual_weight_kg - allowed_weight_kg); excess_charge_eur = excess_weight_kg * t_iata_baggage_allowance_weight_check_charge_per_kg_eur; within_allowance = \"Yes\" if excess_weight_kg <= 0 else \"No\"; charge_per_passenger_eur = excess_charge_eur / Math.max(1, t_iata_baggage_allowance_weight_check_passengers); average_bag_weight_kg = t_iata_baggage_allowance_weight_check_actual_weight_kg / Math.max(1, t_iata_baggage_allowance_weight_check_checked_bags)"+" With your inputs: "+subs+".";
+const outs=["allowed_weight_kg", "excess_weight_kg", "excess_charge_eur", "within_allowance", "charge_per_passenger_eur", "average_bag_weight_kg"]; const outLabels=["Allowed checked weight", "Excess weight", "Excess baggage charge", "Within the allowance", "Charge per passenger", "Average bag weight"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

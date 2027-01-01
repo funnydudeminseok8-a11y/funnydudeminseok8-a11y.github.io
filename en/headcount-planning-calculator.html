@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Headcount Planning Calculator</title>
+<meta name="description" content="Plan headcount from revenue target and revenue per employee, with attrition, months in plan, net new hires, replacements, total hires and hires per month.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/headcount-planning-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Headcount Planning Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/headcount-planning-calculator.html",
+  "description": "Plan headcount from revenue target and revenue per employee, with attrition, months in plan, net new hires, replacements, total hires and hires per month.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/headcount-planning-calculator.html">
+<meta property="og:title" content="Headcount Planning Calculator">
+<meta property="og:description" content="Plan headcount from revenue target and revenue per employee, with attrition, months in plan, net new hires, replacements, total hires and hires per month.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Headcount Planning Calculator">
+<meta name="twitter:description" content="Plan headcount from revenue target and revenue per employee, with attrition, months in plan, net new hires, replacements, total hires and hires per month.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Headcount Planning Calculator</h1>
+<p>Headcount from a revenue target is target divided by revenue per employee: $30,000,000 at $180,000 per employee needs 166.67 people, which is 16.67 net new hires over a 150-person base, plus 22.50 attrition replacements over 12 months at 15 percent attrition.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_headcount_planning_current_headcount">Current headcount</label><input id="t_headcount_planning_current_headcount" name="t_headcount_planning_current_headcount" type="number" step="any" value="150"></div>
+<div class="field"><label for="t_headcount_planning_revenue_target">Revenue target (USD)</label><input id="t_headcount_planning_revenue_target" name="t_headcount_planning_revenue_target" type="number" step="any" value="30000000"></div>
+<div class="field"><label for="t_headcount_planning_revenue_per_employee">Revenue per employee (USD)</label><input id="t_headcount_planning_revenue_per_employee" name="t_headcount_planning_revenue_per_employee" type="number" step="any" value="180000"></div>
+<div class="field"><label for="t_headcount_planning_attrition_pct">Annual attrition (%)</label><input id="t_headcount_planning_attrition_pct" name="t_headcount_planning_attrition_pct" type="number" step="any" value="15"></div>
+<div class="field"><label for="t_headcount_planning_months">Months in the plan</label><input id="t_headcount_planning_months" name="t_headcount_planning_months" type="number" step="any" value="12"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Headcount needed</span><strong id="out_needed_headcount">-</strong></div>
+<div class="out"><span>Net new hires</span><strong id="out_net_hires_needed">-</strong></div>
+<div class="out"><span>Attrition replacements</span><strong id="out_replacements">-</strong></div>
+<div class="out"><span>Total hires</span><strong id="out_total_hires">-</strong></div>
+<div class="out"><span>Hires per month</span><strong id="out_hires_per_month">-</strong></div>
+<div class="out"><span>Headcount growth</span><strong id="out_headcount_growth_pct">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Employer costs for employee compensation for civilian workers averaged $50.10 per hour worked in September 2026</blockquote>
+<ul>
+<li>Revenue target: $30,000,000 (example default).</li>
+<li>Revenue per employee: $180,000 (example default, not a benchmark).</li>
+<li>Headcount needed: 166.67 (arithmetic from defaults).</li>
+<li>Attrition replacements: 150 x 15 percent = 22.50 over 12 months (arithmetic from defaults).</li>
+<li>Total hires: 39.17, or 3.26 per month (arithmetic from defaults).</li>
+</ul>
+<p>Source: <a href="https://www.bls.gov/news.release/PDF/ecec.PDF">https://www.bls.gov/news.release/PDF/ecec.PDF</a> (checked 2027-01-01 06:16 KST).</p>
+<p>The arithmetic was recomputed in code and checked 2027-01-01 06:16 KST. Revenue per employee and attrition here are editable plan assumptions; any external benchmark for them is not confirmed on this page. The BLS compensation average cited is cost context, not a headcount standard.</p>
+<p>Input records: the revenue plan, current headcount roster, and trailing attrition records. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="f")return r1(v).toFixed(1)+" F";if(unit==="c")return r1(v).toFixed(1)+" C";if(unit==="pct")return (Math.abs(v)>=1e21?BigInt(Math.trunc(v)).toString()+".00":r2(v).toFixed(2))+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="gibs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GiB/s";if(unit==="v")return r2(v).toFixed(2)+" V";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ns")return intFmt(v)+" ns";if(unit==="us")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" us";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_headcount_planning_current_headcount", "t_headcount_planning_revenue_target", "t_headcount_planning_revenue_per_employee", "t_headcount_planning_attrition_pct", "t_headcount_planning_months"]; const textIds=[]; const labels=["Current headcount", "Revenue target (USD)", "Revenue per employee (USD)", "Annual attrition (%)", "Months in the plan"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Fields with a negative default keep their sign; other negative values are treated as 0 in this estimator.":"";
+const t_headcount_planning_current_headcount=Math.max(0,Number(document.getElementById("t_headcount_planning_current_headcount").value));
+const t_headcount_planning_revenue_target=Math.max(0,Number(document.getElementById("t_headcount_planning_revenue_target").value));
+const t_headcount_planning_revenue_per_employee=Math.max(0,Number(document.getElementById("t_headcount_planning_revenue_per_employee").value));
+const t_headcount_planning_attrition_pct=Math.max(0,Number(document.getElementById("t_headcount_planning_attrition_pct").value));
+const t_headcount_planning_months=Math.max(0,Number(document.getElementById("t_headcount_planning_months").value));
+needed_headcount = ((t_headcount_planning_revenue_target) / (Math.max(1,t_headcount_planning_revenue_per_employee)));
+net_hires_needed = Math.max(0,((needed_headcount) - (t_headcount_planning_current_headcount)));
+replacements = ((((((((t_headcount_planning_current_headcount) * (t_headcount_planning_attrition_pct))) / (100))) * (t_headcount_planning_months))) / (12));
+total_hires = ((net_hires_needed) + (replacements));
+hires_per_month = ((total_hires) / (Math.max(1,t_headcount_planning_months)));
+headcount_growth_pct = ((((((needed_headcount) - (t_headcount_planning_current_headcount))) / (Math.max(1,t_headcount_planning_current_headcount)))) * (100));
+document.getElementById("out_needed_headcount").textContent=fmt(needed_headcount,"num2");
+document.getElementById("out_net_hires_needed").textContent=fmt(net_hires_needed,"num2");
+document.getElementById("out_replacements").textContent=fmt(replacements,"num2");
+document.getElementById("out_total_hires").textContent=fmt(total_hires,"num2");
+document.getElementById("out_hires_per_month").textContent=fmt(hires_per_month,"num2");
+document.getElementById("out_headcount_growth_pct").textContent=fmt(headcount_growth_pct,"pct");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"needed_headcount = t_headcount_planning_revenue_target / Math.max(1, t_headcount_planning_revenue_per_employee); net_hires_needed = Math.max(0, needed_headcount - t_headcount_planning_current_headcount); replacements = t_headcount_planning_current_headcount * t_headcount_planning_attrition_pct / 100 * t_headcount_planning_months / 12; total_hires = net_hires_needed + replacements; hires_per_month = total_hires / Math.max(1, t_headcount_planning_months); headcount_growth_pct = (needed_headcount - t_headcount_planning_current_headcount) / Math.max(1, t_headcount_planning_current_headcount) * 100"+" With your inputs: "+subs+".";
+const outs=["needed_headcount", "net_hires_needed", "replacements", "total_hires", "hires_per_month", "headcount_growth_pct"]; const outLabels=["Headcount needed", "Net new hires", "Attrition replacements", "Total hires", "Hires per month", "Headcount growth"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

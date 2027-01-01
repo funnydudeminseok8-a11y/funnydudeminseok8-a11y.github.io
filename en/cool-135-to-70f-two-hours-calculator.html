@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooling 135F to 70F Two-Hour Rate Calculator</title>
+<meta name="description" content="Calculate the required cooling rate from start and end temperature and allowed hours, showing hours left, share of the window used and a mid-window target.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/cool-135-to-70f-two-hours-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cooling 135F to 70F Two-Hour Rate Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/cool-135-to-70f-two-hours-calculator.html",
+  "description": "Calculate the required cooling rate from start and end temperature and allowed hours, showing hours left, share of the window used and a mid-window target.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/cool-135-to-70f-two-hours-calculator.html">
+<meta property="og:title" content="Cooling 135F to 70F Two-Hour Rate Calculator">
+<meta property="og:description" content="Calculate the required cooling rate from start and end temperature and allowed hours, showing hours left, share of the window used and a mid-window target.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cooling 135F to 70F Two-Hour Rate Calculator">
+<meta name="twitter:description" content="Calculate the required cooling rate from start and end temperature and allowed hours, showing hours left, share of the window used and a mid-window target.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Cooling 135F to 70F Two-Hour Rate Calculator</h1>
+<p>This guide gives the first-stage cooling limit and explains why the linear mid-window temperature is a planning aid, not a Food Code checkpoint.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_cool_135_to_70f_two_hours_start_temp_f">Start temperature (F)</label><input id="t_cool_135_to_70f_two_hours_start_temp_f" name="t_cool_135_to_70f_two_hours_start_temp_f" type="number" step="any" value="135"></div>
+<div class="field"><label for="t_cool_135_to_70f_two_hours_end_temp_f">End temperature (F)</label><input id="t_cool_135_to_70f_two_hours_end_temp_f" name="t_cool_135_to_70f_two_hours_end_temp_f" type="number" step="any" value="70"></div>
+<div class="field"><label for="t_cool_135_to_70f_two_hours_allowed_hours">Maximum hours allowed</label><input id="t_cool_135_to_70f_two_hours_allowed_hours" name="t_cool_135_to_70f_two_hours_allowed_hours" type="number" step="any" value="2"></div>
+<div class="field"><label for="t_cool_135_to_70f_two_hours_elapsed_hours">Hours already elapsed</label><input id="t_cool_135_to_70f_two_hours_elapsed_hours" name="t_cool_135_to_70f_two_hours_elapsed_hours" type="number" step="any" value="1.0"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Required cooling rate</span><strong id="out_required_rate_f_per_hour">-</strong></div>
+<div class="out"><span>Hours left</span><strong id="out_remaining_hours">-</strong></div>
+<div class="out"><span>Share of the cooling window used</span><strong id="out_progress_pct">-</strong></div>
+<div class="out"><span>Temperature you must be at or below by now (F)</span><strong id="out_max_temp_now_f">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Within two hours from 57ºC (135ºF) to 21ºC (70ºF)</blockquote>
+<ul>
+<li>First stage: 135F (57C) to 70F (21C) within 2 hours (Food Code 3-501.14(A)(1)).</li>
+<li>Average rate: 65F of drop over 2 hours is an average of 32.50F per hour (arithmetic definition).</li>
+<li>Linear checkpoint: the &#x27;temperature by now&#x27; output assumes a straight-line drop; the Code sets only the 2-hour endpoint (note).</li>
+<li>Second stage: 70F to 41F or less within a total of 6 hours from 135F (Food Code 3-501.14(A)(2)).</li>
+</ul>
+<p>Source: <a href="https://www.fda.gov/food/retail-food-protection/fda-food-code">https://www.fda.gov/food/retail-food-protection/fda-food-code</a> (checked 2026-12-31 21:07 KST).</p>
+<p>The average-rate arithmetic is correct, but the linear &#x27;must be at or below by now&#x27; output is not a Food Code requirement. Food above that line mid-window can still meet the 70F endpoint on time.</p>
+<p>Input records: a calibrated probe thermometer reading in the thickest part of the food, plus the time the food reached that temperature. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return v.toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toFixed(2)+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ms")return v.toFixed(1)+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return v.toFixed(1)+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return v.toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_cool_135_to_70f_two_hours_start_temp_f", "t_cool_135_to_70f_two_hours_end_temp_f", "t_cool_135_to_70f_two_hours_allowed_hours", "t_cool_135_to_70f_two_hours_elapsed_hours"]; const textIds=[]; const labels=["Start temperature (F)", "End temperature (F)", "Maximum hours allowed", "Hours already elapsed"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_cool_135_to_70f_two_hours_start_temp_f=Math.max(0,Number(document.getElementById("t_cool_135_to_70f_two_hours_start_temp_f").value));
+const t_cool_135_to_70f_two_hours_end_temp_f=Math.max(0,Number(document.getElementById("t_cool_135_to_70f_two_hours_end_temp_f").value));
+const t_cool_135_to_70f_two_hours_allowed_hours=Math.max(0,Number(document.getElementById("t_cool_135_to_70f_two_hours_allowed_hours").value));
+const t_cool_135_to_70f_two_hours_elapsed_hours=Math.max(0,Number(document.getElementById("t_cool_135_to_70f_two_hours_elapsed_hours").value));
+temp_drop_f = ((t_cool_135_to_70f_two_hours_start_temp_f) - (t_cool_135_to_70f_two_hours_end_temp_f));
+required_rate_f_per_hour = ((temp_drop_f) / (Math.max(0.01,t_cool_135_to_70f_two_hours_allowed_hours)));
+progress_pct = ((((t_cool_135_to_70f_two_hours_elapsed_hours) / (Math.max(0.01,t_cool_135_to_70f_two_hours_allowed_hours)))) * (100));
+remaining_hours = ((t_cool_135_to_70f_two_hours_allowed_hours) - (t_cool_135_to_70f_two_hours_elapsed_hours));
+max_temp_now_f = ((t_cool_135_to_70f_two_hours_start_temp_f) - (((required_rate_f_per_hour) * (t_cool_135_to_70f_two_hours_elapsed_hours))));
+document.getElementById("out_required_rate_f_per_hour").textContent=fmt(required_rate_f_per_hour,"num2");
+document.getElementById("out_remaining_hours").textContent=fmt(remaining_hours,"hours");
+document.getElementById("out_progress_pct").textContent=fmt(progress_pct,"pct");
+document.getElementById("out_max_temp_now_f").textContent=fmt(max_temp_now_f,"num2");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"temp_drop_f = t_cool_135_to_70f_two_hours_start_temp_f - t_cool_135_to_70f_two_hours_end_temp_f; required_rate_f_per_hour = temp_drop_f / Math.max(0.01, t_cool_135_to_70f_two_hours_allowed_hours); progress_pct = t_cool_135_to_70f_two_hours_elapsed_hours / Math.max(0.01, t_cool_135_to_70f_two_hours_allowed_hours) * 100; remaining_hours = t_cool_135_to_70f_two_hours_allowed_hours - t_cool_135_to_70f_two_hours_elapsed_hours; max_temp_now_f = t_cool_135_to_70f_two_hours_start_temp_f - required_rate_f_per_hour * t_cool_135_to_70f_two_hours_elapsed_hours"+" With your inputs: "+subs+".";
+const outs=["required_rate_f_per_hour", "remaining_hours", "progress_pct", "max_temp_now_f"]; const outLabels=["Required cooling rate", "Hours left", "Share of the cooling window used", "Temperature you must be at or below by now (F)"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

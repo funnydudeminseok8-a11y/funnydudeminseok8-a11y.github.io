@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Heater Recovery Rate Calculator</title>
+<meta name="description" content="Calculate water heater recovery rate in gallons per hour and per minute from burner input, efficiency, temperature rise and water weight per gallon.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/water-heater-recovery-rate-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Water Heater Recovery Rate Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/water-heater-recovery-rate-calculator.html",
+  "description": "Calculate water heater recovery rate in gallons per hour and per minute from burner input, efficiency, temperature rise and water weight per gallon.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/water-heater-recovery-rate-calculator.html">
+<meta property="og:title" content="Water Heater Recovery Rate Calculator">
+<meta property="og:description" content="Calculate water heater recovery rate in gallons per hour and per minute from burner input, efficiency, temperature rise and water weight per gallon.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Water Heater Recovery Rate Calculator">
+<meta name="twitter:description" content="Calculate water heater recovery rate in gallons per hour and per minute from burner input, efficiency, temperature rise and water weight per gallon.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Water Heater Recovery Rate Calculator</h1>
+<p>Recovery rate turns burner input into gallons reheated per hour, but only at the temperature rise you state: the same heater recovers fewer gallons when incoming water is colder or the set point is higher.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_water_heater_recovery_rate_input_btu_per_hour">Burner input (Btu/hr)</label><input id="t_water_heater_recovery_rate_input_btu_per_hour" name="t_water_heater_recovery_rate_input_btu_per_hour" type="number" step="any" value="40000"></div>
+<div class="field"><label for="t_water_heater_recovery_rate_efficiency_pct">Recovery efficiency (%)</label><input id="t_water_heater_recovery_rate_efficiency_pct" name="t_water_heater_recovery_rate_efficiency_pct" type="number" step="any" value="80"></div>
+<div class="field"><label for="t_water_heater_recovery_rate_temp_rise_f">Temperature rise (F)</label><input id="t_water_heater_recovery_rate_temp_rise_f" name="t_water_heater_recovery_rate_temp_rise_f" type="number" step="any" value="80"></div>
+<div class="field"><label for="t_water_heater_recovery_rate_water_weight_lb_per_gal">Weight of one gallon of water (lb)</label><input id="t_water_heater_recovery_rate_water_weight_lb_per_gal" name="t_water_heater_recovery_rate_water_weight_lb_per_gal" type="number" step="any" value="8.33"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Recovery rate</span><strong id="out_recovery_gph">-</strong></div>
+<div class="out"><span>Recovery rate per minute</span><strong id="out_recovery_gpm">-</strong></div>
+<div class="out"><span>Rated input in kW</span><strong id="out_kwh_input">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Recovery Efficiency means the ratio of energy delivered to the water to the energy content of the fuel consumed by the water heater.</blockquote>
+<ul>
+<li>Recovery efficiency: energy delivered to the water divided by fuel energy consumed (definition in 10 CFR 430 Appendix E, checked 2027-01-01 00:13 KST).</li>
+<li>Recovery rate arithmetic: input Btu/hr x efficiency, divided by (8.33 lb/gal x temperature rise in F), gives gal/hr (heat-balance arithmetic; 8.33 lb/gal is an approximate editable input, not a code constant).</li>
+<li>80% efficiency default: editable example only (not verified for any model not confirmed on this page).</li>
+<li>Recovery efficiency vs UEF: recovery efficiency covers the heating cycle; UEF is the overall efficiency descriptor from the simulated-use test (do not substitute one for the other).</li>
+</ul>
+<p>Source: <a href="https://www.ecfr.gov/api/renderer/v1/content/enhanced/2024-07-09/title-10?chapter=II&subchapter=D&part=430&subpart=B&appendix=Appendix+E+to+Subpart+B+of+Part+430">https://www.ecfr.gov/api/renderer/v1/content/enhanced/2024-07-09/title-10?chapter=II&subchapter=D&part=430&subpart=B&appendix=Appendix+E+to+Subpart+B+of+Part+430</a> (checked 2027-01-01 00:13 KST).</p>
+<p>Not a model rating: the 40,000 Btu/hr input, 80% efficiency, 80 F rise and 8.33 lb/gal defaults are editable examples, and recovery efficiency is not UEF. The referenced IPC page https://codes.iccsafe.org/content/IPC2021P2 returned HTTP 403 on a direct open attempt on 2027-01-01 KST, so no IPC wording is quoted here and any IPC formula, table value or default not verified on the page actually cited is not confirmed on this page. This is not an official code value until the adopted code edition and local amendments are checked directly.</p>
+<p>Input records: the heater nameplate, its certification record for recovery efficiency and UEF, and measured inlet and outlet temperatures. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="gibs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GiB/s";if(unit==="v")return r2(v).toFixed(2)+" V";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ms")return v.toFixed(1)+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return v.toFixed(1)+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_water_heater_recovery_rate_input_btu_per_hour", "t_water_heater_recovery_rate_efficiency_pct", "t_water_heater_recovery_rate_temp_rise_f", "t_water_heater_recovery_rate_water_weight_lb_per_gal"]; const textIds=[]; const labels=["Burner input (Btu/hr)", "Recovery efficiency (%)", "Temperature rise (F)", "Weight of one gallon of water (lb)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Fields with a negative default keep their sign; other negative values are treated as 0 in this estimator.":"";
+const t_water_heater_recovery_rate_input_btu_per_hour=Math.max(0,Number(document.getElementById("t_water_heater_recovery_rate_input_btu_per_hour").value));
+const t_water_heater_recovery_rate_efficiency_pct=Math.max(0,Number(document.getElementById("t_water_heater_recovery_rate_efficiency_pct").value));
+const t_water_heater_recovery_rate_temp_rise_f=Math.max(0,Number(document.getElementById("t_water_heater_recovery_rate_temp_rise_f").value));
+const t_water_heater_recovery_rate_water_weight_lb_per_gal=Math.max(0,Number(document.getElementById("t_water_heater_recovery_rate_water_weight_lb_per_gal").value));
+recovery_gph = ((((((t_water_heater_recovery_rate_input_btu_per_hour) * (t_water_heater_recovery_rate_efficiency_pct))) / (100))) / (((t_water_heater_recovery_rate_water_weight_lb_per_gal) * (t_water_heater_recovery_rate_temp_rise_f))));
+recovery_gpm = ((recovery_gph) / (60));
+btuh_per_gph = ((t_water_heater_recovery_rate_input_btu_per_hour) / (Math.max(0.01,recovery_gph)));
+kwh_input = ((t_water_heater_recovery_rate_input_btu_per_hour) / (3412.142));
+document.getElementById("out_recovery_gph").textContent=fmt(recovery_gph,"num2");
+document.getElementById("out_recovery_gpm").textContent=fmt(recovery_gpm,"num2");
+document.getElementById("out_kwh_input").textContent=fmt(kwh_input,"kw");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"recovery_gph = t_water_heater_recovery_rate_input_btu_per_hour * t_water_heater_recovery_rate_efficiency_pct / 100 / (t_water_heater_recovery_rate_water_weight_lb_per_gal * t_water_heater_recovery_rate_temp_rise_f); recovery_gpm = recovery_gph / 60; btuh_per_gph = t_water_heater_recovery_rate_input_btu_per_hour / Math.max(0.01, recovery_gph); kwh_input = t_water_heater_recovery_rate_input_btu_per_hour / 3412.142"+" With your inputs: "+subs+".";
+const outs=["recovery_gph", "recovery_gpm", "kwh_input"]; const outLabels=["Recovery rate", "Recovery rate per minute", "Rated input in kW"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

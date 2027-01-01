@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Btu to Refrigeration Tons Calculator</title>
+<meta name="description" content="Convert cooling capacity from Btu per hour to refrigeration tons, with electrical input power from EER and cooling power in kW.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/btu-to-tons-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Btu to Refrigeration Tons Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/btu-to-tons-calculator.html",
+  "description": "Convert cooling capacity from Btu per hour to refrigeration tons, with electrical input power from EER and cooling power in kW.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/btu-to-tons-calculator.html">
+<meta property="og:title" content="Btu to Refrigeration Tons Calculator">
+<meta property="og:description" content="Convert cooling capacity from Btu per hour to refrigeration tons, with electrical input power from EER and cooling power in kW.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Btu to Refrigeration Tons Calculator">
+<meta name="twitter:description" content="Convert cooling capacity from Btu per hour to refrigeration tons, with electrical input power from EER and cooling power in kW.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Btu to Refrigeration Tons Calculator</h1>
+<p>Tons are just capacity in units of 12,000 Btu per hour, and keeping electrical input beside cooling output stops the two kilowatts being confused.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_btu_to_tons_calculator_capacity_btu_per_hour">Cooling capacity (Btu/hr)</label><input id="t_btu_to_tons_calculator_capacity_btu_per_hour" name="t_btu_to_tons_calculator_capacity_btu_per_hour" type="number" step="any" value="36000"></div>
+<div class="field"><label for="t_btu_to_tons_calculator_btu_per_ton">Btu per hour per ton</label><input id="t_btu_to_tons_calculator_btu_per_ton" name="t_btu_to_tons_calculator_btu_per_ton" type="number" step="any" value="12000"></div>
+<div class="field"><label for="t_btu_to_tons_calculator_eer">EER rating (Btu/Wh)</label><input id="t_btu_to_tons_calculator_eer" name="t_btu_to_tons_calculator_eer" type="number" step="any" value="12.5"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Refrigeration tons</span><strong id="out_tons">-</strong></div>
+<div class="out"><span>Electrical input power</span><strong id="out_kw_input">-</strong></div>
+<div class="out"><span>Cooling power in kW</span><strong id="out_cooling_kw">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Products that earn the ENERGY STAR label meet strict energy-efficiency specifications set by the U.S. EPA, helping you save energy and money while protecting the environment.</blockquote>
+<ul>
+<li>Unit conversion: 1 watt-hour equals about 3.412142 Btu, so 1 Btu per watt-hour equals about 0.29307107 dimensionless (Unit definition).</li>
+<li>One ton of cooling: 12,000 Btu per hour (Unit definition).</li>
+<li>This topic: Tons are Btu per hour divided by 12,000; electrical input is capacity divided by EER (Arithmetic definition; defaults are editable examples).</li>
+</ul>
+<p>Source: <a href="https://www.energystar.gov/products">https://www.energystar.gov/products</a> (checked 2026-12-31 21:41 KST).</p>
+<p>Displayed lines are unit conversions from entered capacity and EER. Rated capacity varies with conditions and was not verified for any model not confirmed on this page.</p>
+<p>Input records: the manufacturer specification sheet. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="pct")return r2(v).toFixed(2)+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt(v);if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toFixed(2)+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ms")return v.toFixed(1)+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return v.toFixed(1)+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_btu_to_tons_calculator_capacity_btu_per_hour", "t_btu_to_tons_calculator_btu_per_ton", "t_btu_to_tons_calculator_eer"]; const textIds=[]; const labels=["Cooling capacity (Btu/hr)", "Btu per hour per ton", "EER rating (Btu/Wh)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Negative values are treated as 0 in this estimator.":"";
+const t_btu_to_tons_calculator_capacity_btu_per_hour=Math.max(0,Number(document.getElementById("t_btu_to_tons_calculator_capacity_btu_per_hour").value));
+const t_btu_to_tons_calculator_btu_per_ton=Math.max(0,Number(document.getElementById("t_btu_to_tons_calculator_btu_per_ton").value));
+const t_btu_to_tons_calculator_eer=Math.max(0,Number(document.getElementById("t_btu_to_tons_calculator_eer").value));
+tons = ((t_btu_to_tons_calculator_capacity_btu_per_hour) / (Math.max(1,t_btu_to_tons_calculator_btu_per_ton)));
+kw_input = ((((t_btu_to_tons_calculator_capacity_btu_per_hour) / (Math.max(0.01,t_btu_to_tons_calculator_eer)))) / (1000));
+tons_from_kw = ((((((kw_input) * (1000))) * (t_btu_to_tons_calculator_eer))) / (Math.max(1,t_btu_to_tons_calculator_btu_per_ton)));
+cooling_kw = ((t_btu_to_tons_calculator_capacity_btu_per_hour) * (0.00029307107));
+document.getElementById("out_tons").textContent=fmt(tons,"num2");
+document.getElementById("out_kw_input").textContent=fmt(kw_input,"kw");
+document.getElementById("out_cooling_kw").textContent=fmt(cooling_kw,"kw");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"tons = t_btu_to_tons_calculator_capacity_btu_per_hour / Math.max(1, t_btu_to_tons_calculator_btu_per_ton); kw_input = t_btu_to_tons_calculator_capacity_btu_per_hour / Math.max(0.01, t_btu_to_tons_calculator_eer) / 1000; tons_from_kw = kw_input * 1000 * t_btu_to_tons_calculator_eer / Math.max(1, t_btu_to_tons_calculator_btu_per_ton); cooling_kw = t_btu_to_tons_calculator_capacity_btu_per_hour * 0.00029307107"+" With your inputs: "+subs+".";
+const outs=["tons", "kw_input", "cooling_kw"]; const outLabels=["Refrigeration tons", "Electrical input power", "Cooling power in kW"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>
