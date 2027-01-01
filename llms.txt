@@ -5,25 +5,25 @@
 - 사이트: https://funnydudeminseok8-a11y.github.io/
 - 언어: 한국어(기본) · 영어(/en/)
 - 운영: 생활지식 연구소 (Living Lab)
-- 최종 확인: 2026-12-31 (Asia/Seoul)
+- 최종 확인: 2027-01-02 (Asia/Seoul)
 - 원칙: 회원가입·설치 없음, 입력값은 브라우저 안에서만 계산(서버 전송·저장 없음), 디스플레이 광고·팝업 없음. 방문 통계만 Google Analytics 4(측정 ID G-EQYFV85K9M)로 익명 집계합니다(개인 식별 정보·입력값 전송 없음, 쿠키 차단·차단 부가기능으로 거부 가능). 일부 페이지에 표시광고법 고지가 붙은 제휴 링크가 있을 수 있습니다.
 - 데이터 라이선스: 공휴일·최저임금 데이터셋은 MIT (출처 표기 시 자유 이용).
 
-## 사이트 통계 (2026-12-31 저장소 실측)
+## 사이트 통계 (2027-01-02 저장소 실측)
 
 - 국문 무료 도구 57종 + 데이터셋 1 = 58종 (허브 표기 58종; 아래 국문 도구 목록 55개)
-- 영문 무료 도구 1,694개 (/en/)
-- 영문 블로그 131편 (/en/blog/)
+- 영문 무료 도구 1,794개 (/en/)
+- 영문 블로그 139편 (/en/blog/)
 - 공개 데이터셋 1종 — 공휴일 2025–2027 · 최저임금 2007–2027 (JSON·CSV 4파일)
-- sitemap.xml URL 1,893개
+- sitemap.xml URL 2,002개
 
 ## 핵심 허브
 
 - [링크 허브](https://funnydudeminseok8-a11y.github.io/hub.html): 모든 무료 도구·지원금 보드·블로그·SNS로 가는 단일 진입 페이지
 - [오늘의 지원금·혜택 보드](https://funnydudeminseok8-a11y.github.io/daily-benefits.html): 마감 임박순 지원금·혜택 (매일 갱신)
 - [국문 무료 도구 전체](https://funnydudeminseok8-a11y.github.io/): 계산기·변환기·체크리스트 57종
-- [영문 무료 도구 전체 / English tools](https://funnydudeminseok8-a11y.github.io/en/): 1,694 free single-page calculators & converters
-- [영문 블로그 / Life Tools Blog](https://funnydudeminseok8-a11y.github.io/en/blog/): 131 practical English articles (privacy, accessibility, taxes, engineering, AI costs)
+- [영문 무료 도구 전체 / English tools](https://funnydudeminseok8-a11y.github.io/en/): 1,794 free single-page calculators & converters
+- [영문 블로그 / Life Tools Blog](https://funnydudeminseok8-a11y.github.io/en/blog/): 139 practical English articles (privacy, accessibility, taxes, engineering, AI costs)
 - [지원 기회 피드](https://funnydudeminseok8-a11y.github.io/opportunities-feed.html): 공모전·지원사업 피드
 
 ## 2027년 자료
@@ -115,8 +115,8 @@
 
 ## English cluster
 
-- [English tools hub](https://funnydudeminseok8-a11y.github.io/en/): 1,694 single-page calculators and converters (money & business 363, health & fitness 36, developer & data 238, media & marketing 69, everyday 25, small business 65, food & kitchen 60, home & garden 68, travel & outdoors 52, crafts & hobbies 90, work & study 26, games 24, clinical & lab 37, radio & antennas 21, power & electronics 77, engineering & workshop 88, construction & site work 51, climbing & rope work 8, field sports & fishing 15). No sign-up; everything runs locally in the browser.
-- [Life Tools Blog](https://funnydudeminseok8-a11y.github.io/en/blog/): 131 articles. Notable 2027 topics: [South Korea minimum wage 2027](https://funnydudeminseok8-a11y.github.io/en/blog/south-korea-minimum-wage-2027.html), [US federal holidays 2027](https://funnydudeminseok8-a11y.github.io/en/blog/us-federal-holidays-2027.html), [free ICS calendar feeds](https://funnydudeminseok8-a11y.github.io/en/blog/free-ics-calendar-feeds-growth-channel.html), [AI vendor due diligence](https://funnydudeminseok8-a11y.github.io/en/blog/ai-vendor-due-diligence.html), [separation of generation and verification in AI workflows](https://funnydudeminseok8-a11y.github.io/en/blog/separating-generation-from-verification-ai-workflows.html)
+- [English tools hub](https://funnydudeminseok8-a11y.github.io/en/): 1,794 single-page calculators and converters (money & business 381, health & fitness 40, developer & data 264, media & marketing 76, everyday 25, small business 70, food & kitchen 64, home & garden 73, travel & outdoors 57, crafts & hobbies 90, work & study 27, games & fun 25, clinical & lab 41, radio & antennas 21, power & electronics 88, engineering & workshop 90, construction & site work 55, climbing & rope work 8, field sports & fishing 15, boats & aviation 29, farm & garden 34, science & physics 221)). No sign-up; everything runs locally in the browser.
+- [Life Tools Blog](https://funnydudeminseok8-a11y.github.io/en/blog/): 139 articles. Notable 2027 topics: [South Korea minimum wage 2027](https://funnydudeminseok8-a11y.github.io/en/blog/south-korea-minimum-wage-2027.html), [US federal holidays 2027](https://funnydudeminseok8-a11y.github.io/en/blog/us-federal-holidays-2027.html), [free ICS calendar feeds](https://funnydudeminseok8-a11y.github.io/en/blog/free-ics-calendar-feeds-growth-channel.html), [AI vendor due diligence](https://funnydudeminseok8-a11y.github.io/en/blog/ai-vendor-due-diligence.html), [separation of generation and verification in AI workflows](https://funnydudeminseok8-a11y.github.io/en/blog/separating-generation-from-verification-ai-workflows.html)
 - [UTM campaign URL builder (English)](https://funnydudeminseok8-a11y.github.io/en/utm-campaign-url-builder.html)
 
 ## 단축 링크와 캠페인 추적 (/go/)
@@ -131,7 +131,7 @@
 - 모든 수치는 1차 공식 출처를 대조해 작성했고, 기준일은 2026-12-31입니다. 인용 시 기준일을 함께 밝혀 주세요.
 - 2027 최저임금: 시간급 10,700원, 월 환산 2,236,300원(주 40시간·월 209시간) — 고용노동부고시 제2026-60호(2026-08-05). 2026년 10,320원 대비 +3.7%.
 - 2027 공휴일: 우주항공청 「2027년 월력요항」 — 관공서 공휴일 72일, 주5일제 실질 휴일 119일, 대체공휴일 7일. 임시공휴일은 추후 지정될 수 있습니다.
-- K-패스(모두의카드): 기본형(이용액 × 환급률: 일반 20%, 청년·2자녀·어르신 30%, 3자녀 이상 50%, 저소득 53.3%), 일반형(1회 3,000원 미만 이용분 − 기준금액), 플러스형(전체 이용액 − 기준금액) 중 가장 큰 금액 자동 지급. 월 15회 이상 이용(가입 첫 달 예외). 2026년 10월 이용분부터 기준금액: 일반 국민 수도권 62,000원/100,000원, 일반 지방권 55,000원/95,000원, 우대지원지역 50,000원/90,000원, 특별지원지역 45,000원/85,000원. 2027년 수치는 2026-12-31 기준 확인된 내용이며, 변경 시 해당 페이지를 갱신합니다.
+- K-패스(모두의카드): 기본형(이용액 × 환급률: 일반 20%, 청소년(만 13~18세)·청년·2자녀·어르신 30%, 3자녀 이상 50%, 저소득 53.3%), 일반형(1회 3,000원 미만 이용분 − 기준금액), 플러스형(전체 이용액 − 기준금액) 중 가장 큰 금액 자동 지급. 월 15회 이상 이용(가입 첫 달 예외). 2026년 10월 이용분부터 기준금액: 일반 국민 수도권 62,000원/100,000원, 일반 지방권 55,000원/95,000원, 우대지원지역 50,000원/90,000원, 특별지원지역 45,000원/85,000원. 2027년 수치는 2026-12-31 기준 확인된 내용이며, 변경 시 해당 페이지를 갱신합니다.
 - 건강보험·국민연금 2027 수치 중 아직 고시되지 않은 항목(2027년 7월분부터의 기준소득월액 상·하한 등)은 각 도구 페이지에 미고시라고 표시되어 있습니다.
 - 이 사이트는 정부·공공기관 공식 사이트가 아니며, 계산 결과는 참고용 추정치입니다. 신청·납부 전 공식 원문을 확인하세요.
 

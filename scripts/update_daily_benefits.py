@@ -84,6 +84,18 @@ def sync_html(data: dict, html_glob: str = "daily-benefits.html") -> str:
     return "unchanged"
 
 
+def rebuild_html(root: str) -> int:
+    """Regenerate daily-benefits.html from data + template so the static cards, chips,
+    note and <head> metadata match the JSON the page loads (issue #40)."""
+    if not os.environ.get("DAILY_BENEFITS_SKIP_BUILD"):
+        builder = os.path.join(root, "tools", "build-daily-benefits.py")
+        if not os.path.exists(builder):
+            return 1
+        import subprocess
+        return subprocess.run([sys.executable, builder], cwd=root).returncode
+    return 0
+
+
 def run(path: str, now: datetime, sync: bool = True) -> int:
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
@@ -100,9 +112,12 @@ def run(path: str, now: datetime, sync: bool = True) -> int:
     print("changed" if changed else "unchanged")
     if not sync:
         return 0
-    html_state = sync_html(new, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "daily-benefits.html"))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    html_state = sync_html(new, os.path.join(root, "daily-benefits.html"))
     print(f"inline JSON copy: {html_state}")
-    return 0
+    rc = rebuild_html(root)
+    print(f"page rebuild (static cards, note, title): {'ok' if rc == 0 else 'failed'}")
+    return 0 if rc == 0 else 1
 
 
 def selftest() -> int:

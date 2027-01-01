@@ -101,6 +101,11 @@ def main():
         indent=1,
     )
     updated = data["updatedAt"].replace("T", " ")[:16]
+    try:
+        _y, _m = int(data["basisDate"][:4]), int(data["basisDate"][5:7])
+    except Exception:
+        _y, _m = today.year, today.month
+    month_label = f"{_y}년 {_m}월"
 
     with open(TPL, encoding="utf-8") as f:
         tpl = f.read()
@@ -116,7 +121,8 @@ def main():
            .replace("{{N_EVT}}", str(cat_n["무료 이벤트"]))
            .replace("{{BASIS}}", data["basisDate"])
            .replace("{{UPDATED}}", updated)
-           .replace("{{NOTICE}}", html.escape(data["notice"])))
+           .replace("{{NOTICE}}", html.escape(data["notice"]))
+           .replace("{{MONTH}}", month_label))
 
     # 템플릿의 noindex 는 템플릿 파일 자체용 — 실제 페이지에는 전파하지 않는다
     out = out.replace('<meta name="robots" content="noindex">\n', "", 1)
