@@ -131,13 +131,14 @@ function calcSalary(o){
   var mTax=Math.floor(det/12/10)*10;
   var mLocal=Math.floor(mTax*0.1/10)*10;
   var net=annual/12-ins-mTax-mLocal;
-  return {monthly:Math.round(annual/12),np:np,hi:hi,lt:lt,ei:ei,ins:ins,tax:mTax,local:mLocal,net:Math.round(net),annualTax:Math.round(det)};}
+  return {monthly:Math.round(annual/12),np:np,hi:hi,lt:lt,ei:ei,ins:ins,tax:mTax,local:mLocal,net:Math.max(0,Math.round(net)),annualTax:Math.round(det)};}
 $('f').addEventListener('submit',function(ev){ev.preventDefault();
  var a=digits($('an')),n=digits($('nt'));if(isNaN(n))n=0;
  if(isNaN(a)||a<=0){$('err').textContent='연봉을 숫자로 입력하세요.';$('res').hidden=true;return}
  if(n*12>a){$('err').textContent='비과세액이 연봉보다 클 수 없습니다.';$('res').hidden=true;return}
  $('err').textContent='';
  var r=calcSalary({annual:a,nonTax:n,deps:Number($('dp').value)});
+ if(a/12-r.ins-r.tax-r.local<0){$('err').textContent='연봉은 세전 기준 현실적인 금액을 입력해 주세요.';$('res').hidden=true;return}
  $('r1').textContent=won(r.monthly);$('r2').textContent=won(r.np);$('r3').textContent=won(r.hi);$('r4').textContent=won(r.lt);$('r5').textContent=won(r.ei);$('r6').textContent=won(r.tax);$('r7').textContent=won(r.local);$('r8').textContent=won(r.net);
  last='연봉 '+won(a)+' → 월 예상 실수령액 '+won(r.net)+' (4대보험 '+won(r.ins)+', 소득세·지방소득세 '+won(r.tax+r.local)+') [참고용 추정치]';
  $('res').hidden=false});
