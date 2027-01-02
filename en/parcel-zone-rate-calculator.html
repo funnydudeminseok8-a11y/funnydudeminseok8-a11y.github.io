@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel Zone Rate Calculator</title>
+<meta name="description" content="Model a parcel shipping cost from a zone 2 base rate, a compounding zone factor, billed weight and a per-pound rate, with the cost per pound shown.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/parcel-zone-rate-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Parcel Zone Rate Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/parcel-zone-rate-calculator.html",
+  "description": "Model a parcel shipping cost from a zone 2 base rate, a compounding zone factor, billed weight and a per-pound rate, with the cost per pound shown.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/parcel-zone-rate-calculator.html">
+<meta property="og:title" content="Parcel Zone Rate Calculator">
+<meta property="og:description" content="Model a parcel shipping cost from a zone 2 base rate, a compounding zone factor, billed weight and a per-pound rate, with the cost per pound shown.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Parcel Zone Rate Calculator">
+<meta name="twitter:description" content="Model a parcel shipping cost from a zone 2 base rate, a compounding zone factor, billed weight and a per-pound rate, with the cost per pound shown.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Parcel Zone Rate Calculator</h1>
+<p>With the editable examples (base $7.50, zone 5, factor 1.12 per zone above zone 2, 8 lb billed, $0.35 per extra pound) the zone multiplier is 1.12^3 = 1.40, the zone rate $10.54 and the total $12.99; no carrier publishes this exact formula, so it is a modelling example, not a quote.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_parcel_zone_rate_base_rate">Base rate for zone 2 (USD)</label><input id="t_parcel_zone_rate_base_rate" name="t_parcel_zone_rate_base_rate" type="number" step="any" value="7.5"></div>
+<div class="field"><label for="t_parcel_zone_rate_zone">Shipping zone (1-9)</label><input id="t_parcel_zone_rate_zone" name="t_parcel_zone_rate_zone" type="number" step="any" value="5"></div>
+<div class="field"><label for="t_parcel_zone_rate_zone_factor">Rate factor per zone</label><input id="t_parcel_zone_rate_zone_factor" name="t_parcel_zone_rate_zone_factor" type="number" step="any" value="1.12"></div>
+<div class="field"><label for="t_parcel_zone_rate_billed_lb">Billed weight (lb)</label><input id="t_parcel_zone_rate_billed_lb" name="t_parcel_zone_rate_billed_lb" type="number" step="any" value="8"></div>
+<div class="field"><label for="t_parcel_zone_rate_weight_factor">Rate factor per pound</label><input id="t_parcel_zone_rate_weight_factor" name="t_parcel_zone_rate_weight_factor" type="number" step="any" value="0.35"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Zone multiplier</span><strong id="out_zone_multiplier">-</strong></div>
+<div class="out"><span>Zone base charge</span><strong id="out_zone_rate">-</strong></div>
+<div class="out"><span>Weight charge</span><strong id="out_weight_charge">-</strong></div>
+<div class="out"><span>Shipping cost</span><strong id="out_total_shipping">-</strong></div>
+<div class="out"><span>Cost per pound</span><strong id="out_cost_per_lb">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>Any fraction of an inch must be rounded up to the next whole inch.</blockquote>
+<ul>
+<li>Zone multiplier: 1.12^3 = 1.40 (arithmetic).</li>
+<li>Zone rate: $7.50 x 1.40 = $10.54 (arithmetic).</li>
+<li>Weight charge: 7 lb x $0.35 = $2.45 (arithmetic).</li>
+<li>Total: $12.99, $1.62 per lb (arithmetic).</li>
+</ul>
+<p>Source: <a href="https://postalpro.usps.com/mnt/glusterfs/2026-05/INFORMATIONAL - Changes to USPS Dimensional DIM Weight Calculation.pdf">https://postalpro.usps.com/mnt/glusterfs/2026-05/INFORMATIONAL - Changes to USPS Dimensional DIM Weight Calculation.pdf</a> (checked 2027-01-01 11:17 KST).</p>
+<p>Checked 2027-01-01 11:17 KST. Carrier zone rates come from zone-and-weight tables in the agreement, not a per-zone multiplier; the multiplier here is an editable modelling assumption. Any specific carrier&#x27;s current rate, zone table or surcharge is not confirmed on this page until read in that carrier&#x27;s agreement.</p>
+<p>Input records: your carrier agreement and rate table. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function erf(x){const s=x<0?-1:1;const ax=Math.abs(x);const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return s*y;}function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(unit==="text")return String(v);if(unit==="mg")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mg";if(unit==="ml")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mL";if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="f")return r1(v).toFixed(1)+" F";if(unit==="c")return r1(v).toFixed(1)+" C";if(unit==="pct")return (Math.abs(v)>=1e21?BigInt(Math.trunc(v)).toString()+".00":r2(v).toFixed(2))+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="gibs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GiB/s";if(unit==="v")return r2(v).toFixed(2)+" V";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt((function(x){var f=Math.floor(x);var d=x-f;if(d>0.5)return f+1;if(d<0.5)return f;return f%2===0?f:f+1;})(v));if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ns")return intFmt(v)+" ns";if(unit==="us")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" us";if(unit==="mhz")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" MHz";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_parcel_zone_rate_base_rate", "t_parcel_zone_rate_zone", "t_parcel_zone_rate_zone_factor", "t_parcel_zone_rate_billed_lb", "t_parcel_zone_rate_weight_factor"]; const textIds=[]; const labels=["Base rate for zone 2 (USD)", "Shipping zone (1-9)", "Rate factor per zone", "Billed weight (lb)", "Rate factor per pound"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Fields with a negative default keep their sign; other negative values are treated as 0 in this estimator.":"";
+const t_parcel_zone_rate_base_rate=Math.max(0,Number(document.getElementById("t_parcel_zone_rate_base_rate").value));
+const t_parcel_zone_rate_zone=Math.max(0,Number(document.getElementById("t_parcel_zone_rate_zone").value));
+const t_parcel_zone_rate_zone_factor=Math.max(0,Number(document.getElementById("t_parcel_zone_rate_zone_factor").value));
+const t_parcel_zone_rate_billed_lb=Math.max(0,Number(document.getElementById("t_parcel_zone_rate_billed_lb").value));
+const t_parcel_zone_rate_weight_factor=Math.max(0,Number(document.getElementById("t_parcel_zone_rate_weight_factor").value));
+zone_multiplier = ((t_parcel_zone_rate_zone_factor) ** (Math.max(0,((t_parcel_zone_rate_zone) - (2)))));
+zone_rate = ((t_parcel_zone_rate_base_rate) * (zone_multiplier));
+weight_charge = ((Math.max(0,((t_parcel_zone_rate_billed_lb) - (1)))) * (t_parcel_zone_rate_weight_factor));
+total_shipping = ((zone_rate) + (weight_charge));
+cost_per_lb = ((total_shipping) / (Math.max(0.01,t_parcel_zone_rate_billed_lb)));
+zone_share_pct = ((((zone_rate) / (Math.max(0.01,total_shipping)))) * (100));
+document.getElementById("out_zone_multiplier").textContent=fmt(zone_multiplier,"num2");
+document.getElementById("out_zone_rate").textContent=fmt(zone_rate,"usd");
+document.getElementById("out_weight_charge").textContent=fmt(weight_charge,"usd");
+document.getElementById("out_total_shipping").textContent=fmt(total_shipping,"usd");
+document.getElementById("out_cost_per_lb").textContent=fmt(cost_per_lb,"usd");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"zone_multiplier = t_parcel_zone_rate_zone_factor ** Math.max(0, t_parcel_zone_rate_zone - 2); zone_rate = t_parcel_zone_rate_base_rate * zone_multiplier; weight_charge = Math.max(0, t_parcel_zone_rate_billed_lb - 1) * t_parcel_zone_rate_weight_factor; total_shipping = zone_rate + weight_charge; cost_per_lb = total_shipping / Math.max(0.01, t_parcel_zone_rate_billed_lb); zone_share_pct = zone_rate / Math.max(0.01, total_shipping) * 100"+" With your inputs: "+subs+".";
+const outs=["zone_multiplier", "zone_rate", "weight_charge", "total_shipping", "cost_per_lb"]; const outLabels=["Zone multiplier", "Zone base charge", "Weight charge", "Shipping cost", "Cost per pound"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>

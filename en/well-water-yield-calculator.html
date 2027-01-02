@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Water Yield Calculator</title>
+<meta name="description" content="Work out well drawdown, specific capacity, casing storage in the drawdown and pump submergence from static and pumping water levels.">
+<link rel="canonical" href="https://funnydudeminseok8-a11y.github.io/en/well-water-yield-calculator.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Well Water Yield Calculator",
+  "url": "https://funnydudeminseok8-a11y.github.io/en/well-water-yield-calculator.html",
+  "description": "Work out well drawdown, specific capacity, casing storage in the drawdown and pump submergence from static and pumping water levels.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+body{font-family:Georgia,serif;background:#FFF9F0;color:#222222;margin:0;padding:24px;line-height:1.55}
+main{max-width:760px;margin:0 auto} h1{font-size:2rem;line-height:1.15}
+.field{margin:14px 0} label{display:block;font-weight:bold;margin-bottom:6px}
+input{width:100%;min-height:44px;font-size:1rem;padding:8px;box-sizing:border-box;border:2px solid #7A1F1F;border-radius:6px;background:#FFFFFF;color:#222222}
+button{min-height:44px;padding:10px 22px;background:#7A1F1F;color:#FFFFFF;border:0;border-radius:6px;font-size:1rem;cursor:pointer}
+.out{display:flex;justify-content:space-between;gap:16px;padding:10px 12px;background:#FFD166;border-radius:6px;margin:8px 0}
+.note{background:#FFFFFF;border-left:6px solid #3CC9A7;padding:12px 16px}
+:focus-visible{outline:3px solid #7A1F1F;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+<meta property="og:url" content="https://funnydudeminseok8-a11y.github.io/en/well-water-yield-calculator.html">
+<meta property="og:title" content="Well Water Yield Calculator">
+<meta property="og:description" content="Work out well drawdown, specific capacity, casing storage in the drawdown and pump submergence from static and pumping water levels.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Life Tools — free browser tools">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Well Water Yield Calculator">
+<meta name="twitter:description" content="Work out well drawdown, specific capacity, casing storage in the drawdown and pump submergence from static and pumping water levels.">
+<meta name="robots" content="index, follow">
+<!-- Google Analytics 4 (G-EQYFV85K9M) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQYFV85K9M"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EQYFV85K9M');</script>
+</head>
+<body>
+<main>
+<h1>Well Water Yield Calculator</h1>
+<p>Drawdown is pumping level minus static level, here 95 minus 60 equals 35 ft, and specific capacity is pump rate divided by drawdown, 12 gpm over 35 ft or about 0.34 gpm per ft; casing storage between those levels is only about 51 gallons, so sustained yield depends on aquifer inflow, not casing volume.</p>
+<p>Enter your own measured or planned values below. The defaults are editable examples, not recommendations; check any rate, threshold or cap against the primary sources below.</p>
+<form id="calc-form">
+<div class="field"><label for="t_well_water_yield_static_ft">Static water level (ft)</label><input id="t_well_water_yield_static_ft" name="t_well_water_yield_static_ft" type="number" step="any" value="60"></div>
+<div class="field"><label for="t_well_water_yield_pumping_ft">Pumping water level (ft)</label><input id="t_well_water_yield_pumping_ft" name="t_well_water_yield_pumping_ft" type="number" step="any" value="95"></div>
+<div class="field"><label for="t_well_water_yield_pump_gpm">Pump rate (gpm)</label><input id="t_well_water_yield_pump_gpm" name="t_well_water_yield_pump_gpm" type="number" step="any" value="12"></div>
+<div class="field"><label for="t_well_water_yield_well_depth_ft">Well depth (ft)</label><input id="t_well_water_yield_well_depth_ft" name="t_well_water_yield_well_depth_ft" type="number" step="any" value="200"></div>
+<div class="field"><label for="t_well_water_yield_casing_diameter_in">Casing diameter (in)</label><input id="t_well_water_yield_casing_diameter_in" name="t_well_water_yield_casing_diameter_in" type="number" step="any" value="6"></div>
+<button type="submit">Calculate</button>
+</form>
+<section aria-live="polite">
+<div class="out"><span>Drawdown</span><strong id="out_drawdown_ft">-</strong></div>
+<div class="out"><span>Casing storage per foot</span><strong id="out_casing_gal_per_ft">-</strong></div>
+<div class="out"><span>Storage in the drawdown</span><strong id="out_storage_gal">-</strong></div>
+<div class="out"><span>Minutes of pumping to the static level</span><strong id="out_pump_to_static_min">-</strong></div>
+<div class="out"><span>Specific capacity</span><strong id="out_specific_capacity_gpm_ft">-</strong></div>
+<div class="out"><span>Pump submergence</span><strong id="out_submergence_ft">-</strong></div>
+<p id="formula-line"></p>
+<p id="result-sentence"></p>
+<p id="guard" role="alert"></p>
+</section>
+<div class="note">
+<h2>Definition and official source</h2>
+<blockquote>EPA is establishing the first-ever nationwide, legally enforceable drinking water standards to protect communities from PFAS in their drinking water.</blockquote>
+<ul>
+<li>Example levels: static 60 ft, pumping 95 ft, drawdown 35 ft (example defaults).</li>
+<li>Specific capacity: 0.34 gpm per ft at 12 gpm (arithmetic: 12 / 35).</li>
+<li>Casing storage: 51.40 gallons in 35 ft of 6-inch casing (arithmetic: 1.47 gallons per ft).</li>
+<li>Submergence shown: 105 ft from pumping level to 200 ft depth (arithmetic; assumes pump at bottom).</li>
+</ul>
+<p>Source: <a href="https://www.epa.gov/ground-water-and-drinking-water">https://www.epa.gov/ground-water-and-drinking-water</a> (checked 2027-01-01 12:31 KST).</p>
+<p>EPA drinking water page checked 2027-01-01 12:31 KST states no well yield formula, so levels, rate, depth, and casing diameter are editable examples and a specific well&#x27;s safe yield is not confirmed on this page. The minutes output is casing storage divided by pump rate with no inflow, not a sustainable pumping time.</p>
+<p>Input records: well completion report, pump specifications, and water level measurements. This page applies a definition to values you enter; it is not advice.</p>
+</div>
+<p style="margin:22px 0 0;font-size:.95rem"><a href="./" style="color:#222222">← More free English tools</a> · <a href="../" style="color:#222222">Korean tools</a></p>
+<!-- monetize: 비침입형 수익화 슬롯 (CONFIG 값이 비어 있으면 화면에 아무것도 표시되지 않음) -->
+<script src="../assets/monetize.js" defer></script>
+</main>
+<script>
+function erf(x){const s=x<0?-1:1;const ax=Math.abs(x);const t=1/(1+0.3275911*ax);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return s*y;}function fact(n){n=Math.floor(n);if(n<0)return 0;let r=1;for(let i=2;i<=n;i++)r*=i;return r;}function comb(n,k){n=Math.floor(n);k=Math.floor(k);if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++){r=r*(n-k+i)/i;}return r;}
+function r2(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*100)/100;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"000";let cents=parseInt(ip,10)*100+parseInt(fp.slice(0,2),10);let rest=fp.slice(2);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))cents+=1;else if(rest[0]==="5"&&cents%2===1)cents+=1;return s*cents/100;}function r1(v){const s=v<0?-1:1;let str=Math.abs(v).toPrecision(17);if(str.includes("e")||str.includes("E"))return s*Math.round(Math.abs(v)*10)/10;let parts=str.split(".");let ip=parts[0];let fp=(parts[1]||"")+"00";let tenths=parseInt(ip,10)*10+parseInt(fp.slice(0,1),10);let rest=fp.slice(1);if(rest[0]>"5"||(rest[0]==="5"&&/[1-9]/.test(rest.slice(1))))tenths+=1;else if(rest[0]==="5"&&tenths%2===1)tenths+=1;return s*tenths/10;}function intFmt(v){if(Number.isInteger(v))return BigInt(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");return v.toLocaleString("en-US",{maximumFractionDigits:0});}function fmt(v,unit){if(typeof v==="number"&&!Number.isFinite(v))return "-";if(unit==="text")return String(v);if(unit==="mg")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mg";if(unit==="ml")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mL";if(!Number.isFinite(v))return "-";if(unit==="hkd")return (v<0?"-HK$":"HK$")+r2(Math.abs(v)).toLocaleString("en-HK",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="sgd")return (v<0?"-S$":"S$")+r2(Math.abs(v)).toLocaleString("en-SG",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="aud")return (v<0?"-A$":"A$")+r2(Math.abs(v)).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="nzd")return (v<0?"-NZ$":"NZ$")+r2(Math.abs(v)).toLocaleString("en-NZ",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="eur")return (v<0?"-€":"€")+r2(Math.abs(v)).toLocaleString("en-IE",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="usd")return (v<0?"-$":"$")+r2(Math.abs(v)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="cad")return (v<0?"-CA$":"CA$")+r2(Math.abs(v)).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="gbp")return (v<0?"-£":"£")+r2(Math.abs(v)).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="km")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" km";if(unit==="mi")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" mi";if(unit==="percent_pts")return v.toFixed(1)+" pts";if(unit==="ppm")return r1(v).toFixed(1)+" ppm";if(unit==="f")return r1(v).toFixed(1)+" F";if(unit==="c")return r1(v).toFixed(1)+" C";if(unit==="pct")return (Math.abs(v)>=1e21?BigInt(Math.trunc(v)).toString()+".00":r2(v).toFixed(2))+"%";if(unit==="x")return r2(v).toFixed(2)+"x";if(unit==="months")return r1(v).toFixed(1)+" months";if(unit==="years")return String(parseFloat(v.toPrecision(6)))+" years";if(unit==="num2")return Number(v.toFixed(2)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});if(unit==="bits")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bits";if(unit==="mbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Mbps";if(unit==="gbps")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" Gbps";if(unit==="gbs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB/s";if(unit==="gibs")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GiB/s";if(unit==="v")return r2(v).toFixed(2)+" V";if(unit==="a")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" A";if(unit==="kwh")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kWh";if(unit==="kw")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kW";if(unit==="w")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" W";if(unit==="kgco2")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" kg CO2e";if(unit==="m")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" m";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="kg")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" kg";if(unit==="bytes")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" bytes";if(unit==="gb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" GB";if(unit==="kb")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" KB";if(unit==="num")return intFmt((function(x){var f=Math.floor(x);var d=x-f;if(d>0.5)return f+1;if(d<0.5)return f;return f%2===0?f:f+1;})(v));if(unit==="ops")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" ops/s";if(unit==="mb")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" MB";if(unit==="dbm")return r2(v).toFixed(2)+" dBm";if(unit==="db")return r2(v).toFixed(2)+" dB";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="hours")return v.toFixed(1)+" hours";if(unit==="m")return r2(v).toFixed(2)+" m";if(unit==="ns")return intFmt(v)+" ns";if(unit==="us")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" us";if(unit==="mhz")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" MHz";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";if(unit==="w")return v.toFixed(1)+" W";if(unit==="ft")return r1(v).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ft";if(unit==="persons")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" persons";if(unit==="inch")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" in";if(unit==="mm")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" mm";if(unit==="days")return v.toLocaleString("en-US",{maximumFractionDigits:0})+" days";if(unit==="weeks")return r1(v).toFixed(1)+" weeks";if(unit==="hours")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" hours";if(unit==="minutes")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" minutes";if(unit==="sec")return r2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" s";if(unit==="ms")return v.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" ms";return v.toLocaleString("en-US",{maximumFractionDigits:0});}
+function calc(){
+const ids=["t_well_water_yield_static_ft", "t_well_water_yield_pumping_ft", "t_well_water_yield_pump_gpm", "t_well_water_yield_well_depth_ft", "t_well_water_yield_casing_diameter_in"]; const textIds=[]; const labels=["Static water level (ft)", "Pumping water level (ft)", "Pump rate (gpm)", "Well depth (ft)", "Casing diameter (in)"];
+const guard=document.getElementById("guard");
+const bad=ids.some(function(id){const el=document.getElementById(id);if(textIds.includes(id))return el.value.trim()==="";const s=el.value.trim();return s===""||!Number.isFinite(Number(s));});
+if(bad){guard.textContent="Enter a number in every field; blank or non-numeric values cannot be calculated.";return;}
+guard.textContent=ids.some(function(id){const el=document.getElementById(id);return !textIds.includes(id)&&Number(el.value)<0;})?"Fields with a negative default keep their sign; other negative values are treated as 0 in this estimator.":"";
+const t_well_water_yield_static_ft=Math.max(0,Number(document.getElementById("t_well_water_yield_static_ft").value));
+const t_well_water_yield_pumping_ft=Math.max(0,Number(document.getElementById("t_well_water_yield_pumping_ft").value));
+const t_well_water_yield_pump_gpm=Math.max(0,Number(document.getElementById("t_well_water_yield_pump_gpm").value));
+const t_well_water_yield_well_depth_ft=Math.max(0,Number(document.getElementById("t_well_water_yield_well_depth_ft").value));
+const t_well_water_yield_casing_diameter_in=Math.max(0,Number(document.getElementById("t_well_water_yield_casing_diameter_in").value));
+drawdown_ft = ((t_well_water_yield_pumping_ft) - (t_well_water_yield_static_ft));
+casing_gal_per_ft = ((((0.7854) * (((((t_well_water_yield_casing_diameter_in) / (12))) ** (2))))) * (7.48));
+storage_gal = ((drawdown_ft) * (casing_gal_per_ft));
+pump_to_static_min = ((storage_gal) / (Math.max(0.1,t_well_water_yield_pump_gpm)));
+specific_capacity_gpm_ft = ((t_well_water_yield_pump_gpm) / (Math.max(0.1,drawdown_ft)));
+submergence_ft = ((t_well_water_yield_well_depth_ft) - (t_well_water_yield_pumping_ft));
+document.getElementById("out_drawdown_ft").textContent=fmt(drawdown_ft,"num2");
+document.getElementById("out_casing_gal_per_ft").textContent=fmt(casing_gal_per_ft,"num2");
+document.getElementById("out_storage_gal").textContent=fmt(storage_gal,"num2");
+document.getElementById("out_pump_to_static_min").textContent=fmt(pump_to_static_min,"num2");
+document.getElementById("out_specific_capacity_gpm_ft").textContent=fmt(specific_capacity_gpm_ft,"num2");
+document.getElementById("out_submergence_ft").textContent=fmt(submergence_ft,"num2");
+const subs=ids.map(function(id,i){return labels[i]+" = "+document.getElementById(id).value;}).join(", ");
+document.getElementById("formula-line").textContent="Formula: "+"drawdown_ft = t_well_water_yield_pumping_ft - t_well_water_yield_static_ft; casing_gal_per_ft = 0.7854 * (t_well_water_yield_casing_diameter_in / 12) ** 2 * 7.48; storage_gal = drawdown_ft * casing_gal_per_ft; pump_to_static_min = storage_gal / Math.max(0.1, t_well_water_yield_pump_gpm); specific_capacity_gpm_ft = t_well_water_yield_pump_gpm / Math.max(0.1, drawdown_ft); submergence_ft = t_well_water_yield_well_depth_ft - t_well_water_yield_pumping_ft"+" With your inputs: "+subs+".";
+const outs=["drawdown_ft", "casing_gal_per_ft", "storage_gal", "pump_to_static_min", "specific_capacity_gpm_ft", "submergence_ft"]; const outLabels=["Drawdown", "Casing storage per foot", "Storage in the drawdown", "Minutes of pumping to the static level", "Specific capacity", "Pump submergence"];
+const res=outs.map(function(id,i){return outLabels[i]+" = "+document.getElementById("out_"+id).textContent;}).join(", ");
+document.getElementById("result-sentence").textContent="On those editable example inputs, the estimator gives: "+res+". Replace the defaults with figures from your own records before using the result.";
+}
+document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();calc();});
+document.getElementById("calc-form").addEventListener("input",calc);
+calc();
+</script>
+</body>
+</html>
