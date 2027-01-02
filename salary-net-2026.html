@@ -22,6 +22,7 @@
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
 .wrap{max-width:720px;margin:0 auto;padding:16px}h1{font-size:1.45rem;line-height:1.3;margin:8px 0}h2{font-size:1.1rem;margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}.sub{color:var(--sub);font-size:.92rem}
+.basis{margin:8px 0 0;padding:8px 12px;border:1px solid var(--ac);border-radius:10px;background:var(--card);font-size:.9rem;font-weight:600}
 label{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;margin:4px 0}.chk input{width:24px;height:24px;flex:none}
 .row{display:grid;gap:12px;grid-template-columns:1fr}@media(min-width:560px){.row{grid-template-columns:1fr 1fr}}
@@ -50,13 +51,15 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <nav class="topnav" aria-label="사이트 안내"><a href="/">← 생활 도구 전체 보기</a></nav>
 <h1>2026 연봉 실수령액·4대보험 계산기</h1>
 <p class="sub">연봉을 넣으면 4대보험(근로자 부담)과 소득세·지방소득세를 빼고 월 실수령액을 추정합니다.</p>
+<p class="basis">이 계산기는 2026년 요율 기준입니다. 2027년 1월 1일 시행 요율은 아래 안내를 참고하세요.</p>
 <form id="f" class="card" novalidate aria-label="2026 연봉 실수령액·4대보험 계산기 입력">
 <div class="row">
 <div><label for="an">연봉 (세전, 원)</label><input id="an" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 40,000,000"></div>
 <div><label for="nt">월 비과세액 (식대 등, 원)</label><input id="nt" type="text" inputmode="numeric" autocomplete="off" value="0"></div>
 <div><label for="dp">부양가족 수 (본인 포함)</label><select id="dp"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
 </div>
-<p class="small">2026년 근로자 부담 요율: 국민연금 4.75%(기준소득월액 41만~659만원), 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%. 소득세는 근로소득공제·인적공제·근로소득세액공제·표준세액공제 13만원을 반영한 연간 추정치를 12로 나눈 값이며 간이세액표와 다를 수 있습니다. 2027년부터는 국민연금이 5.0%(전체 10%), 장기요양이 건강보험료의 13.90%로 오르고 건강보험·고용보험은 현행이 유지될 예정입니다.</p>
+<p class="small"><b>이 계산기의 기준(2026년) 근로자 부담 요율:</b> 국민연금 4.75%(기준소득월액 41만~659만원), 건강보험 3.595%, 장기요양 건강보험료의 13.14%, 고용보험 0.9%. 소득세는 근로소득공제·인적공제·근로소득세액공제·표준세액공제 13만원을 반영한 연간 추정치를 12로 나눈 값이며 간이세액표와 다를 수 있습니다.</p>
+<p class="small"><b>2027년 1월 1일 시행 요율(참고):</b> 국민연금 5.0%(전체 10%, 법률 제20903호 부칙 제4조), 건강보험 3.595%(전체 7.19% 동결, 대통령령 제37051호 제44조), 장기요양 건강보험료의 13.90%(소득 대비 0.9994%, 대통령령 제37003호 제4조), 고용보험 1.0%(실업급여 전체 1.8% → 2.0%, 노사 각각 1.0%, 대통령령 제37053호 제12조제1항제2호)로 바뀌었습니다. 이 계산기 결과는 2026년 요율 기준이므로 2027년 급여는 실제 공제액이 더 큽니다.</p>
 <p id="err" class="error" role="alert"></p>
 <div class="btns"><button type="submit" class="primary">계산하기</button><button type="button" id="rst">초기화</button></div>
 </form>
@@ -71,7 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <div class="kv"><span>소득세</span><b id="r6"></b></div>
 <div class="kv"><span>지방소득세</span><b id="r7"></b></div>
 <div class="kv"><span>월 예상 실수령액</span><b id="r8" class="big"></b></div>
-<p class="small">신용카드 공제·자녀세액공제·퇴직연금 등은 반영하지 않았습니다. 실제 급여명세서와 다를 수 있습니다.</p>
+<p class="small">2026년 요율 기준 추정치입니다. 신용카드 공제·자녀세액공제·퇴직연금 등은 반영하지 않았습니다. 실제 급여명세서와 다를 수 있습니다.</p>
 <div class="btns"><button type="button" id="cp">결과 복사</button><button type="button" id="rst2">초기화</button></div>
 <p id="cpm" class="small" role="status"></p>
 </section>
@@ -80,6 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <h2>자주 묻는 질문</h2>
 <details><summary>연봉 4,000만원이면 월 실수령액이 얼마인가요?</summary><p>비과세 0원·부양가족 1명 기준으로 국민연금 158,330원, 건강보험 119,830원, 장기요양 15,740원, 고용보험 30,000원, 소득세 119,200원, 지방소득세 11,920원을 빼고 월 2,878,313원입니다. 부양가족이 늘거나 식대 같은 비과세가 있으면 달라집니다.</p></details>
 <details><summary>2026년 4대보험 요율은 얼마인가요?</summary><p>국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 0.9%로 근로자 부담 합계는 보수의 약 9.72%입니다. 2026년부터 국민연금이 9%에서 9.5%로, 건강보험이 7.09%에서 7.19%로 올랐습니다.</p></details>
+<details><summary>2027년 4대보험 요율은 얼마인가요?</summary><p>2027년 1월 1일부터 국민연금은 근로자 5.0%(전체 10%), 장기요양은 건강보험료의 13.90%(소득 대비 0.9994%), 고용보험은 1.0%(실업급여 전체 2.0%, 노사 각각 1.0%)로 오르고, 건강보험은 3.595%(전체 7.19%)로 동결됩니다. 이 계산기는 2026년 요율 기준이므로 2027년 급여는 결과보다 공제가 조금 더 많습니다.</p></details>
 <details><summary>월 실수령액이 급여명세서와 다른 이유는?</summary><p>이 계산기는 연간 소득세를 12로 나눈 추정치를 쓰기 때문에 회사가 적용하는 근로소득 간이세액표와 차이가 납니다. 또 신용카드·의료비·자녀세액공제, 퇴직연금, 상여 지급월의 보험료 반영은 넣지 않았습니다. 연말정산에서 대부분 정산됩니다.</p></details>
 <details><summary>비과세 식대는 어떻게 넣나요?</summary><p>월 비과세액에 식대 등 비과세 항목의 월 금액(2026년 식대 비과세 한도 월 20만원)을 넣으세요. 4대보험료와 소득세 산정에서 빠지고, 실제 입금액에는 포함됩니다.</p></details>
 </section>
@@ -98,7 +102,7 @@ table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:8px 6px
 <a href="/privacy.html">개인정보처리방침</a><a href="/">홈</a>
 </footer>
 </main>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연봉 4,000만원이면 월 실수령액이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"비과세 0원·부양가족 1명 기준 월 2,878,313원입니다. 4대보험 323,900원과 소득세·지방소득세 131,120원을 뺀 금액입니다."}},{"@type":"Question","name":"2026년 4대보험 요율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 0.9%로 근로자 부담 합계는 보수의 약 9.72%입니다."}},{"@type":"Question","name":"월 실수령액이 급여명세서와 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"연간 소득세를 12로 나눈 추정치를 쓰기 때문에 근로소득 간이세액표와 차이가 나고, 각종 세액공제와 상여 지급월 보험료 반영이 빠져 있습니다."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"연봉 4,000만원이면 월 실수령액이 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"비과세 0원·부양가족 1명 기준 월 2,878,313원입니다. 4대보험 323,900원과 소득세·지방소득세 131,120원을 뺀 금액입니다."}},{"@type":"Question","name":"2026년 4대보험 요율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"국민연금 4.75%, 건강보험 3.595%, 장기요양(건강보험료의 13.14%), 고용보험 0.9%로 근로자 부담 합계는 보수의 약 9.72%입니다."}},{"@type":"Question","name":"2027년 4대보험 요율은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"2027년 1월 1일부터 국민연금은 근로자 5.0%(전체 10%), 장기요양은 건강보험료의 13.90%(소득 대비 0.9994%), 고용보험은 1.0%(실업급여 전체 2.0%, 노사 각각 1.0%)로 오르고, 건강보험은 3.595%(전체 7.19%)로 동결됩니다. 이 계산기는 2026년 요율 기준이므로 2027년 급여는 결과보다 공제가 조금 더 많습니다."}},{"@type":"Question","name":"월 실수령액이 급여명세서와 다른 이유는?","acceptedAnswer":{"@type":"Answer","text":"연간 소득세를 12로 나눈 추정치를 쓰기 때문에 근로소득 간이세액표와 차이가 나고, 각종 세액공제와 상여 지급월 보험료 반영이 빠져 있습니다."}}]}</script>
 <script>
 var $=function(id){return document.getElementById(id)};
 function digits(el){var v=String(el.value).replace(/[^0-9.]/g,'');return v===''?NaN:Number(v)}
